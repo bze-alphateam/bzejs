@@ -1,7 +1,7 @@
 //@ts-nocheck
 import { setPaginationParams } from "../../helpers";
 import { LCDClient } from "@cosmology/lcd";
-import { QueryParamsRequest, QueryParamsResponseSDKType, QueryDaoRequest, QueryDaoResponseSDKType, QueryDaoByAddressRequest, QueryDaoByAddressResponseSDKType, QueryDaoControllerRequest, QueryDaoControllerResponseSDKType, QueryProposalRequest, QueryProposalResponseSDKType, QueryBallotRequest, QueryBallotResponseSDKType, QueryVotingPowerRequest, QueryVotingPowerResponseSDKType, QueryJoinRecordRequest, QueryJoinRecordResponseSDKType, QueryDaosRequest, QueryDaosResponseSDKType, QueryDaosByAdminRequest, QueryDaosByAdminResponseSDKType, QueryProposalsRequest, QueryProposalsResponseSDKType, QueryBallotsRequest, QueryBallotsResponseSDKType } from "./query";
+import { QueryParamsRequest, QueryParamsResponseSDKType, QueryDaoRequest, QueryDaoResponseSDKType, QueryDaoByAddressRequest, QueryDaoByAddressResponseSDKType, QueryDaoControllerRequest, QueryDaoControllerResponseSDKType, QueryProposalRequest, QueryProposalResponseSDKType, QueryBallotRequest, QueryBallotResponseSDKType, QueryVotingPowerRequest, QueryVotingPowerResponseSDKType, QueryJoinRecordRequest, QueryJoinRecordResponseSDKType, QueryTopUpRecordsRequest, QueryTopUpRecordsResponseSDKType, QueryDaosRequest, QueryDaosResponseSDKType, QueryDaosByAdminRequest, QueryDaosByAdminResponseSDKType, QueryProposalsRequest, QueryProposalsResponseSDKType, QueryBallotsRequest, QueryBallotsResponseSDKType } from "./query";
 export class LCDQueryClient {
   req: LCDClient;
   constructor({
@@ -18,6 +18,7 @@ export class LCDQueryClient {
     this.ballot = this.ballot.bind(this);
     this.votingPower = this.votingPower.bind(this);
     this.joinRecord = this.joinRecord.bind(this);
+    this.topUpRecords = this.topUpRecords.bind(this);
     this.daos = this.daos.bind(this);
     this.daosByAdmin = this.daosByAdmin.bind(this);
     this.proposals = this.proposals.bind(this);
@@ -59,7 +60,8 @@ export class LCDQueryClient {
     const endpoint = `bze/dao/voting_power/${params.daoId}/${params.address}`;
     return await this.req.get<QueryVotingPowerResponseSDKType>(endpoint);
   }
-  /* JoinRecord returns the height an address joined a pinned source at. The
+  /* JoinRecord returns the height an address joined a source at, recorded
+   while the source was pinned or the address had top-up records on it. The
    source is in the query string: it contains a slash. */
   async joinRecord(params: QueryJoinRecordRequest): Promise<QueryJoinRecordResponseSDKType> {
     const options: any = {
@@ -73,6 +75,25 @@ export class LCDQueryClient {
     }
     const endpoint = `bze/dao/join_record`;
     return await this.req.get<QueryJoinRecordResponseSDKType>(endpoint, options);
+  }
+  /* TopUpRecords lists the top-up records of a source, by address and height,
+   optionally of one address only. The source is in the query string: it
+   contains a slash. */
+  async topUpRecords(params: QueryTopUpRecordsRequest): Promise<QueryTopUpRecordsResponseSDKType> {
+    const options: any = {
+      params: {}
+    };
+    if (typeof params?.source !== "undefined") {
+      options.params.source = params.source;
+    }
+    if (typeof params?.address !== "undefined") {
+      options.params.address = params.address;
+    }
+    if (typeof params?.pagination !== "undefined") {
+      setPaginationParams(options, params.pagination);
+    }
+    const endpoint = `bze/dao/top_up_records`;
+    return await this.req.get<QueryTopUpRecordsResponseSDKType>(endpoint, options);
   }
   /* Daos lists every DAO, by id. */
   async daos(params: QueryDaosRequest = {

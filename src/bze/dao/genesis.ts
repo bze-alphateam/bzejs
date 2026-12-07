@@ -1,6 +1,6 @@
 //@ts-nocheck
 import { Params, ParamsAmino, ParamsSDKType } from "./params";
-import { Dao, DaoAmino, DaoSDKType, Proposal, ProposalAmino, ProposalSDKType, Ballot, BallotAmino, BallotSDKType, JoinRecord, JoinRecordAmino, JoinRecordSDKType, MemberRecord, MemberRecordAmino, MemberRecordSDKType } from "./store";
+import { Dao, DaoAmino, DaoSDKType, Proposal, ProposalAmino, ProposalSDKType, Ballot, BallotAmino, BallotSDKType, JoinRecord, JoinRecordAmino, JoinRecordSDKType, MemberRecord, MemberRecordAmino, MemberRecordSDKType, TopUpRecord, TopUpRecordAmino, TopUpRecordSDKType } from "./store";
 import { BinaryReader, BinaryWriter } from "../../binary";
 import { GlobalDecoderRegistry } from "../../registry";
 /**
@@ -60,6 +60,12 @@ export interface GenesisState {
    * DAO's admin_seq and pending_admin_seq is at most it.
    */
   adminChangeCount: bigint;
+  /**
+   * top_up_records are the stake amounts before top-ups made while a proposal
+   * was in voting. The open-proposal index per source is rebuilt from the
+   * proposals on import, not exported.
+   */
+  topUpRecords: TopUpRecord[];
 }
 export interface GenesisStateProtoMsg {
   typeUrl: "/bze.dao.GenesisState";
@@ -122,6 +128,12 @@ export interface GenesisStateAmino {
    * DAO's admin_seq and pending_admin_seq is at most it.
    */
   admin_change_count?: string;
+  /**
+   * top_up_records are the stake amounts before top-ups made while a proposal
+   * was in voting. The open-proposal index per source is rebuilt from the
+   * proposals on import, not exported.
+   */
+  top_up_records?: TopUpRecordAmino[];
 }
 export interface GenesisStateAminoMsg {
   type: "/bze.dao.GenesisState";
@@ -145,6 +157,7 @@ export interface GenesisStateSDKType {
   pins: PinCountSDKType[];
   member_records: MemberRecordSDKType[];
   admin_change_count: bigint;
+  top_up_records: TopUpRecordSDKType[];
 }
 /**
  * VoteIndexEntry says the address's ballot on the proposal counts a share of
@@ -252,7 +265,8 @@ function createBaseGenesisState(): GenesisState {
     joinRecords: [],
     pins: [],
     memberRecords: [],
-    adminChangeCount: BigInt(0)
+    adminChangeCount: BigInt(0),
+    topUpRecords: []
   };
 }
 /**
@@ -264,13 +278,13 @@ function createBaseGenesisState(): GenesisState {
 export const GenesisState = {
   typeUrl: "/bze.dao.GenesisState",
   is(o: any): o is GenesisState {
-    return o && (o.$typeUrl === GenesisState.typeUrl || Params.is(o.params) && Array.isArray(o.daos) && (!o.daos.length || Dao.is(o.daos[0])) && typeof o.daoCount === "bigint" && typeof o.proposalCount === "bigint" && Array.isArray(o.proposals) && (!o.proposals.length || Proposal.is(o.proposals[0])) && Array.isArray(o.ballots) && (!o.ballots.length || Ballot.is(o.ballots[0])) && Array.isArray(o.voteIndex) && (!o.voteIndex.length || VoteIndexEntry.is(o.voteIndex[0])) && Array.isArray(o.joinRecords) && (!o.joinRecords.length || JoinRecord.is(o.joinRecords[0])) && Array.isArray(o.pins) && (!o.pins.length || PinCount.is(o.pins[0])) && Array.isArray(o.memberRecords) && (!o.memberRecords.length || MemberRecord.is(o.memberRecords[0])) && typeof o.adminChangeCount === "bigint");
+    return o && (o.$typeUrl === GenesisState.typeUrl || Params.is(o.params) && Array.isArray(o.daos) && (!o.daos.length || Dao.is(o.daos[0])) && typeof o.daoCount === "bigint" && typeof o.proposalCount === "bigint" && Array.isArray(o.proposals) && (!o.proposals.length || Proposal.is(o.proposals[0])) && Array.isArray(o.ballots) && (!o.ballots.length || Ballot.is(o.ballots[0])) && Array.isArray(o.voteIndex) && (!o.voteIndex.length || VoteIndexEntry.is(o.voteIndex[0])) && Array.isArray(o.joinRecords) && (!o.joinRecords.length || JoinRecord.is(o.joinRecords[0])) && Array.isArray(o.pins) && (!o.pins.length || PinCount.is(o.pins[0])) && Array.isArray(o.memberRecords) && (!o.memberRecords.length || MemberRecord.is(o.memberRecords[0])) && typeof o.adminChangeCount === "bigint" && Array.isArray(o.topUpRecords) && (!o.topUpRecords.length || TopUpRecord.is(o.topUpRecords[0])));
   },
   isSDK(o: any): o is GenesisStateSDKType {
-    return o && (o.$typeUrl === GenesisState.typeUrl || Params.isSDK(o.params) && Array.isArray(o.daos) && (!o.daos.length || Dao.isSDK(o.daos[0])) && typeof o.dao_count === "bigint" && typeof o.proposal_count === "bigint" && Array.isArray(o.proposals) && (!o.proposals.length || Proposal.isSDK(o.proposals[0])) && Array.isArray(o.ballots) && (!o.ballots.length || Ballot.isSDK(o.ballots[0])) && Array.isArray(o.vote_index) && (!o.vote_index.length || VoteIndexEntry.isSDK(o.vote_index[0])) && Array.isArray(o.join_records) && (!o.join_records.length || JoinRecord.isSDK(o.join_records[0])) && Array.isArray(o.pins) && (!o.pins.length || PinCount.isSDK(o.pins[0])) && Array.isArray(o.member_records) && (!o.member_records.length || MemberRecord.isSDK(o.member_records[0])) && typeof o.admin_change_count === "bigint");
+    return o && (o.$typeUrl === GenesisState.typeUrl || Params.isSDK(o.params) && Array.isArray(o.daos) && (!o.daos.length || Dao.isSDK(o.daos[0])) && typeof o.dao_count === "bigint" && typeof o.proposal_count === "bigint" && Array.isArray(o.proposals) && (!o.proposals.length || Proposal.isSDK(o.proposals[0])) && Array.isArray(o.ballots) && (!o.ballots.length || Ballot.isSDK(o.ballots[0])) && Array.isArray(o.vote_index) && (!o.vote_index.length || VoteIndexEntry.isSDK(o.vote_index[0])) && Array.isArray(o.join_records) && (!o.join_records.length || JoinRecord.isSDK(o.join_records[0])) && Array.isArray(o.pins) && (!o.pins.length || PinCount.isSDK(o.pins[0])) && Array.isArray(o.member_records) && (!o.member_records.length || MemberRecord.isSDK(o.member_records[0])) && typeof o.admin_change_count === "bigint" && Array.isArray(o.top_up_records) && (!o.top_up_records.length || TopUpRecord.isSDK(o.top_up_records[0])));
   },
   isAmino(o: any): o is GenesisStateAmino {
-    return o && (o.$typeUrl === GenesisState.typeUrl || Params.isAmino(o.params) && Array.isArray(o.daos) && (!o.daos.length || Dao.isAmino(o.daos[0])) && typeof o.dao_count === "bigint" && typeof o.proposal_count === "bigint" && Array.isArray(o.proposals) && (!o.proposals.length || Proposal.isAmino(o.proposals[0])) && Array.isArray(o.ballots) && (!o.ballots.length || Ballot.isAmino(o.ballots[0])) && Array.isArray(o.vote_index) && (!o.vote_index.length || VoteIndexEntry.isAmino(o.vote_index[0])) && Array.isArray(o.join_records) && (!o.join_records.length || JoinRecord.isAmino(o.join_records[0])) && Array.isArray(o.pins) && (!o.pins.length || PinCount.isAmino(o.pins[0])) && Array.isArray(o.member_records) && (!o.member_records.length || MemberRecord.isAmino(o.member_records[0])) && typeof o.admin_change_count === "bigint");
+    return o && (o.$typeUrl === GenesisState.typeUrl || Params.isAmino(o.params) && Array.isArray(o.daos) && (!o.daos.length || Dao.isAmino(o.daos[0])) && typeof o.dao_count === "bigint" && typeof o.proposal_count === "bigint" && Array.isArray(o.proposals) && (!o.proposals.length || Proposal.isAmino(o.proposals[0])) && Array.isArray(o.ballots) && (!o.ballots.length || Ballot.isAmino(o.ballots[0])) && Array.isArray(o.vote_index) && (!o.vote_index.length || VoteIndexEntry.isAmino(o.vote_index[0])) && Array.isArray(o.join_records) && (!o.join_records.length || JoinRecord.isAmino(o.join_records[0])) && Array.isArray(o.pins) && (!o.pins.length || PinCount.isAmino(o.pins[0])) && Array.isArray(o.member_records) && (!o.member_records.length || MemberRecord.isAmino(o.member_records[0])) && typeof o.admin_change_count === "bigint" && Array.isArray(o.top_up_records) && (!o.top_up_records.length || TopUpRecord.isAmino(o.top_up_records[0])));
   },
   encode(message: GenesisState, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
     if (message.params !== undefined) {
@@ -305,6 +319,9 @@ export const GenesisState = {
     }
     if (message.adminChangeCount !== BigInt(0)) {
       writer.uint32(88).uint64(message.adminChangeCount);
+    }
+    for (const v of message.topUpRecords) {
+      TopUpRecord.encode(v!, writer.uint32(98).fork()).ldelim();
     }
     return writer;
   },
@@ -348,6 +365,9 @@ export const GenesisState = {
         case 11:
           message.adminChangeCount = reader.uint64();
           break;
+        case 12:
+          message.topUpRecords.push(TopUpRecord.decode(reader, reader.uint32()));
+          break;
         default:
           reader.skipType(tag & 7);
           break;
@@ -368,6 +388,7 @@ export const GenesisState = {
     message.pins = object.pins?.map(e => PinCount.fromPartial(e)) || [];
     message.memberRecords = object.memberRecords?.map(e => MemberRecord.fromPartial(e)) || [];
     message.adminChangeCount = object.adminChangeCount !== undefined && object.adminChangeCount !== null ? BigInt(object.adminChangeCount.toString()) : BigInt(0);
+    message.topUpRecords = object.topUpRecords?.map(e => TopUpRecord.fromPartial(e)) || [];
     return message;
   },
   fromAmino(object: GenesisStateAmino): GenesisState {
@@ -391,6 +412,7 @@ export const GenesisState = {
     if (object.admin_change_count !== undefined && object.admin_change_count !== null) {
       message.adminChangeCount = BigInt(object.admin_change_count);
     }
+    message.topUpRecords = object.top_up_records?.map(e => TopUpRecord.fromAmino(e)) || [];
     return message;
   },
   toAmino(message: GenesisState): GenesisStateAmino {
@@ -434,6 +456,11 @@ export const GenesisState = {
       obj.member_records = message.memberRecords;
     }
     obj.admin_change_count = message.adminChangeCount !== BigInt(0) ? message.adminChangeCount?.toString() : undefined;
+    if (message.topUpRecords) {
+      obj.top_up_records = message.topUpRecords.map(e => e ? TopUpRecord.toAmino(e) : undefined);
+    } else {
+      obj.top_up_records = message.topUpRecords;
+    }
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -463,6 +490,7 @@ export const GenesisState = {
     JoinRecord.registerTypeUrl();
     PinCount.registerTypeUrl();
     MemberRecord.registerTypeUrl();
+    TopUpRecord.registerTypeUrl();
   }
 };
 function createBaseVoteIndexEntry(): VoteIndexEntry {

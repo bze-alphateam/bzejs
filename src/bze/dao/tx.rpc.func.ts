@@ -1,6 +1,6 @@
 //@ts-nocheck
 import { buildTx } from "../../helper-func-types";
-import { MsgUpdateParams, MsgCreateDao, MsgAdminExecute, MsgNominateAdmin, MsgAcceptAdminNomination, MsgWithdrawAdminNomination, MsgSubmitProposal, MsgVote, MsgCancelProposal, MsgSettleProposal, MsgCleanupProposal, MsgUpdateDaoConfig, MsgUpdateMetadata, MsgUpdateElectorate, MsgUpdateMembers } from "./tx";
+import { MsgUpdateParams, MsgCreateDao, MsgAdminExecute, MsgNominateAdmin, MsgAcceptAdminNomination, MsgWithdrawAdminNomination, MsgSubmitProposal, MsgVote, MsgCancelProposal, MsgSettleProposal, MsgCleanupProposal, MsgCleanupTopUpRecords, MsgUpdateDaoConfig, MsgUpdateMetadata, MsgUpdateElectorate, MsgUpdateMembers } from "./tx";
 /**
  * UpdateParams defines a (governance) operation for updating the module
  * parameters. The authority defaults to the x/gov module account.
@@ -111,6 +111,16 @@ export const settleProposal = buildTx<MsgSettleProposal>({
  */
 export const cleanupProposal = buildTx<MsgCleanupProposal>({
   msg: MsgCleanupProposal
+});
+/**
+ * CleanupTopUpRecords deletes, in batches, the top-up records of one source
+ * and address that no proposal in voting reads anymore. Anyone can send it.
+ * @name cleanupTopUpRecords
+ * @package bze.dao
+ * @see proto service: bze.dao.CleanupTopUpRecords
+ */
+export const cleanupTopUpRecords = buildTx<MsgCleanupTopUpRecords>({
+  msg: MsgCleanupTopUpRecords
 });
 /**
  * UpdateDaoConfig replaces a DAO's whole config. Only the DAO account signs

@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.0.1
+
+Protobuf files updated for the `bze.dao` top-up record changes in **BZE v8.3.0**. Only the DAO module changed, and nothing was removed or renamed.
+
+### DAO module (`bze.dao`)
+
+When a staker adds to their stake while a proposal is in voting, the chain now records the amount staked before the top-up, so that proposal counts only the earlier amount.
+
+- New message `MsgCleanupTopUpRecords` (response `MsgCleanupTopUpRecordsResponse`): deletes, in batches, the records of one source and address that no proposal in voting reads anymore. Anyone can send it.
+- New query `TopUpRecords` (`QueryTopUpRecordsRequest` / `QueryTopUpRecordsResponse`, LCD `/bze/dao/top_up_records`): lists the records of a source, optionally for one address.
+- New store type `TopUpRecord`
+- New genesis field `GenesisState.top_up_records`
+- New event `EventTopUpRecordsCleaned`
+
 ## v4.0.0
 
 Protobuf files compatible with **BZE v8.3.0**. This is a breaking change release: modules the chain removed are gone, some tradebin fields were renamed, and the cosmos-sdk and ibc-go protos now follow the versions the chain runs (cosmos-sdk v0.53.8, ibc-go v10.7.0).

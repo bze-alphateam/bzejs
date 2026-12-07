@@ -1,6 +1,6 @@
 //@ts-nocheck
 import { PageRequest, PageRequestAmino, PageRequestSDKType, PageResponse, PageResponseAmino, PageResponseSDKType } from "../../cosmos/base/query/v1beta1/pagination";
-import { ProposalStatus, Dao, DaoAmino, DaoSDKType, Proposal, ProposalAmino, ProposalSDKType, Ballot, BallotAmino, BallotSDKType, BallotShare, BallotShareAmino, BallotShareSDKType } from "./store";
+import { ProposalStatus, Dao, DaoAmino, DaoSDKType, Proposal, ProposalAmino, ProposalSDKType, Ballot, BallotAmino, BallotSDKType, BallotShare, BallotShareAmino, BallotShareSDKType, TopUpRecord, TopUpRecordAmino, TopUpRecordSDKType } from "./store";
 import { Params, ParamsAmino, ParamsSDKType } from "./params";
 import { BinaryReader, BinaryWriter } from "../../binary";
 import { GlobalDecoderRegistry } from "../../registry";
@@ -766,6 +766,97 @@ export interface QueryJoinRecordResponseAminoMsg {
  */
 export interface QueryJoinRecordResponseSDKType {
   height: bigint;
+}
+/**
+ * QueryTopUpRecordsRequest is request type for the Query/TopUpRecords RPC method.
+ * @name QueryTopUpRecordsRequest
+ * @package bze.dao
+ * @see proto type: bze.dao.QueryTopUpRecordsRequest
+ */
+export interface QueryTopUpRecordsRequest {
+  /**
+   * source is sr/{reward_id} or dr/{staking_denom}.
+   */
+  source: string;
+  /**
+   * address keeps only this address's records; empty lists every address.
+   */
+  address: string;
+  pagination?: PageRequest;
+}
+export interface QueryTopUpRecordsRequestProtoMsg {
+  typeUrl: "/bze.dao.QueryTopUpRecordsRequest";
+  value: Uint8Array;
+}
+/**
+ * QueryTopUpRecordsRequest is request type for the Query/TopUpRecords RPC method.
+ * @name QueryTopUpRecordsRequestAmino
+ * @package bze.dao
+ * @see proto type: bze.dao.QueryTopUpRecordsRequest
+ */
+export interface QueryTopUpRecordsRequestAmino {
+  /**
+   * source is sr/{reward_id} or dr/{staking_denom}.
+   */
+  source?: string;
+  /**
+   * address keeps only this address's records; empty lists every address.
+   */
+  address?: string;
+  pagination?: PageRequestAmino;
+}
+export interface QueryTopUpRecordsRequestAminoMsg {
+  type: "/bze.dao.QueryTopUpRecordsRequest";
+  value: QueryTopUpRecordsRequestAmino;
+}
+/**
+ * QueryTopUpRecordsRequest is request type for the Query/TopUpRecords RPC method.
+ * @name QueryTopUpRecordsRequestSDKType
+ * @package bze.dao
+ * @see proto type: bze.dao.QueryTopUpRecordsRequest
+ */
+export interface QueryTopUpRecordsRequestSDKType {
+  source: string;
+  address: string;
+  pagination?: PageRequestSDKType;
+}
+/**
+ * QueryTopUpRecordsResponse is response type for the Query/TopUpRecords RPC method.
+ * @name QueryTopUpRecordsResponse
+ * @package bze.dao
+ * @see proto type: bze.dao.QueryTopUpRecordsResponse
+ */
+export interface QueryTopUpRecordsResponse {
+  records: TopUpRecord[];
+  pagination?: PageResponse;
+}
+export interface QueryTopUpRecordsResponseProtoMsg {
+  typeUrl: "/bze.dao.QueryTopUpRecordsResponse";
+  value: Uint8Array;
+}
+/**
+ * QueryTopUpRecordsResponse is response type for the Query/TopUpRecords RPC method.
+ * @name QueryTopUpRecordsResponseAmino
+ * @package bze.dao
+ * @see proto type: bze.dao.QueryTopUpRecordsResponse
+ */
+export interface QueryTopUpRecordsResponseAmino {
+  records: TopUpRecordAmino[];
+  pagination?: PageResponseAmino;
+}
+export interface QueryTopUpRecordsResponseAminoMsg {
+  type: "/bze.dao.QueryTopUpRecordsResponse";
+  value: QueryTopUpRecordsResponseAmino;
+}
+/**
+ * QueryTopUpRecordsResponse is response type for the Query/TopUpRecords RPC method.
+ * @name QueryTopUpRecordsResponseSDKType
+ * @package bze.dao
+ * @see proto type: bze.dao.QueryTopUpRecordsResponse
+ */
+export interface QueryTopUpRecordsResponseSDKType {
+  records: TopUpRecordSDKType[];
+  pagination?: PageResponseSDKType;
 }
 /**
  * QueryDaosRequest is request type for the Query/Daos RPC method.
@@ -2588,6 +2679,213 @@ export const QueryJoinRecordResponse = {
     };
   },
   registerTypeUrl() {}
+};
+function createBaseQueryTopUpRecordsRequest(): QueryTopUpRecordsRequest {
+  return {
+    source: "",
+    address: "",
+    pagination: undefined
+  };
+}
+/**
+ * QueryTopUpRecordsRequest is request type for the Query/TopUpRecords RPC method.
+ * @name QueryTopUpRecordsRequest
+ * @package bze.dao
+ * @see proto type: bze.dao.QueryTopUpRecordsRequest
+ */
+export const QueryTopUpRecordsRequest = {
+  typeUrl: "/bze.dao.QueryTopUpRecordsRequest",
+  is(o: any): o is QueryTopUpRecordsRequest {
+    return o && (o.$typeUrl === QueryTopUpRecordsRequest.typeUrl || typeof o.source === "string" && typeof o.address === "string");
+  },
+  isSDK(o: any): o is QueryTopUpRecordsRequestSDKType {
+    return o && (o.$typeUrl === QueryTopUpRecordsRequest.typeUrl || typeof o.source === "string" && typeof o.address === "string");
+  },
+  isAmino(o: any): o is QueryTopUpRecordsRequestAmino {
+    return o && (o.$typeUrl === QueryTopUpRecordsRequest.typeUrl || typeof o.source === "string" && typeof o.address === "string");
+  },
+  encode(message: QueryTopUpRecordsRequest, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
+    if (message.source !== "") {
+      writer.uint32(10).string(message.source);
+    }
+    if (message.address !== "") {
+      writer.uint32(18).string(message.address);
+    }
+    if (message.pagination !== undefined) {
+      PageRequest.encode(message.pagination, writer.uint32(26).fork()).ldelim();
+    }
+    return writer;
+  },
+  decode(input: BinaryReader | Uint8Array, length?: number): QueryTopUpRecordsRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryTopUpRecordsRequest();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          message.source = reader.string();
+          break;
+        case 2:
+          message.address = reader.string();
+          break;
+        case 3:
+          message.pagination = PageRequest.decode(reader, reader.uint32());
+          break;
+        default:
+          reader.skipType(tag & 7);
+          break;
+      }
+    }
+    return message;
+  },
+  fromPartial(object: Partial<QueryTopUpRecordsRequest>): QueryTopUpRecordsRequest {
+    const message = createBaseQueryTopUpRecordsRequest();
+    message.source = object.source ?? "";
+    message.address = object.address ?? "";
+    message.pagination = object.pagination !== undefined && object.pagination !== null ? PageRequest.fromPartial(object.pagination) : undefined;
+    return message;
+  },
+  fromAmino(object: QueryTopUpRecordsRequestAmino): QueryTopUpRecordsRequest {
+    const message = createBaseQueryTopUpRecordsRequest();
+    if (object.source !== undefined && object.source !== null) {
+      message.source = object.source;
+    }
+    if (object.address !== undefined && object.address !== null) {
+      message.address = object.address;
+    }
+    if (object.pagination !== undefined && object.pagination !== null) {
+      message.pagination = PageRequest.fromAmino(object.pagination);
+    }
+    return message;
+  },
+  toAmino(message: QueryTopUpRecordsRequest): QueryTopUpRecordsRequestAmino {
+    const obj: any = {};
+    obj.source = message.source === "" ? undefined : message.source;
+    obj.address = message.address === "" ? undefined : message.address;
+    obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
+    return obj;
+  },
+  fromAminoMsg(object: QueryTopUpRecordsRequestAminoMsg): QueryTopUpRecordsRequest {
+    return QueryTopUpRecordsRequest.fromAmino(object.value);
+  },
+  fromProtoMsg(message: QueryTopUpRecordsRequestProtoMsg): QueryTopUpRecordsRequest {
+    return QueryTopUpRecordsRequest.decode(message.value);
+  },
+  toProto(message: QueryTopUpRecordsRequest): Uint8Array {
+    return QueryTopUpRecordsRequest.encode(message).finish();
+  },
+  toProtoMsg(message: QueryTopUpRecordsRequest): QueryTopUpRecordsRequestProtoMsg {
+    return {
+      typeUrl: "/bze.dao.QueryTopUpRecordsRequest",
+      value: QueryTopUpRecordsRequest.encode(message).finish()
+    };
+  },
+  registerTypeUrl() {
+    if (!GlobalDecoderRegistry.registerExistingTypeUrl(QueryTopUpRecordsRequest.typeUrl)) {
+      return;
+    }
+    PageRequest.registerTypeUrl();
+  }
+};
+function createBaseQueryTopUpRecordsResponse(): QueryTopUpRecordsResponse {
+  return {
+    records: [],
+    pagination: undefined
+  };
+}
+/**
+ * QueryTopUpRecordsResponse is response type for the Query/TopUpRecords RPC method.
+ * @name QueryTopUpRecordsResponse
+ * @package bze.dao
+ * @see proto type: bze.dao.QueryTopUpRecordsResponse
+ */
+export const QueryTopUpRecordsResponse = {
+  typeUrl: "/bze.dao.QueryTopUpRecordsResponse",
+  is(o: any): o is QueryTopUpRecordsResponse {
+    return o && (o.$typeUrl === QueryTopUpRecordsResponse.typeUrl || Array.isArray(o.records) && (!o.records.length || TopUpRecord.is(o.records[0])));
+  },
+  isSDK(o: any): o is QueryTopUpRecordsResponseSDKType {
+    return o && (o.$typeUrl === QueryTopUpRecordsResponse.typeUrl || Array.isArray(o.records) && (!o.records.length || TopUpRecord.isSDK(o.records[0])));
+  },
+  isAmino(o: any): o is QueryTopUpRecordsResponseAmino {
+    return o && (o.$typeUrl === QueryTopUpRecordsResponse.typeUrl || Array.isArray(o.records) && (!o.records.length || TopUpRecord.isAmino(o.records[0])));
+  },
+  encode(message: QueryTopUpRecordsResponse, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
+    for (const v of message.records) {
+      TopUpRecord.encode(v!, writer.uint32(10).fork()).ldelim();
+    }
+    if (message.pagination !== undefined) {
+      PageResponse.encode(message.pagination, writer.uint32(18).fork()).ldelim();
+    }
+    return writer;
+  },
+  decode(input: BinaryReader | Uint8Array, length?: number): QueryTopUpRecordsResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryTopUpRecordsResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          message.records.push(TopUpRecord.decode(reader, reader.uint32()));
+          break;
+        case 2:
+          message.pagination = PageResponse.decode(reader, reader.uint32());
+          break;
+        default:
+          reader.skipType(tag & 7);
+          break;
+      }
+    }
+    return message;
+  },
+  fromPartial(object: Partial<QueryTopUpRecordsResponse>): QueryTopUpRecordsResponse {
+    const message = createBaseQueryTopUpRecordsResponse();
+    message.records = object.records?.map(e => TopUpRecord.fromPartial(e)) || [];
+    message.pagination = object.pagination !== undefined && object.pagination !== null ? PageResponse.fromPartial(object.pagination) : undefined;
+    return message;
+  },
+  fromAmino(object: QueryTopUpRecordsResponseAmino): QueryTopUpRecordsResponse {
+    const message = createBaseQueryTopUpRecordsResponse();
+    message.records = object.records?.map(e => TopUpRecord.fromAmino(e)) || [];
+    if (object.pagination !== undefined && object.pagination !== null) {
+      message.pagination = PageResponse.fromAmino(object.pagination);
+    }
+    return message;
+  },
+  toAmino(message: QueryTopUpRecordsResponse): QueryTopUpRecordsResponseAmino {
+    const obj: any = {};
+    if (message.records) {
+      obj.records = message.records.map(e => e ? TopUpRecord.toAmino(e) : undefined);
+    } else {
+      obj.records = message.records;
+    }
+    obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
+    return obj;
+  },
+  fromAminoMsg(object: QueryTopUpRecordsResponseAminoMsg): QueryTopUpRecordsResponse {
+    return QueryTopUpRecordsResponse.fromAmino(object.value);
+  },
+  fromProtoMsg(message: QueryTopUpRecordsResponseProtoMsg): QueryTopUpRecordsResponse {
+    return QueryTopUpRecordsResponse.decode(message.value);
+  },
+  toProto(message: QueryTopUpRecordsResponse): Uint8Array {
+    return QueryTopUpRecordsResponse.encode(message).finish();
+  },
+  toProtoMsg(message: QueryTopUpRecordsResponse): QueryTopUpRecordsResponseProtoMsg {
+    return {
+      typeUrl: "/bze.dao.QueryTopUpRecordsResponse",
+      value: QueryTopUpRecordsResponse.encode(message).finish()
+    };
+  },
+  registerTypeUrl() {
+    if (!GlobalDecoderRegistry.registerExistingTypeUrl(QueryTopUpRecordsResponse.typeUrl)) {
+      return;
+    }
+    TopUpRecord.registerTypeUrl();
+    PageResponse.registerTypeUrl();
+  }
 };
 function createBaseQueryDaosRequest(): QueryDaosRequest {
   return {

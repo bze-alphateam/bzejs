@@ -651,6 +651,59 @@ export interface EventProposalCleanedSDKType {
   completed: boolean;
 }
 /**
+ * EventTopUpRecordsCleaned is emitted by every MsgCleanupTopUpRecords.
+ * @name EventTopUpRecordsCleaned
+ * @package bze.dao
+ * @see proto type: bze.dao.EventTopUpRecordsCleaned
+ */
+export interface EventTopUpRecordsCleaned {
+  /**
+   * source is sr/{reward_id} or dr/{staking_denom}.
+   */
+  source: string;
+  address: string;
+  /**
+   * deleted is the number of records deleted.
+   */
+  deleted: bigint;
+}
+export interface EventTopUpRecordsCleanedProtoMsg {
+  typeUrl: "/bze.dao.EventTopUpRecordsCleaned";
+  value: Uint8Array;
+}
+/**
+ * EventTopUpRecordsCleaned is emitted by every MsgCleanupTopUpRecords.
+ * @name EventTopUpRecordsCleanedAmino
+ * @package bze.dao
+ * @see proto type: bze.dao.EventTopUpRecordsCleaned
+ */
+export interface EventTopUpRecordsCleanedAmino {
+  /**
+   * source is sr/{reward_id} or dr/{staking_denom}.
+   */
+  source?: string;
+  address?: string;
+  /**
+   * deleted is the number of records deleted.
+   */
+  deleted?: string;
+}
+export interface EventTopUpRecordsCleanedAminoMsg {
+  type: "/bze.dao.EventTopUpRecordsCleaned";
+  value: EventTopUpRecordsCleanedAmino;
+}
+/**
+ * EventTopUpRecordsCleaned is emitted by every MsgCleanupTopUpRecords.
+ * @name EventTopUpRecordsCleanedSDKType
+ * @package bze.dao
+ * @see proto type: bze.dao.EventTopUpRecordsCleaned
+ */
+export interface EventTopUpRecordsCleanedSDKType {
+  source: string;
+  address: string;
+  deleted: bigint;
+}
+/**
  * EventDaoConfigUpdated is emitted when a DAO's config is replaced.
  * @name EventDaoConfigUpdated
  * @package bze.dao
@@ -2262,6 +2315,109 @@ export const EventProposalCleaned = {
     return {
       typeUrl: "/bze.dao.EventProposalCleaned",
       value: EventProposalCleaned.encode(message).finish()
+    };
+  },
+  registerTypeUrl() {}
+};
+function createBaseEventTopUpRecordsCleaned(): EventTopUpRecordsCleaned {
+  return {
+    source: "",
+    address: "",
+    deleted: BigInt(0)
+  };
+}
+/**
+ * EventTopUpRecordsCleaned is emitted by every MsgCleanupTopUpRecords.
+ * @name EventTopUpRecordsCleaned
+ * @package bze.dao
+ * @see proto type: bze.dao.EventTopUpRecordsCleaned
+ */
+export const EventTopUpRecordsCleaned = {
+  typeUrl: "/bze.dao.EventTopUpRecordsCleaned",
+  is(o: any): o is EventTopUpRecordsCleaned {
+    return o && (o.$typeUrl === EventTopUpRecordsCleaned.typeUrl || typeof o.source === "string" && typeof o.address === "string" && typeof o.deleted === "bigint");
+  },
+  isSDK(o: any): o is EventTopUpRecordsCleanedSDKType {
+    return o && (o.$typeUrl === EventTopUpRecordsCleaned.typeUrl || typeof o.source === "string" && typeof o.address === "string" && typeof o.deleted === "bigint");
+  },
+  isAmino(o: any): o is EventTopUpRecordsCleanedAmino {
+    return o && (o.$typeUrl === EventTopUpRecordsCleaned.typeUrl || typeof o.source === "string" && typeof o.address === "string" && typeof o.deleted === "bigint");
+  },
+  encode(message: EventTopUpRecordsCleaned, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
+    if (message.source !== "") {
+      writer.uint32(10).string(message.source);
+    }
+    if (message.address !== "") {
+      writer.uint32(18).string(message.address);
+    }
+    if (message.deleted !== BigInt(0)) {
+      writer.uint32(24).uint64(message.deleted);
+    }
+    return writer;
+  },
+  decode(input: BinaryReader | Uint8Array, length?: number): EventTopUpRecordsCleaned {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseEventTopUpRecordsCleaned();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          message.source = reader.string();
+          break;
+        case 2:
+          message.address = reader.string();
+          break;
+        case 3:
+          message.deleted = reader.uint64();
+          break;
+        default:
+          reader.skipType(tag & 7);
+          break;
+      }
+    }
+    return message;
+  },
+  fromPartial(object: Partial<EventTopUpRecordsCleaned>): EventTopUpRecordsCleaned {
+    const message = createBaseEventTopUpRecordsCleaned();
+    message.source = object.source ?? "";
+    message.address = object.address ?? "";
+    message.deleted = object.deleted !== undefined && object.deleted !== null ? BigInt(object.deleted.toString()) : BigInt(0);
+    return message;
+  },
+  fromAmino(object: EventTopUpRecordsCleanedAmino): EventTopUpRecordsCleaned {
+    const message = createBaseEventTopUpRecordsCleaned();
+    if (object.source !== undefined && object.source !== null) {
+      message.source = object.source;
+    }
+    if (object.address !== undefined && object.address !== null) {
+      message.address = object.address;
+    }
+    if (object.deleted !== undefined && object.deleted !== null) {
+      message.deleted = BigInt(object.deleted);
+    }
+    return message;
+  },
+  toAmino(message: EventTopUpRecordsCleaned): EventTopUpRecordsCleanedAmino {
+    const obj: any = {};
+    obj.source = message.source === "" ? undefined : message.source;
+    obj.address = message.address === "" ? undefined : message.address;
+    obj.deleted = message.deleted !== BigInt(0) ? message.deleted?.toString() : undefined;
+    return obj;
+  },
+  fromAminoMsg(object: EventTopUpRecordsCleanedAminoMsg): EventTopUpRecordsCleaned {
+    return EventTopUpRecordsCleaned.fromAmino(object.value);
+  },
+  fromProtoMsg(message: EventTopUpRecordsCleanedProtoMsg): EventTopUpRecordsCleaned {
+    return EventTopUpRecordsCleaned.decode(message.value);
+  },
+  toProto(message: EventTopUpRecordsCleaned): Uint8Array {
+    return EventTopUpRecordsCleaned.encode(message).finish();
+  },
+  toProtoMsg(message: EventTopUpRecordsCleaned): EventTopUpRecordsCleanedProtoMsg {
+    return {
+      typeUrl: "/bze.dao.EventTopUpRecordsCleaned",
+      value: EventTopUpRecordsCleaned.encode(message).finish()
     };
   },
   registerTypeUrl() {}

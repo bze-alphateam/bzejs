@@ -1,6 +1,6 @@
 {
   "name": "@bze/bzejs",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "author": "faneaatiku <alphateam@getbze.com>",
   "description": "BeeZee JS library",
   "main": "dist/index.js",
