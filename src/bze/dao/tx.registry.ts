@@ -1,7 +1,7 @@
 //@ts-nocheck
 import { TelescopeGeneratedType } from "../../types";
-import { MsgUpdateParams, MsgCreateDao, MsgAdminExecute, MsgNominateAdmin, MsgAcceptAdminNomination, MsgWithdrawAdminNomination, MsgSubmitProposal, MsgVote, MsgCancelProposal, MsgSettleProposal, MsgCleanupProposal, MsgUpdateDaoConfig, MsgUpdateMetadata, MsgUpdateElectorate, MsgUpdateMembers } from "./tx";
-export const registry: ReadonlyArray<[string, TelescopeGeneratedType<any, any, any>]> = [["/bze.dao.MsgUpdateParams", MsgUpdateParams], ["/bze.dao.MsgCreateDao", MsgCreateDao], ["/bze.dao.MsgAdminExecute", MsgAdminExecute], ["/bze.dao.MsgNominateAdmin", MsgNominateAdmin], ["/bze.dao.MsgAcceptAdminNomination", MsgAcceptAdminNomination], ["/bze.dao.MsgWithdrawAdminNomination", MsgWithdrawAdminNomination], ["/bze.dao.MsgSubmitProposal", MsgSubmitProposal], ["/bze.dao.MsgVote", MsgVote], ["/bze.dao.MsgCancelProposal", MsgCancelProposal], ["/bze.dao.MsgSettleProposal", MsgSettleProposal], ["/bze.dao.MsgCleanupProposal", MsgCleanupProposal], ["/bze.dao.MsgUpdateDaoConfig", MsgUpdateDaoConfig], ["/bze.dao.MsgUpdateMetadata", MsgUpdateMetadata], ["/bze.dao.MsgUpdateElectorate", MsgUpdateElectorate], ["/bze.dao.MsgUpdateMembers", MsgUpdateMembers]];
+import { MsgUpdateParams, MsgCreateDao, MsgAdminExecute, MsgNominateAdmin, MsgAcceptAdminNomination, MsgWithdrawAdminNomination, MsgSubmitProposal, MsgVote, MsgCancelProposal, MsgSettleProposal, MsgCleanupProposal, MsgCleanupTopUpRecords, MsgUpdateDaoConfig, MsgUpdateMetadata, MsgUpdateElectorate, MsgUpdateMembers } from "./tx";
+export const registry: ReadonlyArray<[string, TelescopeGeneratedType<any, any, any>]> = [["/bze.dao.MsgUpdateParams", MsgUpdateParams], ["/bze.dao.MsgCreateDao", MsgCreateDao], ["/bze.dao.MsgAdminExecute", MsgAdminExecute], ["/bze.dao.MsgNominateAdmin", MsgNominateAdmin], ["/bze.dao.MsgAcceptAdminNomination", MsgAcceptAdminNomination], ["/bze.dao.MsgWithdrawAdminNomination", MsgWithdrawAdminNomination], ["/bze.dao.MsgSubmitProposal", MsgSubmitProposal], ["/bze.dao.MsgVote", MsgVote], ["/bze.dao.MsgCancelProposal", MsgCancelProposal], ["/bze.dao.MsgSettleProposal", MsgSettleProposal], ["/bze.dao.MsgCleanupProposal", MsgCleanupProposal], ["/bze.dao.MsgCleanupTopUpRecords", MsgCleanupTopUpRecords], ["/bze.dao.MsgUpdateDaoConfig", MsgUpdateDaoConfig], ["/bze.dao.MsgUpdateMetadata", MsgUpdateMetadata], ["/bze.dao.MsgUpdateElectorate", MsgUpdateElectorate], ["/bze.dao.MsgUpdateMembers", MsgUpdateMembers]];
 export const MessageComposer = {
   encoded: {
     updateParams(value: MsgUpdateParams) {
@@ -68,6 +68,12 @@ export const MessageComposer = {
       return {
         typeUrl: "/bze.dao.MsgCleanupProposal",
         value: MsgCleanupProposal.encode(value).finish()
+      };
+    },
+    cleanupTopUpRecords(value: MsgCleanupTopUpRecords) {
+      return {
+        typeUrl: "/bze.dao.MsgCleanupTopUpRecords",
+        value: MsgCleanupTopUpRecords.encode(value).finish()
       };
     },
     updateDaoConfig(value: MsgUpdateDaoConfig) {
@@ -162,6 +168,12 @@ export const MessageComposer = {
         value
       };
     },
+    cleanupTopUpRecords(value: MsgCleanupTopUpRecords) {
+      return {
+        typeUrl: "/bze.dao.MsgCleanupTopUpRecords",
+        value
+      };
+    },
     updateDaoConfig(value: MsgUpdateDaoConfig) {
       return {
         typeUrl: "/bze.dao.MsgUpdateDaoConfig",
@@ -252,6 +264,12 @@ export const MessageComposer = {
       return {
         typeUrl: "/bze.dao.MsgCleanupProposal",
         value: MsgCleanupProposal.fromPartial(value)
+      };
+    },
+    cleanupTopUpRecords(value: MsgCleanupTopUpRecords) {
+      return {
+        typeUrl: "/bze.dao.MsgCleanupTopUpRecords",
+        value: MsgCleanupTopUpRecords.fromPartial(value)
       };
     },
     updateDaoConfig(value: MsgUpdateDaoConfig) {

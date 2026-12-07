@@ -1,6 +1,6 @@
 //@ts-nocheck
 import { buildQuery } from "../../helper-func-types";
-import { QueryParamsRequest, QueryParamsResponse, QueryDaoRequest, QueryDaoResponse, QueryDaoByAddressRequest, QueryDaoByAddressResponse, QueryDaoControllerRequest, QueryDaoControllerResponse, QueryProposalRequest, QueryProposalResponse, QueryBallotRequest, QueryBallotResponse, QueryVotingPowerRequest, QueryVotingPowerResponse, QueryJoinRecordRequest, QueryJoinRecordResponse, QueryDaosRequest, QueryDaosResponse, QueryDaosByAdminRequest, QueryDaosByAdminResponse, QueryProposalsRequest, QueryProposalsResponse, QueryBallotsRequest, QueryBallotsResponse } from "./query";
+import { QueryParamsRequest, QueryParamsResponse, QueryDaoRequest, QueryDaoResponse, QueryDaoByAddressRequest, QueryDaoByAddressResponse, QueryDaoControllerRequest, QueryDaoControllerResponse, QueryProposalRequest, QueryProposalResponse, QueryBallotRequest, QueryBallotResponse, QueryVotingPowerRequest, QueryVotingPowerResponse, QueryJoinRecordRequest, QueryJoinRecordResponse, QueryTopUpRecordsRequest, QueryTopUpRecordsResponse, QueryDaosRequest, QueryDaosResponse, QueryDaosByAdminRequest, QueryDaosByAdminResponse, QueryProposalsRequest, QueryProposalsResponse, QueryBallotsRequest, QueryBallotsResponse } from "./query";
 /**
  * Params queries the parameters of the module.
  * @name getParams
@@ -94,7 +94,8 @@ export const getVotingPower = buildQuery<QueryVotingPowerRequest, QueryVotingPow
   deps: [QueryVotingPowerRequest, QueryVotingPowerResponse]
 });
 /**
- * JoinRecord returns the height an address joined a pinned source at. The
+ * JoinRecord returns the height an address joined a source at, recorded
+ * while the source was pinned or the address had top-up records on it. The
  * source is in the query string: it contains a slash.
  * @name getJoinRecord
  * @package bze.dao
@@ -106,6 +107,21 @@ export const getJoinRecord = buildQuery<QueryJoinRecordRequest, QueryJoinRecordR
   service: "bze.dao.Query",
   method: "JoinRecord",
   deps: [QueryJoinRecordRequest, QueryJoinRecordResponse]
+});
+/**
+ * TopUpRecords lists the top-up records of a source, by address and height,
+ * optionally of one address only. The source is in the query string: it
+ * contains a slash.
+ * @name getTopUpRecords
+ * @package bze.dao
+ * @see proto service: bze.dao.TopUpRecords
+ */
+export const getTopUpRecords = buildQuery<QueryTopUpRecordsRequest, QueryTopUpRecordsResponse>({
+  encode: QueryTopUpRecordsRequest.encode,
+  decode: QueryTopUpRecordsResponse.decode,
+  service: "bze.dao.Query",
+  method: "TopUpRecords",
+  deps: [QueryTopUpRecordsRequest, QueryTopUpRecordsResponse]
 });
 /**
  * Daos lists every DAO, by id.

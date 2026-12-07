@@ -952,6 +952,138 @@ export interface MsgCleanupProposalResponseSDKType {
   completed: boolean;
 }
 /**
+ * MsgCleanupTopUpRecords is the Msg/CleanupTopUpRecords request type.
+ * @name MsgCleanupTopUpRecords
+ * @package bze.dao
+ * @see proto type: bze.dao.MsgCleanupTopUpRecords
+ */
+export interface MsgCleanupTopUpRecords {
+  sender: string;
+  /**
+   * source is sr/{reward_id} or dr/{staking_denom}.
+   */
+  source: string;
+  address: string;
+  /**
+   * start_height is where reading begins (0 = the first record). It only
+   * positions the scan and takes no part in deciding what is deleted.
+   */
+  startHeight: bigint;
+  /**
+   * limit caps the records read by this message; 0 or anything above the
+   * cleanup_batch_size param means cleanup_batch_size.
+   */
+  limit: bigint;
+}
+export interface MsgCleanupTopUpRecordsProtoMsg {
+  typeUrl: "/bze.dao.MsgCleanupTopUpRecords";
+  value: Uint8Array;
+}
+/**
+ * MsgCleanupTopUpRecords is the Msg/CleanupTopUpRecords request type.
+ * @name MsgCleanupTopUpRecordsAmino
+ * @package bze.dao
+ * @see proto type: bze.dao.MsgCleanupTopUpRecords
+ */
+export interface MsgCleanupTopUpRecordsAmino {
+  sender?: string;
+  /**
+   * source is sr/{reward_id} or dr/{staking_denom}.
+   */
+  source?: string;
+  address?: string;
+  /**
+   * start_height is where reading begins (0 = the first record). It only
+   * positions the scan and takes no part in deciding what is deleted.
+   */
+  start_height?: string;
+  /**
+   * limit caps the records read by this message; 0 or anything above the
+   * cleanup_batch_size param means cleanup_batch_size.
+   */
+  limit?: string;
+}
+export interface MsgCleanupTopUpRecordsAminoMsg {
+  type: "bze/x/dao/MsgCleanupTopUpRecords";
+  value: MsgCleanupTopUpRecordsAmino;
+}
+/**
+ * MsgCleanupTopUpRecords is the Msg/CleanupTopUpRecords request type.
+ * @name MsgCleanupTopUpRecordsSDKType
+ * @package bze.dao
+ * @see proto type: bze.dao.MsgCleanupTopUpRecords
+ */
+export interface MsgCleanupTopUpRecordsSDKType {
+  sender: string;
+  source: string;
+  address: string;
+  start_height: bigint;
+  limit: bigint;
+}
+/**
+ * MsgCleanupTopUpRecordsResponse is the Msg/CleanupTopUpRecords response type.
+ * @name MsgCleanupTopUpRecordsResponse
+ * @package bze.dao
+ * @see proto type: bze.dao.MsgCleanupTopUpRecordsResponse
+ */
+export interface MsgCleanupTopUpRecordsResponse {
+  /**
+   * read is the number of records read.
+   */
+  read: bigint;
+  /**
+   * deleted is the number of records deleted.
+   */
+  deleted: bigint;
+  /**
+   * next_start_height is where the next call continues: the height of the
+   * last record read plus 1 when the cap stopped this call, 0 when the pair
+   * has no more records.
+   */
+  nextStartHeight: bigint;
+}
+export interface MsgCleanupTopUpRecordsResponseProtoMsg {
+  typeUrl: "/bze.dao.MsgCleanupTopUpRecordsResponse";
+  value: Uint8Array;
+}
+/**
+ * MsgCleanupTopUpRecordsResponse is the Msg/CleanupTopUpRecords response type.
+ * @name MsgCleanupTopUpRecordsResponseAmino
+ * @package bze.dao
+ * @see proto type: bze.dao.MsgCleanupTopUpRecordsResponse
+ */
+export interface MsgCleanupTopUpRecordsResponseAmino {
+  /**
+   * read is the number of records read.
+   */
+  read?: string;
+  /**
+   * deleted is the number of records deleted.
+   */
+  deleted?: string;
+  /**
+   * next_start_height is where the next call continues: the height of the
+   * last record read plus 1 when the cap stopped this call, 0 when the pair
+   * has no more records.
+   */
+  next_start_height?: string;
+}
+export interface MsgCleanupTopUpRecordsResponseAminoMsg {
+  type: "/bze.dao.MsgCleanupTopUpRecordsResponse";
+  value: MsgCleanupTopUpRecordsResponseAmino;
+}
+/**
+ * MsgCleanupTopUpRecordsResponse is the Msg/CleanupTopUpRecords response type.
+ * @name MsgCleanupTopUpRecordsResponseSDKType
+ * @package bze.dao
+ * @see proto type: bze.dao.MsgCleanupTopUpRecordsResponse
+ */
+export interface MsgCleanupTopUpRecordsResponseSDKType {
+  read: bigint;
+  deleted: bigint;
+  next_start_height: bigint;
+}
+/**
  * MsgUpdateDaoConfig is the Msg/UpdateDaoConfig request type.
  * @name MsgUpdateDaoConfig
  * @package bze.dao
@@ -3353,6 +3485,243 @@ export const MsgCleanupProposalResponse = {
     return {
       typeUrl: "/bze.dao.MsgCleanupProposalResponse",
       value: MsgCleanupProposalResponse.encode(message).finish()
+    };
+  },
+  registerTypeUrl() {}
+};
+function createBaseMsgCleanupTopUpRecords(): MsgCleanupTopUpRecords {
+  return {
+    sender: "",
+    source: "",
+    address: "",
+    startHeight: BigInt(0),
+    limit: BigInt(0)
+  };
+}
+/**
+ * MsgCleanupTopUpRecords is the Msg/CleanupTopUpRecords request type.
+ * @name MsgCleanupTopUpRecords
+ * @package bze.dao
+ * @see proto type: bze.dao.MsgCleanupTopUpRecords
+ */
+export const MsgCleanupTopUpRecords = {
+  typeUrl: "/bze.dao.MsgCleanupTopUpRecords",
+  aminoType: "bze/x/dao/MsgCleanupTopUpRecords",
+  is(o: any): o is MsgCleanupTopUpRecords {
+    return o && (o.$typeUrl === MsgCleanupTopUpRecords.typeUrl || typeof o.sender === "string" && typeof o.source === "string" && typeof o.address === "string" && typeof o.startHeight === "bigint" && typeof o.limit === "bigint");
+  },
+  isSDK(o: any): o is MsgCleanupTopUpRecordsSDKType {
+    return o && (o.$typeUrl === MsgCleanupTopUpRecords.typeUrl || typeof o.sender === "string" && typeof o.source === "string" && typeof o.address === "string" && typeof o.start_height === "bigint" && typeof o.limit === "bigint");
+  },
+  isAmino(o: any): o is MsgCleanupTopUpRecordsAmino {
+    return o && (o.$typeUrl === MsgCleanupTopUpRecords.typeUrl || typeof o.sender === "string" && typeof o.source === "string" && typeof o.address === "string" && typeof o.start_height === "bigint" && typeof o.limit === "bigint");
+  },
+  encode(message: MsgCleanupTopUpRecords, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
+    if (message.sender !== "") {
+      writer.uint32(10).string(message.sender);
+    }
+    if (message.source !== "") {
+      writer.uint32(18).string(message.source);
+    }
+    if (message.address !== "") {
+      writer.uint32(26).string(message.address);
+    }
+    if (message.startHeight !== BigInt(0)) {
+      writer.uint32(32).int64(message.startHeight);
+    }
+    if (message.limit !== BigInt(0)) {
+      writer.uint32(40).uint64(message.limit);
+    }
+    return writer;
+  },
+  decode(input: BinaryReader | Uint8Array, length?: number): MsgCleanupTopUpRecords {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMsgCleanupTopUpRecords();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          message.sender = reader.string();
+          break;
+        case 2:
+          message.source = reader.string();
+          break;
+        case 3:
+          message.address = reader.string();
+          break;
+        case 4:
+          message.startHeight = reader.int64();
+          break;
+        case 5:
+          message.limit = reader.uint64();
+          break;
+        default:
+          reader.skipType(tag & 7);
+          break;
+      }
+    }
+    return message;
+  },
+  fromPartial(object: Partial<MsgCleanupTopUpRecords>): MsgCleanupTopUpRecords {
+    const message = createBaseMsgCleanupTopUpRecords();
+    message.sender = object.sender ?? "";
+    message.source = object.source ?? "";
+    message.address = object.address ?? "";
+    message.startHeight = object.startHeight !== undefined && object.startHeight !== null ? BigInt(object.startHeight.toString()) : BigInt(0);
+    message.limit = object.limit !== undefined && object.limit !== null ? BigInt(object.limit.toString()) : BigInt(0);
+    return message;
+  },
+  fromAmino(object: MsgCleanupTopUpRecordsAmino): MsgCleanupTopUpRecords {
+    const message = createBaseMsgCleanupTopUpRecords();
+    if (object.sender !== undefined && object.sender !== null) {
+      message.sender = object.sender;
+    }
+    if (object.source !== undefined && object.source !== null) {
+      message.source = object.source;
+    }
+    if (object.address !== undefined && object.address !== null) {
+      message.address = object.address;
+    }
+    if (object.start_height !== undefined && object.start_height !== null) {
+      message.startHeight = BigInt(object.start_height);
+    }
+    if (object.limit !== undefined && object.limit !== null) {
+      message.limit = BigInt(object.limit);
+    }
+    return message;
+  },
+  toAmino(message: MsgCleanupTopUpRecords): MsgCleanupTopUpRecordsAmino {
+    const obj: any = {};
+    obj.sender = message.sender === "" ? undefined : message.sender;
+    obj.source = message.source === "" ? undefined : message.source;
+    obj.address = message.address === "" ? undefined : message.address;
+    obj.start_height = message.startHeight !== BigInt(0) ? message.startHeight?.toString() : undefined;
+    obj.limit = message.limit !== BigInt(0) ? message.limit?.toString() : undefined;
+    return obj;
+  },
+  fromAminoMsg(object: MsgCleanupTopUpRecordsAminoMsg): MsgCleanupTopUpRecords {
+    return MsgCleanupTopUpRecords.fromAmino(object.value);
+  },
+  toAminoMsg(message: MsgCleanupTopUpRecords): MsgCleanupTopUpRecordsAminoMsg {
+    return {
+      type: "bze/x/dao/MsgCleanupTopUpRecords",
+      value: MsgCleanupTopUpRecords.toAmino(message)
+    };
+  },
+  fromProtoMsg(message: MsgCleanupTopUpRecordsProtoMsg): MsgCleanupTopUpRecords {
+    return MsgCleanupTopUpRecords.decode(message.value);
+  },
+  toProto(message: MsgCleanupTopUpRecords): Uint8Array {
+    return MsgCleanupTopUpRecords.encode(message).finish();
+  },
+  toProtoMsg(message: MsgCleanupTopUpRecords): MsgCleanupTopUpRecordsProtoMsg {
+    return {
+      typeUrl: "/bze.dao.MsgCleanupTopUpRecords",
+      value: MsgCleanupTopUpRecords.encode(message).finish()
+    };
+  },
+  registerTypeUrl() {}
+};
+function createBaseMsgCleanupTopUpRecordsResponse(): MsgCleanupTopUpRecordsResponse {
+  return {
+    read: BigInt(0),
+    deleted: BigInt(0),
+    nextStartHeight: BigInt(0)
+  };
+}
+/**
+ * MsgCleanupTopUpRecordsResponse is the Msg/CleanupTopUpRecords response type.
+ * @name MsgCleanupTopUpRecordsResponse
+ * @package bze.dao
+ * @see proto type: bze.dao.MsgCleanupTopUpRecordsResponse
+ */
+export const MsgCleanupTopUpRecordsResponse = {
+  typeUrl: "/bze.dao.MsgCleanupTopUpRecordsResponse",
+  is(o: any): o is MsgCleanupTopUpRecordsResponse {
+    return o && (o.$typeUrl === MsgCleanupTopUpRecordsResponse.typeUrl || typeof o.read === "bigint" && typeof o.deleted === "bigint" && typeof o.nextStartHeight === "bigint");
+  },
+  isSDK(o: any): o is MsgCleanupTopUpRecordsResponseSDKType {
+    return o && (o.$typeUrl === MsgCleanupTopUpRecordsResponse.typeUrl || typeof o.read === "bigint" && typeof o.deleted === "bigint" && typeof o.next_start_height === "bigint");
+  },
+  isAmino(o: any): o is MsgCleanupTopUpRecordsResponseAmino {
+    return o && (o.$typeUrl === MsgCleanupTopUpRecordsResponse.typeUrl || typeof o.read === "bigint" && typeof o.deleted === "bigint" && typeof o.next_start_height === "bigint");
+  },
+  encode(message: MsgCleanupTopUpRecordsResponse, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
+    if (message.read !== BigInt(0)) {
+      writer.uint32(8).uint64(message.read);
+    }
+    if (message.deleted !== BigInt(0)) {
+      writer.uint32(16).uint64(message.deleted);
+    }
+    if (message.nextStartHeight !== BigInt(0)) {
+      writer.uint32(24).int64(message.nextStartHeight);
+    }
+    return writer;
+  },
+  decode(input: BinaryReader | Uint8Array, length?: number): MsgCleanupTopUpRecordsResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMsgCleanupTopUpRecordsResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          message.read = reader.uint64();
+          break;
+        case 2:
+          message.deleted = reader.uint64();
+          break;
+        case 3:
+          message.nextStartHeight = reader.int64();
+          break;
+        default:
+          reader.skipType(tag & 7);
+          break;
+      }
+    }
+    return message;
+  },
+  fromPartial(object: Partial<MsgCleanupTopUpRecordsResponse>): MsgCleanupTopUpRecordsResponse {
+    const message = createBaseMsgCleanupTopUpRecordsResponse();
+    message.read = object.read !== undefined && object.read !== null ? BigInt(object.read.toString()) : BigInt(0);
+    message.deleted = object.deleted !== undefined && object.deleted !== null ? BigInt(object.deleted.toString()) : BigInt(0);
+    message.nextStartHeight = object.nextStartHeight !== undefined && object.nextStartHeight !== null ? BigInt(object.nextStartHeight.toString()) : BigInt(0);
+    return message;
+  },
+  fromAmino(object: MsgCleanupTopUpRecordsResponseAmino): MsgCleanupTopUpRecordsResponse {
+    const message = createBaseMsgCleanupTopUpRecordsResponse();
+    if (object.read !== undefined && object.read !== null) {
+      message.read = BigInt(object.read);
+    }
+    if (object.deleted !== undefined && object.deleted !== null) {
+      message.deleted = BigInt(object.deleted);
+    }
+    if (object.next_start_height !== undefined && object.next_start_height !== null) {
+      message.nextStartHeight = BigInt(object.next_start_height);
+    }
+    return message;
+  },
+  toAmino(message: MsgCleanupTopUpRecordsResponse): MsgCleanupTopUpRecordsResponseAmino {
+    const obj: any = {};
+    obj.read = message.read !== BigInt(0) ? message.read?.toString() : undefined;
+    obj.deleted = message.deleted !== BigInt(0) ? message.deleted?.toString() : undefined;
+    obj.next_start_height = message.nextStartHeight !== BigInt(0) ? message.nextStartHeight?.toString() : undefined;
+    return obj;
+  },
+  fromAminoMsg(object: MsgCleanupTopUpRecordsResponseAminoMsg): MsgCleanupTopUpRecordsResponse {
+    return MsgCleanupTopUpRecordsResponse.fromAmino(object.value);
+  },
+  fromProtoMsg(message: MsgCleanupTopUpRecordsResponseProtoMsg): MsgCleanupTopUpRecordsResponse {
+    return MsgCleanupTopUpRecordsResponse.decode(message.value);
+  },
+  toProto(message: MsgCleanupTopUpRecordsResponse): Uint8Array {
+    return MsgCleanupTopUpRecordsResponse.encode(message).finish();
+  },
+  toProtoMsg(message: MsgCleanupTopUpRecordsResponse): MsgCleanupTopUpRecordsResponseProtoMsg {
+    return {
+      typeUrl: "/bze.dao.MsgCleanupTopUpRecordsResponse",
+      value: MsgCleanupTopUpRecordsResponse.encode(message).finish()
     };
   },
   registerTypeUrl() {}
