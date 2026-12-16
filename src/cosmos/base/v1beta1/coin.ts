@@ -1,6 +1,8 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 import { Decimal } from "@interchainjs/math";
+import { legacyDecToAmino } from "../../../helpers";
 /**
  * Coin defines a token with a denomination and an amount.
  * 
@@ -188,7 +190,7 @@ function createBaseCoin(): Coin {
  */
 export const Coin = {
   typeUrl: "/cosmos.base.v1beta1.Coin",
-  aminoType: "cosmos-sdk/Coin",
+  aminoType: "/cosmos.base.v1beta1.Coin",
   is(o: any): o is Coin {
     return o && (o.$typeUrl === Coin.typeUrl || typeof o.denom === "string" && typeof o.amount === "string");
   },
@@ -245,8 +247,8 @@ export const Coin = {
   },
   toAmino(message: Coin): CoinAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.amount = message.amount ?? "";
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.amount = message.amount ? message.amount : "0";
     return obj;
   },
   fromAminoMsg(object: CoinAminoMsg): Coin {
@@ -254,7 +256,7 @@ export const Coin = {
   },
   toAminoMsg(message: Coin): CoinAminoMsg {
     return {
-      type: "cosmos-sdk/Coin",
+      type: "/cosmos.base.v1beta1.Coin",
       value: Coin.toAmino(message)
     };
   },
@@ -272,6 +274,8 @@ export const Coin = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Coin.typeUrl, Coin);
+GlobalDecoderRegistry.registerAminoProtoMapping(Coin.aminoType, Coin.typeUrl);
 function createBaseDecCoin(): DecCoin {
   return {
     denom: "",
@@ -289,7 +293,7 @@ function createBaseDecCoin(): DecCoin {
  */
 export const DecCoin = {
   typeUrl: "/cosmos.base.v1beta1.DecCoin",
-  aminoType: "cosmos-sdk/DecCoin",
+  aminoType: "/cosmos.base.v1beta1.DecCoin",
   is(o: any): o is DecCoin {
     return o && (o.$typeUrl === DecCoin.typeUrl || typeof o.denom === "string" && typeof o.amount === "string");
   },
@@ -346,8 +350,8 @@ export const DecCoin = {
   },
   toAmino(message: DecCoin): DecCoinAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.amount = message.amount === "" ? undefined : Decimal.fromUserInput(message.amount, 18).atomics;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.amount = legacyDecToAmino(message.amount);
     return obj;
   },
   fromAminoMsg(object: DecCoinAminoMsg): DecCoin {
@@ -355,7 +359,7 @@ export const DecCoin = {
   },
   toAminoMsg(message: DecCoin): DecCoinAminoMsg {
     return {
-      type: "cosmos-sdk/DecCoin",
+      type: "/cosmos.base.v1beta1.DecCoin",
       value: DecCoin.toAmino(message)
     };
   },
@@ -373,6 +377,8 @@ export const DecCoin = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DecCoin.typeUrl, DecCoin);
+GlobalDecoderRegistry.registerAminoProtoMapping(DecCoin.aminoType, DecCoin.typeUrl);
 function createBaseIntProto(): IntProto {
   return {
     int: ""
@@ -387,7 +393,7 @@ function createBaseIntProto(): IntProto {
  */
 export const IntProto = {
   typeUrl: "/cosmos.base.v1beta1.IntProto",
-  aminoType: "cosmos-sdk/IntProto",
+  aminoType: "/cosmos.base.v1beta1.IntProto",
   is(o: any): o is IntProto {
     return o && (o.$typeUrl === IntProto.typeUrl || typeof o.int === "string");
   },
@@ -434,7 +440,7 @@ export const IntProto = {
   },
   toAmino(message: IntProto): IntProtoAmino {
     const obj: any = {};
-    obj.int = message.int === "" ? undefined : message.int;
+    obj.int = message.int ? message.int : "0";
     return obj;
   },
   fromAminoMsg(object: IntProtoAminoMsg): IntProto {
@@ -442,7 +448,7 @@ export const IntProto = {
   },
   toAminoMsg(message: IntProto): IntProtoAminoMsg {
     return {
-      type: "cosmos-sdk/IntProto",
+      type: "/cosmos.base.v1beta1.IntProto",
       value: IntProto.toAmino(message)
     };
   },
@@ -460,6 +466,8 @@ export const IntProto = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(IntProto.typeUrl, IntProto);
+GlobalDecoderRegistry.registerAminoProtoMapping(IntProto.aminoType, IntProto.typeUrl);
 function createBaseDecProto(): DecProto {
   return {
     dec: ""
@@ -474,7 +482,7 @@ function createBaseDecProto(): DecProto {
  */
 export const DecProto = {
   typeUrl: "/cosmos.base.v1beta1.DecProto",
-  aminoType: "cosmos-sdk/DecProto",
+  aminoType: "/cosmos.base.v1beta1.DecProto",
   is(o: any): o is DecProto {
     return o && (o.$typeUrl === DecProto.typeUrl || typeof o.dec === "string");
   },
@@ -521,7 +529,7 @@ export const DecProto = {
   },
   toAmino(message: DecProto): DecProtoAmino {
     const obj: any = {};
-    obj.dec = message.dec === "" ? undefined : Decimal.fromUserInput(message.dec, 18).atomics;
+    obj.dec = legacyDecToAmino(message.dec);
     return obj;
   },
   fromAminoMsg(object: DecProtoAminoMsg): DecProto {
@@ -529,7 +537,7 @@ export const DecProto = {
   },
   toAminoMsg(message: DecProto): DecProtoAminoMsg {
     return {
-      type: "cosmos-sdk/DecProto",
+      type: "/cosmos.base.v1beta1.DecProto",
       value: DecProto.toAmino(message)
     };
   },
@@ -547,3 +555,5 @@ export const DecProto = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DecProto.typeUrl, DecProto);
+GlobalDecoderRegistry.registerAminoProtoMapping(DecProto.aminoType, DecProto.typeUrl);

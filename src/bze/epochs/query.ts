@@ -189,6 +189,7 @@ export const QueryEpochsInfoRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryEpochsInfoRequest.typeUrl, QueryEpochsInfoRequest);
 function createBaseQueryEpochsInfoResponse(): QueryEpochsInfoResponse {
   return {
     epochs: []
@@ -245,11 +246,7 @@ export const QueryEpochsInfoResponse = {
   },
   toAmino(message: QueryEpochsInfoResponse): QueryEpochsInfoResponseAmino {
     const obj: any = {};
-    if (message.epochs) {
-      obj.epochs = message.epochs.map(e => e ? EpochInfo.toAmino(e) : undefined);
-    } else {
-      obj.epochs = message.epochs;
-    }
+    obj.epochs = message.epochs?.length ? message.epochs.map(e => e ? EpochInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryEpochsInfoResponseAminoMsg): QueryEpochsInfoResponse {
@@ -274,6 +271,7 @@ export const QueryEpochsInfoResponse = {
     EpochInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryEpochsInfoResponse.typeUrl, QueryEpochsInfoResponse);
 function createBaseQueryCurrentEpochRequest(): QueryCurrentEpochRequest {
   return {
     identifier: ""
@@ -332,7 +330,7 @@ export const QueryCurrentEpochRequest = {
   },
   toAmino(message: QueryCurrentEpochRequest): QueryCurrentEpochRequestAmino {
     const obj: any = {};
-    obj.identifier = message.identifier === "" ? undefined : message.identifier;
+    obj.identifier = message.identifier ? message.identifier : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryCurrentEpochRequestAminoMsg): QueryCurrentEpochRequest {
@@ -352,6 +350,7 @@ export const QueryCurrentEpochRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCurrentEpochRequest.typeUrl, QueryCurrentEpochRequest);
 function createBaseQueryCurrentEpochResponse(): QueryCurrentEpochResponse {
   return {
     currentEpoch: BigInt(0)
@@ -410,7 +409,7 @@ export const QueryCurrentEpochResponse = {
   },
   toAmino(message: QueryCurrentEpochResponse): QueryCurrentEpochResponseAmino {
     const obj: any = {};
-    obj.current_epoch = message.currentEpoch !== BigInt(0) ? message.currentEpoch?.toString() : undefined;
+    obj.current_epoch = message.currentEpoch ? message.currentEpoch.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryCurrentEpochResponseAminoMsg): QueryCurrentEpochResponse {
@@ -430,3 +429,4 @@ export const QueryCurrentEpochResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCurrentEpochResponse.typeUrl, QueryCurrentEpochResponse);

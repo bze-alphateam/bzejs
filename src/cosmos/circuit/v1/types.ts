@@ -213,7 +213,7 @@ function createBasePermissions(): Permissions {
  */
 export const Permissions = {
   typeUrl: "/cosmos.circuit.v1.Permissions",
-  aminoType: "cosmos-sdk/Permissions",
+  aminoType: "/cosmos.circuit.v1.Permissions",
   is(o: any): o is Permissions {
     return o && (o.$typeUrl === Permissions.typeUrl || isSet(o.level) && Array.isArray(o.limitTypeUrls) && (!o.limitTypeUrls.length || typeof o.limitTypeUrls[0] === "string"));
   },
@@ -268,12 +268,8 @@ export const Permissions = {
   },
   toAmino(message: Permissions): PermissionsAmino {
     const obj: any = {};
-    obj.level = message.level === 0 ? undefined : message.level;
-    if (message.limitTypeUrls) {
-      obj.limit_type_urls = message.limitTypeUrls.map(e => e);
-    } else {
-      obj.limit_type_urls = message.limitTypeUrls;
-    }
+    obj.level = message.level ? message.level : undefined;
+    obj.limit_type_urls = message.limitTypeUrls?.length ? message.limitTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: PermissionsAminoMsg): Permissions {
@@ -281,7 +277,7 @@ export const Permissions = {
   },
   toAminoMsg(message: Permissions): PermissionsAminoMsg {
     return {
-      type: "cosmos-sdk/Permissions",
+      type: "/cosmos.circuit.v1.Permissions",
       value: Permissions.toAmino(message)
     };
   },
@@ -299,6 +295,8 @@ export const Permissions = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Permissions.typeUrl, Permissions);
+GlobalDecoderRegistry.registerAminoProtoMapping(Permissions.aminoType, Permissions.typeUrl);
 function createBaseGenesisAccountPermissions(): GenesisAccountPermissions {
   return {
     address: "",
@@ -313,7 +311,7 @@ function createBaseGenesisAccountPermissions(): GenesisAccountPermissions {
  */
 export const GenesisAccountPermissions = {
   typeUrl: "/cosmos.circuit.v1.GenesisAccountPermissions",
-  aminoType: "cosmos-sdk/GenesisAccountPermissions",
+  aminoType: "/cosmos.circuit.v1.GenesisAccountPermissions",
   is(o: any): o is GenesisAccountPermissions {
     return o && (o.$typeUrl === GenesisAccountPermissions.typeUrl || typeof o.address === "string");
   },
@@ -370,7 +368,7 @@ export const GenesisAccountPermissions = {
   },
   toAmino(message: GenesisAccountPermissions): GenesisAccountPermissionsAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     obj.permissions = message.permissions ? Permissions.toAmino(message.permissions) : undefined;
     return obj;
   },
@@ -379,7 +377,7 @@ export const GenesisAccountPermissions = {
   },
   toAminoMsg(message: GenesisAccountPermissions): GenesisAccountPermissionsAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisAccountPermissions",
+      type: "/cosmos.circuit.v1.GenesisAccountPermissions",
       value: GenesisAccountPermissions.toAmino(message)
     };
   },
@@ -402,6 +400,8 @@ export const GenesisAccountPermissions = {
     Permissions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisAccountPermissions.typeUrl, GenesisAccountPermissions);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisAccountPermissions.aminoType, GenesisAccountPermissions.typeUrl);
 function createBaseGenesisState(): GenesisState {
   return {
     accountPermissions: [],
@@ -416,7 +416,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.circuit.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.circuit.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.accountPermissions) && (!o.accountPermissions.length || GenesisAccountPermissions.is(o.accountPermissions[0])) && Array.isArray(o.disabledTypeUrls) && (!o.disabledTypeUrls.length || typeof o.disabledTypeUrls[0] === "string"));
   },
@@ -469,16 +469,8 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.accountPermissions) {
-      obj.account_permissions = message.accountPermissions.map(e => e ? GenesisAccountPermissions.toAmino(e) : undefined);
-    } else {
-      obj.account_permissions = message.accountPermissions;
-    }
-    if (message.disabledTypeUrls) {
-      obj.disabled_type_urls = message.disabledTypeUrls.map(e => e);
-    } else {
-      obj.disabled_type_urls = message.disabledTypeUrls;
-    }
+    obj.account_permissions = message.accountPermissions?.length ? message.accountPermissions.map(e => e ? GenesisAccountPermissions.toAmino(e) : undefined) : undefined;
+    obj.disabled_type_urls = message.disabledTypeUrls?.length ? message.disabledTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -486,7 +478,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.circuit.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -509,3 +501,5 @@ export const GenesisState = {
     GenesisAccountPermissions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

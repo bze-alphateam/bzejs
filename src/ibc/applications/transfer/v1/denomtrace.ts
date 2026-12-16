@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * DenomTrace contains the base denomination for ICS20 fungible tokens and the
  * source tracing information path.
@@ -74,7 +75,7 @@ function createBaseDenomTrace(): DenomTrace {
  */
 export const DenomTrace = {
   typeUrl: "/ibc.applications.transfer.v1.DenomTrace",
-  aminoType: "cosmos-sdk/DenomTrace",
+  aminoType: "/ibc.applications.transfer.v1.DenomTrace",
   is(o: any): o is DenomTrace {
     return o && (o.$typeUrl === DenomTrace.typeUrl || typeof o.path === "string" && typeof o.baseDenom === "string");
   },
@@ -131,8 +132,8 @@ export const DenomTrace = {
   },
   toAmino(message: DenomTrace): DenomTraceAmino {
     const obj: any = {};
-    obj.path = message.path === "" ? undefined : message.path;
-    obj.base_denom = message.baseDenom === "" ? undefined : message.baseDenom;
+    obj.path = message.path ? message.path : undefined;
+    obj.base_denom = message.baseDenom ? message.baseDenom : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomTraceAminoMsg): DenomTrace {
@@ -140,7 +141,7 @@ export const DenomTrace = {
   },
   toAminoMsg(message: DenomTrace): DenomTraceAminoMsg {
     return {
-      type: "cosmos-sdk/DenomTrace",
+      type: "/ibc.applications.transfer.v1.DenomTrace",
       value: DenomTrace.toAmino(message)
     };
   },
@@ -158,3 +159,5 @@ export const DenomTrace = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomTrace.typeUrl, DenomTrace);
+GlobalDecoderRegistry.registerAminoProtoMapping(DenomTrace.aminoType, DenomTrace.typeUrl);

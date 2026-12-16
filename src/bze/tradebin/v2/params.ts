@@ -3,6 +3,7 @@ import { Coin, CoinAmino, CoinSDKType } from "../../../cosmos/base/v1beta1/coin"
 import { BinaryReader, BinaryWriter } from "../../../binary";
 import { GlobalDecoderRegistry } from "../../../registry";
 import { Decimal } from "@interchainjs/math";
+import { legacyDecToAmino } from "../../../helpers";
 /**
  * Params defines the parameters for the module with proper types
  * for fee fields (migrated from string to cosmos.base.v1beta1.Coin).
@@ -319,20 +320,20 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.createMarketFee = message.createMarketFee ? Coin.toAmino(message.createMarketFee) : undefined;
-    obj.marketMakerFee = message.marketMakerFee ? Coin.toAmino(message.marketMakerFee) : undefined;
-    obj.marketTakerFee = message.marketTakerFee ? Coin.toAmino(message.marketTakerFee) : undefined;
-    obj.makerFeeDestination = message.makerFeeDestination === "" ? undefined : message.makerFeeDestination;
-    obj.takerFeeDestination = message.takerFeeDestination === "" ? undefined : message.takerFeeDestination;
-    obj.native_denom = message.nativeDenom === "" ? undefined : message.nativeDenom;
-    obj.priceLevelOwnersWindow = message.priceLevelOwnersWindow !== BigInt(0) ? message.priceLevelOwnersWindow?.toString() : undefined;
-    obj.priceLevelExtraGas = message.priceLevelExtraGas !== BigInt(0) ? message.priceLevelExtraGas?.toString() : undefined;
-    obj.fillOrdersExtraGas = message.fillOrdersExtraGas !== BigInt(0) ? message.fillOrdersExtraGas?.toString() : undefined;
-    obj.minNativeLiquidityForModuleSwap = message.minNativeLiquidityForModuleSwap === "" ? undefined : message.minNativeLiquidityForModuleSwap;
-    obj.maxFillsPerOrder = message.maxFillsPerOrder !== BigInt(0) ? message.maxFillsPerOrder?.toString() : undefined;
-    obj.poolPriceHalfLifeBlocks = message.poolPriceHalfLifeBlocks !== BigInt(0) ? message.poolPriceHalfLifeBlocks?.toString() : undefined;
-    obj.feeMaxPriceDrift = message.feeMaxPriceDrift === "" ? undefined : Decimal.fromUserInput(message.feeMaxPriceDrift, 18).atomics;
-    obj.moduleMaxPriceDrift = message.moduleMaxPriceDrift === "" ? undefined : Decimal.fromUserInput(message.moduleMaxPriceDrift, 18).atomics;
+    obj.createMarketFee = Coin.toAmino(message.createMarketFee ?? Coin.fromPartial({}));
+    obj.marketMakerFee = Coin.toAmino(message.marketMakerFee ?? Coin.fromPartial({}));
+    obj.marketTakerFee = Coin.toAmino(message.marketTakerFee ?? Coin.fromPartial({}));
+    obj.makerFeeDestination = message.makerFeeDestination ? message.makerFeeDestination : undefined;
+    obj.takerFeeDestination = message.takerFeeDestination ? message.takerFeeDestination : undefined;
+    obj.native_denom = message.nativeDenom ? message.nativeDenom : undefined;
+    obj.priceLevelOwnersWindow = message.priceLevelOwnersWindow ? message.priceLevelOwnersWindow.toString() : undefined;
+    obj.priceLevelExtraGas = message.priceLevelExtraGas ? message.priceLevelExtraGas.toString() : undefined;
+    obj.fillOrdersExtraGas = message.fillOrdersExtraGas ? message.fillOrdersExtraGas.toString() : undefined;
+    obj.minNativeLiquidityForModuleSwap = message.minNativeLiquidityForModuleSwap ? message.minNativeLiquidityForModuleSwap : "0";
+    obj.maxFillsPerOrder = message.maxFillsPerOrder ? message.maxFillsPerOrder.toString() : undefined;
+    obj.poolPriceHalfLifeBlocks = message.poolPriceHalfLifeBlocks ? message.poolPriceHalfLifeBlocks.toString() : undefined;
+    obj.feeMaxPriceDrift = legacyDecToAmino(message.feeMaxPriceDrift);
+    obj.moduleMaxPriceDrift = legacyDecToAmino(message.moduleMaxPriceDrift);
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -357,3 +358,4 @@ export const Params = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);

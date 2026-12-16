@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * @name BurnedCoins
  * @package bze.burner
@@ -206,8 +207,8 @@ export const BurnedCoins = {
   },
   toAmino(message: BurnedCoins): BurnedCoinsAmino {
     const obj: any = {};
-    obj.burned = message.burned === "" ? undefined : message.burned;
-    obj.height = message.height === "" ? undefined : message.height;
+    obj.burned = message.burned ? message.burned : undefined;
+    obj.height = message.height ? message.height : undefined;
     return obj;
   },
   fromAminoMsg(object: BurnedCoinsAminoMsg): BurnedCoins {
@@ -227,6 +228,7 @@ export const BurnedCoins = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(BurnedCoins.typeUrl, BurnedCoins);
 function createBasePeriodicBurnQueue(): PeriodicBurnQueue {
   return {
     pending: false
@@ -285,7 +287,7 @@ export const PeriodicBurnQueue = {
   },
   toAmino(message: PeriodicBurnQueue): PeriodicBurnQueueAmino {
     const obj: any = {};
-    obj.pending = message.pending === false ? undefined : message.pending;
+    obj.pending = message.pending ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: PeriodicBurnQueueAminoMsg): PeriodicBurnQueue {
@@ -305,6 +307,7 @@ export const PeriodicBurnQueue = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PeriodicBurnQueue.typeUrl, PeriodicBurnQueue);
 function createBaseRaffleCleanupQueue(): RaffleCleanupQueue {
   return {
     pendingEpochs: []
@@ -370,11 +373,7 @@ export const RaffleCleanupQueue = {
   },
   toAmino(message: RaffleCleanupQueue): RaffleCleanupQueueAmino {
     const obj: any = {};
-    if (message.pendingEpochs) {
-      obj.pending_epochs = message.pendingEpochs.map(e => e.toString());
-    } else {
-      obj.pending_epochs = message.pendingEpochs;
-    }
+    obj.pending_epochs = message.pendingEpochs?.length ? message.pendingEpochs.map(e => e.toString()) : undefined;
     return obj;
   },
   fromAminoMsg(object: RaffleCleanupQueueAminoMsg): RaffleCleanupQueue {
@@ -394,6 +393,7 @@ export const RaffleCleanupQueue = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RaffleCleanupQueue.typeUrl, RaffleCleanupQueue);
 function createBaseIbcMoveLock(): IbcMoveLock {
   return {
     denom: "",
@@ -464,8 +464,8 @@ export const IbcMoveLock = {
   },
   toAmino(message: IbcMoveLock): IbcMoveLockAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.last_move_height = message.lastMoveHeight !== BigInt(0) ? message.lastMoveHeight?.toString() : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.last_move_height = message.lastMoveHeight ? message.lastMoveHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: IbcMoveLockAminoMsg): IbcMoveLock {
@@ -485,3 +485,4 @@ export const IbcMoveLock = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(IbcMoveLock.typeUrl, IbcMoveLock);

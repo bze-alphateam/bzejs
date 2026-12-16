@@ -143,7 +143,7 @@ function createBaseMerkleRoot(): MerkleRoot {
  */
 export const MerkleRoot = {
   typeUrl: "/ibc.core.commitment.v1.MerkleRoot",
-  aminoType: "cosmos-sdk/MerkleRoot",
+  aminoType: "/ibc.core.commitment.v1.MerkleRoot",
   is(o: any): o is MerkleRoot {
     return o && (o.$typeUrl === MerkleRoot.typeUrl || o.hash instanceof Uint8Array || typeof o.hash === "string");
   },
@@ -190,7 +190,7 @@ export const MerkleRoot = {
   },
   toAmino(message: MerkleRoot): MerkleRootAmino {
     const obj: any = {};
-    obj.hash = message.hash ? base64FromBytes(message.hash) : undefined;
+    obj.hash = message.hash?.length ? base64FromBytes(message.hash) : undefined;
     return obj;
   },
   fromAminoMsg(object: MerkleRootAminoMsg): MerkleRoot {
@@ -198,7 +198,7 @@ export const MerkleRoot = {
   },
   toAminoMsg(message: MerkleRoot): MerkleRootAminoMsg {
     return {
-      type: "cosmos-sdk/MerkleRoot",
+      type: "/ibc.core.commitment.v1.MerkleRoot",
       value: MerkleRoot.toAmino(message)
     };
   },
@@ -216,6 +216,8 @@ export const MerkleRoot = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MerkleRoot.typeUrl, MerkleRoot);
+GlobalDecoderRegistry.registerAminoProtoMapping(MerkleRoot.aminoType, MerkleRoot.typeUrl);
 function createBaseMerklePrefix(): MerklePrefix {
   return {
     keyPrefix: new Uint8Array()
@@ -231,7 +233,7 @@ function createBaseMerklePrefix(): MerklePrefix {
  */
 export const MerklePrefix = {
   typeUrl: "/ibc.core.commitment.v1.MerklePrefix",
-  aminoType: "cosmos-sdk/MerklePrefix",
+  aminoType: "/ibc.core.commitment.v1.MerklePrefix",
   is(o: any): o is MerklePrefix {
     return o && (o.$typeUrl === MerklePrefix.typeUrl || o.keyPrefix instanceof Uint8Array || typeof o.keyPrefix === "string");
   },
@@ -278,7 +280,7 @@ export const MerklePrefix = {
   },
   toAmino(message: MerklePrefix): MerklePrefixAmino {
     const obj: any = {};
-    obj.key_prefix = message.keyPrefix ? base64FromBytes(message.keyPrefix) : undefined;
+    obj.key_prefix = message.keyPrefix?.length ? base64FromBytes(message.keyPrefix) : undefined;
     return obj;
   },
   fromAminoMsg(object: MerklePrefixAminoMsg): MerklePrefix {
@@ -286,7 +288,7 @@ export const MerklePrefix = {
   },
   toAminoMsg(message: MerklePrefix): MerklePrefixAminoMsg {
     return {
-      type: "cosmos-sdk/MerklePrefix",
+      type: "/ibc.core.commitment.v1.MerklePrefix",
       value: MerklePrefix.toAmino(message)
     };
   },
@@ -304,6 +306,8 @@ export const MerklePrefix = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MerklePrefix.typeUrl, MerklePrefix);
+GlobalDecoderRegistry.registerAminoProtoMapping(MerklePrefix.aminoType, MerklePrefix.typeUrl);
 function createBaseMerkleProof(): MerkleProof {
   return {
     proofs: []
@@ -321,7 +325,7 @@ function createBaseMerkleProof(): MerkleProof {
  */
 export const MerkleProof = {
   typeUrl: "/ibc.core.commitment.v1.MerkleProof",
-  aminoType: "cosmos-sdk/MerkleProof",
+  aminoType: "/ibc.core.commitment.v1.MerkleProof",
   is(o: any): o is MerkleProof {
     return o && (o.$typeUrl === MerkleProof.typeUrl || Array.isArray(o.proofs) && (!o.proofs.length || CommitmentProof.is(o.proofs[0])));
   },
@@ -366,11 +370,7 @@ export const MerkleProof = {
   },
   toAmino(message: MerkleProof): MerkleProofAmino {
     const obj: any = {};
-    if (message.proofs) {
-      obj.proofs = message.proofs.map(e => e ? CommitmentProof.toAmino(e) : undefined);
-    } else {
-      obj.proofs = message.proofs;
-    }
+    obj.proofs = message.proofs?.length ? message.proofs.map(e => e ? CommitmentProof.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: MerkleProofAminoMsg): MerkleProof {
@@ -378,7 +378,7 @@ export const MerkleProof = {
   },
   toAminoMsg(message: MerkleProof): MerkleProofAminoMsg {
     return {
-      type: "cosmos-sdk/MerkleProof",
+      type: "/ibc.core.commitment.v1.MerkleProof",
       value: MerkleProof.toAmino(message)
     };
   },
@@ -401,3 +401,5 @@ export const MerkleProof = {
     CommitmentProof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MerkleProof.typeUrl, MerkleProof);
+GlobalDecoderRegistry.registerAminoProtoMapping(MerkleProof.aminoType, MerkleProof.typeUrl);

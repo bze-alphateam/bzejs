@@ -3,6 +3,7 @@ import { DecCoin, DecCoinAmino, DecCoinSDKType, Coin, CoinAmino, CoinSDKType } f
 import { BinaryReader, BinaryWriter } from "../../../binary";
 import { Decimal } from "@interchainjs/math";
 import { GlobalDecoderRegistry } from "../../../registry";
+import { legacyDecToAmino } from "../../../helpers";
 /**
  * Params defines the set of params for the distribution module.
  * @name Params
@@ -485,7 +486,7 @@ export interface DelegatorStartingInfoProtoMsg {
 export interface DelegatorStartingInfoAmino {
   previous_period?: string;
   stake: string;
-  height: string;
+  creation_height: string;
 }
 export interface DelegatorStartingInfoAminoMsg {
   type: "cosmos-sdk/DelegatorStartingInfo";
@@ -693,10 +694,10 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.community_tax = Decimal.fromUserInput(message.communityTax, 18).atomics ?? "";
-    obj.base_proposer_reward = Decimal.fromUserInput(message.baseProposerReward, 18).atomics ?? "";
-    obj.bonus_proposer_reward = Decimal.fromUserInput(message.bonusProposerReward, 18).atomics ?? "";
-    obj.withdraw_addr_enabled = message.withdrawAddrEnabled === false ? undefined : message.withdrawAddrEnabled;
+    obj.community_tax = legacyDecToAmino(message.communityTax);
+    obj.base_proposer_reward = legacyDecToAmino(message.baseProposerReward);
+    obj.bonus_proposer_reward = legacyDecToAmino(message.bonusProposerReward);
+    obj.withdraw_addr_enabled = message.withdrawAddrEnabled ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -722,6 +723,8 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);
 function createBaseValidatorHistoricalRewards(): ValidatorHistoricalRewards {
   return {
     cumulativeRewardRatio: [],
@@ -747,7 +750,7 @@ function createBaseValidatorHistoricalRewards(): ValidatorHistoricalRewards {
  */
 export const ValidatorHistoricalRewards = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewards",
-  aminoType: "cosmos-sdk/ValidatorHistoricalRewards",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewards",
   is(o: any): o is ValidatorHistoricalRewards {
     return o && (o.$typeUrl === ValidatorHistoricalRewards.typeUrl || Array.isArray(o.cumulativeRewardRatio) && (!o.cumulativeRewardRatio.length || DecCoin.is(o.cumulativeRewardRatio[0])) && typeof o.referenceCount === "number");
   },
@@ -802,12 +805,8 @@ export const ValidatorHistoricalRewards = {
   },
   toAmino(message: ValidatorHistoricalRewards): ValidatorHistoricalRewardsAmino {
     const obj: any = {};
-    if (message.cumulativeRewardRatio) {
-      obj.cumulative_reward_ratio = message.cumulativeRewardRatio.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.cumulative_reward_ratio = message.cumulativeRewardRatio;
-    }
-    obj.reference_count = message.referenceCount === 0 ? undefined : message.referenceCount;
+    obj.cumulative_reward_ratio = message.cumulativeRewardRatio?.length ? message.cumulativeRewardRatio.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
+    obj.reference_count = message.referenceCount ? message.referenceCount : undefined;
     return obj;
   },
   fromAminoMsg(object: ValidatorHistoricalRewardsAminoMsg): ValidatorHistoricalRewards {
@@ -815,7 +814,7 @@ export const ValidatorHistoricalRewards = {
   },
   toAminoMsg(message: ValidatorHistoricalRewards): ValidatorHistoricalRewardsAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorHistoricalRewards",
+      type: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewards",
       value: ValidatorHistoricalRewards.toAmino(message)
     };
   },
@@ -838,6 +837,8 @@ export const ValidatorHistoricalRewards = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorHistoricalRewards.typeUrl, ValidatorHistoricalRewards);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorHistoricalRewards.aminoType, ValidatorHistoricalRewards.typeUrl);
 function createBaseValidatorCurrentRewards(): ValidatorCurrentRewards {
   return {
     rewards: [],
@@ -854,7 +855,7 @@ function createBaseValidatorCurrentRewards(): ValidatorCurrentRewards {
  */
 export const ValidatorCurrentRewards = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorCurrentRewards",
-  aminoType: "cosmos-sdk/ValidatorCurrentRewards",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorCurrentRewards",
   is(o: any): o is ValidatorCurrentRewards {
     return o && (o.$typeUrl === ValidatorCurrentRewards.typeUrl || Array.isArray(o.rewards) && (!o.rewards.length || DecCoin.is(o.rewards[0])) && typeof o.period === "bigint");
   },
@@ -909,12 +910,8 @@ export const ValidatorCurrentRewards = {
   },
   toAmino(message: ValidatorCurrentRewards): ValidatorCurrentRewardsAmino {
     const obj: any = {};
-    if (message.rewards) {
-      obj.rewards = message.rewards.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.rewards = message.rewards;
-    }
-    obj.period = message.period !== BigInt(0) ? message.period?.toString() : undefined;
+    obj.rewards = message.rewards?.length ? message.rewards.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
+    obj.period = message.period ? message.period.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ValidatorCurrentRewardsAminoMsg): ValidatorCurrentRewards {
@@ -922,7 +919,7 @@ export const ValidatorCurrentRewards = {
   },
   toAminoMsg(message: ValidatorCurrentRewards): ValidatorCurrentRewardsAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorCurrentRewards",
+      type: "/cosmos.distribution.v1beta1.ValidatorCurrentRewards",
       value: ValidatorCurrentRewards.toAmino(message)
     };
   },
@@ -945,6 +942,8 @@ export const ValidatorCurrentRewards = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorCurrentRewards.typeUrl, ValidatorCurrentRewards);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorCurrentRewards.aminoType, ValidatorCurrentRewards.typeUrl);
 function createBaseValidatorAccumulatedCommission(): ValidatorAccumulatedCommission {
   return {
     commission: []
@@ -959,7 +958,7 @@ function createBaseValidatorAccumulatedCommission(): ValidatorAccumulatedCommiss
  */
 export const ValidatorAccumulatedCommission = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommission",
-  aminoType: "cosmos-sdk/ValidatorAccumulatedCommission",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommission",
   is(o: any): o is ValidatorAccumulatedCommission {
     return o && (o.$typeUrl === ValidatorAccumulatedCommission.typeUrl || Array.isArray(o.commission) && (!o.commission.length || DecCoin.is(o.commission[0])));
   },
@@ -1004,11 +1003,7 @@ export const ValidatorAccumulatedCommission = {
   },
   toAmino(message: ValidatorAccumulatedCommission): ValidatorAccumulatedCommissionAmino {
     const obj: any = {};
-    if (message.commission) {
-      obj.commission = message.commission.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.commission = message.commission;
-    }
+    obj.commission = message.commission?.length ? message.commission.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ValidatorAccumulatedCommissionAminoMsg): ValidatorAccumulatedCommission {
@@ -1016,7 +1011,7 @@ export const ValidatorAccumulatedCommission = {
   },
   toAminoMsg(message: ValidatorAccumulatedCommission): ValidatorAccumulatedCommissionAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorAccumulatedCommission",
+      type: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommission",
       value: ValidatorAccumulatedCommission.toAmino(message)
     };
   },
@@ -1039,6 +1034,8 @@ export const ValidatorAccumulatedCommission = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorAccumulatedCommission.typeUrl, ValidatorAccumulatedCommission);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorAccumulatedCommission.aminoType, ValidatorAccumulatedCommission.typeUrl);
 function createBaseValidatorOutstandingRewards(): ValidatorOutstandingRewards {
   return {
     rewards: []
@@ -1053,7 +1050,7 @@ function createBaseValidatorOutstandingRewards(): ValidatorOutstandingRewards {
  */
 export const ValidatorOutstandingRewards = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewards",
-  aminoType: "cosmos-sdk/ValidatorOutstandingRewards",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewards",
   is(o: any): o is ValidatorOutstandingRewards {
     return o && (o.$typeUrl === ValidatorOutstandingRewards.typeUrl || Array.isArray(o.rewards) && (!o.rewards.length || DecCoin.is(o.rewards[0])));
   },
@@ -1098,11 +1095,7 @@ export const ValidatorOutstandingRewards = {
   },
   toAmino(message: ValidatorOutstandingRewards): ValidatorOutstandingRewardsAmino {
     const obj: any = {};
-    if (message.rewards) {
-      obj.rewards = message.rewards.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.rewards = message.rewards;
-    }
+    obj.rewards = message.rewards?.length ? message.rewards.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ValidatorOutstandingRewardsAminoMsg): ValidatorOutstandingRewards {
@@ -1110,7 +1103,7 @@ export const ValidatorOutstandingRewards = {
   },
   toAminoMsg(message: ValidatorOutstandingRewards): ValidatorOutstandingRewardsAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorOutstandingRewards",
+      type: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewards",
       value: ValidatorOutstandingRewards.toAmino(message)
     };
   },
@@ -1133,6 +1126,8 @@ export const ValidatorOutstandingRewards = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorOutstandingRewards.typeUrl, ValidatorOutstandingRewards);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorOutstandingRewards.aminoType, ValidatorOutstandingRewards.typeUrl);
 function createBaseValidatorSlashEvent(): ValidatorSlashEvent {
   return {
     validatorPeriod: BigInt(0),
@@ -1150,7 +1145,7 @@ function createBaseValidatorSlashEvent(): ValidatorSlashEvent {
  */
 export const ValidatorSlashEvent = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorSlashEvent",
-  aminoType: "cosmos-sdk/ValidatorSlashEvent",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorSlashEvent",
   is(o: any): o is ValidatorSlashEvent {
     return o && (o.$typeUrl === ValidatorSlashEvent.typeUrl || typeof o.validatorPeriod === "bigint" && typeof o.fraction === "string");
   },
@@ -1207,8 +1202,8 @@ export const ValidatorSlashEvent = {
   },
   toAmino(message: ValidatorSlashEvent): ValidatorSlashEventAmino {
     const obj: any = {};
-    obj.validator_period = message.validatorPeriod !== BigInt(0) ? message.validatorPeriod?.toString() : undefined;
-    obj.fraction = message.fraction === "" ? undefined : Decimal.fromUserInput(message.fraction, 18).atomics;
+    obj.validator_period = message.validatorPeriod ? message.validatorPeriod.toString() : undefined;
+    obj.fraction = legacyDecToAmino(message.fraction);
     return obj;
   },
   fromAminoMsg(object: ValidatorSlashEventAminoMsg): ValidatorSlashEvent {
@@ -1216,7 +1211,7 @@ export const ValidatorSlashEvent = {
   },
   toAminoMsg(message: ValidatorSlashEvent): ValidatorSlashEventAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorSlashEvent",
+      type: "/cosmos.distribution.v1beta1.ValidatorSlashEvent",
       value: ValidatorSlashEvent.toAmino(message)
     };
   },
@@ -1234,6 +1229,8 @@ export const ValidatorSlashEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorSlashEvent.typeUrl, ValidatorSlashEvent);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorSlashEvent.aminoType, ValidatorSlashEvent.typeUrl);
 function createBaseValidatorSlashEvents(): ValidatorSlashEvents {
   return {
     validatorSlashEvents: []
@@ -1247,7 +1244,7 @@ function createBaseValidatorSlashEvents(): ValidatorSlashEvents {
  */
 export const ValidatorSlashEvents = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorSlashEvents",
-  aminoType: "cosmos-sdk/ValidatorSlashEvents",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorSlashEvents",
   is(o: any): o is ValidatorSlashEvents {
     return o && (o.$typeUrl === ValidatorSlashEvents.typeUrl || Array.isArray(o.validatorSlashEvents) && (!o.validatorSlashEvents.length || ValidatorSlashEvent.is(o.validatorSlashEvents[0])));
   },
@@ -1292,11 +1289,7 @@ export const ValidatorSlashEvents = {
   },
   toAmino(message: ValidatorSlashEvents): ValidatorSlashEventsAmino {
     const obj: any = {};
-    if (message.validatorSlashEvents) {
-      obj.validator_slash_events = message.validatorSlashEvents.map(e => e ? ValidatorSlashEvent.toAmino(e) : undefined);
-    } else {
-      obj.validator_slash_events = message.validatorSlashEvents;
-    }
+    obj.validator_slash_events = message.validatorSlashEvents?.length ? message.validatorSlashEvents.map(e => e ? ValidatorSlashEvent.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ValidatorSlashEventsAminoMsg): ValidatorSlashEvents {
@@ -1304,7 +1297,7 @@ export const ValidatorSlashEvents = {
   },
   toAminoMsg(message: ValidatorSlashEvents): ValidatorSlashEventsAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorSlashEvents",
+      type: "/cosmos.distribution.v1beta1.ValidatorSlashEvents",
       value: ValidatorSlashEvents.toAmino(message)
     };
   },
@@ -1327,6 +1320,8 @@ export const ValidatorSlashEvents = {
     ValidatorSlashEvent.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorSlashEvents.typeUrl, ValidatorSlashEvents);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorSlashEvents.aminoType, ValidatorSlashEvents.typeUrl);
 function createBaseFeePool(): FeePool {
   return {
     communityPool: []
@@ -1340,7 +1335,7 @@ function createBaseFeePool(): FeePool {
  */
 export const FeePool = {
   typeUrl: "/cosmos.distribution.v1beta1.FeePool",
-  aminoType: "cosmos-sdk/FeePool",
+  aminoType: "/cosmos.distribution.v1beta1.FeePool",
   is(o: any): o is FeePool {
     return o && (o.$typeUrl === FeePool.typeUrl || Array.isArray(o.communityPool) && (!o.communityPool.length || DecCoin.is(o.communityPool[0])));
   },
@@ -1385,11 +1380,7 @@ export const FeePool = {
   },
   toAmino(message: FeePool): FeePoolAmino {
     const obj: any = {};
-    if (message.communityPool) {
-      obj.community_pool = message.communityPool.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.community_pool = message.communityPool;
-    }
+    obj.community_pool = message.communityPool?.length ? message.communityPool.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: FeePoolAminoMsg): FeePool {
@@ -1397,7 +1388,7 @@ export const FeePool = {
   },
   toAminoMsg(message: FeePool): FeePoolAminoMsg {
     return {
-      type: "cosmos-sdk/FeePool",
+      type: "/cosmos.distribution.v1beta1.FeePool",
       value: FeePool.toAmino(message)
     };
   },
@@ -1420,6 +1411,8 @@ export const FeePool = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FeePool.typeUrl, FeePool);
+GlobalDecoderRegistry.registerAminoProtoMapping(FeePool.aminoType, FeePool.typeUrl);
 function createBaseCommunityPoolSpendProposal(): CommunityPoolSpendProposal {
   return {
     $typeUrl: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposal",
@@ -1445,7 +1438,7 @@ function createBaseCommunityPoolSpendProposal(): CommunityPoolSpendProposal {
  */
 export const CommunityPoolSpendProposal = {
   typeUrl: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposal",
-  aminoType: "cosmos-sdk/CommunityPoolSpendProposal",
+  aminoType: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposal",
   is(o: any): o is CommunityPoolSpendProposal {
     return o && (o.$typeUrl === CommunityPoolSpendProposal.typeUrl || typeof o.title === "string" && typeof o.description === "string" && typeof o.recipient === "string" && Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -1520,14 +1513,10 @@ export const CommunityPoolSpendProposal = {
   },
   toAmino(message: CommunityPoolSpendProposal): CommunityPoolSpendProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : [];
     return obj;
   },
   fromAminoMsg(object: CommunityPoolSpendProposalAminoMsg): CommunityPoolSpendProposal {
@@ -1535,7 +1524,7 @@ export const CommunityPoolSpendProposal = {
   },
   toAminoMsg(message: CommunityPoolSpendProposal): CommunityPoolSpendProposalAminoMsg {
     return {
-      type: "cosmos-sdk/CommunityPoolSpendProposal",
+      type: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposal",
       value: CommunityPoolSpendProposal.toAmino(message)
     };
   },
@@ -1560,6 +1549,8 @@ export const CommunityPoolSpendProposal = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CommunityPoolSpendProposal.typeUrl, CommunityPoolSpendProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommunityPoolSpendProposal.aminoType, CommunityPoolSpendProposal.typeUrl);
 function createBaseDelegatorStartingInfo(): DelegatorStartingInfo {
   return {
     previousPeriod: BigInt(0),
@@ -1580,7 +1571,7 @@ function createBaseDelegatorStartingInfo(): DelegatorStartingInfo {
  */
 export const DelegatorStartingInfo = {
   typeUrl: "/cosmos.distribution.v1beta1.DelegatorStartingInfo",
-  aminoType: "cosmos-sdk/DelegatorStartingInfo",
+  aminoType: "/cosmos.distribution.v1beta1.DelegatorStartingInfo",
   is(o: any): o is DelegatorStartingInfo {
     return o && (o.$typeUrl === DelegatorStartingInfo.typeUrl || typeof o.previousPeriod === "bigint" && typeof o.stake === "string" && typeof o.height === "bigint");
   },
@@ -1588,7 +1579,7 @@ export const DelegatorStartingInfo = {
     return o && (o.$typeUrl === DelegatorStartingInfo.typeUrl || typeof o.previous_period === "bigint" && typeof o.stake === "string" && typeof o.height === "bigint");
   },
   isAmino(o: any): o is DelegatorStartingInfoAmino {
-    return o && (o.$typeUrl === DelegatorStartingInfo.typeUrl || typeof o.previous_period === "bigint" && typeof o.stake === "string" && typeof o.height === "bigint");
+    return o && (o.$typeUrl === DelegatorStartingInfo.typeUrl || typeof o.previous_period === "bigint" && typeof o.stake === "string" && typeof o.creation_height === "bigint");
   },
   encode(message: DelegatorStartingInfo, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
     if (message.previousPeriod !== BigInt(0)) {
@@ -1640,16 +1631,16 @@ export const DelegatorStartingInfo = {
     if (object.stake !== undefined && object.stake !== null) {
       message.stake = object.stake;
     }
-    if (object.height !== undefined && object.height !== null) {
-      message.height = BigInt(object.height);
+    if (object.creation_height !== undefined && object.creation_height !== null) {
+      message.height = BigInt(object.creation_height);
     }
     return message;
   },
   toAmino(message: DelegatorStartingInfo): DelegatorStartingInfoAmino {
     const obj: any = {};
-    obj.previous_period = message.previousPeriod !== BigInt(0) ? message.previousPeriod?.toString() : undefined;
-    obj.stake = Decimal.fromUserInput(message.stake, 18).atomics ?? "";
-    obj.height = message.height ? message.height?.toString() : "0";
+    obj.previous_period = message.previousPeriod ? message.previousPeriod.toString() : undefined;
+    obj.stake = legacyDecToAmino(message.stake);
+    obj.creation_height = message.height ? message.height.toString() : "0";
     return obj;
   },
   fromAminoMsg(object: DelegatorStartingInfoAminoMsg): DelegatorStartingInfo {
@@ -1657,7 +1648,7 @@ export const DelegatorStartingInfo = {
   },
   toAminoMsg(message: DelegatorStartingInfo): DelegatorStartingInfoAminoMsg {
     return {
-      type: "cosmos-sdk/DelegatorStartingInfo",
+      type: "/cosmos.distribution.v1beta1.DelegatorStartingInfo",
       value: DelegatorStartingInfo.toAmino(message)
     };
   },
@@ -1675,6 +1666,8 @@ export const DelegatorStartingInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DelegatorStartingInfo.typeUrl, DelegatorStartingInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(DelegatorStartingInfo.aminoType, DelegatorStartingInfo.typeUrl);
 function createBaseDelegationDelegatorReward(): DelegationDelegatorReward {
   return {
     validatorAddress: "",
@@ -1690,7 +1683,7 @@ function createBaseDelegationDelegatorReward(): DelegationDelegatorReward {
  */
 export const DelegationDelegatorReward = {
   typeUrl: "/cosmos.distribution.v1beta1.DelegationDelegatorReward",
-  aminoType: "cosmos-sdk/DelegationDelegatorReward",
+  aminoType: "/cosmos.distribution.v1beta1.DelegationDelegatorReward",
   is(o: any): o is DelegationDelegatorReward {
     return o && (o.$typeUrl === DelegationDelegatorReward.typeUrl || typeof o.validatorAddress === "string" && Array.isArray(o.reward) && (!o.reward.length || DecCoin.is(o.reward[0])));
   },
@@ -1745,12 +1738,8 @@ export const DelegationDelegatorReward = {
   },
   toAmino(message: DelegationDelegatorReward): DelegationDelegatorRewardAmino {
     const obj: any = {};
-    obj.validator_address = message.validatorAddress === "" ? undefined : message.validatorAddress;
-    if (message.reward) {
-      obj.reward = message.reward.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.reward = message.reward;
-    }
+    obj.validator_address = message.validatorAddress ? message.validatorAddress : undefined;
+    obj.reward = message.reward?.length ? message.reward.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: DelegationDelegatorRewardAminoMsg): DelegationDelegatorReward {
@@ -1758,7 +1747,7 @@ export const DelegationDelegatorReward = {
   },
   toAminoMsg(message: DelegationDelegatorReward): DelegationDelegatorRewardAminoMsg {
     return {
-      type: "cosmos-sdk/DelegationDelegatorReward",
+      type: "/cosmos.distribution.v1beta1.DelegationDelegatorReward",
       value: DelegationDelegatorReward.toAmino(message)
     };
   },
@@ -1781,6 +1770,8 @@ export const DelegationDelegatorReward = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DelegationDelegatorReward.typeUrl, DelegationDelegatorReward);
+GlobalDecoderRegistry.registerAminoProtoMapping(DelegationDelegatorReward.aminoType, DelegationDelegatorReward.typeUrl);
 function createBaseCommunityPoolSpendProposalWithDeposit(): CommunityPoolSpendProposalWithDeposit {
   return {
     $typeUrl: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposalWithDeposit",
@@ -1800,7 +1791,7 @@ function createBaseCommunityPoolSpendProposalWithDeposit(): CommunityPoolSpendPr
  */
 export const CommunityPoolSpendProposalWithDeposit = {
   typeUrl: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposalWithDeposit",
-  aminoType: "cosmos-sdk/CommunityPoolSpendProposalWithDeposit",
+  aminoType: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposalWithDeposit",
   is(o: any): o is CommunityPoolSpendProposalWithDeposit {
     return o && (o.$typeUrl === CommunityPoolSpendProposalWithDeposit.typeUrl || typeof o.title === "string" && typeof o.description === "string" && typeof o.recipient === "string" && typeof o.amount === "string" && typeof o.deposit === "string");
   },
@@ -1887,11 +1878,11 @@ export const CommunityPoolSpendProposalWithDeposit = {
   },
   toAmino(message: CommunityPoolSpendProposalWithDeposit): CommunityPoolSpendProposalWithDepositAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.deposit = message.deposit === "" ? undefined : message.deposit;
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.deposit = message.deposit ? message.deposit : undefined;
     return obj;
   },
   fromAminoMsg(object: CommunityPoolSpendProposalWithDepositAminoMsg): CommunityPoolSpendProposalWithDeposit {
@@ -1899,7 +1890,7 @@ export const CommunityPoolSpendProposalWithDeposit = {
   },
   toAminoMsg(message: CommunityPoolSpendProposalWithDeposit): CommunityPoolSpendProposalWithDepositAminoMsg {
     return {
-      type: "cosmos-sdk/CommunityPoolSpendProposalWithDeposit",
+      type: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposalWithDeposit",
       value: CommunityPoolSpendProposalWithDeposit.toAmino(message)
     };
   },
@@ -1923,3 +1914,5 @@ export const CommunityPoolSpendProposalWithDeposit = {
     GlobalDecoderRegistry.registerAminoProtoMapping(CommunityPoolSpendProposalWithDeposit.aminoType, CommunityPoolSpendProposalWithDeposit.typeUrl);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CommunityPoolSpendProposalWithDeposit.typeUrl, CommunityPoolSpendProposalWithDeposit);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommunityPoolSpendProposalWithDeposit.aminoType, CommunityPoolSpendProposalWithDeposit.typeUrl);

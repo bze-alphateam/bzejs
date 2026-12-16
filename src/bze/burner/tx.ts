@@ -430,8 +430,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -462,6 +462,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -529,6 +531,7 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
 function createBaseMsgFundBurner(): MsgFundBurner {
   return {
     creator: "",
@@ -599,8 +602,8 @@ export const MsgFundBurner = {
   },
   toAmino(message: MsgFundBurner): MsgFundBurnerAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgFundBurnerAminoMsg): MsgFundBurner {
@@ -626,6 +629,8 @@ export const MsgFundBurner = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgFundBurner.typeUrl, MsgFundBurner);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgFundBurner.aminoType, MsgFundBurner.typeUrl);
 function createBaseMsgFundBurnerResponse(): MsgFundBurnerResponse {
   return {};
 }
@@ -691,6 +696,7 @@ export const MsgFundBurnerResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgFundBurnerResponse.typeUrl, MsgFundBurnerResponse);
 function createBaseMsgStartRaffle(): MsgStartRaffle {
   return {
     creator: "",
@@ -816,13 +822,13 @@ export const MsgStartRaffle = {
   },
   toAmino(message: MsgStartRaffle): MsgStartRaffleAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.pot = message.pot === "" ? undefined : message.pot;
-    obj.duration = message.duration === "" ? undefined : message.duration;
-    obj.chances = message.chances === "" ? undefined : message.chances;
-    obj.ratio = message.ratio === "" ? undefined : message.ratio;
-    obj.ticket_price = message.ticketPrice === "" ? undefined : message.ticketPrice;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.pot = message.pot ? message.pot : undefined;
+    obj.duration = message.duration ? message.duration : undefined;
+    obj.chances = message.chances ? message.chances : undefined;
+    obj.ratio = message.ratio ? message.ratio : undefined;
+    obj.ticket_price = message.ticketPrice ? message.ticketPrice : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgStartRaffleAminoMsg): MsgStartRaffle {
@@ -848,6 +854,8 @@ export const MsgStartRaffle = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgStartRaffle.typeUrl, MsgStartRaffle);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgStartRaffle.aminoType, MsgStartRaffle.typeUrl);
 function createBaseMsgStartRaffleResponse(): MsgStartRaffleResponse {
   return {};
 }
@@ -913,6 +921,7 @@ export const MsgStartRaffleResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgStartRaffleResponse.typeUrl, MsgStartRaffleResponse);
 function createBaseMsgJoinRaffle(): MsgJoinRaffle {
   return {
     creator: "",
@@ -994,9 +1003,9 @@ export const MsgJoinRaffle = {
   },
   toAmino(message: MsgJoinRaffle): MsgJoinRaffleAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.tickets = message.tickets !== BigInt(0) ? message.tickets?.toString() : undefined;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.tickets = message.tickets ? message.tickets.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgJoinRaffleAminoMsg): MsgJoinRaffle {
@@ -1022,6 +1031,8 @@ export const MsgJoinRaffle = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgJoinRaffle.typeUrl, MsgJoinRaffle);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgJoinRaffle.aminoType, MsgJoinRaffle.typeUrl);
 function createBaseMsgJoinRaffleResponse(): MsgJoinRaffleResponse {
   return {};
 }
@@ -1087,6 +1098,7 @@ export const MsgJoinRaffleResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgJoinRaffleResponse.typeUrl, MsgJoinRaffleResponse);
 function createBaseMsgMoveIbcLockedCoins(): MsgMoveIbcLockedCoins {
   return {
     creator: "",
@@ -1157,8 +1169,8 @@ export const MsgMoveIbcLockedCoins = {
   },
   toAmino(message: MsgMoveIbcLockedCoins): MsgMoveIbcLockedCoinsAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgMoveIbcLockedCoinsAminoMsg): MsgMoveIbcLockedCoins {
@@ -1184,6 +1196,8 @@ export const MsgMoveIbcLockedCoins = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgMoveIbcLockedCoins.typeUrl, MsgMoveIbcLockedCoins);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgMoveIbcLockedCoins.aminoType, MsgMoveIbcLockedCoins.typeUrl);
 function createBaseMsgMoveIbcLockedCoinsResponse(): MsgMoveIbcLockedCoinsResponse {
   return {
     added: "",
@@ -1253,8 +1267,8 @@ export const MsgMoveIbcLockedCoinsResponse = {
   },
   toAmino(message: MsgMoveIbcLockedCoinsResponse): MsgMoveIbcLockedCoinsResponseAmino {
     const obj: any = {};
-    obj.added = message.added === "" ? undefined : message.added;
-    obj.refunded = message.refunded === "" ? undefined : message.refunded;
+    obj.added = message.added ? message.added : undefined;
+    obj.refunded = message.refunded ? message.refunded : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgMoveIbcLockedCoinsResponseAminoMsg): MsgMoveIbcLockedCoinsResponse {
@@ -1274,3 +1288,4 @@ export const MsgMoveIbcLockedCoinsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgMoveIbcLockedCoinsResponse.typeUrl, MsgMoveIbcLockedCoinsResponse);

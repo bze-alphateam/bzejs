@@ -378,7 +378,7 @@ function createBaseSignatureDescriptors(): SignatureDescriptors {
  */
 export const SignatureDescriptors = {
   typeUrl: "/cosmos.tx.signing.v1beta1.SignatureDescriptors",
-  aminoType: "cosmos-sdk/SignatureDescriptors",
+  aminoType: "/cosmos.tx.signing.v1beta1.SignatureDescriptors",
   is(o: any): o is SignatureDescriptors {
     return o && (o.$typeUrl === SignatureDescriptors.typeUrl || Array.isArray(o.signatures) && (!o.signatures.length || SignatureDescriptor.is(o.signatures[0])));
   },
@@ -423,11 +423,7 @@ export const SignatureDescriptors = {
   },
   toAmino(message: SignatureDescriptors): SignatureDescriptorsAmino {
     const obj: any = {};
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => e ? SignatureDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => e ? SignatureDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureDescriptorsAminoMsg): SignatureDescriptors {
@@ -435,7 +431,7 @@ export const SignatureDescriptors = {
   },
   toAminoMsg(message: SignatureDescriptors): SignatureDescriptorsAminoMsg {
     return {
-      type: "cosmos-sdk/SignatureDescriptors",
+      type: "/cosmos.tx.signing.v1beta1.SignatureDescriptors",
       value: SignatureDescriptors.toAmino(message)
     };
   },
@@ -458,6 +454,8 @@ export const SignatureDescriptors = {
     SignatureDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptors.typeUrl, SignatureDescriptors);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptors.aminoType, SignatureDescriptors.typeUrl);
 function createBaseSignatureDescriptor(): SignatureDescriptor {
   return {
     publicKey: undefined,
@@ -476,7 +474,7 @@ function createBaseSignatureDescriptor(): SignatureDescriptor {
  */
 export const SignatureDescriptor = {
   typeUrl: "/cosmos.tx.signing.v1beta1.SignatureDescriptor",
-  aminoType: "cosmos-sdk/SignatureDescriptor",
+  aminoType: "/cosmos.tx.signing.v1beta1.SignatureDescriptor",
   is(o: any): o is SignatureDescriptor {
     return o && (o.$typeUrl === SignatureDescriptor.typeUrl || typeof o.sequence === "bigint");
   },
@@ -531,7 +529,7 @@ export const SignatureDescriptor = {
   fromAmino(object: SignatureDescriptorAmino): SignatureDescriptor {
     const message = createBaseSignatureDescriptor();
     if (object.public_key !== undefined && object.public_key !== null) {
-      message.publicKey = Any.fromAmino(object.public_key);
+      message.publicKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.public_key));
     }
     if (object.data !== undefined && object.data !== null) {
       message.data = SignatureDescriptor_Data.fromAmino(object.data);
@@ -543,9 +541,9 @@ export const SignatureDescriptor = {
   },
   toAmino(message: SignatureDescriptor): SignatureDescriptorAmino {
     const obj: any = {};
-    obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
+    obj.public_key = message.publicKey ? GlobalDecoderRegistry.toAminoMsg(message.publicKey) : undefined;
     obj.data = message.data ? SignatureDescriptor_Data.toAmino(message.data) : undefined;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureDescriptorAminoMsg): SignatureDescriptor {
@@ -553,7 +551,7 @@ export const SignatureDescriptor = {
   },
   toAminoMsg(message: SignatureDescriptor): SignatureDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/SignatureDescriptor",
+      type: "/cosmos.tx.signing.v1beta1.SignatureDescriptor",
       value: SignatureDescriptor.toAmino(message)
     };
   },
@@ -576,6 +574,8 @@ export const SignatureDescriptor = {
     SignatureDescriptor_Data.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptor.typeUrl, SignatureDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptor.aminoType, SignatureDescriptor.typeUrl);
 function createBaseSignatureDescriptor_Data(): SignatureDescriptor_Data {
   return {
     single: undefined,
@@ -590,7 +590,7 @@ function createBaseSignatureDescriptor_Data(): SignatureDescriptor_Data {
  */
 export const SignatureDescriptor_Data = {
   typeUrl: "/cosmos.tx.signing.v1beta1.Data",
-  aminoType: "cosmos-sdk/Data",
+  aminoType: "/cosmos.tx.signing.v1beta1.Data",
   is(o: any): o is SignatureDescriptor_Data {
     return o && o.$typeUrl === SignatureDescriptor_Data.typeUrl;
   },
@@ -656,7 +656,7 @@ export const SignatureDescriptor_Data = {
   },
   toAminoMsg(message: SignatureDescriptor_Data): SignatureDescriptor_DataAminoMsg {
     return {
-      type: "cosmos-sdk/Data",
+      type: "/cosmos.tx.signing.v1beta1.Data",
       value: SignatureDescriptor_Data.toAmino(message)
     };
   },
@@ -680,6 +680,8 @@ export const SignatureDescriptor_Data = {
     SignatureDescriptor_Data_Multi.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptor_Data.typeUrl, SignatureDescriptor_Data);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptor_Data.aminoType, SignatureDescriptor_Data.typeUrl);
 function createBaseSignatureDescriptor_Data_Single(): SignatureDescriptor_Data_Single {
   return {
     mode: 0,
@@ -694,7 +696,7 @@ function createBaseSignatureDescriptor_Data_Single(): SignatureDescriptor_Data_S
  */
 export const SignatureDescriptor_Data_Single = {
   typeUrl: "/cosmos.tx.signing.v1beta1.Single",
-  aminoType: "cosmos-sdk/Single",
+  aminoType: "/cosmos.tx.signing.v1beta1.Single",
   is(o: any): o is SignatureDescriptor_Data_Single {
     return o && (o.$typeUrl === SignatureDescriptor_Data_Single.typeUrl || isSet(o.mode) && (o.signature instanceof Uint8Array || typeof o.signature === "string"));
   },
@@ -751,8 +753,8 @@ export const SignatureDescriptor_Data_Single = {
   },
   toAmino(message: SignatureDescriptor_Data_Single): SignatureDescriptor_Data_SingleAmino {
     const obj: any = {};
-    obj.mode = message.mode === 0 ? undefined : message.mode;
-    obj.signature = message.signature ? base64FromBytes(message.signature) : undefined;
+    obj.mode = message.mode ? message.mode : undefined;
+    obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureDescriptor_Data_SingleAminoMsg): SignatureDescriptor_Data_Single {
@@ -760,7 +762,7 @@ export const SignatureDescriptor_Data_Single = {
   },
   toAminoMsg(message: SignatureDescriptor_Data_Single): SignatureDescriptor_Data_SingleAminoMsg {
     return {
-      type: "cosmos-sdk/Single",
+      type: "/cosmos.tx.signing.v1beta1.Single",
       value: SignatureDescriptor_Data_Single.toAmino(message)
     };
   },
@@ -778,6 +780,8 @@ export const SignatureDescriptor_Data_Single = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptor_Data_Single.typeUrl, SignatureDescriptor_Data_Single);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptor_Data_Single.aminoType, SignatureDescriptor_Data_Single.typeUrl);
 function createBaseSignatureDescriptor_Data_Multi(): SignatureDescriptor_Data_Multi {
   return {
     bitarray: undefined,
@@ -792,7 +796,7 @@ function createBaseSignatureDescriptor_Data_Multi(): SignatureDescriptor_Data_Mu
  */
 export const SignatureDescriptor_Data_Multi = {
   typeUrl: "/cosmos.tx.signing.v1beta1.Multi",
-  aminoType: "cosmos-sdk/Multi",
+  aminoType: "/cosmos.tx.signing.v1beta1.Multi",
   is(o: any): o is SignatureDescriptor_Data_Multi {
     return o && (o.$typeUrl === SignatureDescriptor_Data_Multi.typeUrl || Array.isArray(o.signatures) && (!o.signatures.length || SignatureDescriptor_Data.is(o.signatures[0])));
   },
@@ -848,11 +852,7 @@ export const SignatureDescriptor_Data_Multi = {
   toAmino(message: SignatureDescriptor_Data_Multi): SignatureDescriptor_Data_MultiAmino {
     const obj: any = {};
     obj.bitarray = message.bitarray ? CompactBitArray.toAmino(message.bitarray) : undefined;
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => e ? SignatureDescriptor_Data.toAmino(e) : undefined);
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => e ? SignatureDescriptor_Data.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureDescriptor_Data_MultiAminoMsg): SignatureDescriptor_Data_Multi {
@@ -860,7 +860,7 @@ export const SignatureDescriptor_Data_Multi = {
   },
   toAminoMsg(message: SignatureDescriptor_Data_Multi): SignatureDescriptor_Data_MultiAminoMsg {
     return {
-      type: "cosmos-sdk/Multi",
+      type: "/cosmos.tx.signing.v1beta1.Multi",
       value: SignatureDescriptor_Data_Multi.toAmino(message)
     };
   },
@@ -884,3 +884,5 @@ export const SignatureDescriptor_Data_Multi = {
     SignatureDescriptor_Data.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptor_Data_Multi.typeUrl, SignatureDescriptor_Data_Multi);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptor_Data_Multi.aminoType, SignatureDescriptor_Data_Multi.typeUrl);

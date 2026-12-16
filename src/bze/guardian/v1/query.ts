@@ -350,6 +350,7 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: Params.fromPartial({})
@@ -409,7 +410,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -434,6 +435,7 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
 function createBaseQueryBlockedDenomsRequest(): QueryBlockedDenomsRequest {
   return {};
 }
@@ -500,6 +502,7 @@ export const QueryBlockedDenomsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryBlockedDenomsRequest.typeUrl, QueryBlockedDenomsRequest);
 function createBaseQueryBlockedDenomsResponse(): QueryBlockedDenomsResponse {
   return {
     denoms: []
@@ -557,11 +560,7 @@ export const QueryBlockedDenomsResponse = {
   },
   toAmino(message: QueryBlockedDenomsResponse): QueryBlockedDenomsResponseAmino {
     const obj: any = {};
-    if (message.denoms) {
-      obj.denoms = message.denoms.map(e => e);
-    } else {
-      obj.denoms = message.denoms;
-    }
+    obj.denoms = message.denoms?.length ? message.denoms.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryBlockedDenomsResponseAminoMsg): QueryBlockedDenomsResponse {
@@ -581,6 +580,7 @@ export const QueryBlockedDenomsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryBlockedDenomsResponse.typeUrl, QueryBlockedDenomsResponse);
 function createBaseQueryAutomationPausedRequest(): QueryAutomationPausedRequest {
   return {};
 }
@@ -647,6 +647,7 @@ export const QueryAutomationPausedRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAutomationPausedRequest.typeUrl, QueryAutomationPausedRequest);
 function createBaseQueryAutomationPausedResponse(): QueryAutomationPausedResponse {
   return {
     paused: false
@@ -706,7 +707,7 @@ export const QueryAutomationPausedResponse = {
   },
   toAmino(message: QueryAutomationPausedResponse): QueryAutomationPausedResponseAmino {
     const obj: any = {};
-    obj.paused = message.paused ?? false;
+    obj.paused = message.paused ? true : false;
     return obj;
   },
   fromAminoMsg(object: QueryAutomationPausedResponseAminoMsg): QueryAutomationPausedResponse {
@@ -726,6 +727,7 @@ export const QueryAutomationPausedResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAutomationPausedResponse.typeUrl, QueryAutomationPausedResponse);
 function createBaseQueryClosedChannelsRequest(): QueryClosedChannelsRequest {
   return {};
 }
@@ -792,6 +794,7 @@ export const QueryClosedChannelsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClosedChannelsRequest.typeUrl, QueryClosedChannelsRequest);
 function createBaseQueryClosedChannelsResponse(): QueryClosedChannelsResponse {
   return {
     channelIds: []
@@ -849,11 +852,7 @@ export const QueryClosedChannelsResponse = {
   },
   toAmino(message: QueryClosedChannelsResponse): QueryClosedChannelsResponseAmino {
     const obj: any = {};
-    if (message.channelIds) {
-      obj.channel_ids = message.channelIds.map(e => e);
-    } else {
-      obj.channel_ids = message.channelIds;
-    }
+    obj.channel_ids = message.channelIds?.length ? message.channelIds.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryClosedChannelsResponseAminoMsg): QueryClosedChannelsResponse {
@@ -873,3 +872,4 @@ export const QueryClosedChannelsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClosedChannelsResponse.typeUrl, QueryClosedChannelsResponse);

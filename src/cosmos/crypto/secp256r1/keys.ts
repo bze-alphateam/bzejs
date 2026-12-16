@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../../helpers";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * PubKey defines a secp256r1 ECDSA public key.
  * @name PubKey
@@ -98,7 +99,7 @@ function createBasePubKey(): PubKey {
  */
 export const PubKey = {
   typeUrl: "/cosmos.crypto.secp256r1.PubKey",
-  aminoType: "cosmos-sdk/PubKey",
+  aminoType: "/cosmos.crypto.secp256r1.PubKey",
   is(o: any): o is PubKey {
     return o && (o.$typeUrl === PubKey.typeUrl || o.key instanceof Uint8Array || typeof o.key === "string");
   },
@@ -145,7 +146,7 @@ export const PubKey = {
   },
   toAmino(message: PubKey): PubKeyAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
     return obj;
   },
   fromAminoMsg(object: PubKeyAminoMsg): PubKey {
@@ -153,7 +154,7 @@ export const PubKey = {
   },
   toAminoMsg(message: PubKey): PubKeyAminoMsg {
     return {
-      type: "cosmos-sdk/PubKey",
+      type: "/cosmos.crypto.secp256r1.PubKey",
       value: PubKey.toAmino(message)
     };
   },
@@ -171,6 +172,8 @@ export const PubKey = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PubKey.typeUrl, PubKey);
+GlobalDecoderRegistry.registerAminoProtoMapping(PubKey.aminoType, PubKey.typeUrl);
 function createBasePrivKey(): PrivKey {
   return {
     secret: new Uint8Array()
@@ -184,7 +187,7 @@ function createBasePrivKey(): PrivKey {
  */
 export const PrivKey = {
   typeUrl: "/cosmos.crypto.secp256r1.PrivKey",
-  aminoType: "cosmos-sdk/PrivKey",
+  aminoType: "/cosmos.crypto.secp256r1.PrivKey",
   is(o: any): o is PrivKey {
     return o && (o.$typeUrl === PrivKey.typeUrl || o.secret instanceof Uint8Array || typeof o.secret === "string");
   },
@@ -231,7 +234,7 @@ export const PrivKey = {
   },
   toAmino(message: PrivKey): PrivKeyAmino {
     const obj: any = {};
-    obj.secret = message.secret ? base64FromBytes(message.secret) : undefined;
+    obj.secret = message.secret?.length ? base64FromBytes(message.secret) : undefined;
     return obj;
   },
   fromAminoMsg(object: PrivKeyAminoMsg): PrivKey {
@@ -239,7 +242,7 @@ export const PrivKey = {
   },
   toAminoMsg(message: PrivKey): PrivKeyAminoMsg {
     return {
-      type: "cosmos-sdk/PrivKey",
+      type: "/cosmos.crypto.secp256r1.PrivKey",
       value: PrivKey.toAmino(message)
     };
   },
@@ -257,3 +260,5 @@ export const PrivKey = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PrivKey.typeUrl, PrivKey);
+GlobalDecoderRegistry.registerAminoProtoMapping(PrivKey.aminoType, PrivKey.typeUrl);

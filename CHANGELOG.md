@@ -1,5 +1,37 @@
 # Changelog
 
+## v4.1.0
+
+Amino JSON signing (`SIGN_MODE_LEGACY_AMINO_JSON`, used by Ledger and by amino-only wallets) now produces exactly the sign doc the chain verifies, for every message type of **BZE v8.3.0**. The protobuf files did not change. A minor release because some generated names and types change (see Behaviour changes).
+
+### Behaviour changes
+
+- **795 `aminoType` strings changed.** Every type without an `amino.name` now uses its type URL, as the chain names any packed message (a plain `google.protobuf.Any` field can carry any type). Among the messages: `MsgResetCircuitBreaker`, gov v1 `MsgCancelProposal`, the IBC core / transfer / interchain-accounts / wasm-client messages, the circuit and protocolpool messages, feegrant `MsgPruneAllowances`, bank `Input`, `TransferAuthorization`, `CommunityPoolSpendProposal`, ... (for example `cosmos-sdk/MsgResetCircuitBreaker` is now `/cosmos.circuit.v1.MsgResetCircuitBreaker`). `MsgWithdrawValidatorCommission` is now `cosmos-sdk/MsgWithdrawValCommission`. The other ~740 are non-message types (IBC light-client states and headers, params, store and query types, ...): `cosmos-sdk/ClientState`, shared by the tendermint and solomachine light clients, is now `/ibc.lightclients.tendermint.v1.ClientState` etc. Code that compares or maps these strings must use the new values.
+- **Four `Params` types changed (TypeScript break).** `bze.tokenfactory.MsgUpdateParams.params`, `ibc.applications.transfer.v1.MsgUpdateParams.params`, `ibc.core.connection.v1.MsgUpdateParams.params` and `QueryConnectionParamsResponse.params` now have their own module's `Params` type; before, telescope gave them the `Params` of another imported package, so these messages could not be encoded or decoded correctly.
+- **Every generated type registers at import.** Importing a module adds its types to a new amino codec table (`GlobalDecoderRegistry.getAminoCodec(typeUrl)`, `registerAminoCodec`); the main decoder registry is unchanged (`Any` at load, more after `registerTypeUrl()`), so `decode()` still leaves nested messages packed.
+- **A packed message whose type is not loaded now throws** in `toAmino` / `toAminoMsg` (`No amino codec for the packed message <typeUrl>`) instead of being written as raw bytes, which the chain would reject. A type is loaded when its module is imported: amino-converting a message that carries a packed type from a module the app never imported now throws, e.g. `MsgCreateClient` imported through its subpath without importing the tendermint light client (`ibc/lightclients/tendermint/v1/tendermint`). Importing the package root loads every type.
+- **Four amino field names changed (TypeScript break).** Fields with an `amino.field_name` use it in the amino type, `toAmino`, `fromAmino` and `isAmino`, as the chain does: `BaseAccountAmino.pub_key` is now `public_key`, `LegacyAminoPubKeyAmino.public_keys` is now `pubkeys`, gov v1beta1 `VoteAmino.proposal_id` is now `id`, `DelegatorStartingInfoAmino.height` is now `creation_height`.
+- **Single `google.protobuf.Any` fields** (IBC `MsgCreateClient.client_state` / `consensus_state`, `MsgUpdateClient.client_message`, `BaseAccount.pub_key`, solomachine public keys, ...) are written as packed amino messages (`{ type, value }`: the amino name, or the type URL without one, and the packed type's amino JSON) instead of the raw type URL and bytes, and `fromAmino` reads that form back.
+- **Public keys use the chain's amino form (TypeScript break).** Types with `amino.message_encoding` are written by its rule: secp256k1 / ed25519 `PubKey` and `PrivKey` (`key_field`) as the base64 of the key, so a packed key is `{"type":"tendermint/PubKeySecp256k1","value":"<base64>"}` (their `PubKeyAmino` / `PrivKeyAmino` are now type aliases, `type PubKeyAmino = string | null`, no longer interfaces with a `key` field; an empty key is written as `null`, as the chain does, and `fromAmino` of `null` or `""` gives an empty key); the multisig `LegacyAminoPubKey` (`threshold_string`) as `{ pubkeys: [...], threshold: "<n>" }` (`threshold` is now a string, `pubkeys` always present).
+- **`fromAmino` of nested values:** nested messages come back packed (`{ typeUrl, value }`), interface implementations (authorizations, allowances, proposal content) decoded with their `$typeUrl`, whether or not `registerTypeUrl()` was called. Both shapes encode directly and through `fromPartial`.
+
+### Fixes
+
+- **Decimals:** `LegacyDec` fields with the `cosmos.Dec` scalar (rates, fees, quorums, price drifts, `DecCoin.amount`, staking commission rates) are written with 18 decimals (`"0.010000000000000000"`) instead of their raw integer form; an unset one is `"0.000000000000000000"`. `LegacyDec` fields without the scalar keep the raw integer form, and `fromAmino` now reads it back into the decimal string.
+- **Omitted and zero values** follow the chain: an empty list is left out (or written as `null` / `[]` when the field has `amino.dont_omitempty` / `legacy_coins`), a non-nullable sub-message is always written (`{}` when empty), a non-nullable `Int` is `"0"` when unset, and zero scalars are left out unless the field has `amino.dont_omitempty`.
+- **`MsgTransfer.timeout_height`** is always written, as `{}` when unset; the zero revision fields of an IBC `Height` are left out.
+- **Nested messages** (`MsgExec.msgs`, the DAO's `MsgAdminExecute` / `MsgSubmitProposal`, gov v1 `MsgSubmitProposal.messages`) are converted through their own codecs when passed packed (`{ typeUrl, value }`, the form `decode()` returns); before, they were written as raw bytes or failed.
+
+### Known gap
+
+- `StakeAuthorization.allow_list` / `deny_list` (a oneof) keep telescope's flat amino form; the chain wraps a oneof member as `{"Validators":{"type":"cosmos-sdk/StakeAuthorization/AllowList","value":{...}}}`. No chain fixture covers it yet, so amino-signing a `MsgGrant` with a `StakeAuthorization` is not supported.
+- `ModuleAccount` (`amino.message_encoding = "module_account"`) keeps telescope's amino form; an account is never part of a transaction.
+
+### Changes
+
+- New helper `legacyDecToAmino` in `@bze/bzejs/helpers`.
+- New amino conformance test (`npm test`, own CI workflow) that checks every message type against sign docs generated by the chain, with and without `registerTypeUrl()`: the amino JSON, the sign doc, the sign doc an offline amino signer receives from the interchainjs amino signer, the round trip to the chain's protobuf bytes, and that every bze message has a case. `npm run fixtures:amino -- <chain-ref>` refreshes the fixtures from the chain repo.
+
 ## v4.0.1
 
 Protobuf files updated for the `bze.dao` top-up record changes in **BZE v8.3.0**. Only the DAO module changed, and nothing was removed or renamed.

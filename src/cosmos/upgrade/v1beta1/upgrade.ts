@@ -398,17 +398,17 @@ export const Plan = {
       message.info = object.info;
     }
     if (object.upgraded_client_state !== undefined && object.upgraded_client_state !== null) {
-      message.upgradedClientState = Any.fromAmino(object.upgraded_client_state);
+      message.upgradedClientState = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.upgraded_client_state));
     }
     return message;
   },
   toAmino(message: Plan): PlanAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.time = message.time ? Timestamp.toAmino(toTimestamp(message.time)) : new Date();
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.info = message.info === "" ? undefined : message.info;
-    obj.upgraded_client_state = message.upgradedClientState ? Any.toAmino(message.upgradedClientState) : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.time = Timestamp.toAmino(toTimestamp(message.time ?? new Date(-62135596800000)));
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.info = message.info ? message.info : undefined;
+    obj.upgraded_client_state = message.upgradedClientState ? GlobalDecoderRegistry.toAminoMsg(message.upgradedClientState) : undefined;
     return obj;
   },
   fromAminoMsg(object: PlanAminoMsg): Plan {
@@ -434,6 +434,8 @@ export const Plan = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Plan.typeUrl, Plan);
+GlobalDecoderRegistry.registerAminoProtoMapping(Plan.aminoType, Plan.typeUrl);
 function createBaseSoftwareUpgradeProposal(): SoftwareUpgradeProposal {
   return {
     $typeUrl: "/cosmos.upgrade.v1beta1.SoftwareUpgradeProposal",
@@ -521,9 +523,9 @@ export const SoftwareUpgradeProposal = {
   },
   toAmino(message: SoftwareUpgradeProposal): SoftwareUpgradeProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.plan = message.plan ? Plan.toAmino(message.plan) : Plan.toAmino(Plan.fromPartial({}));
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.plan = Plan.toAmino(message.plan ?? Plan.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: SoftwareUpgradeProposalAminoMsg): SoftwareUpgradeProposal {
@@ -556,6 +558,8 @@ export const SoftwareUpgradeProposal = {
     Plan.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SoftwareUpgradeProposal.typeUrl, SoftwareUpgradeProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(SoftwareUpgradeProposal.aminoType, SoftwareUpgradeProposal.typeUrl);
 function createBaseCancelSoftwareUpgradeProposal(): CancelSoftwareUpgradeProposal {
   return {
     $typeUrl: "/cosmos.upgrade.v1beta1.CancelSoftwareUpgradeProposal",
@@ -632,8 +636,8 @@ export const CancelSoftwareUpgradeProposal = {
   },
   toAmino(message: CancelSoftwareUpgradeProposal): CancelSoftwareUpgradeProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
     return obj;
   },
   fromAminoMsg(object: CancelSoftwareUpgradeProposalAminoMsg): CancelSoftwareUpgradeProposal {
@@ -665,6 +669,8 @@ export const CancelSoftwareUpgradeProposal = {
     GlobalDecoderRegistry.registerAminoProtoMapping(CancelSoftwareUpgradeProposal.aminoType, CancelSoftwareUpgradeProposal.typeUrl);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CancelSoftwareUpgradeProposal.typeUrl, CancelSoftwareUpgradeProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(CancelSoftwareUpgradeProposal.aminoType, CancelSoftwareUpgradeProposal.typeUrl);
 function createBaseModuleVersion(): ModuleVersion {
   return {
     name: "",
@@ -679,7 +685,7 @@ function createBaseModuleVersion(): ModuleVersion {
  */
 export const ModuleVersion = {
   typeUrl: "/cosmos.upgrade.v1beta1.ModuleVersion",
-  aminoType: "cosmos-sdk/ModuleVersion",
+  aminoType: "/cosmos.upgrade.v1beta1.ModuleVersion",
   is(o: any): o is ModuleVersion {
     return o && (o.$typeUrl === ModuleVersion.typeUrl || typeof o.name === "string" && typeof o.version === "bigint");
   },
@@ -736,8 +742,8 @@ export const ModuleVersion = {
   },
   toAmino(message: ModuleVersion): ModuleVersionAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.version = message.version !== BigInt(0) ? message.version?.toString() : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.version = message.version ? message.version.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleVersionAminoMsg): ModuleVersion {
@@ -745,7 +751,7 @@ export const ModuleVersion = {
   },
   toAminoMsg(message: ModuleVersion): ModuleVersionAminoMsg {
     return {
-      type: "cosmos-sdk/ModuleVersion",
+      type: "/cosmos.upgrade.v1beta1.ModuleVersion",
       value: ModuleVersion.toAmino(message)
     };
   },
@@ -763,3 +769,5 @@ export const ModuleVersion = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ModuleVersion.typeUrl, ModuleVersion);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModuleVersion.aminoType, ModuleVersion.typeUrl);

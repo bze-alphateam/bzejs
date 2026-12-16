@@ -2,6 +2,7 @@
 import { Any, AnyAmino, AnySDKType } from "../../../../google/protobuf/any";
 import { isSet, bytesFromBase64, base64FromBytes } from "../../../../helpers";
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Type defines a classification of message issued from a controller chain to its associated interchain accounts
  * host
@@ -131,7 +132,7 @@ function createBaseInterchainAccountPacketData(): InterchainAccountPacketData {
  */
 export const InterchainAccountPacketData = {
   typeUrl: "/ibc.applications.interchain_accounts.v1.InterchainAccountPacketData",
-  aminoType: "cosmos-sdk/InterchainAccountPacketData",
+  aminoType: "/ibc.applications.interchain_accounts.v1.InterchainAccountPacketData",
   is(o: any): o is InterchainAccountPacketData {
     return o && (o.$typeUrl === InterchainAccountPacketData.typeUrl || isSet(o.type) && (o.data instanceof Uint8Array || typeof o.data === "string") && typeof o.memo === "string");
   },
@@ -198,9 +199,9 @@ export const InterchainAccountPacketData = {
   },
   toAmino(message: InterchainAccountPacketData): InterchainAccountPacketDataAmino {
     const obj: any = {};
-    obj.type = message.type === 0 ? undefined : message.type;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
-    obj.memo = message.memo === "" ? undefined : message.memo;
+    obj.type = message.type ? message.type : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
+    obj.memo = message.memo ? message.memo : undefined;
     return obj;
   },
   fromAminoMsg(object: InterchainAccountPacketDataAminoMsg): InterchainAccountPacketData {
@@ -208,7 +209,7 @@ export const InterchainAccountPacketData = {
   },
   toAminoMsg(message: InterchainAccountPacketData): InterchainAccountPacketDataAminoMsg {
     return {
-      type: "cosmos-sdk/InterchainAccountPacketData",
+      type: "/ibc.applications.interchain_accounts.v1.InterchainAccountPacketData",
       value: InterchainAccountPacketData.toAmino(message)
     };
   },
@@ -226,6 +227,8 @@ export const InterchainAccountPacketData = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(InterchainAccountPacketData.typeUrl, InterchainAccountPacketData);
+GlobalDecoderRegistry.registerAminoProtoMapping(InterchainAccountPacketData.aminoType, InterchainAccountPacketData.typeUrl);
 function createBaseCosmosTx(): CosmosTx {
   return {
     messages: []
@@ -239,7 +242,7 @@ function createBaseCosmosTx(): CosmosTx {
  */
 export const CosmosTx = {
   typeUrl: "/ibc.applications.interchain_accounts.v1.CosmosTx",
-  aminoType: "cosmos-sdk/CosmosTx",
+  aminoType: "/ibc.applications.interchain_accounts.v1.CosmosTx",
   is(o: any): o is CosmosTx {
     return o && (o.$typeUrl === CosmosTx.typeUrl || Array.isArray(o.messages) && (!o.messages.length || Any.is(o.messages[0])));
   },
@@ -279,16 +282,12 @@ export const CosmosTx = {
   },
   fromAmino(object: CosmosTxAmino): CosmosTx {
     const message = createBaseCosmosTx();
-    message.messages = object.messages?.map(e => Any.fromAmino(e)) || [];
+    message.messages = object.messages?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
     return message;
   },
   toAmino(message: CosmosTx): CosmosTxAmino {
     const obj: any = {};
-    if (message.messages) {
-      obj.messages = message.messages.map(e => e ? Any.toAmino(e) : undefined);
-    } else {
-      obj.messages = message.messages;
-    }
+    obj.messages = message.messages?.length ? message.messages.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: CosmosTxAminoMsg): CosmosTx {
@@ -296,7 +295,7 @@ export const CosmosTx = {
   },
   toAminoMsg(message: CosmosTx): CosmosTxAminoMsg {
     return {
-      type: "cosmos-sdk/CosmosTx",
+      type: "/ibc.applications.interchain_accounts.v1.CosmosTx",
       value: CosmosTx.toAmino(message)
     };
   },
@@ -314,3 +313,5 @@ export const CosmosTx = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CosmosTx.typeUrl, CosmosTx);
+GlobalDecoderRegistry.registerAminoProtoMapping(CosmosTx.aminoType, CosmosTx.typeUrl);

@@ -408,8 +408,8 @@ export const Path = {
   },
   toAmino(message: Path): PathAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.channel_or_client_id = message.channelOrClientId === "" ? undefined : message.channelOrClientId;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.channel_or_client_id = message.channelOrClientId ? message.channelOrClientId : undefined;
     return obj;
   },
   fromAminoMsg(object: PathAminoMsg): Path {
@@ -429,6 +429,7 @@ export const Path = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Path.typeUrl, Path);
 function createBaseQuota(): Quota {
   return {
     maxPercentSend: "",
@@ -510,9 +511,9 @@ export const Quota = {
   },
   toAmino(message: Quota): QuotaAmino {
     const obj: any = {};
-    obj.max_percent_send = message.maxPercentSend === "" ? undefined : message.maxPercentSend;
-    obj.max_percent_recv = message.maxPercentRecv === "" ? undefined : message.maxPercentRecv;
-    obj.duration_hours = message.durationHours !== BigInt(0) ? message.durationHours?.toString() : undefined;
+    obj.max_percent_send = message.maxPercentSend ? message.maxPercentSend : "0";
+    obj.max_percent_recv = message.maxPercentRecv ? message.maxPercentRecv : "0";
+    obj.duration_hours = message.durationHours ? message.durationHours.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QuotaAminoMsg): Quota {
@@ -532,6 +533,7 @@ export const Quota = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Quota.typeUrl, Quota);
 function createBaseFlow(): Flow {
   return {
     inflow: "",
@@ -612,9 +614,9 @@ export const Flow = {
   },
   toAmino(message: Flow): FlowAmino {
     const obj: any = {};
-    obj.inflow = message.inflow === "" ? undefined : message.inflow;
-    obj.outflow = message.outflow === "" ? undefined : message.outflow;
-    obj.channel_value = message.channelValue === "" ? undefined : message.channelValue;
+    obj.inflow = message.inflow ? message.inflow : "0";
+    obj.outflow = message.outflow ? message.outflow : "0";
+    obj.channel_value = message.channelValue ? message.channelValue : "0";
     return obj;
   },
   fromAminoMsg(object: FlowAminoMsg): Flow {
@@ -634,6 +636,7 @@ export const Flow = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Flow.typeUrl, Flow);
 function createBaseRateLimit(): RateLimit {
   return {
     path: undefined,
@@ -746,6 +749,7 @@ export const RateLimit = {
     Flow.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(RateLimit.typeUrl, RateLimit);
 function createBaseWhitelistedAddressPair(): WhitelistedAddressPair {
   return {
     sender: "",
@@ -817,8 +821,8 @@ export const WhitelistedAddressPair = {
   },
   toAmino(message: WhitelistedAddressPair): WhitelistedAddressPairAmino {
     const obj: any = {};
-    obj.sender = message.sender === "" ? undefined : message.sender;
-    obj.receiver = message.receiver === "" ? undefined : message.receiver;
+    obj.sender = message.sender ? message.sender : undefined;
+    obj.receiver = message.receiver ? message.receiver : undefined;
     return obj;
   },
   fromAminoMsg(object: WhitelistedAddressPairAminoMsg): WhitelistedAddressPair {
@@ -838,6 +842,7 @@ export const WhitelistedAddressPair = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(WhitelistedAddressPair.typeUrl, WhitelistedAddressPair);
 function createBaseHourEpoch(): HourEpoch {
   return {
     epochNumber: BigInt(0),
@@ -929,10 +934,10 @@ export const HourEpoch = {
   },
   toAmino(message: HourEpoch): HourEpochAmino {
     const obj: any = {};
-    obj.epoch_number = message.epochNumber !== BigInt(0) ? message.epochNumber?.toString() : undefined;
-    obj.duration = message.duration ? Duration.toAmino(message.duration) : undefined;
-    obj.epoch_start_time = message.epochStartTime ? Timestamp.toAmino(toTimestamp(message.epochStartTime)) : undefined;
-    obj.epoch_start_height = message.epochStartHeight !== BigInt(0) ? message.epochStartHeight?.toString() : undefined;
+    obj.epoch_number = message.epochNumber ? message.epochNumber.toString() : undefined;
+    obj.duration = Duration.toAmino(message.duration ?? Duration.fromPartial({}));
+    obj.epoch_start_time = Timestamp.toAmino(toTimestamp(message.epochStartTime ?? new Date(-62135596800000)));
+    obj.epoch_start_height = message.epochStartHeight ? message.epochStartHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: HourEpochAminoMsg): HourEpoch {
@@ -952,3 +957,4 @@ export const HourEpoch = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(HourEpoch.typeUrl, HourEpoch);

@@ -145,7 +145,7 @@ function createBaseCommitInfo(): CommitInfo {
  */
 export const CommitInfo = {
   typeUrl: "/cosmos.store.v1beta1.CommitInfo",
-  aminoType: "cosmos-sdk/CommitInfo",
+  aminoType: "/cosmos.store.v1beta1.CommitInfo",
   is(o: any): o is CommitInfo {
     return o && (o.$typeUrl === CommitInfo.typeUrl || typeof o.version === "bigint" && Array.isArray(o.storeInfos) && (!o.storeInfos.length || StoreInfo.is(o.storeInfos[0])) && Timestamp.is(o.timestamp));
   },
@@ -210,13 +210,9 @@ export const CommitInfo = {
   },
   toAmino(message: CommitInfo): CommitInfoAmino {
     const obj: any = {};
-    obj.version = message.version !== BigInt(0) ? message.version?.toString() : undefined;
-    if (message.storeInfos) {
-      obj.store_infos = message.storeInfos.map(e => e ? StoreInfo.toAmino(e) : undefined);
-    } else {
-      obj.store_infos = message.storeInfos;
-    }
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
+    obj.version = message.version ? message.version.toString() : undefined;
+    obj.store_infos = message.storeInfos?.length ? message.storeInfos.map(e => e ? StoreInfo.toAmino(e) : undefined) : undefined;
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
     return obj;
   },
   fromAminoMsg(object: CommitInfoAminoMsg): CommitInfo {
@@ -224,7 +220,7 @@ export const CommitInfo = {
   },
   toAminoMsg(message: CommitInfo): CommitInfoAminoMsg {
     return {
-      type: "cosmos-sdk/CommitInfo",
+      type: "/cosmos.store.v1beta1.CommitInfo",
       value: CommitInfo.toAmino(message)
     };
   },
@@ -247,6 +243,8 @@ export const CommitInfo = {
     StoreInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CommitInfo.typeUrl, CommitInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommitInfo.aminoType, CommitInfo.typeUrl);
 function createBaseStoreInfo(): StoreInfo {
   return {
     name: "",
@@ -262,7 +260,7 @@ function createBaseStoreInfo(): StoreInfo {
  */
 export const StoreInfo = {
   typeUrl: "/cosmos.store.v1beta1.StoreInfo",
-  aminoType: "cosmos-sdk/StoreInfo",
+  aminoType: "/cosmos.store.v1beta1.StoreInfo",
   is(o: any): o is StoreInfo {
     return o && (o.$typeUrl === StoreInfo.typeUrl || typeof o.name === "string" && CommitID.is(o.commitId));
   },
@@ -319,8 +317,8 @@ export const StoreInfo = {
   },
   toAmino(message: StoreInfo): StoreInfoAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.commit_id = message.commitId ? CommitID.toAmino(message.commitId) : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.commit_id = CommitID.toAmino(message.commitId ?? CommitID.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: StoreInfoAminoMsg): StoreInfo {
@@ -328,7 +326,7 @@ export const StoreInfo = {
   },
   toAminoMsg(message: StoreInfo): StoreInfoAminoMsg {
     return {
-      type: "cosmos-sdk/StoreInfo",
+      type: "/cosmos.store.v1beta1.StoreInfo",
       value: StoreInfo.toAmino(message)
     };
   },
@@ -351,6 +349,8 @@ export const StoreInfo = {
     CommitID.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(StoreInfo.typeUrl, StoreInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(StoreInfo.aminoType, StoreInfo.typeUrl);
 function createBaseCommitID(): CommitID {
   return {
     version: BigInt(0),
@@ -366,7 +366,7 @@ function createBaseCommitID(): CommitID {
  */
 export const CommitID = {
   typeUrl: "/cosmos.store.v1beta1.CommitID",
-  aminoType: "cosmos-sdk/CommitID",
+  aminoType: "/cosmos.store.v1beta1.CommitID",
   is(o: any): o is CommitID {
     return o && (o.$typeUrl === CommitID.typeUrl || typeof o.version === "bigint" && (o.hash instanceof Uint8Array || typeof o.hash === "string"));
   },
@@ -423,8 +423,8 @@ export const CommitID = {
   },
   toAmino(message: CommitID): CommitIDAmino {
     const obj: any = {};
-    obj.version = message.version !== BigInt(0) ? message.version?.toString() : undefined;
-    obj.hash = message.hash ? base64FromBytes(message.hash) : undefined;
+    obj.version = message.version ? message.version.toString() : undefined;
+    obj.hash = message.hash?.length ? base64FromBytes(message.hash) : undefined;
     return obj;
   },
   fromAminoMsg(object: CommitIDAminoMsg): CommitID {
@@ -432,7 +432,7 @@ export const CommitID = {
   },
   toAminoMsg(message: CommitID): CommitIDAminoMsg {
     return {
-      type: "cosmos-sdk/CommitID",
+      type: "/cosmos.store.v1beta1.CommitID",
       value: CommitID.toAmino(message)
     };
   },
@@ -450,3 +450,5 @@ export const CommitID = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CommitID.typeUrl, CommitID);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommitID.aminoType, CommitID.typeUrl);

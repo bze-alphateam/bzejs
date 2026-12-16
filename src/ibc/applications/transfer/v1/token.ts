@@ -153,7 +153,7 @@ function createBaseToken(): Token {
  */
 export const Token = {
   typeUrl: "/ibc.applications.transfer.v1.Token",
-  aminoType: "cosmos-sdk/Token",
+  aminoType: "/ibc.applications.transfer.v1.Token",
   is(o: any): o is Token {
     return o && (o.$typeUrl === Token.typeUrl || Denom.is(o.denom) && typeof o.amount === "string");
   },
@@ -210,8 +210,8 @@ export const Token = {
   },
   toAmino(message: Token): TokenAmino {
     const obj: any = {};
-    obj.denom = message.denom ? Denom.toAmino(message.denom) : undefined;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = Denom.toAmino(message.denom ?? Denom.fromPartial({}));
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: TokenAminoMsg): Token {
@@ -219,7 +219,7 @@ export const Token = {
   },
   toAminoMsg(message: Token): TokenAminoMsg {
     return {
-      type: "cosmos-sdk/Token",
+      type: "/ibc.applications.transfer.v1.Token",
       value: Token.toAmino(message)
     };
   },
@@ -242,6 +242,8 @@ export const Token = {
     Denom.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Token.typeUrl, Token);
+GlobalDecoderRegistry.registerAminoProtoMapping(Token.aminoType, Token.typeUrl);
 function createBaseDenom(): Denom {
   return {
     base: "",
@@ -256,7 +258,7 @@ function createBaseDenom(): Denom {
  */
 export const Denom = {
   typeUrl: "/ibc.applications.transfer.v1.Denom",
-  aminoType: "cosmos-sdk/Denom",
+  aminoType: "/ibc.applications.transfer.v1.Denom",
   is(o: any): o is Denom {
     return o && (o.$typeUrl === Denom.typeUrl || typeof o.base === "string" && Array.isArray(o.trace) && (!o.trace.length || Hop.is(o.trace[0])));
   },
@@ -311,12 +313,8 @@ export const Denom = {
   },
   toAmino(message: Denom): DenomAmino {
     const obj: any = {};
-    obj.base = message.base === "" ? undefined : message.base;
-    if (message.trace) {
-      obj.trace = message.trace.map(e => e ? Hop.toAmino(e) : undefined);
-    } else {
-      obj.trace = message.trace;
-    }
+    obj.base = message.base ? message.base : undefined;
+    obj.trace = message.trace?.length ? message.trace.map(e => e ? Hop.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomAminoMsg): Denom {
@@ -324,7 +322,7 @@ export const Denom = {
   },
   toAminoMsg(message: Denom): DenomAminoMsg {
     return {
-      type: "cosmos-sdk/Denom",
+      type: "/ibc.applications.transfer.v1.Denom",
       value: Denom.toAmino(message)
     };
   },
@@ -347,6 +345,8 @@ export const Denom = {
     Hop.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Denom.typeUrl, Denom);
+GlobalDecoderRegistry.registerAminoProtoMapping(Denom.aminoType, Denom.typeUrl);
 function createBaseHop(): Hop {
   return {
     portId: "",
@@ -361,7 +361,7 @@ function createBaseHop(): Hop {
  */
 export const Hop = {
   typeUrl: "/ibc.applications.transfer.v1.Hop",
-  aminoType: "cosmos-sdk/Hop",
+  aminoType: "/ibc.applications.transfer.v1.Hop",
   is(o: any): o is Hop {
     return o && (o.$typeUrl === Hop.typeUrl || typeof o.portId === "string" && typeof o.channelId === "string");
   },
@@ -418,8 +418,8 @@ export const Hop = {
   },
   toAmino(message: Hop): HopAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     return obj;
   },
   fromAminoMsg(object: HopAminoMsg): Hop {
@@ -427,7 +427,7 @@ export const Hop = {
   },
   toAminoMsg(message: Hop): HopAminoMsg {
     return {
-      type: "cosmos-sdk/Hop",
+      type: "/ibc.applications.transfer.v1.Hop",
       value: Hop.toAmino(message)
     };
   },
@@ -445,3 +445,5 @@ export const Hop = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Hop.typeUrl, Hop);
+GlobalDecoderRegistry.registerAminoProtoMapping(Hop.aminoType, Hop.typeUrl);

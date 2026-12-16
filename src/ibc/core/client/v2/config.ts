@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Config is a **per-client** configuration struct that sets which relayers are allowed to relay v2 IBC messages
  * for a given client.
@@ -66,7 +67,7 @@ function createBaseConfig(): Config {
  */
 export const Config = {
   typeUrl: "/ibc.core.client.v2.Config",
-  aminoType: "cosmos-sdk/Config",
+  aminoType: "/ibc.core.client.v2.Config",
   is(o: any): o is Config {
     return o && (o.$typeUrl === Config.typeUrl || Array.isArray(o.allowedRelayers) && (!o.allowedRelayers.length || typeof o.allowedRelayers[0] === "string"));
   },
@@ -111,11 +112,7 @@ export const Config = {
   },
   toAmino(message: Config): ConfigAmino {
     const obj: any = {};
-    if (message.allowedRelayers) {
-      obj.allowed_relayers = message.allowedRelayers.map(e => e);
-    } else {
-      obj.allowed_relayers = message.allowedRelayers;
-    }
+    obj.allowed_relayers = message.allowedRelayers?.length ? message.allowedRelayers.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConfigAminoMsg): Config {
@@ -123,7 +120,7 @@ export const Config = {
   },
   toAminoMsg(message: Config): ConfigAminoMsg {
     return {
-      type: "cosmos-sdk/Config",
+      type: "/ibc.core.client.v2.Config",
       value: Config.toAmino(message)
     };
   },
@@ -141,3 +138,5 @@ export const Config = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Config.typeUrl, Config);
+GlobalDecoderRegistry.registerAminoProtoMapping(Config.aminoType, Config.typeUrl);

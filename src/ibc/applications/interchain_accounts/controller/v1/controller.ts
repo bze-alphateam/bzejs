@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../../registry";
 /**
  * Params defines the set of on-chain interchain accounts parameters.
  * The following parameters may be used to disable the controller submodule.
@@ -58,7 +59,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || typeof o.controllerEnabled === "boolean");
   },
@@ -105,7 +106,7 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.controller_enabled = message.controllerEnabled === false ? undefined : message.controllerEnabled;
+    obj.controller_enabled = message.controllerEnabled ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -113,7 +114,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/ibc.applications.interchain_accounts.controller.v1.Params",
       value: Params.toAmino(message)
     };
   },
@@ -131,3 +132,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

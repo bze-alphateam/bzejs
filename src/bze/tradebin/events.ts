@@ -786,9 +786,9 @@ export const MarketCreatedEvent = {
   },
   toAmino(message: MarketCreatedEvent): MarketCreatedEventAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.base = message.base === "" ? undefined : message.base;
-    obj.quote = message.quote === "" ? undefined : message.quote;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.base = message.base ? message.base : undefined;
+    obj.quote = message.quote ? message.quote : undefined;
     return obj;
   },
   fromAminoMsg(object: MarketCreatedEventAminoMsg): MarketCreatedEvent {
@@ -808,6 +808,7 @@ export const MarketCreatedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MarketCreatedEvent.typeUrl, MarketCreatedEvent);
 function createBaseOrderExecutedEvent(): OrderExecutedEvent {
   return {
     id: "",
@@ -943,14 +944,14 @@ export const OrderExecutedEvent = {
   },
   toAmino(message: OrderExecutedEvent): OrderExecutedEventAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.maker = message.maker === "" ? undefined : message.maker;
-    obj.taker = message.taker === "" ? undefined : message.taker;
-    obj.order_id = message.orderId === "" ? undefined : message.orderId;
+    obj.id = message.id ? message.id : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.price = message.price ? message.price : undefined;
+    obj.maker = message.maker ? message.maker : undefined;
+    obj.taker = message.taker ? message.taker : undefined;
+    obj.order_id = message.orderId ? message.orderId : undefined;
     return obj;
   },
   fromAminoMsg(object: OrderExecutedEventAminoMsg): OrderExecutedEvent {
@@ -970,6 +971,7 @@ export const OrderExecutedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(OrderExecutedEvent.typeUrl, OrderExecutedEvent);
 function createBaseOrderCanceledEvent(): OrderCanceledEvent {
   return {
     id: "",
@@ -1094,13 +1096,13 @@ export const OrderCanceledEvent = {
   },
   toAmino(message: OrderCanceledEvent): OrderCanceledEventAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.owner = message.owner === "" ? undefined : message.owner;
-    obj.order_id = message.orderId === "" ? undefined : message.orderId;
+    obj.id = message.id ? message.id : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.price = message.price ? message.price : undefined;
+    obj.owner = message.owner ? message.owner : undefined;
+    obj.order_id = message.orderId ? message.orderId : undefined;
     return obj;
   },
   fromAminoMsg(object: OrderCanceledEventAminoMsg): OrderCanceledEvent {
@@ -1120,6 +1122,7 @@ export const OrderCanceledEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(OrderCanceledEvent.typeUrl, OrderCanceledEvent);
 function createBaseOrderSavedEvent(): OrderSavedEvent {
   return {
     id: "",
@@ -1244,13 +1247,13 @@ export const OrderSavedEvent = {
   },
   toAmino(message: OrderSavedEvent): OrderSavedEventAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.owner = message.owner === "" ? undefined : message.owner;
-    obj.order_id = message.orderId === "" ? undefined : message.orderId;
+    obj.id = message.id ? message.id : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.price = message.price ? message.price : undefined;
+    obj.owner = message.owner ? message.owner : undefined;
+    obj.order_id = message.orderId ? message.orderId : undefined;
     return obj;
   },
   fromAminoMsg(object: OrderSavedEventAminoMsg): OrderSavedEvent {
@@ -1270,6 +1273,7 @@ export const OrderSavedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(OrderSavedEvent.typeUrl, OrderSavedEvent);
 function createBaseOrderAmendedEvent(): OrderAmendedEvent {
   return {
     id: "",
@@ -1408,14 +1412,14 @@ export const OrderAmendedEvent = {
   },
   toAmino(message: OrderAmendedEvent): OrderAmendedEventAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.owner = message.owner === "" ? undefined : message.owner;
-    obj.added_amount = message.addedAmount === "" ? undefined : message.addedAmount;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.previous_id = message.previousId === "" ? undefined : message.previousId;
+    obj.id = message.id ? message.id : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.price = message.price ? message.price : undefined;
+    obj.owner = message.owner ? message.owner : undefined;
+    obj.added_amount = message.addedAmount ? message.addedAmount : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.previous_id = message.previousId ? message.previousId : undefined;
     return obj;
   },
   fromAminoMsg(object: OrderAmendedEventAminoMsg): OrderAmendedEvent {
@@ -1435,6 +1439,7 @@ export const OrderAmendedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(OrderAmendedEvent.typeUrl, OrderAmendedEvent);
 function createBasePoolCreatedEvent(): PoolCreatedEvent {
   return {
     creator: "",
@@ -1526,10 +1531,10 @@ export const PoolCreatedEvent = {
   },
   toAmino(message: PoolCreatedEvent): PoolCreatedEventAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.base = message.base === "" ? undefined : message.base;
-    obj.quote = message.quote === "" ? undefined : message.quote;
-    obj.lp_denom = message.lpDenom === "" ? undefined : message.lpDenom;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.base = message.base ? message.base : undefined;
+    obj.quote = message.quote ? message.quote : undefined;
+    obj.lp_denom = message.lpDenom ? message.lpDenom : undefined;
     return obj;
   },
   fromAminoMsg(object: PoolCreatedEventAminoMsg): PoolCreatedEvent {
@@ -1549,6 +1554,7 @@ export const PoolCreatedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PoolCreatedEvent.typeUrl, PoolCreatedEvent);
 function createBaseLiquidityAddedEvent(): LiquidityAddedEvent {
   return {
     creator: "",
@@ -1651,11 +1657,11 @@ export const LiquidityAddedEvent = {
   },
   toAmino(message: LiquidityAddedEvent): LiquidityAddedEventAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.baseAmount = message.baseAmount === "" ? undefined : message.baseAmount;
-    obj.quoteAmount = message.quoteAmount === "" ? undefined : message.quoteAmount;
-    obj.mintedAmount = message.mintedAmount === "" ? undefined : message.mintedAmount;
-    obj.pool_id = message.poolId === "" ? undefined : message.poolId;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.baseAmount = message.baseAmount ? message.baseAmount : "0";
+    obj.quoteAmount = message.quoteAmount ? message.quoteAmount : "0";
+    obj.mintedAmount = message.mintedAmount ? message.mintedAmount : "0";
+    obj.pool_id = message.poolId ? message.poolId : undefined;
     return obj;
   },
   fromAminoMsg(object: LiquidityAddedEventAminoMsg): LiquidityAddedEvent {
@@ -1675,6 +1681,7 @@ export const LiquidityAddedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(LiquidityAddedEvent.typeUrl, LiquidityAddedEvent);
 function createBaseLiquidityRemovedEvent(): LiquidityRemovedEvent {
   return {
     creator: "",
@@ -1766,10 +1773,10 @@ export const LiquidityRemovedEvent = {
   },
   toAmino(message: LiquidityRemovedEvent): LiquidityRemovedEventAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.baseAmount = message.baseAmount === "" ? undefined : message.baseAmount;
-    obj.quoteAmount = message.quoteAmount === "" ? undefined : message.quoteAmount;
-    obj.pool_id = message.poolId === "" ? undefined : message.poolId;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.baseAmount = message.baseAmount ? message.baseAmount : "0";
+    obj.quoteAmount = message.quoteAmount ? message.quoteAmount : "0";
+    obj.pool_id = message.poolId ? message.poolId : undefined;
     return obj;
   },
   fromAminoMsg(object: LiquidityRemovedEventAminoMsg): LiquidityRemovedEvent {
@@ -1789,6 +1796,7 @@ export const LiquidityRemovedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(LiquidityRemovedEvent.typeUrl, LiquidityRemovedEvent);
 function createBaseSwapEvent(): SwapEvent {
   return {
     creator: "",
@@ -1880,10 +1888,10 @@ export const SwapEvent = {
   },
   toAmino(message: SwapEvent): SwapEventAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.in = message.in ? Coin.toAmino(message.in) : undefined;
-    obj.out = message.out ? Coin.toAmino(message.out) : undefined;
-    obj.pool_id = message.poolId === "" ? undefined : message.poolId;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.in = Coin.toAmino(message.in ?? Coin.fromPartial({}));
+    obj.out = Coin.toAmino(message.out ?? Coin.fromPartial({}));
+    obj.pool_id = message.poolId ? message.poolId : undefined;
     return obj;
   },
   fromAminoMsg(object: SwapEventAminoMsg): SwapEvent {
@@ -1908,6 +1916,7 @@ export const SwapEvent = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SwapEvent.typeUrl, SwapEvent);
 function createBaseDenomHaltedEvent(): DenomHaltedEvent {
   return {
     denom: ""
@@ -1968,7 +1977,7 @@ export const DenomHaltedEvent = {
   },
   toAmino(message: DenomHaltedEvent): DenomHaltedEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomHaltedEventAminoMsg): DenomHaltedEvent {
@@ -1988,6 +1997,7 @@ export const DenomHaltedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomHaltedEvent.typeUrl, DenomHaltedEvent);
 function createBaseDenomUnhaltedEvent(): DenomUnhaltedEvent {
   return {
     denom: ""
@@ -2048,7 +2058,7 @@ export const DenomUnhaltedEvent = {
   },
   toAmino(message: DenomUnhaltedEvent): DenomUnhaltedEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomUnhaltedEventAminoMsg): DenomUnhaltedEvent {
@@ -2068,6 +2078,7 @@ export const DenomUnhaltedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomUnhaltedEvent.typeUrl, DenomUnhaltedEvent);
 function createBasePoolFeesUpdatedEvent(): PoolFeesUpdatedEvent {
   return {
     poolId: "",
@@ -2172,11 +2183,11 @@ export const PoolFeesUpdatedEvent = {
   },
   toAmino(message: PoolFeesUpdatedEvent): PoolFeesUpdatedEventAmino {
     const obj: any = {};
-    obj.pool_id = message.poolId === "" ? undefined : message.poolId;
-    obj.old_fee = message.oldFee === "" ? undefined : message.oldFee;
-    obj.new_fee = message.newFee === "" ? undefined : message.newFee;
-    obj.old_fee_dest = message.oldFeeDest ? FeeDestination.toAmino(message.oldFeeDest) : undefined;
-    obj.new_fee_dest = message.newFeeDest ? FeeDestination.toAmino(message.newFeeDest) : undefined;
+    obj.pool_id = message.poolId ? message.poolId : undefined;
+    obj.old_fee = message.oldFee ? message.oldFee : undefined;
+    obj.new_fee = message.newFee ? message.newFee : undefined;
+    obj.old_fee_dest = FeeDestination.toAmino(message.oldFeeDest ?? FeeDestination.fromPartial({}));
+    obj.new_fee_dest = FeeDestination.toAmino(message.newFeeDest ?? FeeDestination.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: PoolFeesUpdatedEventAminoMsg): PoolFeesUpdatedEvent {
@@ -2201,6 +2212,7 @@ export const PoolFeesUpdatedEvent = {
     FeeDestination.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(PoolFeesUpdatedEvent.typeUrl, PoolFeesUpdatedEvent);
 function createBaseOrderMessageRefundedEvent(): OrderMessageRefundedEvent {
   return {
     orderId: "",
@@ -2328,13 +2340,13 @@ export const OrderMessageRefundedEvent = {
   },
   toAmino(message: OrderMessageRefundedEvent): OrderMessageRefundedEventAmino {
     const obj: any = {};
-    obj.order_id = message.orderId === "" ? undefined : message.orderId;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.owner = message.owner === "" ? undefined : message.owner;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.refund = message.refund === "" ? undefined : message.refund;
-    obj.reason = message.reason === "" ? undefined : message.reason;
+    obj.order_id = message.orderId ? message.orderId : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.owner = message.owner ? message.owner : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.refund = message.refund ? message.refund : undefined;
+    obj.reason = message.reason ? message.reason : undefined;
     return obj;
   },
   fromAminoMsg(object: OrderMessageRefundedEventAminoMsg): OrderMessageRefundedEvent {
@@ -2354,3 +2366,4 @@ export const OrderMessageRefundedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(OrderMessageRefundedEvent.typeUrl, OrderMessageRefundedEvent);

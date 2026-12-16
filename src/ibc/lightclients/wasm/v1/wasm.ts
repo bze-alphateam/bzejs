@@ -192,7 +192,7 @@ function createBaseClientState(): ClientState {
  */
 export const ClientState = {
   typeUrl: "/ibc.lightclients.wasm.v1.ClientState",
-  aminoType: "cosmos-sdk/ClientState",
+  aminoType: "/ibc.lightclients.wasm.v1.ClientState",
   is(o: any): o is ClientState {
     return o && (o.$typeUrl === ClientState.typeUrl || (o.data instanceof Uint8Array || typeof o.data === "string") && (o.checksum instanceof Uint8Array || typeof o.checksum === "string") && Height.is(o.latestHeight));
   },
@@ -259,9 +259,9 @@ export const ClientState = {
   },
   toAmino(message: ClientState): ClientStateAmino {
     const obj: any = {};
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
-    obj.checksum = message.checksum ? base64FromBytes(message.checksum) : undefined;
-    obj.latest_height = message.latestHeight ? Height.toAmino(message.latestHeight) : {};
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
+    obj.checksum = message.checksum?.length ? base64FromBytes(message.checksum) : undefined;
+    obj.latest_height = Height.toAmino(message.latestHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: ClientStateAminoMsg): ClientState {
@@ -269,7 +269,7 @@ export const ClientState = {
   },
   toAminoMsg(message: ClientState): ClientStateAminoMsg {
     return {
-      type: "cosmos-sdk/ClientState",
+      type: "/ibc.lightclients.wasm.v1.ClientState",
       value: ClientState.toAmino(message)
     };
   },
@@ -292,6 +292,8 @@ export const ClientState = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientState.typeUrl, ClientState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientState.aminoType, ClientState.typeUrl);
 function createBaseConsensusState(): ConsensusState {
   return {
     data: new Uint8Array()
@@ -305,7 +307,7 @@ function createBaseConsensusState(): ConsensusState {
  */
 export const ConsensusState = {
   typeUrl: "/ibc.lightclients.wasm.v1.ConsensusState",
-  aminoType: "cosmos-sdk/ConsensusState",
+  aminoType: "/ibc.lightclients.wasm.v1.ConsensusState",
   is(o: any): o is ConsensusState {
     return o && (o.$typeUrl === ConsensusState.typeUrl || o.data instanceof Uint8Array || typeof o.data === "string");
   },
@@ -352,7 +354,7 @@ export const ConsensusState = {
   },
   toAmino(message: ConsensusState): ConsensusStateAmino {
     const obj: any = {};
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConsensusStateAminoMsg): ConsensusState {
@@ -360,7 +362,7 @@ export const ConsensusState = {
   },
   toAminoMsg(message: ConsensusState): ConsensusStateAminoMsg {
     return {
-      type: "cosmos-sdk/ConsensusState",
+      type: "/ibc.lightclients.wasm.v1.ConsensusState",
       value: ConsensusState.toAmino(message)
     };
   },
@@ -378,6 +380,8 @@ export const ConsensusState = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConsensusState.typeUrl, ConsensusState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConsensusState.aminoType, ConsensusState.typeUrl);
 function createBaseClientMessage(): ClientMessage {
   return {
     data: new Uint8Array()
@@ -391,7 +395,7 @@ function createBaseClientMessage(): ClientMessage {
  */
 export const ClientMessage = {
   typeUrl: "/ibc.lightclients.wasm.v1.ClientMessage",
-  aminoType: "cosmos-sdk/ClientMessage",
+  aminoType: "/ibc.lightclients.wasm.v1.ClientMessage",
   is(o: any): o is ClientMessage {
     return o && (o.$typeUrl === ClientMessage.typeUrl || o.data instanceof Uint8Array || typeof o.data === "string");
   },
@@ -438,7 +442,7 @@ export const ClientMessage = {
   },
   toAmino(message: ClientMessage): ClientMessageAmino {
     const obj: any = {};
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: ClientMessageAminoMsg): ClientMessage {
@@ -446,7 +450,7 @@ export const ClientMessage = {
   },
   toAminoMsg(message: ClientMessage): ClientMessageAminoMsg {
     return {
-      type: "cosmos-sdk/ClientMessage",
+      type: "/ibc.lightclients.wasm.v1.ClientMessage",
       value: ClientMessage.toAmino(message)
     };
   },
@@ -464,6 +468,8 @@ export const ClientMessage = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientMessage.typeUrl, ClientMessage);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientMessage.aminoType, ClientMessage.typeUrl);
 function createBaseChecksums(): Checksums {
   return {
     checksums: []
@@ -481,7 +487,7 @@ function createBaseChecksums(): Checksums {
  */
 export const Checksums = {
   typeUrl: "/ibc.lightclients.wasm.v1.Checksums",
-  aminoType: "cosmos-sdk/Checksums",
+  aminoType: "/ibc.lightclients.wasm.v1.Checksums",
   is(o: any): o is Checksums {
     return o && (o.$typeUrl === Checksums.typeUrl || Array.isArray(o.checksums) && (!o.checksums.length || o.checksums[0] instanceof Uint8Array || typeof o.checksums[0] === "string"));
   },
@@ -526,11 +532,7 @@ export const Checksums = {
   },
   toAmino(message: Checksums): ChecksumsAmino {
     const obj: any = {};
-    if (message.checksums) {
-      obj.checksums = message.checksums.map(e => base64FromBytes(e));
-    } else {
-      obj.checksums = message.checksums;
-    }
+    obj.checksums = message.checksums?.length ? message.checksums.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: ChecksumsAminoMsg): Checksums {
@@ -538,7 +540,7 @@ export const Checksums = {
   },
   toAminoMsg(message: Checksums): ChecksumsAminoMsg {
     return {
-      type: "cosmos-sdk/Checksums",
+      type: "/ibc.lightclients.wasm.v1.Checksums",
       value: Checksums.toAmino(message)
     };
   },
@@ -556,3 +558,5 @@ export const Checksums = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Checksums.typeUrl, Checksums);
+GlobalDecoderRegistry.registerAminoProtoMapping(Checksums.aminoType, Checksums.typeUrl);

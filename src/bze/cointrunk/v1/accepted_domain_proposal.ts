@@ -136,10 +136,10 @@ export const AcceptedDomainProposal = {
   },
   toAmino(message: AcceptedDomainProposal): AcceptedDomainProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.domain = message.domain === "" ? undefined : message.domain;
-    obj.active = message.active === false ? undefined : message.active;
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.domain = message.domain ? message.domain : undefined;
+    obj.active = message.active ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: AcceptedDomainProposalAminoMsg): AcceptedDomainProposal {
@@ -164,3 +164,4 @@ export const AcceptedDomainProposal = {
     GlobalDecoderRegistry.register(AcceptedDomainProposal.typeUrl, AcceptedDomainProposal);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AcceptedDomainProposal.typeUrl, AcceptedDomainProposal);

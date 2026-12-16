@@ -57,7 +57,7 @@ function createBaseInterchainAccount(): InterchainAccount {
  */
 export const InterchainAccount = {
   typeUrl: "/ibc.applications.interchain_accounts.v1.InterchainAccount",
-  aminoType: "cosmos-sdk/InterchainAccount",
+  aminoType: "/ibc.applications.interchain_accounts.v1.InterchainAccount",
   is(o: any): o is InterchainAccount {
     return o && (o.$typeUrl === InterchainAccount.typeUrl || typeof o.accountOwner === "string");
   },
@@ -115,7 +115,7 @@ export const InterchainAccount = {
   toAmino(message: InterchainAccount): InterchainAccountAmino {
     const obj: any = {};
     obj.base_account = message.baseAccount ? BaseAccount.toAmino(message.baseAccount) : undefined;
-    obj.account_owner = message.accountOwner === "" ? undefined : message.accountOwner;
+    obj.account_owner = message.accountOwner ? message.accountOwner : undefined;
     return obj;
   },
   fromAminoMsg(object: InterchainAccountAminoMsg): InterchainAccount {
@@ -123,7 +123,7 @@ export const InterchainAccount = {
   },
   toAminoMsg(message: InterchainAccount): InterchainAccountAminoMsg {
     return {
-      type: "cosmos-sdk/InterchainAccount",
+      type: "/ibc.applications.interchain_accounts.v1.InterchainAccount",
       value: InterchainAccount.toAmino(message)
     };
   },
@@ -148,3 +148,5 @@ export const InterchainAccount = {
     BaseAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(InterchainAccount.typeUrl, InterchainAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(InterchainAccount.aminoType, InterchainAccount.typeUrl);

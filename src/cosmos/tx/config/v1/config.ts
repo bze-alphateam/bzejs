@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Config is the config object of the x/auth/tx package.
  * @name Config
@@ -68,7 +69,7 @@ function createBaseConfig(): Config {
  */
 export const Config = {
   typeUrl: "/cosmos.tx.config.v1.Config",
-  aminoType: "cosmos-sdk/Config",
+  aminoType: "/cosmos.tx.config.v1.Config",
   is(o: any): o is Config {
     return o && (o.$typeUrl === Config.typeUrl || typeof o.skipAnteHandler === "boolean" && typeof o.skipPostHandler === "boolean");
   },
@@ -125,8 +126,8 @@ export const Config = {
   },
   toAmino(message: Config): ConfigAmino {
     const obj: any = {};
-    obj.skip_ante_handler = message.skipAnteHandler === false ? undefined : message.skipAnteHandler;
-    obj.skip_post_handler = message.skipPostHandler === false ? undefined : message.skipPostHandler;
+    obj.skip_ante_handler = message.skipAnteHandler ? true : undefined;
+    obj.skip_post_handler = message.skipPostHandler ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ConfigAminoMsg): Config {
@@ -134,7 +135,7 @@ export const Config = {
   },
   toAminoMsg(message: Config): ConfigAminoMsg {
     return {
-      type: "cosmos-sdk/Config",
+      type: "/cosmos.tx.config.v1.Config",
       value: Config.toAmino(message)
     };
   },
@@ -152,3 +153,5 @@ export const Config = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Config.typeUrl, Config);
+GlobalDecoderRegistry.registerAminoProtoMapping(Config.aminoType, Config.typeUrl);

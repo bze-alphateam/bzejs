@@ -1494,8 +1494,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -1526,6 +1526,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -1593,6 +1595,7 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
 function createBaseMsgCreateDao(): MsgCreateDao {
   return {
     creator: "",
@@ -1728,17 +1731,13 @@ export const MsgCreateDao = {
   },
   toAmino(message: MsgCreateDao): MsgCreateDaoAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.admin = message.admin === "" ? undefined : message.admin;
-    obj.type = message.type === 0 ? undefined : message.type;
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.config = message.config ? DaoConfig.toAmino(message.config) : DaoConfig.toAmino(DaoConfig.fromPartial({}));
-    if (message.members) {
-      obj.members = message.members.map(e => e);
-    } else {
-      obj.members = message.members;
-    }
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.admin = message.admin ? message.admin : undefined;
+    obj.type = message.type ? message.type : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.config = DaoConfig.toAmino(message.config ?? DaoConfig.fromPartial({}));
+    obj.members = message.members?.length ? message.members.map(e => e) : undefined;
     obj.electorate = message.electorate ? StakeElectorate.toAmino(message.electorate) : undefined;
     return obj;
   },
@@ -1771,6 +1770,8 @@ export const MsgCreateDao = {
     StakeElectorate.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateDao.typeUrl, MsgCreateDao);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCreateDao.aminoType, MsgCreateDao.typeUrl);
 function createBaseMsgCreateDaoResponse(): MsgCreateDaoResponse {
   return {
     id: BigInt(0),
@@ -1841,8 +1842,8 @@ export const MsgCreateDaoResponse = {
   },
   toAmino(message: MsgCreateDaoResponse): MsgCreateDaoResponseAmino {
     const obj: any = {};
-    obj.id = message.id !== BigInt(0) ? message.id?.toString() : undefined;
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.id = message.id ? message.id.toString() : undefined;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCreateDaoResponseAminoMsg): MsgCreateDaoResponse {
@@ -1862,6 +1863,7 @@ export const MsgCreateDaoResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateDaoResponse.typeUrl, MsgCreateDaoResponse);
 function createBaseMsgAdminExecute(): MsgAdminExecute {
   return {
     admin: "",
@@ -1942,13 +1944,9 @@ export const MsgAdminExecute = {
   },
   toAmino(message: MsgAdminExecute): MsgAdminExecuteAmino {
     const obj: any = {};
-    obj.admin = message.admin === "" ? undefined : message.admin;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    if (message.msgs) {
-      obj.msgs = message.msgs.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined);
-    } else {
-      obj.msgs = message.msgs;
-    }
+    obj.admin = message.admin ? message.admin : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.msgs = message.msgs?.length ? message.msgs.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgAdminExecuteAminoMsg): MsgAdminExecute {
@@ -1974,6 +1972,8 @@ export const MsgAdminExecute = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAdminExecute.typeUrl, MsgAdminExecute);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAdminExecute.aminoType, MsgAdminExecute.typeUrl);
 function createBaseMsgAdminExecuteResponse(): MsgAdminExecuteResponse {
   return {};
 }
@@ -2040,6 +2040,7 @@ export const MsgAdminExecuteResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAdminExecuteResponse.typeUrl, MsgAdminExecuteResponse);
 function createBaseMsgNominateAdmin(): MsgNominateAdmin {
   return {
     authority: "",
@@ -2122,9 +2123,9 @@ export const MsgNominateAdmin = {
   },
   toAmino(message: MsgNominateAdmin): MsgNominateAdminAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    obj.nominee = message.nominee === "" ? undefined : message.nominee;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.nominee = message.nominee ? message.nominee : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgNominateAdminAminoMsg): MsgNominateAdmin {
@@ -2150,6 +2151,8 @@ export const MsgNominateAdmin = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgNominateAdmin.typeUrl, MsgNominateAdmin);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgNominateAdmin.aminoType, MsgNominateAdmin.typeUrl);
 function createBaseMsgNominateAdminResponse(): MsgNominateAdminResponse {
   return {};
 }
@@ -2216,6 +2219,7 @@ export const MsgNominateAdminResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgNominateAdminResponse.typeUrl, MsgNominateAdminResponse);
 function createBaseMsgAcceptAdminNomination(): MsgAcceptAdminNomination {
   return {
     nominee: "",
@@ -2287,8 +2291,8 @@ export const MsgAcceptAdminNomination = {
   },
   toAmino(message: MsgAcceptAdminNomination): MsgAcceptAdminNominationAmino {
     const obj: any = {};
-    obj.nominee = message.nominee === "" ? undefined : message.nominee;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
+    obj.nominee = message.nominee ? message.nominee : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgAcceptAdminNominationAminoMsg): MsgAcceptAdminNomination {
@@ -2314,6 +2318,8 @@ export const MsgAcceptAdminNomination = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAcceptAdminNomination.typeUrl, MsgAcceptAdminNomination);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAcceptAdminNomination.aminoType, MsgAcceptAdminNomination.typeUrl);
 function createBaseMsgAcceptAdminNominationResponse(): MsgAcceptAdminNominationResponse {
   return {};
 }
@@ -2380,6 +2386,7 @@ export const MsgAcceptAdminNominationResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAcceptAdminNominationResponse.typeUrl, MsgAcceptAdminNominationResponse);
 function createBaseMsgWithdrawAdminNomination(): MsgWithdrawAdminNomination {
   return {
     authority: "",
@@ -2451,8 +2458,8 @@ export const MsgWithdrawAdminNomination = {
   },
   toAmino(message: MsgWithdrawAdminNomination): MsgWithdrawAdminNominationAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgWithdrawAdminNominationAminoMsg): MsgWithdrawAdminNomination {
@@ -2478,6 +2485,8 @@ export const MsgWithdrawAdminNomination = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgWithdrawAdminNomination.typeUrl, MsgWithdrawAdminNomination);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgWithdrawAdminNomination.aminoType, MsgWithdrawAdminNomination.typeUrl);
 function createBaseMsgWithdrawAdminNominationResponse(): MsgWithdrawAdminNominationResponse {
   return {};
 }
@@ -2544,6 +2553,7 @@ export const MsgWithdrawAdminNominationResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgWithdrawAdminNominationResponse.typeUrl, MsgWithdrawAdminNominationResponse);
 function createBaseMsgSubmitProposal(): MsgSubmitProposal {
   return {
     proposer: "",
@@ -2657,16 +2667,12 @@ export const MsgSubmitProposal = {
   },
   toAmino(message: MsgSubmitProposal): MsgSubmitProposalAmino {
     const obj: any = {};
-    obj.proposer = message.proposer === "" ? undefined : message.proposer;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.summary = message.summary === "" ? undefined : message.summary;
-    if (message.msgs) {
-      obj.msgs = message.msgs.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined);
-    } else {
-      obj.msgs = message.msgs;
-    }
-    obj.expedited = message.expedited === false ? undefined : message.expedited;
+    obj.proposer = message.proposer ? message.proposer : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.title = message.title ? message.title : undefined;
+    obj.summary = message.summary ? message.summary : undefined;
+    obj.msgs = message.msgs?.length ? message.msgs.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
+    obj.expedited = message.expedited ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSubmitProposalAminoMsg): MsgSubmitProposal {
@@ -2692,6 +2698,8 @@ export const MsgSubmitProposal = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSubmitProposal.typeUrl, MsgSubmitProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSubmitProposal.aminoType, MsgSubmitProposal.typeUrl);
 function createBaseMsgSubmitProposalResponse(): MsgSubmitProposalResponse {
   return {
     proposalId: BigInt(0)
@@ -2751,7 +2759,7 @@ export const MsgSubmitProposalResponse = {
   },
   toAmino(message: MsgSubmitProposalResponse): MsgSubmitProposalResponseAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSubmitProposalResponseAminoMsg): MsgSubmitProposalResponse {
@@ -2771,6 +2779,7 @@ export const MsgSubmitProposalResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSubmitProposalResponse.typeUrl, MsgSubmitProposalResponse);
 function createBaseMsgVote(): MsgVote {
   return {
     voter: "",
@@ -2853,9 +2862,9 @@ export const MsgVote = {
   },
   toAmino(message: MsgVote): MsgVoteAmino {
     const obj: any = {};
-    obj.voter = message.voter === "" ? undefined : message.voter;
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
-    obj.option = message.option === 0 ? undefined : message.option;
+    obj.voter = message.voter ? message.voter : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.option = message.option ? message.option : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgVoteAminoMsg): MsgVote {
@@ -2881,6 +2890,8 @@ export const MsgVote = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgVote.typeUrl, MsgVote);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgVote.aminoType, MsgVote.typeUrl);
 function createBaseMsgVoteResponse(): MsgVoteResponse {
   return {};
 }
@@ -2947,6 +2958,7 @@ export const MsgVoteResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgVoteResponse.typeUrl, MsgVoteResponse);
 function createBaseMsgCancelProposal(): MsgCancelProposal {
   return {
     proposer: "",
@@ -3018,8 +3030,8 @@ export const MsgCancelProposal = {
   },
   toAmino(message: MsgCancelProposal): MsgCancelProposalAmino {
     const obj: any = {};
-    obj.proposer = message.proposer === "" ? undefined : message.proposer;
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposer = message.proposer ? message.proposer : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCancelProposalAminoMsg): MsgCancelProposal {
@@ -3045,6 +3057,8 @@ export const MsgCancelProposal = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelProposal.typeUrl, MsgCancelProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCancelProposal.aminoType, MsgCancelProposal.typeUrl);
 function createBaseMsgCancelProposalResponse(): MsgCancelProposalResponse {
   return {};
 }
@@ -3111,6 +3125,7 @@ export const MsgCancelProposalResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelProposalResponse.typeUrl, MsgCancelProposalResponse);
 function createBaseMsgSettleProposal(): MsgSettleProposal {
   return {
     sender: "",
@@ -3182,8 +3197,8 @@ export const MsgSettleProposal = {
   },
   toAmino(message: MsgSettleProposal): MsgSettleProposalAmino {
     const obj: any = {};
-    obj.sender = message.sender === "" ? undefined : message.sender;
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.sender = message.sender ? message.sender : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSettleProposalAminoMsg): MsgSettleProposal {
@@ -3209,6 +3224,8 @@ export const MsgSettleProposal = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSettleProposal.typeUrl, MsgSettleProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSettleProposal.aminoType, MsgSettleProposal.typeUrl);
 function createBaseMsgSettleProposalResponse(): MsgSettleProposalResponse {
   return {
     status: 0
@@ -3268,7 +3285,7 @@ export const MsgSettleProposalResponse = {
   },
   toAmino(message: MsgSettleProposalResponse): MsgSettleProposalResponseAmino {
     const obj: any = {};
-    obj.status = message.status === 0 ? undefined : message.status;
+    obj.status = message.status ? message.status : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSettleProposalResponseAminoMsg): MsgSettleProposalResponse {
@@ -3288,6 +3305,7 @@ export const MsgSettleProposalResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSettleProposalResponse.typeUrl, MsgSettleProposalResponse);
 function createBaseMsgCleanupProposal(): MsgCleanupProposal {
   return {
     sender: "",
@@ -3370,9 +3388,9 @@ export const MsgCleanupProposal = {
   },
   toAmino(message: MsgCleanupProposal): MsgCleanupProposalAmino {
     const obj: any = {};
-    obj.sender = message.sender === "" ? undefined : message.sender;
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
-    obj.limit = message.limit !== BigInt(0) ? message.limit?.toString() : undefined;
+    obj.sender = message.sender ? message.sender : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.limit = message.limit ? message.limit.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCleanupProposalAminoMsg): MsgCleanupProposal {
@@ -3398,6 +3416,8 @@ export const MsgCleanupProposal = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCleanupProposal.typeUrl, MsgCleanupProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCleanupProposal.aminoType, MsgCleanupProposal.typeUrl);
 function createBaseMsgCleanupProposalResponse(): MsgCleanupProposalResponse {
   return {
     processed: BigInt(0),
@@ -3468,8 +3488,8 @@ export const MsgCleanupProposalResponse = {
   },
   toAmino(message: MsgCleanupProposalResponse): MsgCleanupProposalResponseAmino {
     const obj: any = {};
-    obj.processed = message.processed !== BigInt(0) ? message.processed?.toString() : undefined;
-    obj.completed = message.completed === false ? undefined : message.completed;
+    obj.processed = message.processed ? message.processed.toString() : undefined;
+    obj.completed = message.completed ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCleanupProposalResponseAminoMsg): MsgCleanupProposalResponse {
@@ -3489,6 +3509,7 @@ export const MsgCleanupProposalResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCleanupProposalResponse.typeUrl, MsgCleanupProposalResponse);
 function createBaseMsgCleanupTopUpRecords(): MsgCleanupTopUpRecords {
   return {
     sender: "",
@@ -3593,11 +3614,11 @@ export const MsgCleanupTopUpRecords = {
   },
   toAmino(message: MsgCleanupTopUpRecords): MsgCleanupTopUpRecordsAmino {
     const obj: any = {};
-    obj.sender = message.sender === "" ? undefined : message.sender;
-    obj.source = message.source === "" ? undefined : message.source;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.start_height = message.startHeight !== BigInt(0) ? message.startHeight?.toString() : undefined;
-    obj.limit = message.limit !== BigInt(0) ? message.limit?.toString() : undefined;
+    obj.sender = message.sender ? message.sender : undefined;
+    obj.source = message.source ? message.source : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.start_height = message.startHeight ? message.startHeight.toString() : undefined;
+    obj.limit = message.limit ? message.limit.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCleanupTopUpRecordsAminoMsg): MsgCleanupTopUpRecords {
@@ -3623,6 +3644,8 @@ export const MsgCleanupTopUpRecords = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCleanupTopUpRecords.typeUrl, MsgCleanupTopUpRecords);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCleanupTopUpRecords.aminoType, MsgCleanupTopUpRecords.typeUrl);
 function createBaseMsgCleanupTopUpRecordsResponse(): MsgCleanupTopUpRecordsResponse {
   return {
     read: BigInt(0),
@@ -3704,9 +3727,9 @@ export const MsgCleanupTopUpRecordsResponse = {
   },
   toAmino(message: MsgCleanupTopUpRecordsResponse): MsgCleanupTopUpRecordsResponseAmino {
     const obj: any = {};
-    obj.read = message.read !== BigInt(0) ? message.read?.toString() : undefined;
-    obj.deleted = message.deleted !== BigInt(0) ? message.deleted?.toString() : undefined;
-    obj.next_start_height = message.nextStartHeight !== BigInt(0) ? message.nextStartHeight?.toString() : undefined;
+    obj.read = message.read ? message.read.toString() : undefined;
+    obj.deleted = message.deleted ? message.deleted.toString() : undefined;
+    obj.next_start_height = message.nextStartHeight ? message.nextStartHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCleanupTopUpRecordsResponseAminoMsg): MsgCleanupTopUpRecordsResponse {
@@ -3726,6 +3749,7 @@ export const MsgCleanupTopUpRecordsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCleanupTopUpRecordsResponse.typeUrl, MsgCleanupTopUpRecordsResponse);
 function createBaseMsgUpdateDaoConfig(): MsgUpdateDaoConfig {
   return {
     authority: "",
@@ -3808,9 +3832,9 @@ export const MsgUpdateDaoConfig = {
   },
   toAmino(message: MsgUpdateDaoConfig): MsgUpdateDaoConfigAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    obj.config = message.config ? DaoConfig.toAmino(message.config) : DaoConfig.toAmino(DaoConfig.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.config = DaoConfig.toAmino(message.config ?? DaoConfig.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateDaoConfigAminoMsg): MsgUpdateDaoConfig {
@@ -3841,6 +3865,8 @@ export const MsgUpdateDaoConfig = {
     DaoConfig.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateDaoConfig.typeUrl, MsgUpdateDaoConfig);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateDaoConfig.aminoType, MsgUpdateDaoConfig.typeUrl);
 function createBaseMsgUpdateDaoConfigResponse(): MsgUpdateDaoConfigResponse {
   return {};
 }
@@ -3907,6 +3933,7 @@ export const MsgUpdateDaoConfigResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateDaoConfigResponse.typeUrl, MsgUpdateDaoConfigResponse);
 function createBaseMsgUpdateMetadata(): MsgUpdateMetadata {
   return {
     authority: "",
@@ -4000,10 +4027,10 @@ export const MsgUpdateMetadata = {
   },
   toAmino(message: MsgUpdateMetadata): MsgUpdateMetadataAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.description = message.description === "" ? undefined : message.description;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.description = message.description ? message.description : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgUpdateMetadataAminoMsg): MsgUpdateMetadata {
@@ -4029,6 +4056,8 @@ export const MsgUpdateMetadata = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateMetadata.typeUrl, MsgUpdateMetadata);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateMetadata.aminoType, MsgUpdateMetadata.typeUrl);
 function createBaseMsgUpdateMetadataResponse(): MsgUpdateMetadataResponse {
   return {};
 }
@@ -4095,6 +4124,7 @@ export const MsgUpdateMetadataResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateMetadataResponse.typeUrl, MsgUpdateMetadataResponse);
 function createBaseMsgUpdateElectorate(): MsgUpdateElectorate {
   return {
     authority: "",
@@ -4177,8 +4207,8 @@ export const MsgUpdateElectorate = {
   },
   toAmino(message: MsgUpdateElectorate): MsgUpdateElectorateAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
     obj.electorate = message.electorate ? StakeElectorate.toAmino(message.electorate) : undefined;
     return obj;
   },
@@ -4210,6 +4240,8 @@ export const MsgUpdateElectorate = {
     StakeElectorate.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateElectorate.typeUrl, MsgUpdateElectorate);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateElectorate.aminoType, MsgUpdateElectorate.typeUrl);
 function createBaseMsgUpdateElectorateResponse(): MsgUpdateElectorateResponse {
   return {};
 }
@@ -4276,6 +4308,7 @@ export const MsgUpdateElectorateResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateElectorateResponse.typeUrl, MsgUpdateElectorateResponse);
 function createBaseMsgUpdateMembers(): MsgUpdateMembers {
   return {
     authority: "",
@@ -4365,18 +4398,10 @@ export const MsgUpdateMembers = {
   },
   toAmino(message: MsgUpdateMembers): MsgUpdateMembersAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    if (message.add) {
-      obj.add = message.add.map(e => e);
-    } else {
-      obj.add = message.add;
-    }
-    if (message.remove) {
-      obj.remove = message.remove.map(e => e);
-    } else {
-      obj.remove = message.remove;
-    }
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.add = message.add?.length ? message.add.map(e => e) : undefined;
+    obj.remove = message.remove?.length ? message.remove.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgUpdateMembersAminoMsg): MsgUpdateMembers {
@@ -4402,6 +4427,8 @@ export const MsgUpdateMembers = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateMembers.typeUrl, MsgUpdateMembers);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateMembers.aminoType, MsgUpdateMembers.typeUrl);
 function createBaseMsgUpdateMembersResponse(): MsgUpdateMembersResponse {
   return {};
 }
@@ -4468,3 +4495,4 @@ export const MsgUpdateMembersResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateMembersResponse.typeUrl, MsgUpdateMembersResponse);

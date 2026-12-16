@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * @name CoinsBurnedEvent
  * @package bze.burner
@@ -230,7 +231,7 @@ export const CoinsBurnedEvent = {
   },
   toAmino(message: CoinsBurnedEvent): CoinsBurnedEventAmino {
     const obj: any = {};
-    obj.burned = message.burned === "" ? undefined : message.burned;
+    obj.burned = message.burned ? message.burned : undefined;
     return obj;
   },
   fromAminoMsg(object: CoinsBurnedEventAminoMsg): CoinsBurnedEvent {
@@ -250,6 +251,7 @@ export const CoinsBurnedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CoinsBurnedEvent.typeUrl, CoinsBurnedEvent);
 function createBaseFundBurnerEvent(): FundBurnerEvent {
   return {
     from: "",
@@ -319,8 +321,8 @@ export const FundBurnerEvent = {
   },
   toAmino(message: FundBurnerEvent): FundBurnerEventAmino {
     const obj: any = {};
-    obj.from = message.from === "" ? undefined : message.from;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.from = message.from ? message.from : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: FundBurnerEventAminoMsg): FundBurnerEvent {
@@ -340,6 +342,7 @@ export const FundBurnerEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FundBurnerEvent.typeUrl, FundBurnerEvent);
 function createBaseRaffleWinnerEvent(): RaffleWinnerEvent {
   return {
     denom: "",
@@ -420,9 +423,9 @@ export const RaffleWinnerEvent = {
   },
   toAmino(message: RaffleWinnerEvent): RaffleWinnerEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.winner = message.winner === "" ? undefined : message.winner;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.winner = message.winner ? message.winner : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: RaffleWinnerEventAminoMsg): RaffleWinnerEvent {
@@ -442,6 +445,7 @@ export const RaffleWinnerEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RaffleWinnerEvent.typeUrl, RaffleWinnerEvent);
 function createBaseRaffleLostEvent(): RaffleLostEvent {
   return {
     denom: "",
@@ -511,8 +515,8 @@ export const RaffleLostEvent = {
   },
   toAmino(message: RaffleLostEvent): RaffleLostEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.participant = message.participant === "" ? undefined : message.participant;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.participant = message.participant ? message.participant : undefined;
     return obj;
   },
   fromAminoMsg(object: RaffleLostEventAminoMsg): RaffleLostEvent {
@@ -532,6 +536,7 @@ export const RaffleLostEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RaffleLostEvent.typeUrl, RaffleLostEvent);
 function createBaseRaffleFinishedEvent(): RaffleFinishedEvent {
   return {
     denom: ""
@@ -590,7 +595,7 @@ export const RaffleFinishedEvent = {
   },
   toAmino(message: RaffleFinishedEvent): RaffleFinishedEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: RaffleFinishedEventAminoMsg): RaffleFinishedEvent {
@@ -610,3 +615,4 @@ export const RaffleFinishedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RaffleFinishedEvent.typeUrl, RaffleFinishedEvent);

@@ -83,7 +83,7 @@ function createBaseFileDescriptorsRequest(): FileDescriptorsRequest {
  */
 export const FileDescriptorsRequest = {
   typeUrl: "/cosmos.reflection.v1.FileDescriptorsRequest",
-  aminoType: "cosmos-sdk/FileDescriptorsRequest",
+  aminoType: "/cosmos.reflection.v1.FileDescriptorsRequest",
   is(o: any): o is FileDescriptorsRequest {
     return o && o.$typeUrl === FileDescriptorsRequest.typeUrl;
   },
@@ -127,7 +127,7 @@ export const FileDescriptorsRequest = {
   },
   toAminoMsg(message: FileDescriptorsRequest): FileDescriptorsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/FileDescriptorsRequest",
+      type: "/cosmos.reflection.v1.FileDescriptorsRequest",
       value: FileDescriptorsRequest.toAmino(message)
     };
   },
@@ -145,6 +145,8 @@ export const FileDescriptorsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FileDescriptorsRequest.typeUrl, FileDescriptorsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(FileDescriptorsRequest.aminoType, FileDescriptorsRequest.typeUrl);
 function createBaseFileDescriptorsResponse(): FileDescriptorsResponse {
   return {
     files: []
@@ -158,7 +160,7 @@ function createBaseFileDescriptorsResponse(): FileDescriptorsResponse {
  */
 export const FileDescriptorsResponse = {
   typeUrl: "/cosmos.reflection.v1.FileDescriptorsResponse",
-  aminoType: "cosmos-sdk/FileDescriptorsResponse",
+  aminoType: "/cosmos.reflection.v1.FileDescriptorsResponse",
   is(o: any): o is FileDescriptorsResponse {
     return o && (o.$typeUrl === FileDescriptorsResponse.typeUrl || Array.isArray(o.files) && (!o.files.length || FileDescriptorProto.is(o.files[0])));
   },
@@ -203,11 +205,7 @@ export const FileDescriptorsResponse = {
   },
   toAmino(message: FileDescriptorsResponse): FileDescriptorsResponseAmino {
     const obj: any = {};
-    if (message.files) {
-      obj.files = message.files.map(e => e ? FileDescriptorProto.toAmino(e) : undefined);
-    } else {
-      obj.files = message.files;
-    }
+    obj.files = message.files?.length ? message.files.map(e => e ? FileDescriptorProto.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: FileDescriptorsResponseAminoMsg): FileDescriptorsResponse {
@@ -215,7 +213,7 @@ export const FileDescriptorsResponse = {
   },
   toAminoMsg(message: FileDescriptorsResponse): FileDescriptorsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/FileDescriptorsResponse",
+      type: "/cosmos.reflection.v1.FileDescriptorsResponse",
       value: FileDescriptorsResponse.toAmino(message)
     };
   },
@@ -238,3 +236,5 @@ export const FileDescriptorsResponse = {
     FileDescriptorProto.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FileDescriptorsResponse.typeUrl, FileDescriptorsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(FileDescriptorsResponse.aminoType, FileDescriptorsResponse.typeUrl);

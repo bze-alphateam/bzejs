@@ -821,7 +821,7 @@ export const MsgSubmitProposal = {
   },
   fromAmino(object: MsgSubmitProposalAmino): MsgSubmitProposal {
     const message = createBaseMsgSubmitProposal();
-    message.messages = object.messages?.map(e => Any.fromAmino(e)) || [];
+    message.messages = object.messages?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
     message.initialDeposit = object.initial_deposit?.map(e => Coin.fromAmino(e)) || [];
     if (object.proposer !== undefined && object.proposer !== null) {
       message.proposer = object.proposer;
@@ -842,21 +842,13 @@ export const MsgSubmitProposal = {
   },
   toAmino(message: MsgSubmitProposal): MsgSubmitProposalAmino {
     const obj: any = {};
-    if (message.messages) {
-      obj.messages = message.messages.map(e => e ? Any.toAmino(e) : undefined);
-    } else {
-      obj.messages = message.messages;
-    }
-    if (message.initialDeposit) {
-      obj.initial_deposit = message.initialDeposit.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.initial_deposit = message.initialDeposit;
-    }
-    obj.proposer = message.proposer === "" ? undefined : message.proposer;
-    obj.metadata = message.metadata === "" ? undefined : message.metadata;
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.summary = message.summary === "" ? undefined : message.summary;
-    obj.expedited = message.expedited === false ? undefined : message.expedited;
+    obj.messages = message.messages?.length ? message.messages.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
+    obj.initial_deposit = message.initialDeposit?.length ? message.initialDeposit.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.proposer = message.proposer ? message.proposer : undefined;
+    obj.metadata = message.metadata ? message.metadata : undefined;
+    obj.title = message.title ? message.title : undefined;
+    obj.summary = message.summary ? message.summary : undefined;
+    obj.expedited = message.expedited ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSubmitProposalAminoMsg): MsgSubmitProposal {
@@ -887,6 +879,8 @@ export const MsgSubmitProposal = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSubmitProposal.typeUrl, MsgSubmitProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSubmitProposal.aminoType, MsgSubmitProposal.typeUrl);
 function createBaseMsgSubmitProposalResponse(): MsgSubmitProposalResponse {
   return {
     proposalId: BigInt(0)
@@ -900,7 +894,7 @@ function createBaseMsgSubmitProposalResponse(): MsgSubmitProposalResponse {
  */
 export const MsgSubmitProposalResponse = {
   typeUrl: "/cosmos.gov.v1.MsgSubmitProposalResponse",
-  aminoType: "cosmos-sdk/v1/MsgSubmitProposalResponse",
+  aminoType: "/cosmos.gov.v1.MsgSubmitProposalResponse",
   is(o: any): o is MsgSubmitProposalResponse {
     return o && (o.$typeUrl === MsgSubmitProposalResponse.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -947,7 +941,7 @@ export const MsgSubmitProposalResponse = {
   },
   toAmino(message: MsgSubmitProposalResponse): MsgSubmitProposalResponseAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSubmitProposalResponseAminoMsg): MsgSubmitProposalResponse {
@@ -955,7 +949,7 @@ export const MsgSubmitProposalResponse = {
   },
   toAminoMsg(message: MsgSubmitProposalResponse): MsgSubmitProposalResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/MsgSubmitProposalResponse",
+      type: "/cosmos.gov.v1.MsgSubmitProposalResponse",
       value: MsgSubmitProposalResponse.toAmino(message)
     };
   },
@@ -973,6 +967,8 @@ export const MsgSubmitProposalResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSubmitProposalResponse.typeUrl, MsgSubmitProposalResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSubmitProposalResponse.aminoType, MsgSubmitProposalResponse.typeUrl);
 function createBaseMsgExecLegacyContent(): MsgExecLegacyContent {
   return {
     content: undefined,
@@ -1046,7 +1042,7 @@ export const MsgExecLegacyContent = {
   toAmino(message: MsgExecLegacyContent): MsgExecLegacyContentAmino {
     const obj: any = {};
     obj.content = message.content ? GlobalDecoderRegistry.toAminoMsg(message.content) : undefined;
-    obj.authority = message.authority === "" ? undefined : message.authority;
+    obj.authority = message.authority ? message.authority : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgExecLegacyContentAminoMsg): MsgExecLegacyContent {
@@ -1084,6 +1080,8 @@ export const MsgExecLegacyContent = {
     CancelSoftwareUpgradeProposal.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgExecLegacyContent.typeUrl, MsgExecLegacyContent);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgExecLegacyContent.aminoType, MsgExecLegacyContent.typeUrl);
 function createBaseMsgExecLegacyContentResponse(): MsgExecLegacyContentResponse {
   return {};
 }
@@ -1095,7 +1093,7 @@ function createBaseMsgExecLegacyContentResponse(): MsgExecLegacyContentResponse 
  */
 export const MsgExecLegacyContentResponse = {
   typeUrl: "/cosmos.gov.v1.MsgExecLegacyContentResponse",
-  aminoType: "cosmos-sdk/v1/MsgExecLegacyContentResponse",
+  aminoType: "/cosmos.gov.v1.MsgExecLegacyContentResponse",
   is(o: any): o is MsgExecLegacyContentResponse {
     return o && o.$typeUrl === MsgExecLegacyContentResponse.typeUrl;
   },
@@ -1139,7 +1137,7 @@ export const MsgExecLegacyContentResponse = {
   },
   toAminoMsg(message: MsgExecLegacyContentResponse): MsgExecLegacyContentResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/MsgExecLegacyContentResponse",
+      type: "/cosmos.gov.v1.MsgExecLegacyContentResponse",
       value: MsgExecLegacyContentResponse.toAmino(message)
     };
   },
@@ -1157,6 +1155,8 @@ export const MsgExecLegacyContentResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgExecLegacyContentResponse.typeUrl, MsgExecLegacyContentResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgExecLegacyContentResponse.aminoType, MsgExecLegacyContentResponse.typeUrl);
 function createBaseMsgVote(): MsgVote {
   return {
     proposalId: BigInt(0),
@@ -1250,10 +1250,10 @@ export const MsgVote = {
   },
   toAmino(message: MsgVote): MsgVoteAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId ? message.proposalId?.toString() : "0";
-    obj.voter = message.voter === "" ? undefined : message.voter;
-    obj.option = message.option === 0 ? undefined : message.option;
-    obj.metadata = message.metadata === "" ? undefined : message.metadata;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : "0";
+    obj.voter = message.voter ? message.voter : undefined;
+    obj.option = message.option ? message.option : undefined;
+    obj.metadata = message.metadata ? message.metadata : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgVoteAminoMsg): MsgVote {
@@ -1279,6 +1279,8 @@ export const MsgVote = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgVote.typeUrl, MsgVote);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgVote.aminoType, MsgVote.typeUrl);
 function createBaseMsgVoteResponse(): MsgVoteResponse {
   return {};
 }
@@ -1290,7 +1292,7 @@ function createBaseMsgVoteResponse(): MsgVoteResponse {
  */
 export const MsgVoteResponse = {
   typeUrl: "/cosmos.gov.v1.MsgVoteResponse",
-  aminoType: "cosmos-sdk/v1/MsgVoteResponse",
+  aminoType: "/cosmos.gov.v1.MsgVoteResponse",
   is(o: any): o is MsgVoteResponse {
     return o && o.$typeUrl === MsgVoteResponse.typeUrl;
   },
@@ -1334,7 +1336,7 @@ export const MsgVoteResponse = {
   },
   toAminoMsg(message: MsgVoteResponse): MsgVoteResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/MsgVoteResponse",
+      type: "/cosmos.gov.v1.MsgVoteResponse",
       value: MsgVoteResponse.toAmino(message)
     };
   },
@@ -1352,6 +1354,8 @@ export const MsgVoteResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgVoteResponse.typeUrl, MsgVoteResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgVoteResponse.aminoType, MsgVoteResponse.typeUrl);
 function createBaseMsgVoteWeighted(): MsgVoteWeighted {
   return {
     proposalId: BigInt(0),
@@ -1443,14 +1447,10 @@ export const MsgVoteWeighted = {
   },
   toAmino(message: MsgVoteWeighted): MsgVoteWeightedAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId ? message.proposalId?.toString() : "0";
-    obj.voter = message.voter === "" ? undefined : message.voter;
-    if (message.options) {
-      obj.options = message.options.map(e => e ? WeightedVoteOption.toAmino(e) : undefined);
-    } else {
-      obj.options = message.options;
-    }
-    obj.metadata = message.metadata === "" ? undefined : message.metadata;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : "0";
+    obj.voter = message.voter ? message.voter : undefined;
+    obj.options = message.options?.length ? message.options.map(e => e ? WeightedVoteOption.toAmino(e) : undefined) : undefined;
+    obj.metadata = message.metadata ? message.metadata : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgVoteWeightedAminoMsg): MsgVoteWeighted {
@@ -1481,6 +1481,8 @@ export const MsgVoteWeighted = {
     WeightedVoteOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgVoteWeighted.typeUrl, MsgVoteWeighted);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgVoteWeighted.aminoType, MsgVoteWeighted.typeUrl);
 function createBaseMsgVoteWeightedResponse(): MsgVoteWeightedResponse {
   return {};
 }
@@ -1492,7 +1494,7 @@ function createBaseMsgVoteWeightedResponse(): MsgVoteWeightedResponse {
  */
 export const MsgVoteWeightedResponse = {
   typeUrl: "/cosmos.gov.v1.MsgVoteWeightedResponse",
-  aminoType: "cosmos-sdk/v1/MsgVoteWeightedResponse",
+  aminoType: "/cosmos.gov.v1.MsgVoteWeightedResponse",
   is(o: any): o is MsgVoteWeightedResponse {
     return o && o.$typeUrl === MsgVoteWeightedResponse.typeUrl;
   },
@@ -1536,7 +1538,7 @@ export const MsgVoteWeightedResponse = {
   },
   toAminoMsg(message: MsgVoteWeightedResponse): MsgVoteWeightedResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/MsgVoteWeightedResponse",
+      type: "/cosmos.gov.v1.MsgVoteWeightedResponse",
       value: MsgVoteWeightedResponse.toAmino(message)
     };
   },
@@ -1554,6 +1556,8 @@ export const MsgVoteWeightedResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgVoteWeightedResponse.typeUrl, MsgVoteWeightedResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgVoteWeightedResponse.aminoType, MsgVoteWeightedResponse.typeUrl);
 function createBaseMsgDeposit(): MsgDeposit {
   return {
     proposalId: BigInt(0),
@@ -1634,13 +1638,9 @@ export const MsgDeposit = {
   },
   toAmino(message: MsgDeposit): MsgDepositAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId ? message.proposalId?.toString() : "0";
-    obj.depositor = message.depositor === "" ? undefined : message.depositor;
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : "0";
+    obj.depositor = message.depositor ? message.depositor : undefined;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: MsgDepositAminoMsg): MsgDeposit {
@@ -1671,6 +1671,8 @@ export const MsgDeposit = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgDeposit.typeUrl, MsgDeposit);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgDeposit.aminoType, MsgDeposit.typeUrl);
 function createBaseMsgDepositResponse(): MsgDepositResponse {
   return {};
 }
@@ -1682,7 +1684,7 @@ function createBaseMsgDepositResponse(): MsgDepositResponse {
  */
 export const MsgDepositResponse = {
   typeUrl: "/cosmos.gov.v1.MsgDepositResponse",
-  aminoType: "cosmos-sdk/v1/MsgDepositResponse",
+  aminoType: "/cosmos.gov.v1.MsgDepositResponse",
   is(o: any): o is MsgDepositResponse {
     return o && o.$typeUrl === MsgDepositResponse.typeUrl;
   },
@@ -1726,7 +1728,7 @@ export const MsgDepositResponse = {
   },
   toAminoMsg(message: MsgDepositResponse): MsgDepositResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/MsgDepositResponse",
+      type: "/cosmos.gov.v1.MsgDepositResponse",
       value: MsgDepositResponse.toAmino(message)
     };
   },
@@ -1744,6 +1746,8 @@ export const MsgDepositResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgDepositResponse.typeUrl, MsgDepositResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgDepositResponse.aminoType, MsgDepositResponse.typeUrl);
 function createBaseMsgUpdateParams(): MsgUpdateParams {
   return {
     authority: "",
@@ -1815,8 +1819,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -1847,6 +1851,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -1859,7 +1865,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/cosmos.gov.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/v1/MsgUpdateParamsResponse",
+  aminoType: "/cosmos.gov.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -1903,7 +1909,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/MsgUpdateParamsResponse",
+      type: "/cosmos.gov.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },
@@ -1921,6 +1927,8 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParamsResponse.aminoType, MsgUpdateParamsResponse.typeUrl);
 function createBaseMsgCancelProposal(): MsgCancelProposal {
   return {
     proposalId: BigInt(0),
@@ -1935,7 +1943,7 @@ function createBaseMsgCancelProposal(): MsgCancelProposal {
  */
 export const MsgCancelProposal = {
   typeUrl: "/cosmos.gov.v1.MsgCancelProposal",
-  aminoType: "cosmos-sdk/v1/MsgCancelProposal",
+  aminoType: "/cosmos.gov.v1.MsgCancelProposal",
   is(o: any): o is MsgCancelProposal {
     return o && (o.$typeUrl === MsgCancelProposal.typeUrl || typeof o.proposalId === "bigint" && typeof o.proposer === "string");
   },
@@ -1992,8 +2000,8 @@ export const MsgCancelProposal = {
   },
   toAmino(message: MsgCancelProposal): MsgCancelProposalAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId ? message.proposalId?.toString() : "0";
-    obj.proposer = message.proposer === "" ? undefined : message.proposer;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.proposer = message.proposer ? message.proposer : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCancelProposalAminoMsg): MsgCancelProposal {
@@ -2001,7 +2009,7 @@ export const MsgCancelProposal = {
   },
   toAminoMsg(message: MsgCancelProposal): MsgCancelProposalAminoMsg {
     return {
-      type: "cosmos-sdk/v1/MsgCancelProposal",
+      type: "/cosmos.gov.v1.MsgCancelProposal",
       value: MsgCancelProposal.toAmino(message)
     };
   },
@@ -2019,6 +2027,8 @@ export const MsgCancelProposal = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelProposal.typeUrl, MsgCancelProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCancelProposal.aminoType, MsgCancelProposal.typeUrl);
 function createBaseMsgCancelProposalResponse(): MsgCancelProposalResponse {
   return {
     proposalId: BigInt(0),
@@ -2035,7 +2045,7 @@ function createBaseMsgCancelProposalResponse(): MsgCancelProposalResponse {
  */
 export const MsgCancelProposalResponse = {
   typeUrl: "/cosmos.gov.v1.MsgCancelProposalResponse",
-  aminoType: "cosmos-sdk/v1/MsgCancelProposalResponse",
+  aminoType: "/cosmos.gov.v1.MsgCancelProposalResponse",
   is(o: any): o is MsgCancelProposalResponse {
     return o && (o.$typeUrl === MsgCancelProposalResponse.typeUrl || typeof o.proposalId === "bigint" && Timestamp.is(o.canceledTime) && typeof o.canceledHeight === "bigint");
   },
@@ -2102,9 +2112,9 @@ export const MsgCancelProposalResponse = {
   },
   toAmino(message: MsgCancelProposalResponse): MsgCancelProposalResponseAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId ? message.proposalId?.toString() : "0";
-    obj.canceled_time = message.canceledTime ? Timestamp.toAmino(toTimestamp(message.canceledTime)) : undefined;
-    obj.canceled_height = message.canceledHeight !== BigInt(0) ? message.canceledHeight?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.canceled_time = Timestamp.toAmino(toTimestamp(message.canceledTime ?? new Date(-62135596800000)));
+    obj.canceled_height = message.canceledHeight ? message.canceledHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCancelProposalResponseAminoMsg): MsgCancelProposalResponse {
@@ -2112,7 +2122,7 @@ export const MsgCancelProposalResponse = {
   },
   toAminoMsg(message: MsgCancelProposalResponse): MsgCancelProposalResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/MsgCancelProposalResponse",
+      type: "/cosmos.gov.v1.MsgCancelProposalResponse",
       value: MsgCancelProposalResponse.toAmino(message)
     };
   },
@@ -2130,3 +2140,5 @@ export const MsgCancelProposalResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelProposalResponse.typeUrl, MsgCancelProposalResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCancelProposalResponse.aminoType, MsgCancelProposalResponse.typeUrl);

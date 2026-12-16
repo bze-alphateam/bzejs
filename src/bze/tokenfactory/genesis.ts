@@ -182,17 +182,9 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    if (message.factoryDenoms) {
-      obj.factory_denoms = message.factoryDenoms.map(e => e ? GenesisDenom.toAmino(e) : undefined);
-    } else {
-      obj.factory_denoms = message.factoryDenoms;
-    }
-    if (message.denomBrandings) {
-      obj.denom_brandings = message.denomBrandings.map(e => e ? DenomBrandingRecord.toAmino(e) : undefined);
-    } else {
-      obj.denom_brandings = message.denomBrandings;
-    }
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.factory_denoms = message.factoryDenoms?.length ? message.factoryDenoms.map(e => e ? GenesisDenom.toAmino(e) : undefined) : undefined;
+    obj.denom_brandings = message.denomBrandings?.length ? message.denomBrandings.map(e => e ? DenomBrandingRecord.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -219,6 +211,7 @@ export const GenesisState = {
     DenomBrandingRecord.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
 function createBaseGenesisDenom(): GenesisDenom {
   return {
     denom: "",
@@ -302,8 +295,8 @@ export const GenesisDenom = {
   },
   toAmino(message: GenesisDenom): GenesisDenomAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.denom_authority = message.denomAuthority ? DenomAuthority.toAmino(message.denomAuthority) : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.denom_authority = DenomAuthority.toAmino(message.denomAuthority ?? DenomAuthority.fromPartial({}));
     obj.denom_config = message.denomConfig ? DenomConfig.toAmino(message.denomConfig) : undefined;
     return obj;
   },
@@ -330,3 +323,4 @@ export const GenesisDenom = {
     DenomConfig.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisDenom.typeUrl, GenesisDenom);

@@ -202,7 +202,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/ibc.core.client.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/ibc.core.client.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.clients) && (!o.clients.length || IdentifiedClientState.is(o.clients[0])) && Array.isArray(o.clientsConsensus) && (!o.clientsConsensus.length || ClientConsensusStates.is(o.clientsConsensus[0])) && Array.isArray(o.clientsMetadata) && (!o.clientsMetadata.length || IdentifiedGenesisMetadata.is(o.clientsMetadata[0])) && Params.is(o.params) && typeof o.createLocalhost === "boolean" && typeof o.nextClientSequence === "bigint");
   },
@@ -293,24 +293,12 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.clients) {
-      obj.clients = message.clients.map(e => e ? IdentifiedClientState.toAmino(e) : undefined);
-    } else {
-      obj.clients = message.clients;
-    }
-    if (message.clientsConsensus) {
-      obj.clients_consensus = message.clientsConsensus.map(e => e ? ClientConsensusStates.toAmino(e) : undefined);
-    } else {
-      obj.clients_consensus = message.clientsConsensus;
-    }
-    if (message.clientsMetadata) {
-      obj.clients_metadata = message.clientsMetadata.map(e => e ? IdentifiedGenesisMetadata.toAmino(e) : undefined);
-    } else {
-      obj.clients_metadata = message.clientsMetadata;
-    }
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
-    obj.create_localhost = message.createLocalhost === false ? undefined : message.createLocalhost;
-    obj.next_client_sequence = message.nextClientSequence !== BigInt(0) ? message.nextClientSequence?.toString() : undefined;
+    obj.clients = message.clients?.length ? message.clients.map(e => e ? IdentifiedClientState.toAmino(e) : undefined) : undefined;
+    obj.clients_consensus = message.clientsConsensus?.length ? message.clientsConsensus.map(e => e ? ClientConsensusStates.toAmino(e) : undefined) : undefined;
+    obj.clients_metadata = message.clientsMetadata?.length ? message.clientsMetadata.map(e => e ? IdentifiedGenesisMetadata.toAmino(e) : undefined) : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.create_localhost = message.createLocalhost ? true : undefined;
+    obj.next_client_sequence = message.nextClientSequence ? message.nextClientSequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -318,7 +306,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/ibc.core.client.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -344,6 +332,8 @@ export const GenesisState = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);
 function createBaseGenesisMetadata(): GenesisMetadata {
   return {
     key: new Uint8Array(),
@@ -359,7 +349,7 @@ function createBaseGenesisMetadata(): GenesisMetadata {
  */
 export const GenesisMetadata = {
   typeUrl: "/ibc.core.client.v1.GenesisMetadata",
-  aminoType: "cosmos-sdk/GenesisMetadata",
+  aminoType: "/ibc.core.client.v1.GenesisMetadata",
   is(o: any): o is GenesisMetadata {
     return o && (o.$typeUrl === GenesisMetadata.typeUrl || (o.key instanceof Uint8Array || typeof o.key === "string") && (o.value instanceof Uint8Array || typeof o.value === "string"));
   },
@@ -416,8 +406,8 @@ export const GenesisMetadata = {
   },
   toAmino(message: GenesisMetadata): GenesisMetadataAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisMetadataAminoMsg): GenesisMetadata {
@@ -425,7 +415,7 @@ export const GenesisMetadata = {
   },
   toAminoMsg(message: GenesisMetadata): GenesisMetadataAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisMetadata",
+      type: "/ibc.core.client.v1.GenesisMetadata",
       value: GenesisMetadata.toAmino(message)
     };
   },
@@ -443,6 +433,8 @@ export const GenesisMetadata = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisMetadata.typeUrl, GenesisMetadata);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisMetadata.aminoType, GenesisMetadata.typeUrl);
 function createBaseIdentifiedGenesisMetadata(): IdentifiedGenesisMetadata {
   return {
     clientId: "",
@@ -458,7 +450,7 @@ function createBaseIdentifiedGenesisMetadata(): IdentifiedGenesisMetadata {
  */
 export const IdentifiedGenesisMetadata = {
   typeUrl: "/ibc.core.client.v1.IdentifiedGenesisMetadata",
-  aminoType: "cosmos-sdk/IdentifiedGenesisMetadata",
+  aminoType: "/ibc.core.client.v1.IdentifiedGenesisMetadata",
   is(o: any): o is IdentifiedGenesisMetadata {
     return o && (o.$typeUrl === IdentifiedGenesisMetadata.typeUrl || typeof o.clientId === "string" && Array.isArray(o.clientMetadata) && (!o.clientMetadata.length || GenesisMetadata.is(o.clientMetadata[0])));
   },
@@ -513,12 +505,8 @@ export const IdentifiedGenesisMetadata = {
   },
   toAmino(message: IdentifiedGenesisMetadata): IdentifiedGenesisMetadataAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.clientMetadata) {
-      obj.client_metadata = message.clientMetadata.map(e => e ? GenesisMetadata.toAmino(e) : undefined);
-    } else {
-      obj.client_metadata = message.clientMetadata;
-    }
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.client_metadata = message.clientMetadata?.length ? message.clientMetadata.map(e => e ? GenesisMetadata.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: IdentifiedGenesisMetadataAminoMsg): IdentifiedGenesisMetadata {
@@ -526,7 +514,7 @@ export const IdentifiedGenesisMetadata = {
   },
   toAminoMsg(message: IdentifiedGenesisMetadata): IdentifiedGenesisMetadataAminoMsg {
     return {
-      type: "cosmos-sdk/IdentifiedGenesisMetadata",
+      type: "/ibc.core.client.v1.IdentifiedGenesisMetadata",
       value: IdentifiedGenesisMetadata.toAmino(message)
     };
   },
@@ -549,3 +537,5 @@ export const IdentifiedGenesisMetadata = {
     GenesisMetadata.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(IdentifiedGenesisMetadata.typeUrl, IdentifiedGenesisMetadata);
+GlobalDecoderRegistry.registerAminoProtoMapping(IdentifiedGenesisMetadata.aminoType, IdentifiedGenesisMetadata.typeUrl);

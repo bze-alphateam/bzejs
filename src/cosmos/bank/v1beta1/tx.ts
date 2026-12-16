@@ -420,13 +420,9 @@ export const MsgSend = {
   },
   toAmino(message: MsgSend): MsgSendAmino {
     const obj: any = {};
-    obj.from_address = message.fromAddress === "" ? undefined : message.fromAddress;
-    obj.to_address = message.toAddress === "" ? undefined : message.toAddress;
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
+    obj.from_address = message.fromAddress ? message.fromAddress : undefined;
+    obj.to_address = message.toAddress ? message.toAddress : undefined;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : [];
     return obj;
   },
   fromAminoMsg(object: MsgSendAminoMsg): MsgSend {
@@ -457,6 +453,8 @@ export const MsgSend = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSend.typeUrl, MsgSend);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSend.aminoType, MsgSend.typeUrl);
 function createBaseMsgSendResponse(): MsgSendResponse {
   return {};
 }
@@ -468,7 +466,7 @@ function createBaseMsgSendResponse(): MsgSendResponse {
  */
 export const MsgSendResponse = {
   typeUrl: "/cosmos.bank.v1beta1.MsgSendResponse",
-  aminoType: "cosmos-sdk/MsgSendResponse",
+  aminoType: "/cosmos.bank.v1beta1.MsgSendResponse",
   is(o: any): o is MsgSendResponse {
     return o && o.$typeUrl === MsgSendResponse.typeUrl;
   },
@@ -512,7 +510,7 @@ export const MsgSendResponse = {
   },
   toAminoMsg(message: MsgSendResponse): MsgSendResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSendResponse",
+      type: "/cosmos.bank.v1beta1.MsgSendResponse",
       value: MsgSendResponse.toAmino(message)
     };
   },
@@ -530,6 +528,8 @@ export const MsgSendResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSendResponse.typeUrl, MsgSendResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSendResponse.aminoType, MsgSendResponse.typeUrl);
 function createBaseMsgMultiSend(): MsgMultiSend {
   return {
     inputs: [],
@@ -597,16 +597,8 @@ export const MsgMultiSend = {
   },
   toAmino(message: MsgMultiSend): MsgMultiSendAmino {
     const obj: any = {};
-    if (message.inputs) {
-      obj.inputs = message.inputs.map(e => e ? Input.toAmino(e) : undefined);
-    } else {
-      obj.inputs = message.inputs;
-    }
-    if (message.outputs) {
-      obj.outputs = message.outputs.map(e => e ? Output.toAmino(e) : undefined);
-    } else {
-      obj.outputs = message.outputs;
-    }
+    obj.inputs = message.inputs?.length ? message.inputs.map(e => e ? Input.toAmino(e) : undefined) : null;
+    obj.outputs = message.outputs?.length ? message.outputs.map(e => e ? Output.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: MsgMultiSendAminoMsg): MsgMultiSend {
@@ -638,6 +630,8 @@ export const MsgMultiSend = {
     Output.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgMultiSend.typeUrl, MsgMultiSend);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgMultiSend.aminoType, MsgMultiSend.typeUrl);
 function createBaseMsgMultiSendResponse(): MsgMultiSendResponse {
   return {};
 }
@@ -649,7 +643,7 @@ function createBaseMsgMultiSendResponse(): MsgMultiSendResponse {
  */
 export const MsgMultiSendResponse = {
   typeUrl: "/cosmos.bank.v1beta1.MsgMultiSendResponse",
-  aminoType: "cosmos-sdk/MsgMultiSendResponse",
+  aminoType: "/cosmos.bank.v1beta1.MsgMultiSendResponse",
   is(o: any): o is MsgMultiSendResponse {
     return o && o.$typeUrl === MsgMultiSendResponse.typeUrl;
   },
@@ -693,7 +687,7 @@ export const MsgMultiSendResponse = {
   },
   toAminoMsg(message: MsgMultiSendResponse): MsgMultiSendResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgMultiSendResponse",
+      type: "/cosmos.bank.v1beta1.MsgMultiSendResponse",
       value: MsgMultiSendResponse.toAmino(message)
     };
   },
@@ -711,6 +705,8 @@ export const MsgMultiSendResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgMultiSendResponse.typeUrl, MsgMultiSendResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgMultiSendResponse.aminoType, MsgMultiSendResponse.typeUrl);
 function createBaseMsgUpdateParams(): MsgUpdateParams {
   return {
     authority: "",
@@ -782,8 +778,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -814,6 +810,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -826,7 +824,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/cosmos.bank.v1beta1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/cosmos.bank.v1beta1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -870,7 +868,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/cosmos.bank.v1beta1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },
@@ -888,6 +886,8 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParamsResponse.aminoType, MsgUpdateParamsResponse.typeUrl);
 function createBaseMsgSetSendEnabled(): MsgSetSendEnabled {
   return {
     authority: "",
@@ -970,17 +970,9 @@ export const MsgSetSendEnabled = {
   },
   toAmino(message: MsgSetSendEnabled): MsgSetSendEnabledAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    if (message.sendEnabled) {
-      obj.send_enabled = message.sendEnabled.map(e => e ? SendEnabled.toAmino(e) : undefined);
-    } else {
-      obj.send_enabled = message.sendEnabled;
-    }
-    if (message.useDefaultFor) {
-      obj.use_default_for = message.useDefaultFor.map(e => e);
-    } else {
-      obj.use_default_for = message.useDefaultFor;
-    }
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.send_enabled = message.sendEnabled?.length ? message.sendEnabled.map(e => e ? SendEnabled.toAmino(e) : undefined) : undefined;
+    obj.use_default_for = message.useDefaultFor?.length ? message.useDefaultFor.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSetSendEnabledAminoMsg): MsgSetSendEnabled {
@@ -1011,6 +1003,8 @@ export const MsgSetSendEnabled = {
     SendEnabled.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSetSendEnabled.typeUrl, MsgSetSendEnabled);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSetSendEnabled.aminoType, MsgSetSendEnabled.typeUrl);
 function createBaseMsgSetSendEnabledResponse(): MsgSetSendEnabledResponse {
   return {};
 }
@@ -1022,7 +1016,7 @@ function createBaseMsgSetSendEnabledResponse(): MsgSetSendEnabledResponse {
  */
 export const MsgSetSendEnabledResponse = {
   typeUrl: "/cosmos.bank.v1beta1.MsgSetSendEnabledResponse",
-  aminoType: "cosmos-sdk/MsgSetSendEnabledResponse",
+  aminoType: "/cosmos.bank.v1beta1.MsgSetSendEnabledResponse",
   is(o: any): o is MsgSetSendEnabledResponse {
     return o && o.$typeUrl === MsgSetSendEnabledResponse.typeUrl;
   },
@@ -1066,7 +1060,7 @@ export const MsgSetSendEnabledResponse = {
   },
   toAminoMsg(message: MsgSetSendEnabledResponse): MsgSetSendEnabledResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSetSendEnabledResponse",
+      type: "/cosmos.bank.v1beta1.MsgSetSendEnabledResponse",
       value: MsgSetSendEnabledResponse.toAmino(message)
     };
   },
@@ -1084,3 +1078,5 @@ export const MsgSetSendEnabledResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSetSendEnabledResponse.typeUrl, MsgSetSendEnabledResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSetSendEnabledResponse.aminoType, MsgSetSendEnabledResponse.typeUrl);

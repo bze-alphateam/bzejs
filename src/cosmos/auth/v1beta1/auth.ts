@@ -32,7 +32,7 @@ export interface BaseAccountProtoMsg {
  */
 export interface BaseAccountAmino {
   address?: string;
-  pub_key?: AnyAmino;
+  public_key?: AnyAmino;
   account_number?: string;
   sequence?: string;
 }
@@ -280,8 +280,8 @@ export const BaseAccount = {
     if (object.address !== undefined && object.address !== null) {
       message.address = object.address;
     }
-    if (object.pub_key !== undefined && object.pub_key !== null) {
-      message.pubKey = Any.fromAmino(object.pub_key);
+    if (object.public_key !== undefined && object.public_key !== null) {
+      message.pubKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.public_key));
     }
     if (object.account_number !== undefined && object.account_number !== null) {
       message.accountNumber = BigInt(object.account_number);
@@ -293,10 +293,10 @@ export const BaseAccount = {
   },
   toAmino(message: BaseAccount): BaseAccountAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.pub_key = message.pubKey ? Any.toAmino(message.pubKey) : undefined;
-    obj.account_number = message.accountNumber !== BigInt(0) ? message.accountNumber?.toString() : undefined;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.public_key = message.pubKey ? GlobalDecoderRegistry.toAminoMsg(message.pubKey) : undefined;
+    obj.account_number = message.accountNumber ? message.accountNumber.toString() : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: BaseAccountAminoMsg): BaseAccount {
@@ -328,6 +328,8 @@ export const BaseAccount = {
     GlobalDecoderRegistry.registerAminoProtoMapping(BaseAccount.aminoType, BaseAccount.typeUrl);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BaseAccount.typeUrl, BaseAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(BaseAccount.aminoType, BaseAccount.typeUrl);
 function createBaseModuleAccount(): ModuleAccount {
   return {
     $typeUrl: "/cosmos.auth.v1beta1.ModuleAccount",
@@ -410,12 +412,8 @@ export const ModuleAccount = {
   toAmino(message: ModuleAccount): ModuleAccountAmino {
     const obj: any = {};
     obj.base_account = message.baseAccount ? BaseAccount.toAmino(message.baseAccount) : undefined;
-    obj.name = message.name === "" ? undefined : message.name;
-    if (message.permissions) {
-      obj.permissions = message.permissions.map(e => e);
-    } else {
-      obj.permissions = message.permissions;
-    }
+    obj.name = message.name ? message.name : undefined;
+    obj.permissions = message.permissions?.length ? message.permissions.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleAccountAminoMsg): ModuleAccount {
@@ -448,6 +446,8 @@ export const ModuleAccount = {
     BaseAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ModuleAccount.typeUrl, ModuleAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModuleAccount.aminoType, ModuleAccount.typeUrl);
 function createBaseModuleCredential(): ModuleCredential {
   return {
     moduleName: "",
@@ -517,12 +517,8 @@ export const ModuleCredential = {
   },
   toAmino(message: ModuleCredential): ModuleCredentialAmino {
     const obj: any = {};
-    obj.module_name = message.moduleName === "" ? undefined : message.moduleName;
-    if (message.derivationKeys) {
-      obj.derivation_keys = message.derivationKeys.map(e => base64FromBytes(e));
-    } else {
-      obj.derivation_keys = message.derivationKeys;
-    }
+    obj.module_name = message.moduleName ? message.moduleName : undefined;
+    obj.derivation_keys = message.derivationKeys?.length ? message.derivationKeys.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleCredentialAminoMsg): ModuleCredential {
@@ -548,6 +544,8 @@ export const ModuleCredential = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ModuleCredential.typeUrl, ModuleCredential);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModuleCredential.aminoType, ModuleCredential.typeUrl);
 function createBaseParams(): Params {
   return {
     maxMemoCharacters: BigInt(0),
@@ -652,11 +650,11 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.max_memo_characters = message.maxMemoCharacters !== BigInt(0) ? message.maxMemoCharacters?.toString() : undefined;
-    obj.tx_sig_limit = message.txSigLimit !== BigInt(0) ? message.txSigLimit?.toString() : undefined;
-    obj.tx_size_cost_per_byte = message.txSizeCostPerByte !== BigInt(0) ? message.txSizeCostPerByte?.toString() : undefined;
-    obj.sig_verify_cost_ed25519 = message.sigVerifyCostEd25519 !== BigInt(0) ? message.sigVerifyCostEd25519?.toString() : undefined;
-    obj.sig_verify_cost_secp256k1 = message.sigVerifyCostSecp256k1 !== BigInt(0) ? message.sigVerifyCostSecp256k1?.toString() : undefined;
+    obj.max_memo_characters = message.maxMemoCharacters ? message.maxMemoCharacters.toString() : undefined;
+    obj.tx_sig_limit = message.txSigLimit ? message.txSigLimit.toString() : undefined;
+    obj.tx_size_cost_per_byte = message.txSizeCostPerByte ? message.txSizeCostPerByte.toString() : undefined;
+    obj.sig_verify_cost_ed25519 = message.sigVerifyCostEd25519 ? message.sigVerifyCostEd25519.toString() : undefined;
+    obj.sig_verify_cost_secp256k1 = message.sigVerifyCostSecp256k1 ? message.sigVerifyCostSecp256k1.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -682,3 +680,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

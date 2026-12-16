@@ -218,7 +218,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.params.v1beta1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/cosmos.params.v1beta1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && (o.$typeUrl === QueryParamsRequest.typeUrl || typeof o.subspace === "string" && typeof o.key === "string");
   },
@@ -275,8 +275,8 @@ export const QueryParamsRequest = {
   },
   toAmino(message: QueryParamsRequest): QueryParamsRequestAmino {
     const obj: any = {};
-    obj.subspace = message.subspace === "" ? undefined : message.subspace;
-    obj.key = message.key === "" ? undefined : message.key;
+    obj.subspace = message.subspace ? message.subspace : undefined;
+    obj.key = message.key ? message.key : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryParamsRequestAminoMsg): QueryParamsRequest {
@@ -284,7 +284,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/cosmos.params.v1beta1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -302,6 +302,8 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsRequest.aminoType, QueryParamsRequest.typeUrl);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     param: ParamChange.fromPartial({})
@@ -315,7 +317,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.params.v1beta1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/cosmos.params.v1beta1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && (o.$typeUrl === QueryParamsResponse.typeUrl || ParamChange.is(o.param));
   },
@@ -362,7 +364,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.param = message.param ? ParamChange.toAmino(message.param) : ParamChange.toAmino(ParamChange.fromPartial({}));
+    obj.param = ParamChange.toAmino(message.param ?? ParamChange.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -370,7 +372,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/cosmos.params.v1beta1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -393,6 +395,8 @@ export const QueryParamsResponse = {
     ParamChange.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsResponse.aminoType, QueryParamsResponse.typeUrl);
 function createBaseQuerySubspacesRequest(): QuerySubspacesRequest {
   return {};
 }
@@ -405,7 +409,7 @@ function createBaseQuerySubspacesRequest(): QuerySubspacesRequest {
  */
 export const QuerySubspacesRequest = {
   typeUrl: "/cosmos.params.v1beta1.QuerySubspacesRequest",
-  aminoType: "cosmos-sdk/QuerySubspacesRequest",
+  aminoType: "/cosmos.params.v1beta1.QuerySubspacesRequest",
   is(o: any): o is QuerySubspacesRequest {
     return o && o.$typeUrl === QuerySubspacesRequest.typeUrl;
   },
@@ -449,7 +453,7 @@ export const QuerySubspacesRequest = {
   },
   toAminoMsg(message: QuerySubspacesRequest): QuerySubspacesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySubspacesRequest",
+      type: "/cosmos.params.v1beta1.QuerySubspacesRequest",
       value: QuerySubspacesRequest.toAmino(message)
     };
   },
@@ -467,6 +471,8 @@ export const QuerySubspacesRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QuerySubspacesRequest.typeUrl, QuerySubspacesRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QuerySubspacesRequest.aminoType, QuerySubspacesRequest.typeUrl);
 function createBaseQuerySubspacesResponse(): QuerySubspacesResponse {
   return {
     subspaces: []
@@ -481,7 +487,7 @@ function createBaseQuerySubspacesResponse(): QuerySubspacesResponse {
  */
 export const QuerySubspacesResponse = {
   typeUrl: "/cosmos.params.v1beta1.QuerySubspacesResponse",
-  aminoType: "cosmos-sdk/QuerySubspacesResponse",
+  aminoType: "/cosmos.params.v1beta1.QuerySubspacesResponse",
   is(o: any): o is QuerySubspacesResponse {
     return o && (o.$typeUrl === QuerySubspacesResponse.typeUrl || Array.isArray(o.subspaces) && (!o.subspaces.length || Subspace.is(o.subspaces[0])));
   },
@@ -526,11 +532,7 @@ export const QuerySubspacesResponse = {
   },
   toAmino(message: QuerySubspacesResponse): QuerySubspacesResponseAmino {
     const obj: any = {};
-    if (message.subspaces) {
-      obj.subspaces = message.subspaces.map(e => e ? Subspace.toAmino(e) : undefined);
-    } else {
-      obj.subspaces = message.subspaces;
-    }
+    obj.subspaces = message.subspaces?.length ? message.subspaces.map(e => e ? Subspace.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QuerySubspacesResponseAminoMsg): QuerySubspacesResponse {
@@ -538,7 +540,7 @@ export const QuerySubspacesResponse = {
   },
   toAminoMsg(message: QuerySubspacesResponse): QuerySubspacesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySubspacesResponse",
+      type: "/cosmos.params.v1beta1.QuerySubspacesResponse",
       value: QuerySubspacesResponse.toAmino(message)
     };
   },
@@ -561,6 +563,8 @@ export const QuerySubspacesResponse = {
     Subspace.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QuerySubspacesResponse.typeUrl, QuerySubspacesResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QuerySubspacesResponse.aminoType, QuerySubspacesResponse.typeUrl);
 function createBaseSubspace(): Subspace {
   return {
     subspace: "",
@@ -576,7 +580,7 @@ function createBaseSubspace(): Subspace {
  */
 export const Subspace = {
   typeUrl: "/cosmos.params.v1beta1.Subspace",
-  aminoType: "cosmos-sdk/Subspace",
+  aminoType: "/cosmos.params.v1beta1.Subspace",
   is(o: any): o is Subspace {
     return o && (o.$typeUrl === Subspace.typeUrl || typeof o.subspace === "string" && Array.isArray(o.keys) && (!o.keys.length || typeof o.keys[0] === "string"));
   },
@@ -631,12 +635,8 @@ export const Subspace = {
   },
   toAmino(message: Subspace): SubspaceAmino {
     const obj: any = {};
-    obj.subspace = message.subspace === "" ? undefined : message.subspace;
-    if (message.keys) {
-      obj.keys = message.keys.map(e => e);
-    } else {
-      obj.keys = message.keys;
-    }
+    obj.subspace = message.subspace ? message.subspace : undefined;
+    obj.keys = message.keys?.length ? message.keys.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: SubspaceAminoMsg): Subspace {
@@ -644,7 +644,7 @@ export const Subspace = {
   },
   toAminoMsg(message: Subspace): SubspaceAminoMsg {
     return {
-      type: "cosmos-sdk/Subspace",
+      type: "/cosmos.params.v1beta1.Subspace",
       value: Subspace.toAmino(message)
     };
   },
@@ -662,3 +662,5 @@ export const Subspace = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Subspace.typeUrl, Subspace);
+GlobalDecoderRegistry.registerAminoProtoMapping(Subspace.aminoType, Subspace.typeUrl);

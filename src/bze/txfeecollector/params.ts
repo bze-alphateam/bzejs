@@ -189,8 +189,8 @@ export const BlockedIbcTransfer = {
   },
   toAmino(message: BlockedIbcTransfer): BlockedIbcTransferAmino {
     const obj: any = {};
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.base_denom = message.baseDenom === "" ? undefined : message.baseDenom;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.base_denom = message.baseDenom ? message.baseDenom : undefined;
     return obj;
   },
   fromAminoMsg(object: BlockedIbcTransferAminoMsg): BlockedIbcTransfer {
@@ -210,6 +210,7 @@ export const BlockedIbcTransfer = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(BlockedIbcTransfer.typeUrl, BlockedIbcTransfer);
 function createBaseParams(): Params {
   return {
     validatorMinGasFee: DecCoin.fromPartial({}),
@@ -290,13 +291,9 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.ValidatorMinGasFee = message.validatorMinGasFee ? DecCoin.toAmino(message.validatorMinGasFee) : undefined;
-    obj.MaxBalanceIterations = message.maxBalanceIterations !== BigInt(0) ? message.maxBalanceIterations?.toString() : undefined;
-    if (message.blockedIbcInbound) {
-      obj.BlockedIbcInbound = message.blockedIbcInbound.map(e => e ? BlockedIbcTransfer.toAmino(e) : undefined);
-    } else {
-      obj.BlockedIbcInbound = message.blockedIbcInbound;
-    }
+    obj.ValidatorMinGasFee = DecCoin.toAmino(message.validatorMinGasFee ?? DecCoin.fromPartial({}));
+    obj.MaxBalanceIterations = message.maxBalanceIterations ? message.maxBalanceIterations.toString() : undefined;
+    obj.BlockedIbcInbound = message.blockedIbcInbound?.length ? message.blockedIbcInbound.map(e => e ? BlockedIbcTransfer.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -328,3 +325,5 @@ export const Params = {
     BlockedIbcTransfer.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

@@ -222,8 +222,8 @@ export const MsgSoftwareUpgrade = {
   },
   toAmino(message: MsgSoftwareUpgrade): MsgSoftwareUpgradeAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.plan = message.plan ? Plan.toAmino(message.plan) : Plan.toAmino(Plan.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.plan = Plan.toAmino(message.plan ?? Plan.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgSoftwareUpgradeAminoMsg): MsgSoftwareUpgrade {
@@ -254,6 +254,8 @@ export const MsgSoftwareUpgrade = {
     Plan.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSoftwareUpgrade.typeUrl, MsgSoftwareUpgrade);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSoftwareUpgrade.aminoType, MsgSoftwareUpgrade.typeUrl);
 function createBaseMsgSoftwareUpgradeResponse(): MsgSoftwareUpgradeResponse {
   return {};
 }
@@ -265,7 +267,7 @@ function createBaseMsgSoftwareUpgradeResponse(): MsgSoftwareUpgradeResponse {
  */
 export const MsgSoftwareUpgradeResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.MsgSoftwareUpgradeResponse",
-  aminoType: "cosmos-sdk/MsgSoftwareUpgradeResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.MsgSoftwareUpgradeResponse",
   is(o: any): o is MsgSoftwareUpgradeResponse {
     return o && o.$typeUrl === MsgSoftwareUpgradeResponse.typeUrl;
   },
@@ -309,7 +311,7 @@ export const MsgSoftwareUpgradeResponse = {
   },
   toAminoMsg(message: MsgSoftwareUpgradeResponse): MsgSoftwareUpgradeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSoftwareUpgradeResponse",
+      type: "/cosmos.upgrade.v1beta1.MsgSoftwareUpgradeResponse",
       value: MsgSoftwareUpgradeResponse.toAmino(message)
     };
   },
@@ -327,6 +329,8 @@ export const MsgSoftwareUpgradeResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSoftwareUpgradeResponse.typeUrl, MsgSoftwareUpgradeResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSoftwareUpgradeResponse.aminoType, MsgSoftwareUpgradeResponse.typeUrl);
 function createBaseMsgCancelUpgrade(): MsgCancelUpgrade {
   return {
     authority: ""
@@ -387,7 +391,7 @@ export const MsgCancelUpgrade = {
   },
   toAmino(message: MsgCancelUpgrade): MsgCancelUpgradeAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
+    obj.authority = message.authority ? message.authority : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCancelUpgradeAminoMsg): MsgCancelUpgrade {
@@ -413,6 +417,8 @@ export const MsgCancelUpgrade = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelUpgrade.typeUrl, MsgCancelUpgrade);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCancelUpgrade.aminoType, MsgCancelUpgrade.typeUrl);
 function createBaseMsgCancelUpgradeResponse(): MsgCancelUpgradeResponse {
   return {};
 }
@@ -424,7 +430,7 @@ function createBaseMsgCancelUpgradeResponse(): MsgCancelUpgradeResponse {
  */
 export const MsgCancelUpgradeResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.MsgCancelUpgradeResponse",
-  aminoType: "cosmos-sdk/MsgCancelUpgradeResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.MsgCancelUpgradeResponse",
   is(o: any): o is MsgCancelUpgradeResponse {
     return o && o.$typeUrl === MsgCancelUpgradeResponse.typeUrl;
   },
@@ -468,7 +474,7 @@ export const MsgCancelUpgradeResponse = {
   },
   toAminoMsg(message: MsgCancelUpgradeResponse): MsgCancelUpgradeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCancelUpgradeResponse",
+      type: "/cosmos.upgrade.v1beta1.MsgCancelUpgradeResponse",
       value: MsgCancelUpgradeResponse.toAmino(message)
     };
   },
@@ -486,3 +492,5 @@ export const MsgCancelUpgradeResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelUpgradeResponse.typeUrl, MsgCancelUpgradeResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCancelUpgradeResponse.aminoType, MsgCancelUpgradeResponse.typeUrl);

@@ -1151,6 +1151,7 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: Params.fromPartial({})
@@ -1210,7 +1211,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -1235,6 +1236,7 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
 function createBaseQueryGetStakingRewardRequest(): QueryGetStakingRewardRequest {
   return {
     rewardId: ""
@@ -1293,7 +1295,7 @@ export const QueryGetStakingRewardRequest = {
   },
   toAmino(message: QueryGetStakingRewardRequest): QueryGetStakingRewardRequestAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryGetStakingRewardRequestAminoMsg): QueryGetStakingRewardRequest {
@@ -1313,6 +1315,7 @@ export const QueryGetStakingRewardRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGetStakingRewardRequest.typeUrl, QueryGetStakingRewardRequest);
 function createBaseQueryGetStakingRewardResponse(): QueryGetStakingRewardResponse {
   return {
     stakingReward: StakingReward.fromPartial({})
@@ -1371,7 +1374,7 @@ export const QueryGetStakingRewardResponse = {
   },
   toAmino(message: QueryGetStakingRewardResponse): QueryGetStakingRewardResponseAmino {
     const obj: any = {};
-    obj.staking_reward = message.stakingReward ? StakingReward.toAmino(message.stakingReward) : undefined;
+    obj.staking_reward = StakingReward.toAmino(message.stakingReward ?? StakingReward.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryGetStakingRewardResponseAminoMsg): QueryGetStakingRewardResponse {
@@ -1396,6 +1399,7 @@ export const QueryGetStakingRewardResponse = {
     StakingReward.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGetStakingRewardResponse.typeUrl, QueryGetStakingRewardResponse);
 function createBaseQueryAllStakingRewardsRequest(): QueryAllStakingRewardsRequest {
   return {
     pagination: undefined
@@ -1479,6 +1483,7 @@ export const QueryAllStakingRewardsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllStakingRewardsRequest.typeUrl, QueryAllStakingRewardsRequest);
 function createBaseQueryAllStakingRewardsResponse(): QueryAllStakingRewardsResponse {
   return {
     list: [],
@@ -1546,11 +1551,7 @@ export const QueryAllStakingRewardsResponse = {
   },
   toAmino(message: QueryAllStakingRewardsResponse): QueryAllStakingRewardsResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? StakingReward.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? StakingReward.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1577,6 +1578,7 @@ export const QueryAllStakingRewardsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllStakingRewardsResponse.typeUrl, QueryAllStakingRewardsResponse);
 function createBaseQueryTradingRewardRequest(): QueryTradingRewardRequest {
   return {
     rewardId: ""
@@ -1635,7 +1637,7 @@ export const QueryTradingRewardRequest = {
   },
   toAmino(message: QueryTradingRewardRequest): QueryTradingRewardRequestAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryTradingRewardRequestAminoMsg): QueryTradingRewardRequest {
@@ -1655,6 +1657,7 @@ export const QueryTradingRewardRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryTradingRewardRequest.typeUrl, QueryTradingRewardRequest);
 function createBaseQueryTradingRewardResponse(): QueryTradingRewardResponse {
   return {
     tradingReward: TradingReward.fromPartial({})
@@ -1713,7 +1716,7 @@ export const QueryTradingRewardResponse = {
   },
   toAmino(message: QueryTradingRewardResponse): QueryTradingRewardResponseAmino {
     const obj: any = {};
-    obj.trading_reward = message.tradingReward ? TradingReward.toAmino(message.tradingReward) : undefined;
+    obj.trading_reward = TradingReward.toAmino(message.tradingReward ?? TradingReward.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryTradingRewardResponseAminoMsg): QueryTradingRewardResponse {
@@ -1738,6 +1741,7 @@ export const QueryTradingRewardResponse = {
     TradingReward.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryTradingRewardResponse.typeUrl, QueryTradingRewardResponse);
 function createBaseQueryAllTradingRewardsRequest(): QueryAllTradingRewardsRequest {
   return {
     state: "",
@@ -1807,7 +1811,7 @@ export const QueryAllTradingRewardsRequest = {
   },
   toAmino(message: QueryAllTradingRewardsRequest): QueryAllTradingRewardsRequestAmino {
     const obj: any = {};
-    obj.state = message.state === "" ? undefined : message.state;
+    obj.state = message.state ? message.state : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1833,6 +1837,7 @@ export const QueryAllTradingRewardsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllTradingRewardsRequest.typeUrl, QueryAllTradingRewardsRequest);
 function createBaseQueryAllTradingRewardsResponse(): QueryAllTradingRewardsResponse {
   return {
     list: [],
@@ -1900,11 +1905,7 @@ export const QueryAllTradingRewardsResponse = {
   },
   toAmino(message: QueryAllTradingRewardsResponse): QueryAllTradingRewardsResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? TradingReward.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? TradingReward.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1931,6 +1932,7 @@ export const QueryAllTradingRewardsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllTradingRewardsResponse.typeUrl, QueryAllTradingRewardsResponse);
 function createBaseQueryStakingRewardParticipantRequest(): QueryStakingRewardParticipantRequest {
   return {
     address: "",
@@ -2000,7 +2002,7 @@ export const QueryStakingRewardParticipantRequest = {
   },
   toAmino(message: QueryStakingRewardParticipantRequest): QueryStakingRewardParticipantRequestAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2026,6 +2028,7 @@ export const QueryStakingRewardParticipantRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryStakingRewardParticipantRequest.typeUrl, QueryStakingRewardParticipantRequest);
 function createBaseQueryStakingRewardParticipantResponse(): QueryStakingRewardParticipantResponse {
   return {
     list: [],
@@ -2093,11 +2096,7 @@ export const QueryStakingRewardParticipantResponse = {
   },
   toAmino(message: QueryStakingRewardParticipantResponse): QueryStakingRewardParticipantResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? StakingRewardParticipant.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? StakingRewardParticipant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2124,6 +2123,7 @@ export const QueryStakingRewardParticipantResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryStakingRewardParticipantResponse.typeUrl, QueryStakingRewardParticipantResponse);
 function createBaseQueryAllStakingRewardParticipantsRequest(): QueryAllStakingRewardParticipantsRequest {
   return {
     pagination: undefined
@@ -2207,6 +2207,7 @@ export const QueryAllStakingRewardParticipantsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllStakingRewardParticipantsRequest.typeUrl, QueryAllStakingRewardParticipantsRequest);
 function createBaseQueryAllStakingRewardParticipantsResponse(): QueryAllStakingRewardParticipantsResponse {
   return {
     list: [],
@@ -2274,11 +2275,7 @@ export const QueryAllStakingRewardParticipantsResponse = {
   },
   toAmino(message: QueryAllStakingRewardParticipantsResponse): QueryAllStakingRewardParticipantsResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? StakingRewardParticipant.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? StakingRewardParticipant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2305,6 +2302,7 @@ export const QueryAllStakingRewardParticipantsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllStakingRewardParticipantsResponse.typeUrl, QueryAllStakingRewardParticipantsResponse);
 function createBaseQueryTradingRewardLeaderboardRequest(): QueryTradingRewardLeaderboardRequest {
   return {
     rewardId: ""
@@ -2363,7 +2361,7 @@ export const QueryTradingRewardLeaderboardRequest = {
   },
   toAmino(message: QueryTradingRewardLeaderboardRequest): QueryTradingRewardLeaderboardRequestAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryTradingRewardLeaderboardRequestAminoMsg): QueryTradingRewardLeaderboardRequest {
@@ -2383,6 +2381,7 @@ export const QueryTradingRewardLeaderboardRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryTradingRewardLeaderboardRequest.typeUrl, QueryTradingRewardLeaderboardRequest);
 function createBaseQueryTradingRewardLeaderboardResponse(): QueryTradingRewardLeaderboardResponse {
   return {
     leaderboard: undefined
@@ -2466,6 +2465,7 @@ export const QueryTradingRewardLeaderboardResponse = {
     TradingRewardLeaderboard.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryTradingRewardLeaderboardResponse.typeUrl, QueryTradingRewardLeaderboardResponse);
 function createBaseQueryMarketTradingRewardRequest(): QueryMarketTradingRewardRequest {
   return {
     marketId: ""
@@ -2524,7 +2524,7 @@ export const QueryMarketTradingRewardRequest = {
   },
   toAmino(message: QueryMarketTradingRewardRequest): QueryMarketTradingRewardRequestAmino {
     const obj: any = {};
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
+    obj.market_id = message.marketId ? message.marketId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryMarketTradingRewardRequestAminoMsg): QueryMarketTradingRewardRequest {
@@ -2544,6 +2544,7 @@ export const QueryMarketTradingRewardRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryMarketTradingRewardRequest.typeUrl, QueryMarketTradingRewardRequest);
 function createBaseQueryMarketTradingRewardResponse(): QueryMarketTradingRewardResponse {
   return {
     marketReward: undefined
@@ -2627,6 +2628,7 @@ export const QueryMarketTradingRewardResponse = {
     MarketIdTradingRewardId.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryMarketTradingRewardResponse.typeUrl, QueryMarketTradingRewardResponse);
 function createBaseQueryAllPendingUnlockParticipantsRequest(): QueryAllPendingUnlockParticipantsRequest {
   return {
     pagination: undefined
@@ -2710,6 +2712,7 @@ export const QueryAllPendingUnlockParticipantsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllPendingUnlockParticipantsRequest.typeUrl, QueryAllPendingUnlockParticipantsRequest);
 function createBaseQueryAllPendingUnlockParticipantsResponse(): QueryAllPendingUnlockParticipantsResponse {
   return {
     list: [],
@@ -2777,11 +2780,7 @@ export const QueryAllPendingUnlockParticipantsResponse = {
   },
   toAmino(message: QueryAllPendingUnlockParticipantsResponse): QueryAllPendingUnlockParticipantsResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? PendingUnlockParticipant.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? PendingUnlockParticipant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2808,6 +2807,7 @@ export const QueryAllPendingUnlockParticipantsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllPendingUnlockParticipantsResponse.typeUrl, QueryAllPendingUnlockParticipantsResponse);
 function createBaseQueryDenomRewardRequest(): QueryDenomRewardRequest {
   return {
     denom: ""
@@ -2866,7 +2866,7 @@ export const QueryDenomRewardRequest = {
   },
   toAmino(message: QueryDenomRewardRequest): QueryDenomRewardRequestAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDenomRewardRequestAminoMsg): QueryDenomRewardRequest {
@@ -2886,6 +2886,7 @@ export const QueryDenomRewardRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardRequest.typeUrl, QueryDenomRewardRequest);
 function createBaseQueryDenomRewardResponse(): QueryDenomRewardResponse {
   return {
     denomReward: DenomReward.fromPartial({})
@@ -2944,7 +2945,7 @@ export const QueryDenomRewardResponse = {
   },
   toAmino(message: QueryDenomRewardResponse): QueryDenomRewardResponseAmino {
     const obj: any = {};
-    obj.denom_reward = message.denomReward ? DenomReward.toAmino(message.denomReward) : undefined;
+    obj.denom_reward = DenomReward.toAmino(message.denomReward ?? DenomReward.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryDenomRewardResponseAminoMsg): QueryDenomRewardResponse {
@@ -2969,6 +2970,7 @@ export const QueryDenomRewardResponse = {
     DenomReward.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardResponse.typeUrl, QueryDenomRewardResponse);
 function createBaseQueryDenomRewardAllRequest(): QueryDenomRewardAllRequest {
   return {
     pagination: undefined
@@ -3052,6 +3054,7 @@ export const QueryDenomRewardAllRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardAllRequest.typeUrl, QueryDenomRewardAllRequest);
 function createBaseQueryDenomRewardAllResponse(): QueryDenomRewardAllResponse {
   return {
     list: [],
@@ -3119,11 +3122,7 @@ export const QueryDenomRewardAllResponse = {
   },
   toAmino(message: QueryDenomRewardAllResponse): QueryDenomRewardAllResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? DenomReward.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? DenomReward.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3150,6 +3149,7 @@ export const QueryDenomRewardAllResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardAllResponse.typeUrl, QueryDenomRewardAllResponse);
 function createBaseQueryDenomRewardPrizesRequest(): QueryDenomRewardPrizesRequest {
   return {
     denom: ""
@@ -3208,7 +3208,7 @@ export const QueryDenomRewardPrizesRequest = {
   },
   toAmino(message: QueryDenomRewardPrizesRequest): QueryDenomRewardPrizesRequestAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDenomRewardPrizesRequestAminoMsg): QueryDenomRewardPrizesRequest {
@@ -3228,6 +3228,7 @@ export const QueryDenomRewardPrizesRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardPrizesRequest.typeUrl, QueryDenomRewardPrizesRequest);
 function createBaseQueryDenomRewardPrizesResponse(): QueryDenomRewardPrizesResponse {
   return {
     list: []
@@ -3284,11 +3285,7 @@ export const QueryDenomRewardPrizesResponse = {
   },
   toAmino(message: QueryDenomRewardPrizesResponse): QueryDenomRewardPrizesResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? DenomRewardPrize.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? DenomRewardPrize.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDenomRewardPrizesResponseAminoMsg): QueryDenomRewardPrizesResponse {
@@ -3313,6 +3310,7 @@ export const QueryDenomRewardPrizesResponse = {
     DenomRewardPrize.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardPrizesResponse.typeUrl, QueryDenomRewardPrizesResponse);
 function createBaseQueryDenomRewardSchedulesRequest(): QueryDenomRewardSchedulesRequest {
   return {
     denom: "",
@@ -3382,7 +3380,7 @@ export const QueryDenomRewardSchedulesRequest = {
   },
   toAmino(message: QueryDenomRewardSchedulesRequest): QueryDenomRewardSchedulesRequestAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3408,6 +3406,7 @@ export const QueryDenomRewardSchedulesRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardSchedulesRequest.typeUrl, QueryDenomRewardSchedulesRequest);
 function createBaseQueryDenomRewardSchedulesResponse(): QueryDenomRewardSchedulesResponse {
   return {
     list: [],
@@ -3475,11 +3474,7 @@ export const QueryDenomRewardSchedulesResponse = {
   },
   toAmino(message: QueryDenomRewardSchedulesResponse): QueryDenomRewardSchedulesResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? DenomRewardSchedule.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? DenomRewardSchedule.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3506,6 +3501,7 @@ export const QueryDenomRewardSchedulesResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardSchedulesResponse.typeUrl, QueryDenomRewardSchedulesResponse);
 function createBaseQueryDenomRewardParticipantRequest(): QueryDenomRewardParticipantRequest {
   return {
     address: "",
@@ -3575,8 +3571,8 @@ export const QueryDenomRewardParticipantRequest = {
   },
   toAmino(message: QueryDenomRewardParticipantRequest): QueryDenomRewardParticipantRequestAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.address = message.address ? message.address : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDenomRewardParticipantRequestAminoMsg): QueryDenomRewardParticipantRequest {
@@ -3596,6 +3592,7 @@ export const QueryDenomRewardParticipantRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardParticipantRequest.typeUrl, QueryDenomRewardParticipantRequest);
 function createBaseQueryDenomRewardParticipantResponse(): QueryDenomRewardParticipantResponse {
   return {
     participant: DenomRewardParticipant.fromPartial({}),
@@ -3663,12 +3660,8 @@ export const QueryDenomRewardParticipantResponse = {
   },
   toAmino(message: QueryDenomRewardParticipantResponse): QueryDenomRewardParticipantResponseAmino {
     const obj: any = {};
-    obj.participant = message.participant ? DenomRewardParticipant.toAmino(message.participant) : undefined;
-    if (message.pending) {
-      obj.pending = message.pending.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.pending = message.pending;
-    }
+    obj.participant = DenomRewardParticipant.toAmino(message.participant ?? DenomRewardParticipant.fromPartial({}));
+    obj.pending = message.pending?.length ? message.pending.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDenomRewardParticipantResponseAminoMsg): QueryDenomRewardParticipantResponse {
@@ -3694,6 +3687,7 @@ export const QueryDenomRewardParticipantResponse = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardParticipantResponse.typeUrl, QueryDenomRewardParticipantResponse);
 function createBaseQueryDenomRewardParticipationsRequest(): QueryDenomRewardParticipationsRequest {
   return {
     address: "",
@@ -3763,7 +3757,7 @@ export const QueryDenomRewardParticipationsRequest = {
   },
   toAmino(message: QueryDenomRewardParticipationsRequest): QueryDenomRewardParticipationsRequestAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3789,6 +3783,7 @@ export const QueryDenomRewardParticipationsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardParticipationsRequest.typeUrl, QueryDenomRewardParticipationsRequest);
 function createBaseQueryDenomRewardParticipationsResponse(): QueryDenomRewardParticipationsResponse {
   return {
     list: [],
@@ -3856,11 +3851,7 @@ export const QueryDenomRewardParticipationsResponse = {
   },
   toAmino(message: QueryDenomRewardParticipationsResponse): QueryDenomRewardParticipationsResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? DenomRewardParticipant.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? DenomRewardParticipant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3887,3 +3878,4 @@ export const QueryDenomRewardParticipationsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomRewardParticipationsResponse.typeUrl, QueryDenomRewardParticipationsResponse);

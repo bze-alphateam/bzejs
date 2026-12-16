@@ -1,6 +1,8 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
 import { Decimal } from "@interchainjs/math";
+import { GlobalDecoderRegistry } from "../../../registry";
+import { legacyDecToAmino } from "../../../helpers";
 /**
  * Minter represents the minting state.
  * @name Minter
@@ -151,7 +153,7 @@ function createBaseMinter(): Minter {
  */
 export const Minter = {
   typeUrl: "/cosmos.mint.v1beta1.Minter",
-  aminoType: "cosmos-sdk/Minter",
+  aminoType: "/cosmos.mint.v1beta1.Minter",
   is(o: any): o is Minter {
     return o && (o.$typeUrl === Minter.typeUrl || typeof o.inflation === "string" && typeof o.annualProvisions === "string");
   },
@@ -208,8 +210,8 @@ export const Minter = {
   },
   toAmino(message: Minter): MinterAmino {
     const obj: any = {};
-    obj.inflation = message.inflation === "" ? undefined : Decimal.fromUserInput(message.inflation, 18).atomics;
-    obj.annual_provisions = message.annualProvisions === "" ? undefined : Decimal.fromUserInput(message.annualProvisions, 18).atomics;
+    obj.inflation = legacyDecToAmino(message.inflation);
+    obj.annual_provisions = legacyDecToAmino(message.annualProvisions);
     return obj;
   },
   fromAminoMsg(object: MinterAminoMsg): Minter {
@@ -217,7 +219,7 @@ export const Minter = {
   },
   toAminoMsg(message: Minter): MinterAminoMsg {
     return {
-      type: "cosmos-sdk/Minter",
+      type: "/cosmos.mint.v1beta1.Minter",
       value: Minter.toAmino(message)
     };
   },
@@ -235,6 +237,8 @@ export const Minter = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Minter.typeUrl, Minter);
+GlobalDecoderRegistry.registerAminoProtoMapping(Minter.aminoType, Minter.typeUrl);
 function createBaseParams(): Params {
   return {
     mintDenom: "",
@@ -350,12 +354,12 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.mint_denom = message.mintDenom === "" ? undefined : message.mintDenom;
-    obj.inflation_rate_change = Decimal.fromUserInput(message.inflationRateChange, 18).atomics ?? "";
-    obj.inflation_max = Decimal.fromUserInput(message.inflationMax, 18).atomics ?? "";
-    obj.inflation_min = Decimal.fromUserInput(message.inflationMin, 18).atomics ?? "";
-    obj.goal_bonded = Decimal.fromUserInput(message.goalBonded, 18).atomics ?? "";
-    obj.blocks_per_year = message.blocksPerYear !== BigInt(0) ? message.blocksPerYear?.toString() : undefined;
+    obj.mint_denom = message.mintDenom ? message.mintDenom : undefined;
+    obj.inflation_rate_change = legacyDecToAmino(message.inflationRateChange);
+    obj.inflation_max = legacyDecToAmino(message.inflationMax);
+    obj.inflation_min = legacyDecToAmino(message.inflationMin);
+    obj.goal_bonded = legacyDecToAmino(message.goalBonded);
+    obj.blocks_per_year = message.blocksPerYear ? message.blocksPerYear.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -381,3 +385,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

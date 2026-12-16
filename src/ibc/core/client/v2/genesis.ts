@@ -107,7 +107,7 @@ function createBaseGenesisCounterpartyInfo(): GenesisCounterpartyInfo {
  */
 export const GenesisCounterpartyInfo = {
   typeUrl: "/ibc.core.client.v2.GenesisCounterpartyInfo",
-  aminoType: "cosmos-sdk/GenesisCounterpartyInfo",
+  aminoType: "/ibc.core.client.v2.GenesisCounterpartyInfo",
   is(o: any): o is GenesisCounterpartyInfo {
     return o && (o.$typeUrl === GenesisCounterpartyInfo.typeUrl || typeof o.clientId === "string" && CounterpartyInfo.is(o.counterpartyInfo));
   },
@@ -164,8 +164,8 @@ export const GenesisCounterpartyInfo = {
   },
   toAmino(message: GenesisCounterpartyInfo): GenesisCounterpartyInfoAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.counterparty_info = message.counterpartyInfo ? CounterpartyInfo.toAmino(message.counterpartyInfo) : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.counterparty_info = CounterpartyInfo.toAmino(message.counterpartyInfo ?? CounterpartyInfo.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: GenesisCounterpartyInfoAminoMsg): GenesisCounterpartyInfo {
@@ -173,7 +173,7 @@ export const GenesisCounterpartyInfo = {
   },
   toAminoMsg(message: GenesisCounterpartyInfo): GenesisCounterpartyInfoAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisCounterpartyInfo",
+      type: "/ibc.core.client.v2.GenesisCounterpartyInfo",
       value: GenesisCounterpartyInfo.toAmino(message)
     };
   },
@@ -196,6 +196,8 @@ export const GenesisCounterpartyInfo = {
     CounterpartyInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisCounterpartyInfo.typeUrl, GenesisCounterpartyInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisCounterpartyInfo.aminoType, GenesisCounterpartyInfo.typeUrl);
 function createBaseGenesisState(): GenesisState {
   return {
     counterpartyInfos: []
@@ -209,7 +211,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/ibc.core.client.v2.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/ibc.core.client.v2.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.counterpartyInfos) && (!o.counterpartyInfos.length || GenesisCounterpartyInfo.is(o.counterpartyInfos[0])));
   },
@@ -254,11 +256,7 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.counterpartyInfos) {
-      obj.counterparty_infos = message.counterpartyInfos.map(e => e ? GenesisCounterpartyInfo.toAmino(e) : undefined);
-    } else {
-      obj.counterparty_infos = message.counterpartyInfos;
-    }
+    obj.counterparty_infos = message.counterpartyInfos?.length ? message.counterpartyInfos.map(e => e ? GenesisCounterpartyInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -266,7 +264,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/ibc.core.client.v2.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -289,3 +287,5 @@ export const GenesisState = {
     GenesisCounterpartyInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * FungibleTokenPacketData defines a struct for the packet payload
  * See FungibleTokenPacketData spec:
@@ -102,7 +103,7 @@ function createBaseFungibleTokenPacketData(): FungibleTokenPacketData {
  */
 export const FungibleTokenPacketData = {
   typeUrl: "/ibc.applications.transfer.v1.FungibleTokenPacketData",
-  aminoType: "cosmos-sdk/FungibleTokenPacketData",
+  aminoType: "/ibc.applications.transfer.v1.FungibleTokenPacketData",
   is(o: any): o is FungibleTokenPacketData {
     return o && (o.$typeUrl === FungibleTokenPacketData.typeUrl || typeof o.denom === "string" && typeof o.amount === "string" && typeof o.sender === "string" && typeof o.receiver === "string" && typeof o.memo === "string");
   },
@@ -189,11 +190,11 @@ export const FungibleTokenPacketData = {
   },
   toAmino(message: FungibleTokenPacketData): FungibleTokenPacketDataAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.sender = message.sender === "" ? undefined : message.sender;
-    obj.receiver = message.receiver === "" ? undefined : message.receiver;
-    obj.memo = message.memo === "" ? undefined : message.memo;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.sender = message.sender ? message.sender : undefined;
+    obj.receiver = message.receiver ? message.receiver : undefined;
+    obj.memo = message.memo ? message.memo : undefined;
     return obj;
   },
   fromAminoMsg(object: FungibleTokenPacketDataAminoMsg): FungibleTokenPacketData {
@@ -201,7 +202,7 @@ export const FungibleTokenPacketData = {
   },
   toAminoMsg(message: FungibleTokenPacketData): FungibleTokenPacketDataAminoMsg {
     return {
-      type: "cosmos-sdk/FungibleTokenPacketData",
+      type: "/ibc.applications.transfer.v1.FungibleTokenPacketData",
       value: FungibleTokenPacketData.toAmino(message)
     };
   },
@@ -219,3 +220,5 @@ export const FungibleTokenPacketData = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FungibleTokenPacketData.typeUrl, FungibleTokenPacketData);
+GlobalDecoderRegistry.registerAminoProtoMapping(FungibleTokenPacketData.aminoType, FungibleTokenPacketData.typeUrl);

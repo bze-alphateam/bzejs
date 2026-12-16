@@ -262,6 +262,7 @@ export const Evidence = {
     LightClientAttackEvidence.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Evidence.typeUrl, Evidence);
 function createBaseDuplicateVoteEvidence(): DuplicateVoteEvidence {
   return {
     voteA: undefined,
@@ -367,9 +368,9 @@ export const DuplicateVoteEvidence = {
     const obj: any = {};
     obj.vote_a = message.voteA ? Vote.toAmino(message.voteA) : undefined;
     obj.vote_b = message.voteB ? Vote.toAmino(message.voteB) : undefined;
-    obj.total_voting_power = message.totalVotingPower !== BigInt(0) ? message.totalVotingPower?.toString() : undefined;
-    obj.validator_power = message.validatorPower !== BigInt(0) ? message.validatorPower?.toString() : undefined;
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
+    obj.total_voting_power = message.totalVotingPower ? message.totalVotingPower.toString() : undefined;
+    obj.validator_power = message.validatorPower ? message.validatorPower.toString() : undefined;
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
     return obj;
   },
   fromAminoMsg(object: DuplicateVoteEvidenceAminoMsg): DuplicateVoteEvidence {
@@ -394,6 +395,7 @@ export const DuplicateVoteEvidence = {
     Vote.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DuplicateVoteEvidence.typeUrl, DuplicateVoteEvidence);
 function createBaseLightClientAttackEvidence(): LightClientAttackEvidence {
   return {
     conflictingBlock: undefined,
@@ -496,14 +498,10 @@ export const LightClientAttackEvidence = {
   toAmino(message: LightClientAttackEvidence): LightClientAttackEvidenceAmino {
     const obj: any = {};
     obj.conflicting_block = message.conflictingBlock ? LightBlock.toAmino(message.conflictingBlock) : undefined;
-    obj.common_height = message.commonHeight !== BigInt(0) ? message.commonHeight?.toString() : undefined;
-    if (message.byzantineValidators) {
-      obj.byzantine_validators = message.byzantineValidators.map(e => e ? Validator.toAmino(e) : undefined);
-    } else {
-      obj.byzantine_validators = message.byzantineValidators;
-    }
-    obj.total_voting_power = message.totalVotingPower !== BigInt(0) ? message.totalVotingPower?.toString() : undefined;
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
+    obj.common_height = message.commonHeight ? message.commonHeight.toString() : undefined;
+    obj.byzantine_validators = message.byzantineValidators?.length ? message.byzantineValidators.map(e => e ? Validator.toAmino(e) : undefined) : undefined;
+    obj.total_voting_power = message.totalVotingPower ? message.totalVotingPower.toString() : undefined;
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
     return obj;
   },
   fromAminoMsg(object: LightClientAttackEvidenceAminoMsg): LightClientAttackEvidence {
@@ -529,6 +527,7 @@ export const LightClientAttackEvidence = {
     Validator.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(LightClientAttackEvidence.typeUrl, LightClientAttackEvidence);
 function createBaseEvidenceList(): EvidenceList {
   return {
     evidence: []
@@ -585,11 +584,7 @@ export const EvidenceList = {
   },
   toAmino(message: EvidenceList): EvidenceListAmino {
     const obj: any = {};
-    if (message.evidence) {
-      obj.evidence = message.evidence.map(e => e ? Evidence.toAmino(e) : undefined);
-    } else {
-      obj.evidence = message.evidence;
-    }
+    obj.evidence = message.evidence?.length ? message.evidence.map(e => e ? Evidence.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: EvidenceListAminoMsg): EvidenceList {
@@ -614,3 +609,4 @@ export const EvidenceList = {
     Evidence.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(EvidenceList.typeUrl, EvidenceList);

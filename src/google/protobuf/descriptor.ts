@@ -4272,6 +4272,7 @@ export const FileDescriptorSet = {
     FileDescriptorProto.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FileDescriptorSet.typeUrl, FileDescriptorSet);
 function createBaseFileDescriptorProto(): FileDescriptorProto {
   return {
     name: "",
@@ -4551,6 +4552,7 @@ export const FileDescriptorProto = {
     SourceCodeInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FileDescriptorProto.typeUrl, FileDescriptorProto);
 function createBaseDescriptorProto(): DescriptorProto {
   return {
     name: "",
@@ -4777,6 +4779,7 @@ export const DescriptorProto = {
     DescriptorProto_ReservedRange.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DescriptorProto.typeUrl, DescriptorProto);
 function createBaseDescriptorProto_ExtensionRange(): DescriptorProto_ExtensionRange {
   return {
     start: 0,
@@ -4884,6 +4887,7 @@ export const DescriptorProto_ExtensionRange = {
     ExtensionRangeOptions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DescriptorProto_ExtensionRange.typeUrl, DescriptorProto_ExtensionRange);
 function createBaseDescriptorProto_ReservedRange(): DescriptorProto_ReservedRange {
   return {
     start: 0,
@@ -4977,6 +4981,7 @@ export const DescriptorProto_ReservedRange = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DescriptorProto_ReservedRange.typeUrl, DescriptorProto_ReservedRange);
 function createBaseExtensionRangeOptions(): ExtensionRangeOptions {
   return {
     uninterpretedOption: [],
@@ -5102,6 +5107,7 @@ export const ExtensionRangeOptions = {
     FeatureSet.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ExtensionRangeOptions.typeUrl, ExtensionRangeOptions);
 function createBaseExtensionRangeOptions_Declaration(): ExtensionRangeOptions_Declaration {
   return {
     number: 0,
@@ -5228,6 +5234,7 @@ export const ExtensionRangeOptions_Declaration = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ExtensionRangeOptions_Declaration.typeUrl, ExtensionRangeOptions_Declaration);
 function createBaseFieldDescriptorProto(): FieldDescriptorProto {
   return {
     name: "",
@@ -5432,6 +5439,7 @@ export const FieldDescriptorProto = {
     FieldOptions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FieldDescriptorProto.typeUrl, FieldDescriptorProto);
 function createBaseOneofDescriptorProto(): OneofDescriptorProto {
   return {
     name: "",
@@ -5528,6 +5536,7 @@ export const OneofDescriptorProto = {
     OneofOptions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(OneofDescriptorProto.typeUrl, OneofDescriptorProto);
 function createBaseEnumDescriptorProto(): EnumDescriptorProto {
   return {
     name: "",
@@ -5680,6 +5689,7 @@ export const EnumDescriptorProto = {
     EnumDescriptorProto_EnumReservedRange.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(EnumDescriptorProto.typeUrl, EnumDescriptorProto);
 function createBaseEnumDescriptorProto_EnumReservedRange(): EnumDescriptorProto_EnumReservedRange {
   return {
     start: 0,
@@ -5776,6 +5786,7 @@ export const EnumDescriptorProto_EnumReservedRange = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EnumDescriptorProto_EnumReservedRange.typeUrl, EnumDescriptorProto_EnumReservedRange);
 function createBaseEnumValueDescriptorProto(): EnumValueDescriptorProto {
   return {
     name: "",
@@ -5884,6 +5895,7 @@ export const EnumValueDescriptorProto = {
     EnumValueOptions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(EnumValueDescriptorProto.typeUrl, EnumValueDescriptorProto);
 function createBaseServiceDescriptorProto(): ServiceDescriptorProto {
   return {
     name: "",
@@ -5995,6 +6007,7 @@ export const ServiceDescriptorProto = {
     ServiceOptions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ServiceDescriptorProto.typeUrl, ServiceDescriptorProto);
 function createBaseMethodDescriptorProto(): MethodDescriptorProto {
   return {
     name: "",
@@ -6139,6 +6152,7 @@ export const MethodDescriptorProto = {
     MethodOptions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MethodDescriptorProto.typeUrl, MethodDescriptorProto);
 function createBaseFileOptions(): FileOptions {
   return {
     javaPackage: "",
@@ -6465,6 +6479,7 @@ export const FileOptions = {
     UninterpretedOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FileOptions.typeUrl, FileOptions);
 function createBaseMessageOptions(): MessageOptions {
   return {
     messageSetWireFormat: false,
@@ -6623,6 +6638,7 @@ export const MessageOptions = {
     UninterpretedOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MessageOptions.typeUrl, MessageOptions);
 function createBaseFieldOptions(): FieldOptions {
   return {
     ctype: 1,
@@ -6880,6 +6896,7 @@ export const FieldOptions = {
     UninterpretedOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FieldOptions.typeUrl, FieldOptions);
 function createBaseFieldOptions_EditionDefault(): FieldOptions_EditionDefault {
   return {
     edition: 1,
@@ -6970,6 +6987,7 @@ export const FieldOptions_EditionDefault = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FieldOptions_EditionDefault.typeUrl, FieldOptions_EditionDefault);
 function createBaseFieldOptions_FeatureSupport(): FieldOptions_FeatureSupport {
   return {
     editionIntroduced: 1,
@@ -7085,6 +7103,7 @@ export const FieldOptions_FeatureSupport = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FieldOptions_FeatureSupport.typeUrl, FieldOptions_FeatureSupport);
 function createBaseOneofOptions(): OneofOptions {
   return {
     features: undefined,
@@ -7183,6 +7202,7 @@ export const OneofOptions = {
     UninterpretedOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(OneofOptions.typeUrl, OneofOptions);
 function createBaseEnumOptions(): EnumOptions {
   return {
     allowAlias: false,
@@ -7317,6 +7337,7 @@ export const EnumOptions = {
     UninterpretedOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(EnumOptions.typeUrl, EnumOptions);
 function createBaseEnumValueOptions(): EnumValueOptions {
   return {
     deprecated: false,
@@ -7452,6 +7473,7 @@ export const EnumValueOptions = {
     UninterpretedOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(EnumValueOptions.typeUrl, EnumValueOptions);
 function createBaseServiceOptions(): ServiceOptions {
   return {
     features: undefined,
@@ -7562,6 +7584,7 @@ export const ServiceOptions = {
     UninterpretedOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ServiceOptions.typeUrl, ServiceOptions);
 function createBaseMethodOptions(): MethodOptions {
   return {
     deprecated: false,
@@ -7684,6 +7707,7 @@ export const MethodOptions = {
     UninterpretedOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MethodOptions.typeUrl, MethodOptions);
 function createBaseUninterpretedOption(): UninterpretedOption {
   return {
     name: [],
@@ -7847,6 +7871,7 @@ export const UninterpretedOption = {
     UninterpretedOption_NamePart.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(UninterpretedOption.typeUrl, UninterpretedOption);
 function createBaseUninterpretedOption_NamePart(): UninterpretedOption_NamePart {
   return {
     namePart: "",
@@ -7942,6 +7967,7 @@ export const UninterpretedOption_NamePart = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(UninterpretedOption_NamePart.typeUrl, UninterpretedOption_NamePart);
 function createBaseFeatureSet(): FeatureSet {
   return {
     fieldPresence: 1,
@@ -8098,6 +8124,7 @@ export const FeatureSet = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FeatureSet.typeUrl, FeatureSet);
 function createBaseFeatureSet_VisibilityFeature(): FeatureSet_VisibilityFeature {
   return {};
 }
@@ -8163,6 +8190,7 @@ export const FeatureSet_VisibilityFeature = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FeatureSet_VisibilityFeature.typeUrl, FeatureSet_VisibilityFeature);
 function createBaseFeatureSetDefaults(): FeatureSetDefaults {
   return {
     defaults: [],
@@ -8276,6 +8304,7 @@ export const FeatureSetDefaults = {
     FeatureSetDefaults_FeatureSetEditionDefault.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FeatureSetDefaults.typeUrl, FeatureSetDefaults);
 function createBaseFeatureSetDefaults_FeatureSetEditionDefault(): FeatureSetDefaults_FeatureSetEditionDefault {
   return {
     edition: 1,
@@ -8387,6 +8416,7 @@ export const FeatureSetDefaults_FeatureSetEditionDefault = {
     FeatureSet.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FeatureSetDefaults_FeatureSetEditionDefault.typeUrl, FeatureSetDefaults_FeatureSetEditionDefault);
 function createBaseSourceCodeInfo(): SourceCodeInfo {
   return {
     location: []
@@ -8474,6 +8504,7 @@ export const SourceCodeInfo = {
     SourceCodeInfo_Location.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SourceCodeInfo.typeUrl, SourceCodeInfo);
 function createBaseSourceCodeInfo_Location(): SourceCodeInfo_Location {
   return {
     path: [],
@@ -8624,6 +8655,7 @@ export const SourceCodeInfo_Location = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SourceCodeInfo_Location.typeUrl, SourceCodeInfo_Location);
 function createBaseGeneratedCodeInfo(): GeneratedCodeInfo {
   return {
     annotation: []
@@ -8712,6 +8744,7 @@ export const GeneratedCodeInfo = {
     GeneratedCodeInfo_Annotation.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GeneratedCodeInfo.typeUrl, GeneratedCodeInfo);
 function createBaseGeneratedCodeInfo_Annotation(): GeneratedCodeInfo_Annotation {
   return {
     path: [],
@@ -8849,3 +8882,4 @@ export const GeneratedCodeInfo_Annotation = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GeneratedCodeInfo_Annotation.typeUrl, GeneratedCodeInfo_Annotation);

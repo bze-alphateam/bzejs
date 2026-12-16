@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { Timestamp } from "../../../../google/protobuf/timestamp";
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 import { toTimestamp, fromTimestamp, bytesFromBase64, base64FromBytes } from "../../../../helpers";
 /**
  * ConfigRequest defines the request structure for the Config gRPC query.
@@ -192,7 +193,7 @@ function createBaseConfigRequest(): ConfigRequest {
  */
 export const ConfigRequest = {
   typeUrl: "/cosmos.base.node.v1beta1.ConfigRequest",
-  aminoType: "cosmos-sdk/ConfigRequest",
+  aminoType: "/cosmos.base.node.v1beta1.ConfigRequest",
   is(o: any): o is ConfigRequest {
     return o && o.$typeUrl === ConfigRequest.typeUrl;
   },
@@ -236,7 +237,7 @@ export const ConfigRequest = {
   },
   toAminoMsg(message: ConfigRequest): ConfigRequestAminoMsg {
     return {
-      type: "cosmos-sdk/ConfigRequest",
+      type: "/cosmos.base.node.v1beta1.ConfigRequest",
       value: ConfigRequest.toAmino(message)
     };
   },
@@ -254,6 +255,8 @@ export const ConfigRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConfigRequest.typeUrl, ConfigRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConfigRequest.aminoType, ConfigRequest.typeUrl);
 function createBaseConfigResponse(): ConfigResponse {
   return {
     minimumGasPrice: "",
@@ -270,7 +273,7 @@ function createBaseConfigResponse(): ConfigResponse {
  */
 export const ConfigResponse = {
   typeUrl: "/cosmos.base.node.v1beta1.ConfigResponse",
-  aminoType: "cosmos-sdk/ConfigResponse",
+  aminoType: "/cosmos.base.node.v1beta1.ConfigResponse",
   is(o: any): o is ConfigResponse {
     return o && (o.$typeUrl === ConfigResponse.typeUrl || typeof o.minimumGasPrice === "string" && typeof o.pruningKeepRecent === "string" && typeof o.pruningInterval === "string" && typeof o.haltHeight === "bigint");
   },
@@ -347,10 +350,10 @@ export const ConfigResponse = {
   },
   toAmino(message: ConfigResponse): ConfigResponseAmino {
     const obj: any = {};
-    obj.minimum_gas_price = message.minimumGasPrice === "" ? undefined : message.minimumGasPrice;
-    obj.pruning_keep_recent = message.pruningKeepRecent === "" ? undefined : message.pruningKeepRecent;
-    obj.pruning_interval = message.pruningInterval === "" ? undefined : message.pruningInterval;
-    obj.halt_height = message.haltHeight !== BigInt(0) ? message.haltHeight?.toString() : undefined;
+    obj.minimum_gas_price = message.minimumGasPrice ? message.minimumGasPrice : undefined;
+    obj.pruning_keep_recent = message.pruningKeepRecent ? message.pruningKeepRecent : undefined;
+    obj.pruning_interval = message.pruningInterval ? message.pruningInterval : undefined;
+    obj.halt_height = message.haltHeight ? message.haltHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ConfigResponseAminoMsg): ConfigResponse {
@@ -358,7 +361,7 @@ export const ConfigResponse = {
   },
   toAminoMsg(message: ConfigResponse): ConfigResponseAminoMsg {
     return {
-      type: "cosmos-sdk/ConfigResponse",
+      type: "/cosmos.base.node.v1beta1.ConfigResponse",
       value: ConfigResponse.toAmino(message)
     };
   },
@@ -376,6 +379,8 @@ export const ConfigResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConfigResponse.typeUrl, ConfigResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConfigResponse.aminoType, ConfigResponse.typeUrl);
 function createBaseStatusRequest(): StatusRequest {
   return {};
 }
@@ -387,7 +392,7 @@ function createBaseStatusRequest(): StatusRequest {
  */
 export const StatusRequest = {
   typeUrl: "/cosmos.base.node.v1beta1.StatusRequest",
-  aminoType: "cosmos-sdk/StatusRequest",
+  aminoType: "/cosmos.base.node.v1beta1.StatusRequest",
   is(o: any): o is StatusRequest {
     return o && o.$typeUrl === StatusRequest.typeUrl;
   },
@@ -431,7 +436,7 @@ export const StatusRequest = {
   },
   toAminoMsg(message: StatusRequest): StatusRequestAminoMsg {
     return {
-      type: "cosmos-sdk/StatusRequest",
+      type: "/cosmos.base.node.v1beta1.StatusRequest",
       value: StatusRequest.toAmino(message)
     };
   },
@@ -449,6 +454,8 @@ export const StatusRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StatusRequest.typeUrl, StatusRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(StatusRequest.aminoType, StatusRequest.typeUrl);
 function createBaseStatusResponse(): StatusResponse {
   return {
     earliestStoreHeight: BigInt(0),
@@ -466,7 +473,7 @@ function createBaseStatusResponse(): StatusResponse {
  */
 export const StatusResponse = {
   typeUrl: "/cosmos.base.node.v1beta1.StatusResponse",
-  aminoType: "cosmos-sdk/StatusResponse",
+  aminoType: "/cosmos.base.node.v1beta1.StatusResponse",
   is(o: any): o is StatusResponse {
     return o && (o.$typeUrl === StatusResponse.typeUrl || typeof o.earliestStoreHeight === "bigint" && typeof o.height === "bigint" && (o.appHash instanceof Uint8Array || typeof o.appHash === "string") && (o.validatorHash instanceof Uint8Array || typeof o.validatorHash === "string"));
   },
@@ -553,11 +560,11 @@ export const StatusResponse = {
   },
   toAmino(message: StatusResponse): StatusResponseAmino {
     const obj: any = {};
-    obj.earliest_store_height = message.earliestStoreHeight !== BigInt(0) ? message.earliestStoreHeight?.toString() : undefined;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
+    obj.earliest_store_height = message.earliestStoreHeight ? message.earliestStoreHeight.toString() : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
     obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.app_hash = message.appHash ? base64FromBytes(message.appHash) : undefined;
-    obj.validator_hash = message.validatorHash ? base64FromBytes(message.validatorHash) : undefined;
+    obj.app_hash = message.appHash?.length ? base64FromBytes(message.appHash) : undefined;
+    obj.validator_hash = message.validatorHash?.length ? base64FromBytes(message.validatorHash) : undefined;
     return obj;
   },
   fromAminoMsg(object: StatusResponseAminoMsg): StatusResponse {
@@ -565,7 +572,7 @@ export const StatusResponse = {
   },
   toAminoMsg(message: StatusResponse): StatusResponseAminoMsg {
     return {
-      type: "cosmos-sdk/StatusResponse",
+      type: "/cosmos.base.node.v1beta1.StatusResponse",
       value: StatusResponse.toAmino(message)
     };
   },
@@ -583,3 +590,5 @@ export const StatusResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StatusResponse.typeUrl, StatusResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(StatusResponse.aminoType, StatusResponse.typeUrl);

@@ -918,8 +918,8 @@ export const PartSetHeader = {
   },
   toAmino(message: PartSetHeader): PartSetHeaderAmino {
     const obj: any = {};
-    obj.total = message.total === 0 ? undefined : message.total;
-    obj.hash = message.hash ? base64FromBytes(message.hash) : undefined;
+    obj.total = message.total ? message.total : undefined;
+    obj.hash = message.hash?.length ? base64FromBytes(message.hash) : undefined;
     return obj;
   },
   fromAminoMsg(object: PartSetHeaderAminoMsg): PartSetHeader {
@@ -939,6 +939,7 @@ export const PartSetHeader = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PartSetHeader.typeUrl, PartSetHeader);
 function createBasePart(): Part {
   return {
     index: 0,
@@ -1019,9 +1020,9 @@ export const Part = {
   },
   toAmino(message: Part): PartAmino {
     const obj: any = {};
-    obj.index = message.index === 0 ? undefined : message.index;
-    obj.bytes = message.bytes ? base64FromBytes(message.bytes) : undefined;
-    obj.proof = message.proof ? Proof.toAmino(message.proof) : undefined;
+    obj.index = message.index ? message.index : undefined;
+    obj.bytes = message.bytes?.length ? base64FromBytes(message.bytes) : undefined;
+    obj.proof = Proof.toAmino(message.proof ?? Proof.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: PartAminoMsg): Part {
@@ -1046,6 +1047,7 @@ export const Part = {
     Proof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Part.typeUrl, Part);
 function createBaseBlockID(): BlockID {
   return {
     hash: new Uint8Array(),
@@ -1116,8 +1118,8 @@ export const BlockID = {
   },
   toAmino(message: BlockID): BlockIDAmino {
     const obj: any = {};
-    obj.hash = message.hash ? base64FromBytes(message.hash) : undefined;
-    obj.part_set_header = message.partSetHeader ? PartSetHeader.toAmino(message.partSetHeader) : undefined;
+    obj.hash = message.hash?.length ? base64FromBytes(message.hash) : undefined;
+    obj.part_set_header = PartSetHeader.toAmino(message.partSetHeader ?? PartSetHeader.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: BlockIDAminoMsg): BlockID {
@@ -1142,6 +1144,7 @@ export const BlockID = {
     PartSetHeader.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BlockID.typeUrl, BlockID);
 function createBaseHeader(): Header {
   return {
     version: Consensus.fromPartial({}),
@@ -1344,20 +1347,20 @@ export const Header = {
   },
   toAmino(message: Header): HeaderAmino {
     const obj: any = {};
-    obj.version = message.version ? Consensus.toAmino(message.version) : undefined;
-    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.time = message.time ? Timestamp.toAmino(toTimestamp(message.time)) : undefined;
-    obj.last_block_id = message.lastBlockId ? BlockID.toAmino(message.lastBlockId) : undefined;
-    obj.last_commit_hash = message.lastCommitHash ? base64FromBytes(message.lastCommitHash) : undefined;
-    obj.data_hash = message.dataHash ? base64FromBytes(message.dataHash) : undefined;
-    obj.validators_hash = message.validatorsHash ? base64FromBytes(message.validatorsHash) : undefined;
-    obj.next_validators_hash = message.nextValidatorsHash ? base64FromBytes(message.nextValidatorsHash) : undefined;
-    obj.consensus_hash = message.consensusHash ? base64FromBytes(message.consensusHash) : undefined;
-    obj.app_hash = message.appHash ? base64FromBytes(message.appHash) : undefined;
-    obj.last_results_hash = message.lastResultsHash ? base64FromBytes(message.lastResultsHash) : undefined;
-    obj.evidence_hash = message.evidenceHash ? base64FromBytes(message.evidenceHash) : undefined;
-    obj.proposer_address = message.proposerAddress ? base64FromBytes(message.proposerAddress) : undefined;
+    obj.version = Consensus.toAmino(message.version ?? Consensus.fromPartial({}));
+    obj.chain_id = message.chainId ? message.chainId : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.time = Timestamp.toAmino(toTimestamp(message.time ?? new Date(-62135596800000)));
+    obj.last_block_id = BlockID.toAmino(message.lastBlockId ?? BlockID.fromPartial({}));
+    obj.last_commit_hash = message.lastCommitHash?.length ? base64FromBytes(message.lastCommitHash) : undefined;
+    obj.data_hash = message.dataHash?.length ? base64FromBytes(message.dataHash) : undefined;
+    obj.validators_hash = message.validatorsHash?.length ? base64FromBytes(message.validatorsHash) : undefined;
+    obj.next_validators_hash = message.nextValidatorsHash?.length ? base64FromBytes(message.nextValidatorsHash) : undefined;
+    obj.consensus_hash = message.consensusHash?.length ? base64FromBytes(message.consensusHash) : undefined;
+    obj.app_hash = message.appHash?.length ? base64FromBytes(message.appHash) : undefined;
+    obj.last_results_hash = message.lastResultsHash?.length ? base64FromBytes(message.lastResultsHash) : undefined;
+    obj.evidence_hash = message.evidenceHash?.length ? base64FromBytes(message.evidenceHash) : undefined;
+    obj.proposer_address = message.proposerAddress?.length ? base64FromBytes(message.proposerAddress) : undefined;
     return obj;
   },
   fromAminoMsg(object: HeaderAminoMsg): Header {
@@ -1383,6 +1386,7 @@ export const Header = {
     BlockID.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Header.typeUrl, Header);
 function createBaseData(): Data {
   return {
     txs: []
@@ -1440,11 +1444,7 @@ export const Data = {
   },
   toAmino(message: Data): DataAmino {
     const obj: any = {};
-    if (message.txs) {
-      obj.txs = message.txs.map(e => base64FromBytes(e));
-    } else {
-      obj.txs = message.txs;
-    }
+    obj.txs = message.txs?.length ? message.txs.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: DataAminoMsg): Data {
@@ -1464,6 +1464,7 @@ export const Data = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Data.typeUrl, Data);
 function createBaseVote(): Vote {
   return {
     type: 0,
@@ -1623,16 +1624,16 @@ export const Vote = {
   },
   toAmino(message: Vote): VoteAmino {
     const obj: any = {};
-    obj.type = message.type === 0 ? undefined : message.type;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.round = message.round === 0 ? undefined : message.round;
-    obj.block_id = message.blockId ? BlockID.toAmino(message.blockId) : undefined;
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.validator_address = message.validatorAddress ? base64FromBytes(message.validatorAddress) : undefined;
-    obj.validator_index = message.validatorIndex === 0 ? undefined : message.validatorIndex;
-    obj.signature = message.signature ? base64FromBytes(message.signature) : undefined;
-    obj.extension = message.extension ? base64FromBytes(message.extension) : undefined;
-    obj.extension_signature = message.extensionSignature ? base64FromBytes(message.extensionSignature) : undefined;
+    obj.type = message.type ? message.type : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.round = message.round ? message.round : undefined;
+    obj.block_id = BlockID.toAmino(message.blockId ?? BlockID.fromPartial({}));
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
+    obj.validator_address = message.validatorAddress?.length ? base64FromBytes(message.validatorAddress) : undefined;
+    obj.validator_index = message.validatorIndex ? message.validatorIndex : undefined;
+    obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
+    obj.extension = message.extension?.length ? base64FromBytes(message.extension) : undefined;
+    obj.extension_signature = message.extensionSignature?.length ? base64FromBytes(message.extensionSignature) : undefined;
     return obj;
   },
   fromAminoMsg(object: VoteAminoMsg): Vote {
@@ -1657,6 +1658,7 @@ export const Vote = {
     BlockID.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Vote.typeUrl, Vote);
 function createBaseCommit(): Commit {
   return {
     height: BigInt(0),
@@ -1747,14 +1749,10 @@ export const Commit = {
   },
   toAmino(message: Commit): CommitAmino {
     const obj: any = {};
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.round = message.round === 0 ? undefined : message.round;
-    obj.block_id = message.blockId ? BlockID.toAmino(message.blockId) : undefined;
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => e ? CommitSig.toAmino(e) : undefined);
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.round = message.round ? message.round : undefined;
+    obj.block_id = BlockID.toAmino(message.blockId ?? BlockID.fromPartial({}));
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => e ? CommitSig.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: CommitAminoMsg): Commit {
@@ -1780,6 +1778,7 @@ export const Commit = {
     CommitSig.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Commit.typeUrl, Commit);
 function createBaseCommitSig(): CommitSig {
   return {
     blockIdFlag: 0,
@@ -1872,10 +1871,10 @@ export const CommitSig = {
   },
   toAmino(message: CommitSig): CommitSigAmino {
     const obj: any = {};
-    obj.block_id_flag = message.blockIdFlag === 0 ? undefined : message.blockIdFlag;
-    obj.validator_address = message.validatorAddress ? base64FromBytes(message.validatorAddress) : undefined;
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.signature = message.signature ? base64FromBytes(message.signature) : undefined;
+    obj.block_id_flag = message.blockIdFlag ? message.blockIdFlag : undefined;
+    obj.validator_address = message.validatorAddress?.length ? base64FromBytes(message.validatorAddress) : undefined;
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
+    obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
     return obj;
   },
   fromAminoMsg(object: CommitSigAminoMsg): CommitSig {
@@ -1895,6 +1894,7 @@ export const CommitSig = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CommitSig.typeUrl, CommitSig);
 function createBaseExtendedCommit(): ExtendedCommit {
   return {
     height: BigInt(0),
@@ -1984,14 +1984,10 @@ export const ExtendedCommit = {
   },
   toAmino(message: ExtendedCommit): ExtendedCommitAmino {
     const obj: any = {};
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.round = message.round === 0 ? undefined : message.round;
-    obj.block_id = message.blockId ? BlockID.toAmino(message.blockId) : undefined;
-    if (message.extendedSignatures) {
-      obj.extended_signatures = message.extendedSignatures.map(e => e ? ExtendedCommitSig.toAmino(e) : undefined);
-    } else {
-      obj.extended_signatures = message.extendedSignatures;
-    }
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.round = message.round ? message.round : undefined;
+    obj.block_id = BlockID.toAmino(message.blockId ?? BlockID.fromPartial({}));
+    obj.extended_signatures = message.extendedSignatures?.length ? message.extendedSignatures.map(e => e ? ExtendedCommitSig.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ExtendedCommitAminoMsg): ExtendedCommit {
@@ -2017,6 +2013,7 @@ export const ExtendedCommit = {
     ExtendedCommitSig.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ExtendedCommit.typeUrl, ExtendedCommit);
 function createBaseExtendedCommitSig(): ExtendedCommitSig {
   return {
     blockIdFlag: 0,
@@ -2133,12 +2130,12 @@ export const ExtendedCommitSig = {
   },
   toAmino(message: ExtendedCommitSig): ExtendedCommitSigAmino {
     const obj: any = {};
-    obj.block_id_flag = message.blockIdFlag === 0 ? undefined : message.blockIdFlag;
-    obj.validator_address = message.validatorAddress ? base64FromBytes(message.validatorAddress) : undefined;
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.signature = message.signature ? base64FromBytes(message.signature) : undefined;
-    obj.extension = message.extension ? base64FromBytes(message.extension) : undefined;
-    obj.extension_signature = message.extensionSignature ? base64FromBytes(message.extensionSignature) : undefined;
+    obj.block_id_flag = message.blockIdFlag ? message.blockIdFlag : undefined;
+    obj.validator_address = message.validatorAddress?.length ? base64FromBytes(message.validatorAddress) : undefined;
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
+    obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
+    obj.extension = message.extension?.length ? base64FromBytes(message.extension) : undefined;
+    obj.extension_signature = message.extensionSignature?.length ? base64FromBytes(message.extensionSignature) : undefined;
     return obj;
   },
   fromAminoMsg(object: ExtendedCommitSigAminoMsg): ExtendedCommitSig {
@@ -2158,6 +2155,7 @@ export const ExtendedCommitSig = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ExtendedCommitSig.typeUrl, ExtendedCommitSig);
 function createBaseProposal(): Proposal {
   return {
     type: 0,
@@ -2282,13 +2280,13 @@ export const Proposal = {
   },
   toAmino(message: Proposal): ProposalAmino {
     const obj: any = {};
-    obj.type = message.type === 0 ? undefined : message.type;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.round = message.round === 0 ? undefined : message.round;
-    obj.pol_round = message.polRound === 0 ? undefined : message.polRound;
-    obj.block_id = message.blockId ? BlockID.toAmino(message.blockId) : undefined;
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.signature = message.signature ? base64FromBytes(message.signature) : undefined;
+    obj.type = message.type ? message.type : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.round = message.round ? message.round : undefined;
+    obj.pol_round = message.polRound ? message.polRound : undefined;
+    obj.block_id = BlockID.toAmino(message.blockId ?? BlockID.fromPartial({}));
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
+    obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
     return obj;
   },
   fromAminoMsg(object: ProposalAminoMsg): Proposal {
@@ -2313,6 +2311,7 @@ export const Proposal = {
     BlockID.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Proposal.typeUrl, Proposal);
 function createBaseSignedHeader(): SignedHeader {
   return {
     header: undefined,
@@ -2409,6 +2408,7 @@ export const SignedHeader = {
     Commit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignedHeader.typeUrl, SignedHeader);
 function createBaseLightBlock(): LightBlock {
   return {
     signedHeader: undefined,
@@ -2505,6 +2505,7 @@ export const LightBlock = {
     ValidatorSet.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(LightBlock.typeUrl, LightBlock);
 function createBaseBlockMeta(): BlockMeta {
   return {
     blockId: BlockID.fromPartial({}),
@@ -2596,10 +2597,10 @@ export const BlockMeta = {
   },
   toAmino(message: BlockMeta): BlockMetaAmino {
     const obj: any = {};
-    obj.block_id = message.blockId ? BlockID.toAmino(message.blockId) : undefined;
-    obj.block_size = message.blockSize !== BigInt(0) ? message.blockSize?.toString() : undefined;
-    obj.header = message.header ? Header.toAmino(message.header) : undefined;
-    obj.num_txs = message.numTxs !== BigInt(0) ? message.numTxs?.toString() : undefined;
+    obj.block_id = BlockID.toAmino(message.blockId ?? BlockID.fromPartial({}));
+    obj.block_size = message.blockSize ? message.blockSize.toString() : undefined;
+    obj.header = Header.toAmino(message.header ?? Header.fromPartial({}));
+    obj.num_txs = message.numTxs ? message.numTxs.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: BlockMetaAminoMsg): BlockMeta {
@@ -2625,6 +2626,7 @@ export const BlockMeta = {
     Header.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BlockMeta.typeUrl, BlockMeta);
 function createBaseTxProof(): TxProof {
   return {
     rootHash: new Uint8Array(),
@@ -2706,8 +2708,8 @@ export const TxProof = {
   },
   toAmino(message: TxProof): TxProofAmino {
     const obj: any = {};
-    obj.root_hash = message.rootHash ? base64FromBytes(message.rootHash) : undefined;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.root_hash = message.rootHash?.length ? base64FromBytes(message.rootHash) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     obj.proof = message.proof ? Proof.toAmino(message.proof) : undefined;
     return obj;
   },
@@ -2733,3 +2735,4 @@ export const TxProof = {
     Proof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TxProof.typeUrl, TxProof);

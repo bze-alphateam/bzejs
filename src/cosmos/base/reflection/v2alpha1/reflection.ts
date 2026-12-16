@@ -1193,7 +1193,7 @@ function createBaseAppDescriptor(): AppDescriptor {
  */
 export const AppDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.AppDescriptor",
-  aminoType: "cosmos-sdk/AppDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.AppDescriptor",
   is(o: any): o is AppDescriptor {
     return o && o.$typeUrl === AppDescriptor.typeUrl;
   },
@@ -1303,7 +1303,7 @@ export const AppDescriptor = {
   },
   toAminoMsg(message: AppDescriptor): AppDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/AppDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.AppDescriptor",
       value: AppDescriptor.toAmino(message)
     };
   },
@@ -1331,6 +1331,8 @@ export const AppDescriptor = {
     TxDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AppDescriptor.typeUrl, AppDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(AppDescriptor.aminoType, AppDescriptor.typeUrl);
 function createBaseTxDescriptor(): TxDescriptor {
   return {
     fullname: "",
@@ -1345,7 +1347,7 @@ function createBaseTxDescriptor(): TxDescriptor {
  */
 export const TxDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.TxDescriptor",
-  aminoType: "cosmos-sdk/TxDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.TxDescriptor",
   is(o: any): o is TxDescriptor {
     return o && (o.$typeUrl === TxDescriptor.typeUrl || typeof o.fullname === "string" && Array.isArray(o.msgs) && (!o.msgs.length || MsgDescriptor.is(o.msgs[0])));
   },
@@ -1400,12 +1402,8 @@ export const TxDescriptor = {
   },
   toAmino(message: TxDescriptor): TxDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    if (message.msgs) {
-      obj.msgs = message.msgs.map(e => e ? MsgDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.msgs = message.msgs;
-    }
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.msgs = message.msgs?.length ? message.msgs.map(e => e ? MsgDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxDescriptorAminoMsg): TxDescriptor {
@@ -1413,7 +1411,7 @@ export const TxDescriptor = {
   },
   toAminoMsg(message: TxDescriptor): TxDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/TxDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.TxDescriptor",
       value: TxDescriptor.toAmino(message)
     };
   },
@@ -1436,6 +1434,8 @@ export const TxDescriptor = {
     MsgDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TxDescriptor.typeUrl, TxDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxDescriptor.aminoType, TxDescriptor.typeUrl);
 function createBaseAuthnDescriptor(): AuthnDescriptor {
   return {
     signModes: []
@@ -1450,7 +1450,7 @@ function createBaseAuthnDescriptor(): AuthnDescriptor {
  */
 export const AuthnDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.AuthnDescriptor",
-  aminoType: "cosmos-sdk/AuthnDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.AuthnDescriptor",
   is(o: any): o is AuthnDescriptor {
     return o && (o.$typeUrl === AuthnDescriptor.typeUrl || Array.isArray(o.signModes) && (!o.signModes.length || SigningModeDescriptor.is(o.signModes[0])));
   },
@@ -1495,11 +1495,7 @@ export const AuthnDescriptor = {
   },
   toAmino(message: AuthnDescriptor): AuthnDescriptorAmino {
     const obj: any = {};
-    if (message.signModes) {
-      obj.sign_modes = message.signModes.map(e => e ? SigningModeDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.sign_modes = message.signModes;
-    }
+    obj.sign_modes = message.signModes?.length ? message.signModes.map(e => e ? SigningModeDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: AuthnDescriptorAminoMsg): AuthnDescriptor {
@@ -1507,7 +1503,7 @@ export const AuthnDescriptor = {
   },
   toAminoMsg(message: AuthnDescriptor): AuthnDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/AuthnDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.AuthnDescriptor",
       value: AuthnDescriptor.toAmino(message)
     };
   },
@@ -1530,6 +1526,8 @@ export const AuthnDescriptor = {
     SigningModeDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AuthnDescriptor.typeUrl, AuthnDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(AuthnDescriptor.aminoType, AuthnDescriptor.typeUrl);
 function createBaseSigningModeDescriptor(): SigningModeDescriptor {
   return {
     name: "",
@@ -1548,7 +1546,7 @@ function createBaseSigningModeDescriptor(): SigningModeDescriptor {
  */
 export const SigningModeDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.SigningModeDescriptor",
-  aminoType: "cosmos-sdk/SigningModeDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.SigningModeDescriptor",
   is(o: any): o is SigningModeDescriptor {
     return o && (o.$typeUrl === SigningModeDescriptor.typeUrl || typeof o.name === "string" && typeof o.number === "number" && typeof o.authnInfoProviderMethodFullname === "string");
   },
@@ -1615,9 +1613,9 @@ export const SigningModeDescriptor = {
   },
   toAmino(message: SigningModeDescriptor): SigningModeDescriptorAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.number = message.number === 0 ? undefined : message.number;
-    obj.authn_info_provider_method_fullname = message.authnInfoProviderMethodFullname === "" ? undefined : message.authnInfoProviderMethodFullname;
+    obj.name = message.name ? message.name : undefined;
+    obj.number = message.number ? message.number : undefined;
+    obj.authn_info_provider_method_fullname = message.authnInfoProviderMethodFullname ? message.authnInfoProviderMethodFullname : undefined;
     return obj;
   },
   fromAminoMsg(object: SigningModeDescriptorAminoMsg): SigningModeDescriptor {
@@ -1625,7 +1623,7 @@ export const SigningModeDescriptor = {
   },
   toAminoMsg(message: SigningModeDescriptor): SigningModeDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/SigningModeDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.SigningModeDescriptor",
       value: SigningModeDescriptor.toAmino(message)
     };
   },
@@ -1643,6 +1641,8 @@ export const SigningModeDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SigningModeDescriptor.typeUrl, SigningModeDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(SigningModeDescriptor.aminoType, SigningModeDescriptor.typeUrl);
 function createBaseChainDescriptor(): ChainDescriptor {
   return {
     id: ""
@@ -1656,7 +1656,7 @@ function createBaseChainDescriptor(): ChainDescriptor {
  */
 export const ChainDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.ChainDescriptor",
-  aminoType: "cosmos-sdk/ChainDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.ChainDescriptor",
   is(o: any): o is ChainDescriptor {
     return o && (o.$typeUrl === ChainDescriptor.typeUrl || typeof o.id === "string");
   },
@@ -1703,7 +1703,7 @@ export const ChainDescriptor = {
   },
   toAmino(message: ChainDescriptor): ChainDescriptorAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
+    obj.id = message.id ? message.id : undefined;
     return obj;
   },
   fromAminoMsg(object: ChainDescriptorAminoMsg): ChainDescriptor {
@@ -1711,7 +1711,7 @@ export const ChainDescriptor = {
   },
   toAminoMsg(message: ChainDescriptor): ChainDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/ChainDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.ChainDescriptor",
       value: ChainDescriptor.toAmino(message)
     };
   },
@@ -1729,6 +1729,8 @@ export const ChainDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ChainDescriptor.typeUrl, ChainDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(ChainDescriptor.aminoType, ChainDescriptor.typeUrl);
 function createBaseCodecDescriptor(): CodecDescriptor {
   return {
     interfaces: []
@@ -1742,7 +1744,7 @@ function createBaseCodecDescriptor(): CodecDescriptor {
  */
 export const CodecDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.CodecDescriptor",
-  aminoType: "cosmos-sdk/CodecDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.CodecDescriptor",
   is(o: any): o is CodecDescriptor {
     return o && (o.$typeUrl === CodecDescriptor.typeUrl || Array.isArray(o.interfaces) && (!o.interfaces.length || InterfaceDescriptor.is(o.interfaces[0])));
   },
@@ -1787,11 +1789,7 @@ export const CodecDescriptor = {
   },
   toAmino(message: CodecDescriptor): CodecDescriptorAmino {
     const obj: any = {};
-    if (message.interfaces) {
-      obj.interfaces = message.interfaces.map(e => e ? InterfaceDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.interfaces = message.interfaces;
-    }
+    obj.interfaces = message.interfaces?.length ? message.interfaces.map(e => e ? InterfaceDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: CodecDescriptorAminoMsg): CodecDescriptor {
@@ -1799,7 +1797,7 @@ export const CodecDescriptor = {
   },
   toAminoMsg(message: CodecDescriptor): CodecDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/CodecDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.CodecDescriptor",
       value: CodecDescriptor.toAmino(message)
     };
   },
@@ -1822,6 +1820,8 @@ export const CodecDescriptor = {
     InterfaceDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CodecDescriptor.typeUrl, CodecDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(CodecDescriptor.aminoType, CodecDescriptor.typeUrl);
 function createBaseInterfaceDescriptor(): InterfaceDescriptor {
   return {
     fullname: "",
@@ -1837,7 +1837,7 @@ function createBaseInterfaceDescriptor(): InterfaceDescriptor {
  */
 export const InterfaceDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.InterfaceDescriptor",
-  aminoType: "cosmos-sdk/InterfaceDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.InterfaceDescriptor",
   is(o: any): o is InterfaceDescriptor {
     return o && (o.$typeUrl === InterfaceDescriptor.typeUrl || typeof o.fullname === "string" && Array.isArray(o.interfaceAcceptingMessages) && (!o.interfaceAcceptingMessages.length || InterfaceAcceptingMessageDescriptor.is(o.interfaceAcceptingMessages[0])) && Array.isArray(o.interfaceImplementers) && (!o.interfaceImplementers.length || InterfaceImplementerDescriptor.is(o.interfaceImplementers[0])));
   },
@@ -1900,17 +1900,9 @@ export const InterfaceDescriptor = {
   },
   toAmino(message: InterfaceDescriptor): InterfaceDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    if (message.interfaceAcceptingMessages) {
-      obj.interface_accepting_messages = message.interfaceAcceptingMessages.map(e => e ? InterfaceAcceptingMessageDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.interface_accepting_messages = message.interfaceAcceptingMessages;
-    }
-    if (message.interfaceImplementers) {
-      obj.interface_implementers = message.interfaceImplementers.map(e => e ? InterfaceImplementerDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.interface_implementers = message.interfaceImplementers;
-    }
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.interface_accepting_messages = message.interfaceAcceptingMessages?.length ? message.interfaceAcceptingMessages.map(e => e ? InterfaceAcceptingMessageDescriptor.toAmino(e) : undefined) : undefined;
+    obj.interface_implementers = message.interfaceImplementers?.length ? message.interfaceImplementers.map(e => e ? InterfaceImplementerDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: InterfaceDescriptorAminoMsg): InterfaceDescriptor {
@@ -1918,7 +1910,7 @@ export const InterfaceDescriptor = {
   },
   toAminoMsg(message: InterfaceDescriptor): InterfaceDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/InterfaceDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.InterfaceDescriptor",
       value: InterfaceDescriptor.toAmino(message)
     };
   },
@@ -1942,6 +1934,8 @@ export const InterfaceDescriptor = {
     InterfaceImplementerDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(InterfaceDescriptor.typeUrl, InterfaceDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(InterfaceDescriptor.aminoType, InterfaceDescriptor.typeUrl);
 function createBaseInterfaceImplementerDescriptor(): InterfaceImplementerDescriptor {
   return {
     fullname: "",
@@ -1956,7 +1950,7 @@ function createBaseInterfaceImplementerDescriptor(): InterfaceImplementerDescrip
  */
 export const InterfaceImplementerDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.InterfaceImplementerDescriptor",
-  aminoType: "cosmos-sdk/InterfaceImplementerDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.InterfaceImplementerDescriptor",
   is(o: any): o is InterfaceImplementerDescriptor {
     return o && (o.$typeUrl === InterfaceImplementerDescriptor.typeUrl || typeof o.fullname === "string" && typeof o.typeUrl === "string");
   },
@@ -2013,8 +2007,8 @@ export const InterfaceImplementerDescriptor = {
   },
   toAmino(message: InterfaceImplementerDescriptor): InterfaceImplementerDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    obj.type_url = message.typeUrl === "" ? undefined : message.typeUrl;
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.type_url = message.typeUrl ? message.typeUrl : undefined;
     return obj;
   },
   fromAminoMsg(object: InterfaceImplementerDescriptorAminoMsg): InterfaceImplementerDescriptor {
@@ -2022,7 +2016,7 @@ export const InterfaceImplementerDescriptor = {
   },
   toAminoMsg(message: InterfaceImplementerDescriptor): InterfaceImplementerDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/InterfaceImplementerDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.InterfaceImplementerDescriptor",
       value: InterfaceImplementerDescriptor.toAmino(message)
     };
   },
@@ -2040,6 +2034,8 @@ export const InterfaceImplementerDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(InterfaceImplementerDescriptor.typeUrl, InterfaceImplementerDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(InterfaceImplementerDescriptor.aminoType, InterfaceImplementerDescriptor.typeUrl);
 function createBaseInterfaceAcceptingMessageDescriptor(): InterfaceAcceptingMessageDescriptor {
   return {
     fullname: "",
@@ -2055,7 +2051,7 @@ function createBaseInterfaceAcceptingMessageDescriptor(): InterfaceAcceptingMess
  */
 export const InterfaceAcceptingMessageDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.InterfaceAcceptingMessageDescriptor",
-  aminoType: "cosmos-sdk/InterfaceAcceptingMessageDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.InterfaceAcceptingMessageDescriptor",
   is(o: any): o is InterfaceAcceptingMessageDescriptor {
     return o && (o.$typeUrl === InterfaceAcceptingMessageDescriptor.typeUrl || typeof o.fullname === "string" && Array.isArray(o.fieldDescriptorNames) && (!o.fieldDescriptorNames.length || typeof o.fieldDescriptorNames[0] === "string"));
   },
@@ -2110,12 +2106,8 @@ export const InterfaceAcceptingMessageDescriptor = {
   },
   toAmino(message: InterfaceAcceptingMessageDescriptor): InterfaceAcceptingMessageDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    if (message.fieldDescriptorNames) {
-      obj.field_descriptor_names = message.fieldDescriptorNames.map(e => e);
-    } else {
-      obj.field_descriptor_names = message.fieldDescriptorNames;
-    }
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.field_descriptor_names = message.fieldDescriptorNames?.length ? message.fieldDescriptorNames.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: InterfaceAcceptingMessageDescriptorAminoMsg): InterfaceAcceptingMessageDescriptor {
@@ -2123,7 +2115,7 @@ export const InterfaceAcceptingMessageDescriptor = {
   },
   toAminoMsg(message: InterfaceAcceptingMessageDescriptor): InterfaceAcceptingMessageDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/InterfaceAcceptingMessageDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.InterfaceAcceptingMessageDescriptor",
       value: InterfaceAcceptingMessageDescriptor.toAmino(message)
     };
   },
@@ -2141,6 +2133,8 @@ export const InterfaceAcceptingMessageDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(InterfaceAcceptingMessageDescriptor.typeUrl, InterfaceAcceptingMessageDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(InterfaceAcceptingMessageDescriptor.aminoType, InterfaceAcceptingMessageDescriptor.typeUrl);
 function createBaseConfigurationDescriptor(): ConfigurationDescriptor {
   return {
     bech32AccountAddressPrefix: ""
@@ -2154,7 +2148,7 @@ function createBaseConfigurationDescriptor(): ConfigurationDescriptor {
  */
 export const ConfigurationDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.ConfigurationDescriptor",
-  aminoType: "cosmos-sdk/ConfigurationDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.ConfigurationDescriptor",
   is(o: any): o is ConfigurationDescriptor {
     return o && (o.$typeUrl === ConfigurationDescriptor.typeUrl || typeof o.bech32AccountAddressPrefix === "string");
   },
@@ -2201,7 +2195,7 @@ export const ConfigurationDescriptor = {
   },
   toAmino(message: ConfigurationDescriptor): ConfigurationDescriptorAmino {
     const obj: any = {};
-    obj.bech32_account_address_prefix = message.bech32AccountAddressPrefix === "" ? undefined : message.bech32AccountAddressPrefix;
+    obj.bech32_account_address_prefix = message.bech32AccountAddressPrefix ? message.bech32AccountAddressPrefix : undefined;
     return obj;
   },
   fromAminoMsg(object: ConfigurationDescriptorAminoMsg): ConfigurationDescriptor {
@@ -2209,7 +2203,7 @@ export const ConfigurationDescriptor = {
   },
   toAminoMsg(message: ConfigurationDescriptor): ConfigurationDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/ConfigurationDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.ConfigurationDescriptor",
       value: ConfigurationDescriptor.toAmino(message)
     };
   },
@@ -2227,6 +2221,8 @@ export const ConfigurationDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConfigurationDescriptor.typeUrl, ConfigurationDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConfigurationDescriptor.aminoType, ConfigurationDescriptor.typeUrl);
 function createBaseMsgDescriptor(): MsgDescriptor {
   return {
     msgTypeUrl: ""
@@ -2240,7 +2236,7 @@ function createBaseMsgDescriptor(): MsgDescriptor {
  */
 export const MsgDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.MsgDescriptor",
-  aminoType: "cosmos-sdk/MsgDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.MsgDescriptor",
   is(o: any): o is MsgDescriptor {
     return o && (o.$typeUrl === MsgDescriptor.typeUrl || typeof o.msgTypeUrl === "string");
   },
@@ -2287,7 +2283,7 @@ export const MsgDescriptor = {
   },
   toAmino(message: MsgDescriptor): MsgDescriptorAmino {
     const obj: any = {};
-    obj.msg_type_url = message.msgTypeUrl === "" ? undefined : message.msgTypeUrl;
+    obj.msg_type_url = message.msgTypeUrl ? message.msgTypeUrl : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgDescriptorAminoMsg): MsgDescriptor {
@@ -2295,7 +2291,7 @@ export const MsgDescriptor = {
   },
   toAminoMsg(message: MsgDescriptor): MsgDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/MsgDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.MsgDescriptor",
       value: MsgDescriptor.toAmino(message)
     };
   },
@@ -2313,6 +2309,8 @@ export const MsgDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgDescriptor.typeUrl, MsgDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgDescriptor.aminoType, MsgDescriptor.typeUrl);
 function createBaseGetAuthnDescriptorRequest(): GetAuthnDescriptorRequest {
   return {};
 }
@@ -2324,7 +2322,7 @@ function createBaseGetAuthnDescriptorRequest(): GetAuthnDescriptorRequest {
  */
 export const GetAuthnDescriptorRequest = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetAuthnDescriptorRequest",
-  aminoType: "cosmos-sdk/GetAuthnDescriptorRequest",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetAuthnDescriptorRequest",
   is(o: any): o is GetAuthnDescriptorRequest {
     return o && o.$typeUrl === GetAuthnDescriptorRequest.typeUrl;
   },
@@ -2368,7 +2366,7 @@ export const GetAuthnDescriptorRequest = {
   },
   toAminoMsg(message: GetAuthnDescriptorRequest): GetAuthnDescriptorRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetAuthnDescriptorRequest",
+      type: "/cosmos.base.reflection.v2alpha1.GetAuthnDescriptorRequest",
       value: GetAuthnDescriptorRequest.toAmino(message)
     };
   },
@@ -2386,6 +2384,8 @@ export const GetAuthnDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetAuthnDescriptorRequest.typeUrl, GetAuthnDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetAuthnDescriptorRequest.aminoType, GetAuthnDescriptorRequest.typeUrl);
 function createBaseGetAuthnDescriptorResponse(): GetAuthnDescriptorResponse {
   return {
     authn: undefined
@@ -2399,7 +2399,7 @@ function createBaseGetAuthnDescriptorResponse(): GetAuthnDescriptorResponse {
  */
 export const GetAuthnDescriptorResponse = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetAuthnDescriptorResponse",
-  aminoType: "cosmos-sdk/GetAuthnDescriptorResponse",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetAuthnDescriptorResponse",
   is(o: any): o is GetAuthnDescriptorResponse {
     return o && o.$typeUrl === GetAuthnDescriptorResponse.typeUrl;
   },
@@ -2454,7 +2454,7 @@ export const GetAuthnDescriptorResponse = {
   },
   toAminoMsg(message: GetAuthnDescriptorResponse): GetAuthnDescriptorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetAuthnDescriptorResponse",
+      type: "/cosmos.base.reflection.v2alpha1.GetAuthnDescriptorResponse",
       value: GetAuthnDescriptorResponse.toAmino(message)
     };
   },
@@ -2477,6 +2477,8 @@ export const GetAuthnDescriptorResponse = {
     AuthnDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetAuthnDescriptorResponse.typeUrl, GetAuthnDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetAuthnDescriptorResponse.aminoType, GetAuthnDescriptorResponse.typeUrl);
 function createBaseGetChainDescriptorRequest(): GetChainDescriptorRequest {
   return {};
 }
@@ -2488,7 +2490,7 @@ function createBaseGetChainDescriptorRequest(): GetChainDescriptorRequest {
  */
 export const GetChainDescriptorRequest = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetChainDescriptorRequest",
-  aminoType: "cosmos-sdk/GetChainDescriptorRequest",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetChainDescriptorRequest",
   is(o: any): o is GetChainDescriptorRequest {
     return o && o.$typeUrl === GetChainDescriptorRequest.typeUrl;
   },
@@ -2532,7 +2534,7 @@ export const GetChainDescriptorRequest = {
   },
   toAminoMsg(message: GetChainDescriptorRequest): GetChainDescriptorRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetChainDescriptorRequest",
+      type: "/cosmos.base.reflection.v2alpha1.GetChainDescriptorRequest",
       value: GetChainDescriptorRequest.toAmino(message)
     };
   },
@@ -2550,6 +2552,8 @@ export const GetChainDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetChainDescriptorRequest.typeUrl, GetChainDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetChainDescriptorRequest.aminoType, GetChainDescriptorRequest.typeUrl);
 function createBaseGetChainDescriptorResponse(): GetChainDescriptorResponse {
   return {
     chain: undefined
@@ -2563,7 +2567,7 @@ function createBaseGetChainDescriptorResponse(): GetChainDescriptorResponse {
  */
 export const GetChainDescriptorResponse = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetChainDescriptorResponse",
-  aminoType: "cosmos-sdk/GetChainDescriptorResponse",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetChainDescriptorResponse",
   is(o: any): o is GetChainDescriptorResponse {
     return o && o.$typeUrl === GetChainDescriptorResponse.typeUrl;
   },
@@ -2618,7 +2622,7 @@ export const GetChainDescriptorResponse = {
   },
   toAminoMsg(message: GetChainDescriptorResponse): GetChainDescriptorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetChainDescriptorResponse",
+      type: "/cosmos.base.reflection.v2alpha1.GetChainDescriptorResponse",
       value: GetChainDescriptorResponse.toAmino(message)
     };
   },
@@ -2641,6 +2645,8 @@ export const GetChainDescriptorResponse = {
     ChainDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetChainDescriptorResponse.typeUrl, GetChainDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetChainDescriptorResponse.aminoType, GetChainDescriptorResponse.typeUrl);
 function createBaseGetCodecDescriptorRequest(): GetCodecDescriptorRequest {
   return {};
 }
@@ -2652,7 +2658,7 @@ function createBaseGetCodecDescriptorRequest(): GetCodecDescriptorRequest {
  */
 export const GetCodecDescriptorRequest = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetCodecDescriptorRequest",
-  aminoType: "cosmos-sdk/GetCodecDescriptorRequest",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetCodecDescriptorRequest",
   is(o: any): o is GetCodecDescriptorRequest {
     return o && o.$typeUrl === GetCodecDescriptorRequest.typeUrl;
   },
@@ -2696,7 +2702,7 @@ export const GetCodecDescriptorRequest = {
   },
   toAminoMsg(message: GetCodecDescriptorRequest): GetCodecDescriptorRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetCodecDescriptorRequest",
+      type: "/cosmos.base.reflection.v2alpha1.GetCodecDescriptorRequest",
       value: GetCodecDescriptorRequest.toAmino(message)
     };
   },
@@ -2714,6 +2720,8 @@ export const GetCodecDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetCodecDescriptorRequest.typeUrl, GetCodecDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetCodecDescriptorRequest.aminoType, GetCodecDescriptorRequest.typeUrl);
 function createBaseGetCodecDescriptorResponse(): GetCodecDescriptorResponse {
   return {
     codec: undefined
@@ -2727,7 +2735,7 @@ function createBaseGetCodecDescriptorResponse(): GetCodecDescriptorResponse {
  */
 export const GetCodecDescriptorResponse = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetCodecDescriptorResponse",
-  aminoType: "cosmos-sdk/GetCodecDescriptorResponse",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetCodecDescriptorResponse",
   is(o: any): o is GetCodecDescriptorResponse {
     return o && o.$typeUrl === GetCodecDescriptorResponse.typeUrl;
   },
@@ -2782,7 +2790,7 @@ export const GetCodecDescriptorResponse = {
   },
   toAminoMsg(message: GetCodecDescriptorResponse): GetCodecDescriptorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetCodecDescriptorResponse",
+      type: "/cosmos.base.reflection.v2alpha1.GetCodecDescriptorResponse",
       value: GetCodecDescriptorResponse.toAmino(message)
     };
   },
@@ -2805,6 +2813,8 @@ export const GetCodecDescriptorResponse = {
     CodecDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetCodecDescriptorResponse.typeUrl, GetCodecDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetCodecDescriptorResponse.aminoType, GetCodecDescriptorResponse.typeUrl);
 function createBaseGetConfigurationDescriptorRequest(): GetConfigurationDescriptorRequest {
   return {};
 }
@@ -2816,7 +2826,7 @@ function createBaseGetConfigurationDescriptorRequest(): GetConfigurationDescript
  */
 export const GetConfigurationDescriptorRequest = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetConfigurationDescriptorRequest",
-  aminoType: "cosmos-sdk/GetConfigurationDescriptorRequest",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetConfigurationDescriptorRequest",
   is(o: any): o is GetConfigurationDescriptorRequest {
     return o && o.$typeUrl === GetConfigurationDescriptorRequest.typeUrl;
   },
@@ -2860,7 +2870,7 @@ export const GetConfigurationDescriptorRequest = {
   },
   toAminoMsg(message: GetConfigurationDescriptorRequest): GetConfigurationDescriptorRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetConfigurationDescriptorRequest",
+      type: "/cosmos.base.reflection.v2alpha1.GetConfigurationDescriptorRequest",
       value: GetConfigurationDescriptorRequest.toAmino(message)
     };
   },
@@ -2878,6 +2888,8 @@ export const GetConfigurationDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetConfigurationDescriptorRequest.typeUrl, GetConfigurationDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetConfigurationDescriptorRequest.aminoType, GetConfigurationDescriptorRequest.typeUrl);
 function createBaseGetConfigurationDescriptorResponse(): GetConfigurationDescriptorResponse {
   return {
     config: undefined
@@ -2891,7 +2903,7 @@ function createBaseGetConfigurationDescriptorResponse(): GetConfigurationDescrip
  */
 export const GetConfigurationDescriptorResponse = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetConfigurationDescriptorResponse",
-  aminoType: "cosmos-sdk/GetConfigurationDescriptorResponse",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetConfigurationDescriptorResponse",
   is(o: any): o is GetConfigurationDescriptorResponse {
     return o && o.$typeUrl === GetConfigurationDescriptorResponse.typeUrl;
   },
@@ -2946,7 +2958,7 @@ export const GetConfigurationDescriptorResponse = {
   },
   toAminoMsg(message: GetConfigurationDescriptorResponse): GetConfigurationDescriptorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetConfigurationDescriptorResponse",
+      type: "/cosmos.base.reflection.v2alpha1.GetConfigurationDescriptorResponse",
       value: GetConfigurationDescriptorResponse.toAmino(message)
     };
   },
@@ -2969,6 +2981,8 @@ export const GetConfigurationDescriptorResponse = {
     ConfigurationDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetConfigurationDescriptorResponse.typeUrl, GetConfigurationDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetConfigurationDescriptorResponse.aminoType, GetConfigurationDescriptorResponse.typeUrl);
 function createBaseGetQueryServicesDescriptorRequest(): GetQueryServicesDescriptorRequest {
   return {};
 }
@@ -2980,7 +2994,7 @@ function createBaseGetQueryServicesDescriptorRequest(): GetQueryServicesDescript
  */
 export const GetQueryServicesDescriptorRequest = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetQueryServicesDescriptorRequest",
-  aminoType: "cosmos-sdk/GetQueryServicesDescriptorRequest",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetQueryServicesDescriptorRequest",
   is(o: any): o is GetQueryServicesDescriptorRequest {
     return o && o.$typeUrl === GetQueryServicesDescriptorRequest.typeUrl;
   },
@@ -3024,7 +3038,7 @@ export const GetQueryServicesDescriptorRequest = {
   },
   toAminoMsg(message: GetQueryServicesDescriptorRequest): GetQueryServicesDescriptorRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetQueryServicesDescriptorRequest",
+      type: "/cosmos.base.reflection.v2alpha1.GetQueryServicesDescriptorRequest",
       value: GetQueryServicesDescriptorRequest.toAmino(message)
     };
   },
@@ -3042,6 +3056,8 @@ export const GetQueryServicesDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetQueryServicesDescriptorRequest.typeUrl, GetQueryServicesDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetQueryServicesDescriptorRequest.aminoType, GetQueryServicesDescriptorRequest.typeUrl);
 function createBaseGetQueryServicesDescriptorResponse(): GetQueryServicesDescriptorResponse {
   return {
     queries: undefined
@@ -3055,7 +3071,7 @@ function createBaseGetQueryServicesDescriptorResponse(): GetQueryServicesDescrip
  */
 export const GetQueryServicesDescriptorResponse = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetQueryServicesDescriptorResponse",
-  aminoType: "cosmos-sdk/GetQueryServicesDescriptorResponse",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetQueryServicesDescriptorResponse",
   is(o: any): o is GetQueryServicesDescriptorResponse {
     return o && o.$typeUrl === GetQueryServicesDescriptorResponse.typeUrl;
   },
@@ -3110,7 +3126,7 @@ export const GetQueryServicesDescriptorResponse = {
   },
   toAminoMsg(message: GetQueryServicesDescriptorResponse): GetQueryServicesDescriptorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetQueryServicesDescriptorResponse",
+      type: "/cosmos.base.reflection.v2alpha1.GetQueryServicesDescriptorResponse",
       value: GetQueryServicesDescriptorResponse.toAmino(message)
     };
   },
@@ -3133,6 +3149,8 @@ export const GetQueryServicesDescriptorResponse = {
     QueryServicesDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetQueryServicesDescriptorResponse.typeUrl, GetQueryServicesDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetQueryServicesDescriptorResponse.aminoType, GetQueryServicesDescriptorResponse.typeUrl);
 function createBaseGetTxDescriptorRequest(): GetTxDescriptorRequest {
   return {};
 }
@@ -3144,7 +3162,7 @@ function createBaseGetTxDescriptorRequest(): GetTxDescriptorRequest {
  */
 export const GetTxDescriptorRequest = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetTxDescriptorRequest",
-  aminoType: "cosmos-sdk/GetTxDescriptorRequest",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetTxDescriptorRequest",
   is(o: any): o is GetTxDescriptorRequest {
     return o && o.$typeUrl === GetTxDescriptorRequest.typeUrl;
   },
@@ -3188,7 +3206,7 @@ export const GetTxDescriptorRequest = {
   },
   toAminoMsg(message: GetTxDescriptorRequest): GetTxDescriptorRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetTxDescriptorRequest",
+      type: "/cosmos.base.reflection.v2alpha1.GetTxDescriptorRequest",
       value: GetTxDescriptorRequest.toAmino(message)
     };
   },
@@ -3206,6 +3224,8 @@ export const GetTxDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetTxDescriptorRequest.typeUrl, GetTxDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetTxDescriptorRequest.aminoType, GetTxDescriptorRequest.typeUrl);
 function createBaseGetTxDescriptorResponse(): GetTxDescriptorResponse {
   return {
     tx: undefined
@@ -3219,7 +3239,7 @@ function createBaseGetTxDescriptorResponse(): GetTxDescriptorResponse {
  */
 export const GetTxDescriptorResponse = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.GetTxDescriptorResponse",
-  aminoType: "cosmos-sdk/GetTxDescriptorResponse",
+  aminoType: "/cosmos.base.reflection.v2alpha1.GetTxDescriptorResponse",
   is(o: any): o is GetTxDescriptorResponse {
     return o && o.$typeUrl === GetTxDescriptorResponse.typeUrl;
   },
@@ -3274,7 +3294,7 @@ export const GetTxDescriptorResponse = {
   },
   toAminoMsg(message: GetTxDescriptorResponse): GetTxDescriptorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetTxDescriptorResponse",
+      type: "/cosmos.base.reflection.v2alpha1.GetTxDescriptorResponse",
       value: GetTxDescriptorResponse.toAmino(message)
     };
   },
@@ -3297,6 +3317,8 @@ export const GetTxDescriptorResponse = {
     TxDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetTxDescriptorResponse.typeUrl, GetTxDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetTxDescriptorResponse.aminoType, GetTxDescriptorResponse.typeUrl);
 function createBaseQueryServicesDescriptor(): QueryServicesDescriptor {
   return {
     queryServices: []
@@ -3310,7 +3332,7 @@ function createBaseQueryServicesDescriptor(): QueryServicesDescriptor {
  */
 export const QueryServicesDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.QueryServicesDescriptor",
-  aminoType: "cosmos-sdk/QueryServicesDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.QueryServicesDescriptor",
   is(o: any): o is QueryServicesDescriptor {
     return o && (o.$typeUrl === QueryServicesDescriptor.typeUrl || Array.isArray(o.queryServices) && (!o.queryServices.length || QueryServiceDescriptor.is(o.queryServices[0])));
   },
@@ -3355,11 +3377,7 @@ export const QueryServicesDescriptor = {
   },
   toAmino(message: QueryServicesDescriptor): QueryServicesDescriptorAmino {
     const obj: any = {};
-    if (message.queryServices) {
-      obj.query_services = message.queryServices.map(e => e ? QueryServiceDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.query_services = message.queryServices;
-    }
+    obj.query_services = message.queryServices?.length ? message.queryServices.map(e => e ? QueryServiceDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryServicesDescriptorAminoMsg): QueryServicesDescriptor {
@@ -3367,7 +3385,7 @@ export const QueryServicesDescriptor = {
   },
   toAminoMsg(message: QueryServicesDescriptor): QueryServicesDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/QueryServicesDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.QueryServicesDescriptor",
       value: QueryServicesDescriptor.toAmino(message)
     };
   },
@@ -3390,6 +3408,8 @@ export const QueryServicesDescriptor = {
     QueryServiceDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryServicesDescriptor.typeUrl, QueryServicesDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryServicesDescriptor.aminoType, QueryServicesDescriptor.typeUrl);
 function createBaseQueryServiceDescriptor(): QueryServiceDescriptor {
   return {
     fullname: "",
@@ -3405,7 +3425,7 @@ function createBaseQueryServiceDescriptor(): QueryServiceDescriptor {
  */
 export const QueryServiceDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.QueryServiceDescriptor",
-  aminoType: "cosmos-sdk/QueryServiceDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.QueryServiceDescriptor",
   is(o: any): o is QueryServiceDescriptor {
     return o && (o.$typeUrl === QueryServiceDescriptor.typeUrl || typeof o.fullname === "string" && typeof o.isModule === "boolean" && Array.isArray(o.methods) && (!o.methods.length || QueryMethodDescriptor.is(o.methods[0])));
   },
@@ -3470,13 +3490,9 @@ export const QueryServiceDescriptor = {
   },
   toAmino(message: QueryServiceDescriptor): QueryServiceDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    obj.is_module = message.isModule === false ? undefined : message.isModule;
-    if (message.methods) {
-      obj.methods = message.methods.map(e => e ? QueryMethodDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.methods = message.methods;
-    }
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.is_module = message.isModule ? true : undefined;
+    obj.methods = message.methods?.length ? message.methods.map(e => e ? QueryMethodDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryServiceDescriptorAminoMsg): QueryServiceDescriptor {
@@ -3484,7 +3500,7 @@ export const QueryServiceDescriptor = {
   },
   toAminoMsg(message: QueryServiceDescriptor): QueryServiceDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/QueryServiceDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.QueryServiceDescriptor",
       value: QueryServiceDescriptor.toAmino(message)
     };
   },
@@ -3507,6 +3523,8 @@ export const QueryServiceDescriptor = {
     QueryMethodDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryServiceDescriptor.typeUrl, QueryServiceDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryServiceDescriptor.aminoType, QueryServiceDescriptor.typeUrl);
 function createBaseQueryMethodDescriptor(): QueryMethodDescriptor {
   return {
     name: "",
@@ -3523,7 +3541,7 @@ function createBaseQueryMethodDescriptor(): QueryMethodDescriptor {
  */
 export const QueryMethodDescriptor = {
   typeUrl: "/cosmos.base.reflection.v2alpha1.QueryMethodDescriptor",
-  aminoType: "cosmos-sdk/QueryMethodDescriptor",
+  aminoType: "/cosmos.base.reflection.v2alpha1.QueryMethodDescriptor",
   is(o: any): o is QueryMethodDescriptor {
     return o && (o.$typeUrl === QueryMethodDescriptor.typeUrl || typeof o.name === "string" && typeof o.fullQueryPath === "string");
   },
@@ -3580,8 +3598,8 @@ export const QueryMethodDescriptor = {
   },
   toAmino(message: QueryMethodDescriptor): QueryMethodDescriptorAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.full_query_path = message.fullQueryPath === "" ? undefined : message.fullQueryPath;
+    obj.name = message.name ? message.name : undefined;
+    obj.full_query_path = message.fullQueryPath ? message.fullQueryPath : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryMethodDescriptorAminoMsg): QueryMethodDescriptor {
@@ -3589,7 +3607,7 @@ export const QueryMethodDescriptor = {
   },
   toAminoMsg(message: QueryMethodDescriptor): QueryMethodDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/QueryMethodDescriptor",
+      type: "/cosmos.base.reflection.v2alpha1.QueryMethodDescriptor",
       value: QueryMethodDescriptor.toAmino(message)
     };
   },
@@ -3607,3 +3625,5 @@ export const QueryMethodDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryMethodDescriptor.typeUrl, QueryMethodDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryMethodDescriptor.aminoType, QueryMethodDescriptor.typeUrl);

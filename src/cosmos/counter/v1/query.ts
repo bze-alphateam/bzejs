@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * QueryGetCountRequest defines the request type for querying x/mock count.
  * @name QueryGetCountRequest
@@ -75,7 +76,7 @@ function createBaseQueryGetCountRequest(): QueryGetCountRequest {
  */
 export const QueryGetCountRequest = {
   typeUrl: "/cosmos.counter.v1.QueryGetCountRequest",
-  aminoType: "cosmos-sdk/QueryGetCountRequest",
+  aminoType: "/cosmos.counter.v1.QueryGetCountRequest",
   is(o: any): o is QueryGetCountRequest {
     return o && o.$typeUrl === QueryGetCountRequest.typeUrl;
   },
@@ -119,7 +120,7 @@ export const QueryGetCountRequest = {
   },
   toAminoMsg(message: QueryGetCountRequest): QueryGetCountRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGetCountRequest",
+      type: "/cosmos.counter.v1.QueryGetCountRequest",
       value: QueryGetCountRequest.toAmino(message)
     };
   },
@@ -137,6 +138,8 @@ export const QueryGetCountRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGetCountRequest.typeUrl, QueryGetCountRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGetCountRequest.aminoType, QueryGetCountRequest.typeUrl);
 function createBaseQueryGetCountResponse(): QueryGetCountResponse {
   return {
     totalCount: BigInt(0)
@@ -150,7 +153,7 @@ function createBaseQueryGetCountResponse(): QueryGetCountResponse {
  */
 export const QueryGetCountResponse = {
   typeUrl: "/cosmos.counter.v1.QueryGetCountResponse",
-  aminoType: "cosmos-sdk/QueryGetCountResponse",
+  aminoType: "/cosmos.counter.v1.QueryGetCountResponse",
   is(o: any): o is QueryGetCountResponse {
     return o && (o.$typeUrl === QueryGetCountResponse.typeUrl || typeof o.totalCount === "bigint");
   },
@@ -197,7 +200,7 @@ export const QueryGetCountResponse = {
   },
   toAmino(message: QueryGetCountResponse): QueryGetCountResponseAmino {
     const obj: any = {};
-    obj.total_count = message.totalCount !== BigInt(0) ? message.totalCount?.toString() : undefined;
+    obj.total_count = message.totalCount ? message.totalCount.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryGetCountResponseAminoMsg): QueryGetCountResponse {
@@ -205,7 +208,7 @@ export const QueryGetCountResponse = {
   },
   toAminoMsg(message: QueryGetCountResponse): QueryGetCountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGetCountResponse",
+      type: "/cosmos.counter.v1.QueryGetCountResponse",
       value: QueryGetCountResponse.toAmino(message)
     };
   },
@@ -223,3 +226,5 @@ export const QueryGetCountResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGetCountResponse.typeUrl, QueryGetCountResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGetCountResponse.aminoType, QueryGetCountResponse.typeUrl);

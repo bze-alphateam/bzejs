@@ -273,7 +273,7 @@ function createBaseMsgRegisterInterchainAccount(): MsgRegisterInterchainAccount 
  */
 export const MsgRegisterInterchainAccount = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccount",
-  aminoType: "cosmos-sdk/MsgRegisterInterchainAccount",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccount",
   is(o: any): o is MsgRegisterInterchainAccount {
     return o && (o.$typeUrl === MsgRegisterInterchainAccount.typeUrl || typeof o.owner === "string" && typeof o.connectionId === "string" && typeof o.version === "string" && isSet(o.ordering));
   },
@@ -350,10 +350,10 @@ export const MsgRegisterInterchainAccount = {
   },
   toAmino(message: MsgRegisterInterchainAccount): MsgRegisterInterchainAccountAmino {
     const obj: any = {};
-    obj.owner = message.owner === "" ? undefined : message.owner;
-    obj.connection_id = message.connectionId === "" ? undefined : message.connectionId;
-    obj.version = message.version === "" ? undefined : message.version;
-    obj.ordering = message.ordering === 0 ? undefined : message.ordering;
+    obj.owner = message.owner ? message.owner : undefined;
+    obj.connection_id = message.connectionId ? message.connectionId : undefined;
+    obj.version = message.version ? message.version : undefined;
+    obj.ordering = message.ordering ? message.ordering : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgRegisterInterchainAccountAminoMsg): MsgRegisterInterchainAccount {
@@ -361,7 +361,7 @@ export const MsgRegisterInterchainAccount = {
   },
   toAminoMsg(message: MsgRegisterInterchainAccount): MsgRegisterInterchainAccountAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRegisterInterchainAccount",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccount",
       value: MsgRegisterInterchainAccount.toAmino(message)
     };
   },
@@ -379,6 +379,8 @@ export const MsgRegisterInterchainAccount = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRegisterInterchainAccount.typeUrl, MsgRegisterInterchainAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRegisterInterchainAccount.aminoType, MsgRegisterInterchainAccount.typeUrl);
 function createBaseMsgRegisterInterchainAccountResponse(): MsgRegisterInterchainAccountResponse {
   return {
     channelId: "",
@@ -393,7 +395,7 @@ function createBaseMsgRegisterInterchainAccountResponse(): MsgRegisterInterchain
  */
 export const MsgRegisterInterchainAccountResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccountResponse",
-  aminoType: "cosmos-sdk/MsgRegisterInterchainAccountResponse",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccountResponse",
   is(o: any): o is MsgRegisterInterchainAccountResponse {
     return o && (o.$typeUrl === MsgRegisterInterchainAccountResponse.typeUrl || typeof o.channelId === "string" && typeof o.portId === "string");
   },
@@ -450,8 +452,8 @@ export const MsgRegisterInterchainAccountResponse = {
   },
   toAmino(message: MsgRegisterInterchainAccountResponse): MsgRegisterInterchainAccountResponseAmino {
     const obj: any = {};
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.port_id = message.portId === "" ? undefined : message.portId;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.port_id = message.portId ? message.portId : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgRegisterInterchainAccountResponseAminoMsg): MsgRegisterInterchainAccountResponse {
@@ -459,7 +461,7 @@ export const MsgRegisterInterchainAccountResponse = {
   },
   toAminoMsg(message: MsgRegisterInterchainAccountResponse): MsgRegisterInterchainAccountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRegisterInterchainAccountResponse",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccountResponse",
       value: MsgRegisterInterchainAccountResponse.toAmino(message)
     };
   },
@@ -477,6 +479,8 @@ export const MsgRegisterInterchainAccountResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRegisterInterchainAccountResponse.typeUrl, MsgRegisterInterchainAccountResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRegisterInterchainAccountResponse.aminoType, MsgRegisterInterchainAccountResponse.typeUrl);
 function createBaseMsgSendTx(): MsgSendTx {
   return {
     owner: "",
@@ -493,7 +497,7 @@ function createBaseMsgSendTx(): MsgSendTx {
  */
 export const MsgSendTx = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTx",
-  aminoType: "cosmos-sdk/MsgSendTx",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTx",
   is(o: any): o is MsgSendTx {
     return o && (o.$typeUrl === MsgSendTx.typeUrl || typeof o.owner === "string" && typeof o.connectionId === "string" && InterchainAccountPacketData.is(o.packetData) && typeof o.relativeTimeout === "bigint");
   },
@@ -570,10 +574,10 @@ export const MsgSendTx = {
   },
   toAmino(message: MsgSendTx): MsgSendTxAmino {
     const obj: any = {};
-    obj.owner = message.owner === "" ? undefined : message.owner;
-    obj.connection_id = message.connectionId === "" ? undefined : message.connectionId;
-    obj.packet_data = message.packetData ? InterchainAccountPacketData.toAmino(message.packetData) : undefined;
-    obj.relative_timeout = message.relativeTimeout !== BigInt(0) ? message.relativeTimeout?.toString() : undefined;
+    obj.owner = message.owner ? message.owner : undefined;
+    obj.connection_id = message.connectionId ? message.connectionId : undefined;
+    obj.packet_data = InterchainAccountPacketData.toAmino(message.packetData ?? InterchainAccountPacketData.fromPartial({}));
+    obj.relative_timeout = message.relativeTimeout ? message.relativeTimeout.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSendTxAminoMsg): MsgSendTx {
@@ -581,7 +585,7 @@ export const MsgSendTx = {
   },
   toAminoMsg(message: MsgSendTx): MsgSendTxAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSendTx",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTx",
       value: MsgSendTx.toAmino(message)
     };
   },
@@ -604,6 +608,8 @@ export const MsgSendTx = {
     InterchainAccountPacketData.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSendTx.typeUrl, MsgSendTx);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSendTx.aminoType, MsgSendTx.typeUrl);
 function createBaseMsgSendTxResponse(): MsgSendTxResponse {
   return {
     sequence: BigInt(0)
@@ -617,7 +623,7 @@ function createBaseMsgSendTxResponse(): MsgSendTxResponse {
  */
 export const MsgSendTxResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTxResponse",
-  aminoType: "cosmos-sdk/MsgSendTxResponse",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTxResponse",
   is(o: any): o is MsgSendTxResponse {
     return o && (o.$typeUrl === MsgSendTxResponse.typeUrl || typeof o.sequence === "bigint");
   },
@@ -664,7 +670,7 @@ export const MsgSendTxResponse = {
   },
   toAmino(message: MsgSendTxResponse): MsgSendTxResponseAmino {
     const obj: any = {};
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSendTxResponseAminoMsg): MsgSendTxResponse {
@@ -672,7 +678,7 @@ export const MsgSendTxResponse = {
   },
   toAminoMsg(message: MsgSendTxResponse): MsgSendTxResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSendTxResponse",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTxResponse",
       value: MsgSendTxResponse.toAmino(message)
     };
   },
@@ -690,6 +696,8 @@ export const MsgSendTxResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSendTxResponse.typeUrl, MsgSendTxResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSendTxResponse.aminoType, MsgSendTxResponse.typeUrl);
 function createBaseMsgUpdateParams(): MsgUpdateParams {
   return {
     signer: "",
@@ -704,7 +712,7 @@ function createBaseMsgUpdateParams(): MsgUpdateParams {
  */
 export const MsgUpdateParams = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParams",
-  aminoType: "cosmos-sdk/MsgUpdateParams",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParams",
   is(o: any): o is MsgUpdateParams {
     return o && (o.$typeUrl === MsgUpdateParams.typeUrl || typeof o.signer === "string" && Params.is(o.params));
   },
@@ -761,8 +769,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -770,7 +778,7 @@ export const MsgUpdateParams = {
   },
   toAminoMsg(message: MsgUpdateParams): MsgUpdateParamsAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParams",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParams",
       value: MsgUpdateParams.toAmino(message)
     };
   },
@@ -793,6 +801,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -804,7 +814,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -848,7 +858,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },
@@ -866,3 +876,5 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParamsResponse.aminoType, MsgUpdateParamsResponse.typeUrl);

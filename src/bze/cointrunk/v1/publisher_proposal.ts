@@ -150,11 +150,11 @@ export const PublisherProposal = {
   },
   toAmino(message: PublisherProposal): PublisherProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.active = message.active === false ? undefined : message.active;
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.active = message.active ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: PublisherProposalAminoMsg): PublisherProposal {
@@ -179,3 +179,4 @@ export const PublisherProposal = {
     GlobalDecoderRegistry.register(PublisherProposal.typeUrl, PublisherProposal);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(PublisherProposal.typeUrl, PublisherProposal);

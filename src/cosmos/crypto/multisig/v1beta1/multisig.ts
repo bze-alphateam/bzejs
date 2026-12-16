@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../../../helpers";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * MultiSignature wraps the signatures from a multisig.LegacyAminoPubKey.
  * See cosmos.tx.v1betata1.ModeInfo.Multi for how to specify which signers
@@ -104,7 +105,7 @@ function createBaseMultiSignature(): MultiSignature {
  */
 export const MultiSignature = {
   typeUrl: "/cosmos.crypto.multisig.v1beta1.MultiSignature",
-  aminoType: "cosmos-sdk/MultiSignature",
+  aminoType: "/cosmos.crypto.multisig.v1beta1.MultiSignature",
   is(o: any): o is MultiSignature {
     return o && (o.$typeUrl === MultiSignature.typeUrl || Array.isArray(o.signatures) && (!o.signatures.length || o.signatures[0] instanceof Uint8Array || typeof o.signatures[0] === "string"));
   },
@@ -149,11 +150,7 @@ export const MultiSignature = {
   },
   toAmino(message: MultiSignature): MultiSignatureAmino {
     const obj: any = {};
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => base64FromBytes(e));
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: MultiSignatureAminoMsg): MultiSignature {
@@ -161,7 +158,7 @@ export const MultiSignature = {
   },
   toAminoMsg(message: MultiSignature): MultiSignatureAminoMsg {
     return {
-      type: "cosmos-sdk/MultiSignature",
+      type: "/cosmos.crypto.multisig.v1beta1.MultiSignature",
       value: MultiSignature.toAmino(message)
     };
   },
@@ -179,6 +176,8 @@ export const MultiSignature = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MultiSignature.typeUrl, MultiSignature);
+GlobalDecoderRegistry.registerAminoProtoMapping(MultiSignature.aminoType, MultiSignature.typeUrl);
 function createBaseCompactBitArray(): CompactBitArray {
   return {
     extraBitsStored: 0,
@@ -196,7 +195,7 @@ function createBaseCompactBitArray(): CompactBitArray {
  */
 export const CompactBitArray = {
   typeUrl: "/cosmos.crypto.multisig.v1beta1.CompactBitArray",
-  aminoType: "cosmos-sdk/CompactBitArray",
+  aminoType: "/cosmos.crypto.multisig.v1beta1.CompactBitArray",
   is(o: any): o is CompactBitArray {
     return o && (o.$typeUrl === CompactBitArray.typeUrl || typeof o.extraBitsStored === "number" && (o.elems instanceof Uint8Array || typeof o.elems === "string"));
   },
@@ -253,8 +252,8 @@ export const CompactBitArray = {
   },
   toAmino(message: CompactBitArray): CompactBitArrayAmino {
     const obj: any = {};
-    obj.extra_bits_stored = message.extraBitsStored === 0 ? undefined : message.extraBitsStored;
-    obj.elems = message.elems ? base64FromBytes(message.elems) : undefined;
+    obj.extra_bits_stored = message.extraBitsStored ? message.extraBitsStored : undefined;
+    obj.elems = message.elems?.length ? base64FromBytes(message.elems) : undefined;
     return obj;
   },
   fromAminoMsg(object: CompactBitArrayAminoMsg): CompactBitArray {
@@ -262,7 +261,7 @@ export const CompactBitArray = {
   },
   toAminoMsg(message: CompactBitArray): CompactBitArrayAminoMsg {
     return {
-      type: "cosmos-sdk/CompactBitArray",
+      type: "/cosmos.crypto.multisig.v1beta1.CompactBitArray",
       value: CompactBitArray.toAmino(message)
     };
   },
@@ -280,3 +279,5 @@ export const CompactBitArray = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CompactBitArray.typeUrl, CompactBitArray);
+GlobalDecoderRegistry.registerAminoProtoMapping(CompactBitArray.aminoType, CompactBitArray.typeUrl);

@@ -159,7 +159,7 @@ function createBaseQueryInterchainAccountRequest(): QueryInterchainAccountReques
  */
 export const QueryInterchainAccountRequest = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.QueryInterchainAccountRequest",
-  aminoType: "cosmos-sdk/QueryInterchainAccountRequest",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.QueryInterchainAccountRequest",
   is(o: any): o is QueryInterchainAccountRequest {
     return o && (o.$typeUrl === QueryInterchainAccountRequest.typeUrl || typeof o.owner === "string" && typeof o.connectionId === "string");
   },
@@ -216,8 +216,8 @@ export const QueryInterchainAccountRequest = {
   },
   toAmino(message: QueryInterchainAccountRequest): QueryInterchainAccountRequestAmino {
     const obj: any = {};
-    obj.owner = message.owner === "" ? undefined : message.owner;
-    obj.connection_id = message.connectionId === "" ? undefined : message.connectionId;
+    obj.owner = message.owner ? message.owner : undefined;
+    obj.connection_id = message.connectionId ? message.connectionId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryInterchainAccountRequestAminoMsg): QueryInterchainAccountRequest {
@@ -225,7 +225,7 @@ export const QueryInterchainAccountRequest = {
   },
   toAminoMsg(message: QueryInterchainAccountRequest): QueryInterchainAccountRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryInterchainAccountRequest",
+      type: "/ibc.applications.interchain_accounts.controller.v1.QueryInterchainAccountRequest",
       value: QueryInterchainAccountRequest.toAmino(message)
     };
   },
@@ -243,6 +243,8 @@ export const QueryInterchainAccountRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryInterchainAccountRequest.typeUrl, QueryInterchainAccountRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryInterchainAccountRequest.aminoType, QueryInterchainAccountRequest.typeUrl);
 function createBaseQueryInterchainAccountResponse(): QueryInterchainAccountResponse {
   return {
     address: ""
@@ -256,7 +258,7 @@ function createBaseQueryInterchainAccountResponse(): QueryInterchainAccountRespo
  */
 export const QueryInterchainAccountResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.QueryInterchainAccountResponse",
-  aminoType: "cosmos-sdk/QueryInterchainAccountResponse",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.QueryInterchainAccountResponse",
   is(o: any): o is QueryInterchainAccountResponse {
     return o && (o.$typeUrl === QueryInterchainAccountResponse.typeUrl || typeof o.address === "string");
   },
@@ -303,7 +305,7 @@ export const QueryInterchainAccountResponse = {
   },
   toAmino(message: QueryInterchainAccountResponse): QueryInterchainAccountResponseAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryInterchainAccountResponseAminoMsg): QueryInterchainAccountResponse {
@@ -311,7 +313,7 @@ export const QueryInterchainAccountResponse = {
   },
   toAminoMsg(message: QueryInterchainAccountResponse): QueryInterchainAccountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryInterchainAccountResponse",
+      type: "/ibc.applications.interchain_accounts.controller.v1.QueryInterchainAccountResponse",
       value: QueryInterchainAccountResponse.toAmino(message)
     };
   },
@@ -329,6 +331,8 @@ export const QueryInterchainAccountResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryInterchainAccountResponse.typeUrl, QueryInterchainAccountResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryInterchainAccountResponse.aminoType, QueryInterchainAccountResponse.typeUrl);
 function createBaseQueryParamsRequest(): QueryParamsRequest {
   return {};
 }
@@ -340,7 +344,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && o.$typeUrl === QueryParamsRequest.typeUrl;
   },
@@ -384,7 +388,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/ibc.applications.interchain_accounts.controller.v1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -402,6 +406,8 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsRequest.aminoType, QueryParamsRequest.typeUrl);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: undefined
@@ -415,7 +421,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && o.$typeUrl === QueryParamsResponse.typeUrl;
   },
@@ -470,7 +476,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/ibc.applications.interchain_accounts.controller.v1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -493,3 +499,5 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsResponse.aminoType, QueryParamsResponse.typeUrl);

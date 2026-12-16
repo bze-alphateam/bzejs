@@ -313,7 +313,7 @@ function createBaseQueryGrantsRequest(): QueryGrantsRequest {
  */
 export const QueryGrantsRequest = {
   typeUrl: "/cosmos.authz.v1beta1.QueryGrantsRequest",
-  aminoType: "cosmos-sdk/QueryGrantsRequest",
+  aminoType: "/cosmos.authz.v1beta1.QueryGrantsRequest",
   is(o: any): o is QueryGrantsRequest {
     return o && (o.$typeUrl === QueryGrantsRequest.typeUrl || typeof o.granter === "string" && typeof o.grantee === "string" && typeof o.msgTypeUrl === "string");
   },
@@ -390,9 +390,9 @@ export const QueryGrantsRequest = {
   },
   toAmino(message: QueryGrantsRequest): QueryGrantsRequestAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
-    obj.msg_type_url = message.msgTypeUrl === "" ? undefined : message.msgTypeUrl;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
+    obj.msg_type_url = message.msgTypeUrl ? message.msgTypeUrl : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -401,7 +401,7 @@ export const QueryGrantsRequest = {
   },
   toAminoMsg(message: QueryGrantsRequest): QueryGrantsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGrantsRequest",
+      type: "/cosmos.authz.v1beta1.QueryGrantsRequest",
       value: QueryGrantsRequest.toAmino(message)
     };
   },
@@ -424,6 +424,8 @@ export const QueryGrantsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGrantsRequest.typeUrl, QueryGrantsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGrantsRequest.aminoType, QueryGrantsRequest.typeUrl);
 function createBaseQueryGrantsResponse(): QueryGrantsResponse {
   return {
     grants: [],
@@ -438,7 +440,7 @@ function createBaseQueryGrantsResponse(): QueryGrantsResponse {
  */
 export const QueryGrantsResponse = {
   typeUrl: "/cosmos.authz.v1beta1.QueryGrantsResponse",
-  aminoType: "cosmos-sdk/QueryGrantsResponse",
+  aminoType: "/cosmos.authz.v1beta1.QueryGrantsResponse",
   is(o: any): o is QueryGrantsResponse {
     return o && (o.$typeUrl === QueryGrantsResponse.typeUrl || Array.isArray(o.grants) && (!o.grants.length || Grant.is(o.grants[0])));
   },
@@ -493,11 +495,7 @@ export const QueryGrantsResponse = {
   },
   toAmino(message: QueryGrantsResponse): QueryGrantsResponseAmino {
     const obj: any = {};
-    if (message.grants) {
-      obj.grants = message.grants.map(e => e ? Grant.toAmino(e) : undefined);
-    } else {
-      obj.grants = message.grants;
-    }
+    obj.grants = message.grants?.length ? message.grants.map(e => e ? Grant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -506,7 +504,7 @@ export const QueryGrantsResponse = {
   },
   toAminoMsg(message: QueryGrantsResponse): QueryGrantsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGrantsResponse",
+      type: "/cosmos.authz.v1beta1.QueryGrantsResponse",
       value: QueryGrantsResponse.toAmino(message)
     };
   },
@@ -530,6 +528,8 @@ export const QueryGrantsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGrantsResponse.typeUrl, QueryGrantsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGrantsResponse.aminoType, QueryGrantsResponse.typeUrl);
 function createBaseQueryGranterGrantsRequest(): QueryGranterGrantsRequest {
   return {
     granter: "",
@@ -544,7 +544,7 @@ function createBaseQueryGranterGrantsRequest(): QueryGranterGrantsRequest {
  */
 export const QueryGranterGrantsRequest = {
   typeUrl: "/cosmos.authz.v1beta1.QueryGranterGrantsRequest",
-  aminoType: "cosmos-sdk/QueryGranterGrantsRequest",
+  aminoType: "/cosmos.authz.v1beta1.QueryGranterGrantsRequest",
   is(o: any): o is QueryGranterGrantsRequest {
     return o && (o.$typeUrl === QueryGranterGrantsRequest.typeUrl || typeof o.granter === "string");
   },
@@ -601,7 +601,7 @@ export const QueryGranterGrantsRequest = {
   },
   toAmino(message: QueryGranterGrantsRequest): QueryGranterGrantsRequestAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
+    obj.granter = message.granter ? message.granter : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -610,7 +610,7 @@ export const QueryGranterGrantsRequest = {
   },
   toAminoMsg(message: QueryGranterGrantsRequest): QueryGranterGrantsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGranterGrantsRequest",
+      type: "/cosmos.authz.v1beta1.QueryGranterGrantsRequest",
       value: QueryGranterGrantsRequest.toAmino(message)
     };
   },
@@ -633,6 +633,8 @@ export const QueryGranterGrantsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGranterGrantsRequest.typeUrl, QueryGranterGrantsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGranterGrantsRequest.aminoType, QueryGranterGrantsRequest.typeUrl);
 function createBaseQueryGranterGrantsResponse(): QueryGranterGrantsResponse {
   return {
     grants: [],
@@ -647,7 +649,7 @@ function createBaseQueryGranterGrantsResponse(): QueryGranterGrantsResponse {
  */
 export const QueryGranterGrantsResponse = {
   typeUrl: "/cosmos.authz.v1beta1.QueryGranterGrantsResponse",
-  aminoType: "cosmos-sdk/QueryGranterGrantsResponse",
+  aminoType: "/cosmos.authz.v1beta1.QueryGranterGrantsResponse",
   is(o: any): o is QueryGranterGrantsResponse {
     return o && (o.$typeUrl === QueryGranterGrantsResponse.typeUrl || Array.isArray(o.grants) && (!o.grants.length || GrantAuthorization.is(o.grants[0])));
   },
@@ -702,11 +704,7 @@ export const QueryGranterGrantsResponse = {
   },
   toAmino(message: QueryGranterGrantsResponse): QueryGranterGrantsResponseAmino {
     const obj: any = {};
-    if (message.grants) {
-      obj.grants = message.grants.map(e => e ? GrantAuthorization.toAmino(e) : undefined);
-    } else {
-      obj.grants = message.grants;
-    }
+    obj.grants = message.grants?.length ? message.grants.map(e => e ? GrantAuthorization.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -715,7 +713,7 @@ export const QueryGranterGrantsResponse = {
   },
   toAminoMsg(message: QueryGranterGrantsResponse): QueryGranterGrantsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGranterGrantsResponse",
+      type: "/cosmos.authz.v1beta1.QueryGranterGrantsResponse",
       value: QueryGranterGrantsResponse.toAmino(message)
     };
   },
@@ -739,6 +737,8 @@ export const QueryGranterGrantsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGranterGrantsResponse.typeUrl, QueryGranterGrantsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGranterGrantsResponse.aminoType, QueryGranterGrantsResponse.typeUrl);
 function createBaseQueryGranteeGrantsRequest(): QueryGranteeGrantsRequest {
   return {
     grantee: "",
@@ -753,7 +753,7 @@ function createBaseQueryGranteeGrantsRequest(): QueryGranteeGrantsRequest {
  */
 export const QueryGranteeGrantsRequest = {
   typeUrl: "/cosmos.authz.v1beta1.QueryGranteeGrantsRequest",
-  aminoType: "cosmos-sdk/QueryGranteeGrantsRequest",
+  aminoType: "/cosmos.authz.v1beta1.QueryGranteeGrantsRequest",
   is(o: any): o is QueryGranteeGrantsRequest {
     return o && (o.$typeUrl === QueryGranteeGrantsRequest.typeUrl || typeof o.grantee === "string");
   },
@@ -810,7 +810,7 @@ export const QueryGranteeGrantsRequest = {
   },
   toAmino(message: QueryGranteeGrantsRequest): QueryGranteeGrantsRequestAmino {
     const obj: any = {};
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -819,7 +819,7 @@ export const QueryGranteeGrantsRequest = {
   },
   toAminoMsg(message: QueryGranteeGrantsRequest): QueryGranteeGrantsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGranteeGrantsRequest",
+      type: "/cosmos.authz.v1beta1.QueryGranteeGrantsRequest",
       value: QueryGranteeGrantsRequest.toAmino(message)
     };
   },
@@ -842,6 +842,8 @@ export const QueryGranteeGrantsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGranteeGrantsRequest.typeUrl, QueryGranteeGrantsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGranteeGrantsRequest.aminoType, QueryGranteeGrantsRequest.typeUrl);
 function createBaseQueryGranteeGrantsResponse(): QueryGranteeGrantsResponse {
   return {
     grants: [],
@@ -856,7 +858,7 @@ function createBaseQueryGranteeGrantsResponse(): QueryGranteeGrantsResponse {
  */
 export const QueryGranteeGrantsResponse = {
   typeUrl: "/cosmos.authz.v1beta1.QueryGranteeGrantsResponse",
-  aminoType: "cosmos-sdk/QueryGranteeGrantsResponse",
+  aminoType: "/cosmos.authz.v1beta1.QueryGranteeGrantsResponse",
   is(o: any): o is QueryGranteeGrantsResponse {
     return o && (o.$typeUrl === QueryGranteeGrantsResponse.typeUrl || Array.isArray(o.grants) && (!o.grants.length || GrantAuthorization.is(o.grants[0])));
   },
@@ -911,11 +913,7 @@ export const QueryGranteeGrantsResponse = {
   },
   toAmino(message: QueryGranteeGrantsResponse): QueryGranteeGrantsResponseAmino {
     const obj: any = {};
-    if (message.grants) {
-      obj.grants = message.grants.map(e => e ? GrantAuthorization.toAmino(e) : undefined);
-    } else {
-      obj.grants = message.grants;
-    }
+    obj.grants = message.grants?.length ? message.grants.map(e => e ? GrantAuthorization.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -924,7 +922,7 @@ export const QueryGranteeGrantsResponse = {
   },
   toAminoMsg(message: QueryGranteeGrantsResponse): QueryGranteeGrantsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGranteeGrantsResponse",
+      type: "/cosmos.authz.v1beta1.QueryGranteeGrantsResponse",
       value: QueryGranteeGrantsResponse.toAmino(message)
     };
   },
@@ -948,3 +946,5 @@ export const QueryGranteeGrantsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGranteeGrantsResponse.typeUrl, QueryGranteeGrantsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGranteeGrantsResponse.aminoType, QueryGranteeGrantsResponse.typeUrl);

@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * MsgIncreaseCounter defines a count Msg service counter.
  * @name MsgIncreaseCounter
@@ -162,8 +163,8 @@ export const MsgIncreaseCounter = {
   },
   toAmino(message: MsgIncreaseCounter): MsgIncreaseCounterAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.count = message.count !== BigInt(0) ? message.count?.toString() : undefined;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.count = message.count ? message.count.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgIncreaseCounterAminoMsg): MsgIncreaseCounter {
@@ -189,6 +190,8 @@ export const MsgIncreaseCounter = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgIncreaseCounter.typeUrl, MsgIncreaseCounter);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgIncreaseCounter.aminoType, MsgIncreaseCounter.typeUrl);
 function createBaseMsgIncreaseCountResponse(): MsgIncreaseCountResponse {
   return {
     newCount: BigInt(0)
@@ -202,7 +205,7 @@ function createBaseMsgIncreaseCountResponse(): MsgIncreaseCountResponse {
  */
 export const MsgIncreaseCountResponse = {
   typeUrl: "/cosmos.counter.v1.MsgIncreaseCountResponse",
-  aminoType: "cosmos-sdk/MsgIncreaseCountResponse",
+  aminoType: "/cosmos.counter.v1.MsgIncreaseCountResponse",
   is(o: any): o is MsgIncreaseCountResponse {
     return o && (o.$typeUrl === MsgIncreaseCountResponse.typeUrl || typeof o.newCount === "bigint");
   },
@@ -249,7 +252,7 @@ export const MsgIncreaseCountResponse = {
   },
   toAmino(message: MsgIncreaseCountResponse): MsgIncreaseCountResponseAmino {
     const obj: any = {};
-    obj.new_count = message.newCount !== BigInt(0) ? message.newCount?.toString() : undefined;
+    obj.new_count = message.newCount ? message.newCount.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgIncreaseCountResponseAminoMsg): MsgIncreaseCountResponse {
@@ -257,7 +260,7 @@ export const MsgIncreaseCountResponse = {
   },
   toAminoMsg(message: MsgIncreaseCountResponse): MsgIncreaseCountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgIncreaseCountResponse",
+      type: "/cosmos.counter.v1.MsgIncreaseCountResponse",
       value: MsgIncreaseCountResponse.toAmino(message)
     };
   },
@@ -275,3 +278,5 @@ export const MsgIncreaseCountResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgIncreaseCountResponse.typeUrl, MsgIncreaseCountResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgIncreaseCountResponse.aminoType, MsgIncreaseCountResponse.typeUrl);

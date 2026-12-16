@@ -88,7 +88,7 @@ function createBasePairs(): Pairs {
  */
 export const Pairs = {
   typeUrl: "/cosmos.store.internal.kv.v1beta1.Pairs",
-  aminoType: "cosmos-sdk/Pairs",
+  aminoType: "/cosmos.store.internal.kv.v1beta1.Pairs",
   is(o: any): o is Pairs {
     return o && (o.$typeUrl === Pairs.typeUrl || Array.isArray(o.pairs) && (!o.pairs.length || Pair.is(o.pairs[0])));
   },
@@ -133,11 +133,7 @@ export const Pairs = {
   },
   toAmino(message: Pairs): PairsAmino {
     const obj: any = {};
-    if (message.pairs) {
-      obj.pairs = message.pairs.map(e => e ? Pair.toAmino(e) : undefined);
-    } else {
-      obj.pairs = message.pairs;
-    }
+    obj.pairs = message.pairs?.length ? message.pairs.map(e => e ? Pair.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: PairsAminoMsg): Pairs {
@@ -145,7 +141,7 @@ export const Pairs = {
   },
   toAminoMsg(message: Pairs): PairsAminoMsg {
     return {
-      type: "cosmos-sdk/Pairs",
+      type: "/cosmos.store.internal.kv.v1beta1.Pairs",
       value: Pairs.toAmino(message)
     };
   },
@@ -168,6 +164,8 @@ export const Pairs = {
     Pair.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Pairs.typeUrl, Pairs);
+GlobalDecoderRegistry.registerAminoProtoMapping(Pairs.aminoType, Pairs.typeUrl);
 function createBasePair(): Pair {
   return {
     key: new Uint8Array(),
@@ -182,7 +180,7 @@ function createBasePair(): Pair {
  */
 export const Pair = {
   typeUrl: "/cosmos.store.internal.kv.v1beta1.Pair",
-  aminoType: "cosmos-sdk/Pair",
+  aminoType: "/cosmos.store.internal.kv.v1beta1.Pair",
   is(o: any): o is Pair {
     return o && (o.$typeUrl === Pair.typeUrl || (o.key instanceof Uint8Array || typeof o.key === "string") && (o.value instanceof Uint8Array || typeof o.value === "string"));
   },
@@ -239,8 +237,8 @@ export const Pair = {
   },
   toAmino(message: Pair): PairAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     return obj;
   },
   fromAminoMsg(object: PairAminoMsg): Pair {
@@ -248,7 +246,7 @@ export const Pair = {
   },
   toAminoMsg(message: Pair): PairAminoMsg {
     return {
-      type: "cosmos-sdk/Pair",
+      type: "/cosmos.store.internal.kv.v1beta1.Pair",
       value: Pair.toAmino(message)
     };
   },
@@ -266,3 +264,5 @@ export const Pair = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Pair.typeUrl, Pair);
+GlobalDecoderRegistry.registerAminoProtoMapping(Pair.aminoType, Pair.typeUrl);

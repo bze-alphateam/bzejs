@@ -1110,7 +1110,7 @@ function createBaseQueryClientStateRequest(): QueryClientStateRequest {
  */
 export const QueryClientStateRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientStateRequest",
-  aminoType: "cosmos-sdk/QueryClientStateRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientStateRequest",
   is(o: any): o is QueryClientStateRequest {
     return o && (o.$typeUrl === QueryClientStateRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -1157,7 +1157,7 @@ export const QueryClientStateRequest = {
   },
   toAmino(message: QueryClientStateRequest): QueryClientStateRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryClientStateRequestAminoMsg): QueryClientStateRequest {
@@ -1165,7 +1165,7 @@ export const QueryClientStateRequest = {
   },
   toAminoMsg(message: QueryClientStateRequest): QueryClientStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStateRequest",
+      type: "/ibc.core.client.v1.QueryClientStateRequest",
       value: QueryClientStateRequest.toAmino(message)
     };
   },
@@ -1183,6 +1183,8 @@ export const QueryClientStateRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientStateRequest.typeUrl, QueryClientStateRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientStateRequest.aminoType, QueryClientStateRequest.typeUrl);
 function createBaseQueryClientStateResponse(): QueryClientStateResponse {
   return {
     clientState: undefined,
@@ -1200,7 +1202,7 @@ function createBaseQueryClientStateResponse(): QueryClientStateResponse {
  */
 export const QueryClientStateResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientStateResponse",
-  aminoType: "cosmos-sdk/QueryClientStateResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientStateResponse",
   is(o: any): o is QueryClientStateResponse {
     return o && (o.$typeUrl === QueryClientStateResponse.typeUrl || (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight));
   },
@@ -1255,7 +1257,7 @@ export const QueryClientStateResponse = {
   fromAmino(object: QueryClientStateResponseAmino): QueryClientStateResponse {
     const message = createBaseQueryClientStateResponse();
     if (object.client_state !== undefined && object.client_state !== null) {
-      message.clientState = Any.fromAmino(object.client_state);
+      message.clientState = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.client_state));
     }
     if (object.proof !== undefined && object.proof !== null) {
       message.proof = bytesFromBase64(object.proof);
@@ -1267,9 +1269,9 @@ export const QueryClientStateResponse = {
   },
   toAmino(message: QueryClientStateResponse): QueryClientStateResponseAmino {
     const obj: any = {};
-    obj.client_state = message.clientState ? Any.toAmino(message.clientState) : undefined;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.client_state = message.clientState ? GlobalDecoderRegistry.toAminoMsg(message.clientState) : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryClientStateResponseAminoMsg): QueryClientStateResponse {
@@ -1277,7 +1279,7 @@ export const QueryClientStateResponse = {
   },
   toAminoMsg(message: QueryClientStateResponse): QueryClientStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStateResponse",
+      type: "/ibc.core.client.v1.QueryClientStateResponse",
       value: QueryClientStateResponse.toAmino(message)
     };
   },
@@ -1300,6 +1302,8 @@ export const QueryClientStateResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientStateResponse.typeUrl, QueryClientStateResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientStateResponse.aminoType, QueryClientStateResponse.typeUrl);
 function createBaseQueryClientStatesRequest(): QueryClientStatesRequest {
   return {
     pagination: undefined
@@ -1314,7 +1318,7 @@ function createBaseQueryClientStatesRequest(): QueryClientStatesRequest {
  */
 export const QueryClientStatesRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientStatesRequest",
-  aminoType: "cosmos-sdk/QueryClientStatesRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientStatesRequest",
   is(o: any): o is QueryClientStatesRequest {
     return o && o.$typeUrl === QueryClientStatesRequest.typeUrl;
   },
@@ -1369,7 +1373,7 @@ export const QueryClientStatesRequest = {
   },
   toAminoMsg(message: QueryClientStatesRequest): QueryClientStatesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStatesRequest",
+      type: "/ibc.core.client.v1.QueryClientStatesRequest",
       value: QueryClientStatesRequest.toAmino(message)
     };
   },
@@ -1392,6 +1396,8 @@ export const QueryClientStatesRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientStatesRequest.typeUrl, QueryClientStatesRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientStatesRequest.aminoType, QueryClientStatesRequest.typeUrl);
 function createBaseQueryClientStatesResponse(): QueryClientStatesResponse {
   return {
     clientStates: [],
@@ -1407,7 +1413,7 @@ function createBaseQueryClientStatesResponse(): QueryClientStatesResponse {
  */
 export const QueryClientStatesResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientStatesResponse",
-  aminoType: "cosmos-sdk/QueryClientStatesResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientStatesResponse",
   is(o: any): o is QueryClientStatesResponse {
     return o && (o.$typeUrl === QueryClientStatesResponse.typeUrl || Array.isArray(o.clientStates) && (!o.clientStates.length || IdentifiedClientState.is(o.clientStates[0])));
   },
@@ -1462,11 +1468,7 @@ export const QueryClientStatesResponse = {
   },
   toAmino(message: QueryClientStatesResponse): QueryClientStatesResponseAmino {
     const obj: any = {};
-    if (message.clientStates) {
-      obj.client_states = message.clientStates.map(e => e ? IdentifiedClientState.toAmino(e) : undefined);
-    } else {
-      obj.client_states = message.clientStates;
-    }
+    obj.client_states = message.clientStates?.length ? message.clientStates.map(e => e ? IdentifiedClientState.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1475,7 +1477,7 @@ export const QueryClientStatesResponse = {
   },
   toAminoMsg(message: QueryClientStatesResponse): QueryClientStatesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStatesResponse",
+      type: "/ibc.core.client.v1.QueryClientStatesResponse",
       value: QueryClientStatesResponse.toAmino(message)
     };
   },
@@ -1499,6 +1501,8 @@ export const QueryClientStatesResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientStatesResponse.typeUrl, QueryClientStatesResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientStatesResponse.aminoType, QueryClientStatesResponse.typeUrl);
 function createBaseQueryConsensusStateRequest(): QueryConsensusStateRequest {
   return {
     clientId: "",
@@ -1517,7 +1521,7 @@ function createBaseQueryConsensusStateRequest(): QueryConsensusStateRequest {
  */
 export const QueryConsensusStateRequest = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStateRequest",
-  aminoType: "cosmos-sdk/QueryConsensusStateRequest",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStateRequest",
   is(o: any): o is QueryConsensusStateRequest {
     return o && (o.$typeUrl === QueryConsensusStateRequest.typeUrl || typeof o.clientId === "string" && typeof o.revisionNumber === "bigint" && typeof o.revisionHeight === "bigint" && typeof o.latestHeight === "boolean");
   },
@@ -1594,10 +1598,10 @@ export const QueryConsensusStateRequest = {
   },
   toAmino(message: QueryConsensusStateRequest): QueryConsensusStateRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.revision_number = message.revisionNumber !== BigInt(0) ? message.revisionNumber?.toString() : undefined;
-    obj.revision_height = message.revisionHeight !== BigInt(0) ? message.revisionHeight?.toString() : undefined;
-    obj.latest_height = message.latestHeight === false ? undefined : message.latestHeight;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.revision_number = message.revisionNumber ? message.revisionNumber.toString() : undefined;
+    obj.revision_height = message.revisionHeight ? message.revisionHeight.toString() : undefined;
+    obj.latest_height = message.latestHeight ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryConsensusStateRequestAminoMsg): QueryConsensusStateRequest {
@@ -1605,7 +1609,7 @@ export const QueryConsensusStateRequest = {
   },
   toAminoMsg(message: QueryConsensusStateRequest): QueryConsensusStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStateRequest",
+      type: "/ibc.core.client.v1.QueryConsensusStateRequest",
       value: QueryConsensusStateRequest.toAmino(message)
     };
   },
@@ -1623,6 +1627,8 @@ export const QueryConsensusStateRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConsensusStateRequest.typeUrl, QueryConsensusStateRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConsensusStateRequest.aminoType, QueryConsensusStateRequest.typeUrl);
 function createBaseQueryConsensusStateResponse(): QueryConsensusStateResponse {
   return {
     consensusState: undefined,
@@ -1639,7 +1645,7 @@ function createBaseQueryConsensusStateResponse(): QueryConsensusStateResponse {
  */
 export const QueryConsensusStateResponse = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStateResponse",
-  aminoType: "cosmos-sdk/QueryConsensusStateResponse",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStateResponse",
   is(o: any): o is QueryConsensusStateResponse {
     return o && (o.$typeUrl === QueryConsensusStateResponse.typeUrl || (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight));
   },
@@ -1694,7 +1700,7 @@ export const QueryConsensusStateResponse = {
   fromAmino(object: QueryConsensusStateResponseAmino): QueryConsensusStateResponse {
     const message = createBaseQueryConsensusStateResponse();
     if (object.consensus_state !== undefined && object.consensus_state !== null) {
-      message.consensusState = Any.fromAmino(object.consensus_state);
+      message.consensusState = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.consensus_state));
     }
     if (object.proof !== undefined && object.proof !== null) {
       message.proof = bytesFromBase64(object.proof);
@@ -1706,9 +1712,9 @@ export const QueryConsensusStateResponse = {
   },
   toAmino(message: QueryConsensusStateResponse): QueryConsensusStateResponseAmino {
     const obj: any = {};
-    obj.consensus_state = message.consensusState ? Any.toAmino(message.consensusState) : undefined;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.consensus_state = message.consensusState ? GlobalDecoderRegistry.toAminoMsg(message.consensusState) : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryConsensusStateResponseAminoMsg): QueryConsensusStateResponse {
@@ -1716,7 +1722,7 @@ export const QueryConsensusStateResponse = {
   },
   toAminoMsg(message: QueryConsensusStateResponse): QueryConsensusStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStateResponse",
+      type: "/ibc.core.client.v1.QueryConsensusStateResponse",
       value: QueryConsensusStateResponse.toAmino(message)
     };
   },
@@ -1739,6 +1745,8 @@ export const QueryConsensusStateResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConsensusStateResponse.typeUrl, QueryConsensusStateResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConsensusStateResponse.aminoType, QueryConsensusStateResponse.typeUrl);
 function createBaseQueryConsensusStatesRequest(): QueryConsensusStatesRequest {
   return {
     clientId: "",
@@ -1754,7 +1762,7 @@ function createBaseQueryConsensusStatesRequest(): QueryConsensusStatesRequest {
  */
 export const QueryConsensusStatesRequest = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStatesRequest",
-  aminoType: "cosmos-sdk/QueryConsensusStatesRequest",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStatesRequest",
   is(o: any): o is QueryConsensusStatesRequest {
     return o && (o.$typeUrl === QueryConsensusStatesRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -1811,7 +1819,7 @@ export const QueryConsensusStatesRequest = {
   },
   toAmino(message: QueryConsensusStatesRequest): QueryConsensusStatesRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1820,7 +1828,7 @@ export const QueryConsensusStatesRequest = {
   },
   toAminoMsg(message: QueryConsensusStatesRequest): QueryConsensusStatesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStatesRequest",
+      type: "/ibc.core.client.v1.QueryConsensusStatesRequest",
       value: QueryConsensusStatesRequest.toAmino(message)
     };
   },
@@ -1843,6 +1851,8 @@ export const QueryConsensusStatesRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConsensusStatesRequest.typeUrl, QueryConsensusStatesRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConsensusStatesRequest.aminoType, QueryConsensusStatesRequest.typeUrl);
 function createBaseQueryConsensusStatesResponse(): QueryConsensusStatesResponse {
   return {
     consensusStates: [],
@@ -1858,7 +1868,7 @@ function createBaseQueryConsensusStatesResponse(): QueryConsensusStatesResponse 
  */
 export const QueryConsensusStatesResponse = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStatesResponse",
-  aminoType: "cosmos-sdk/QueryConsensusStatesResponse",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStatesResponse",
   is(o: any): o is QueryConsensusStatesResponse {
     return o && (o.$typeUrl === QueryConsensusStatesResponse.typeUrl || Array.isArray(o.consensusStates) && (!o.consensusStates.length || ConsensusStateWithHeight.is(o.consensusStates[0])));
   },
@@ -1913,11 +1923,7 @@ export const QueryConsensusStatesResponse = {
   },
   toAmino(message: QueryConsensusStatesResponse): QueryConsensusStatesResponseAmino {
     const obj: any = {};
-    if (message.consensusStates) {
-      obj.consensus_states = message.consensusStates.map(e => e ? ConsensusStateWithHeight.toAmino(e) : undefined);
-    } else {
-      obj.consensus_states = message.consensusStates;
-    }
+    obj.consensus_states = message.consensusStates?.length ? message.consensusStates.map(e => e ? ConsensusStateWithHeight.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1926,7 +1932,7 @@ export const QueryConsensusStatesResponse = {
   },
   toAminoMsg(message: QueryConsensusStatesResponse): QueryConsensusStatesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStatesResponse",
+      type: "/ibc.core.client.v1.QueryConsensusStatesResponse",
       value: QueryConsensusStatesResponse.toAmino(message)
     };
   },
@@ -1950,6 +1956,8 @@ export const QueryConsensusStatesResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConsensusStatesResponse.typeUrl, QueryConsensusStatesResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConsensusStatesResponse.aminoType, QueryConsensusStatesResponse.typeUrl);
 function createBaseQueryConsensusStateHeightsRequest(): QueryConsensusStateHeightsRequest {
   return {
     clientId: "",
@@ -1965,7 +1973,7 @@ function createBaseQueryConsensusStateHeightsRequest(): QueryConsensusStateHeigh
  */
 export const QueryConsensusStateHeightsRequest = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStateHeightsRequest",
-  aminoType: "cosmos-sdk/QueryConsensusStateHeightsRequest",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStateHeightsRequest",
   is(o: any): o is QueryConsensusStateHeightsRequest {
     return o && (o.$typeUrl === QueryConsensusStateHeightsRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -2022,7 +2030,7 @@ export const QueryConsensusStateHeightsRequest = {
   },
   toAmino(message: QueryConsensusStateHeightsRequest): QueryConsensusStateHeightsRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2031,7 +2039,7 @@ export const QueryConsensusStateHeightsRequest = {
   },
   toAminoMsg(message: QueryConsensusStateHeightsRequest): QueryConsensusStateHeightsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStateHeightsRequest",
+      type: "/ibc.core.client.v1.QueryConsensusStateHeightsRequest",
       value: QueryConsensusStateHeightsRequest.toAmino(message)
     };
   },
@@ -2054,6 +2062,8 @@ export const QueryConsensusStateHeightsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConsensusStateHeightsRequest.typeUrl, QueryConsensusStateHeightsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConsensusStateHeightsRequest.aminoType, QueryConsensusStateHeightsRequest.typeUrl);
 function createBaseQueryConsensusStateHeightsResponse(): QueryConsensusStateHeightsResponse {
   return {
     consensusStateHeights: [],
@@ -2069,7 +2079,7 @@ function createBaseQueryConsensusStateHeightsResponse(): QueryConsensusStateHeig
  */
 export const QueryConsensusStateHeightsResponse = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStateHeightsResponse",
-  aminoType: "cosmos-sdk/QueryConsensusStateHeightsResponse",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStateHeightsResponse",
   is(o: any): o is QueryConsensusStateHeightsResponse {
     return o && (o.$typeUrl === QueryConsensusStateHeightsResponse.typeUrl || Array.isArray(o.consensusStateHeights) && (!o.consensusStateHeights.length || Height.is(o.consensusStateHeights[0])));
   },
@@ -2124,11 +2134,7 @@ export const QueryConsensusStateHeightsResponse = {
   },
   toAmino(message: QueryConsensusStateHeightsResponse): QueryConsensusStateHeightsResponseAmino {
     const obj: any = {};
-    if (message.consensusStateHeights) {
-      obj.consensus_state_heights = message.consensusStateHeights.map(e => e ? Height.toAmino(e) : undefined);
-    } else {
-      obj.consensus_state_heights = message.consensusStateHeights;
-    }
+    obj.consensus_state_heights = message.consensusStateHeights?.length ? message.consensusStateHeights.map(e => e ? Height.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2137,7 +2143,7 @@ export const QueryConsensusStateHeightsResponse = {
   },
   toAminoMsg(message: QueryConsensusStateHeightsResponse): QueryConsensusStateHeightsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStateHeightsResponse",
+      type: "/ibc.core.client.v1.QueryConsensusStateHeightsResponse",
       value: QueryConsensusStateHeightsResponse.toAmino(message)
     };
   },
@@ -2161,6 +2167,8 @@ export const QueryConsensusStateHeightsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConsensusStateHeightsResponse.typeUrl, QueryConsensusStateHeightsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConsensusStateHeightsResponse.aminoType, QueryConsensusStateHeightsResponse.typeUrl);
 function createBaseQueryClientStatusRequest(): QueryClientStatusRequest {
   return {
     clientId: ""
@@ -2175,7 +2183,7 @@ function createBaseQueryClientStatusRequest(): QueryClientStatusRequest {
  */
 export const QueryClientStatusRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientStatusRequest",
-  aminoType: "cosmos-sdk/QueryClientStatusRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientStatusRequest",
   is(o: any): o is QueryClientStatusRequest {
     return o && (o.$typeUrl === QueryClientStatusRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -2222,7 +2230,7 @@ export const QueryClientStatusRequest = {
   },
   toAmino(message: QueryClientStatusRequest): QueryClientStatusRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryClientStatusRequestAminoMsg): QueryClientStatusRequest {
@@ -2230,7 +2238,7 @@ export const QueryClientStatusRequest = {
   },
   toAminoMsg(message: QueryClientStatusRequest): QueryClientStatusRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStatusRequest",
+      type: "/ibc.core.client.v1.QueryClientStatusRequest",
       value: QueryClientStatusRequest.toAmino(message)
     };
   },
@@ -2248,6 +2256,8 @@ export const QueryClientStatusRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientStatusRequest.typeUrl, QueryClientStatusRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientStatusRequest.aminoType, QueryClientStatusRequest.typeUrl);
 function createBaseQueryClientStatusResponse(): QueryClientStatusResponse {
   return {
     status: ""
@@ -2262,7 +2272,7 @@ function createBaseQueryClientStatusResponse(): QueryClientStatusResponse {
  */
 export const QueryClientStatusResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientStatusResponse",
-  aminoType: "cosmos-sdk/QueryClientStatusResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientStatusResponse",
   is(o: any): o is QueryClientStatusResponse {
     return o && (o.$typeUrl === QueryClientStatusResponse.typeUrl || typeof o.status === "string");
   },
@@ -2309,7 +2319,7 @@ export const QueryClientStatusResponse = {
   },
   toAmino(message: QueryClientStatusResponse): QueryClientStatusResponseAmino {
     const obj: any = {};
-    obj.status = message.status === "" ? undefined : message.status;
+    obj.status = message.status ? message.status : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryClientStatusResponseAminoMsg): QueryClientStatusResponse {
@@ -2317,7 +2327,7 @@ export const QueryClientStatusResponse = {
   },
   toAminoMsg(message: QueryClientStatusResponse): QueryClientStatusResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStatusResponse",
+      type: "/ibc.core.client.v1.QueryClientStatusResponse",
       value: QueryClientStatusResponse.toAmino(message)
     };
   },
@@ -2335,6 +2345,8 @@ export const QueryClientStatusResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientStatusResponse.typeUrl, QueryClientStatusResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientStatusResponse.aminoType, QueryClientStatusResponse.typeUrl);
 function createBaseQueryClientParamsRequest(): QueryClientParamsRequest {
   return {};
 }
@@ -2347,7 +2359,7 @@ function createBaseQueryClientParamsRequest(): QueryClientParamsRequest {
  */
 export const QueryClientParamsRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientParamsRequest",
-  aminoType: "cosmos-sdk/QueryClientParamsRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientParamsRequest",
   is(o: any): o is QueryClientParamsRequest {
     return o && o.$typeUrl === QueryClientParamsRequest.typeUrl;
   },
@@ -2391,7 +2403,7 @@ export const QueryClientParamsRequest = {
   },
   toAminoMsg(message: QueryClientParamsRequest): QueryClientParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientParamsRequest",
+      type: "/ibc.core.client.v1.QueryClientParamsRequest",
       value: QueryClientParamsRequest.toAmino(message)
     };
   },
@@ -2409,6 +2421,8 @@ export const QueryClientParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientParamsRequest.typeUrl, QueryClientParamsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientParamsRequest.aminoType, QueryClientParamsRequest.typeUrl);
 function createBaseQueryClientParamsResponse(): QueryClientParamsResponse {
   return {
     params: undefined
@@ -2423,7 +2437,7 @@ function createBaseQueryClientParamsResponse(): QueryClientParamsResponse {
  */
 export const QueryClientParamsResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientParamsResponse",
-  aminoType: "cosmos-sdk/QueryClientParamsResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientParamsResponse",
   is(o: any): o is QueryClientParamsResponse {
     return o && o.$typeUrl === QueryClientParamsResponse.typeUrl;
   },
@@ -2478,7 +2492,7 @@ export const QueryClientParamsResponse = {
   },
   toAminoMsg(message: QueryClientParamsResponse): QueryClientParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientParamsResponse",
+      type: "/ibc.core.client.v1.QueryClientParamsResponse",
       value: QueryClientParamsResponse.toAmino(message)
     };
   },
@@ -2501,6 +2515,8 @@ export const QueryClientParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientParamsResponse.typeUrl, QueryClientParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientParamsResponse.aminoType, QueryClientParamsResponse.typeUrl);
 function createBaseQueryClientCreatorRequest(): QueryClientCreatorRequest {
   return {
     clientId: ""
@@ -2515,7 +2531,7 @@ function createBaseQueryClientCreatorRequest(): QueryClientCreatorRequest {
  */
 export const QueryClientCreatorRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientCreatorRequest",
-  aminoType: "cosmos-sdk/QueryClientCreatorRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientCreatorRequest",
   is(o: any): o is QueryClientCreatorRequest {
     return o && (o.$typeUrl === QueryClientCreatorRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -2562,7 +2578,7 @@ export const QueryClientCreatorRequest = {
   },
   toAmino(message: QueryClientCreatorRequest): QueryClientCreatorRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryClientCreatorRequestAminoMsg): QueryClientCreatorRequest {
@@ -2570,7 +2586,7 @@ export const QueryClientCreatorRequest = {
   },
   toAminoMsg(message: QueryClientCreatorRequest): QueryClientCreatorRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientCreatorRequest",
+      type: "/ibc.core.client.v1.QueryClientCreatorRequest",
       value: QueryClientCreatorRequest.toAmino(message)
     };
   },
@@ -2588,6 +2604,8 @@ export const QueryClientCreatorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientCreatorRequest.typeUrl, QueryClientCreatorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientCreatorRequest.aminoType, QueryClientCreatorRequest.typeUrl);
 function createBaseQueryClientCreatorResponse(): QueryClientCreatorResponse {
   return {
     creator: ""
@@ -2602,7 +2620,7 @@ function createBaseQueryClientCreatorResponse(): QueryClientCreatorResponse {
  */
 export const QueryClientCreatorResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientCreatorResponse",
-  aminoType: "cosmos-sdk/QueryClientCreatorResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientCreatorResponse",
   is(o: any): o is QueryClientCreatorResponse {
     return o && (o.$typeUrl === QueryClientCreatorResponse.typeUrl || typeof o.creator === "string");
   },
@@ -2649,7 +2667,7 @@ export const QueryClientCreatorResponse = {
   },
   toAmino(message: QueryClientCreatorResponse): QueryClientCreatorResponseAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
+    obj.creator = message.creator ? message.creator : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryClientCreatorResponseAminoMsg): QueryClientCreatorResponse {
@@ -2657,7 +2675,7 @@ export const QueryClientCreatorResponse = {
   },
   toAminoMsg(message: QueryClientCreatorResponse): QueryClientCreatorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientCreatorResponse",
+      type: "/ibc.core.client.v1.QueryClientCreatorResponse",
       value: QueryClientCreatorResponse.toAmino(message)
     };
   },
@@ -2675,6 +2693,8 @@ export const QueryClientCreatorResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryClientCreatorResponse.typeUrl, QueryClientCreatorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryClientCreatorResponse.aminoType, QueryClientCreatorResponse.typeUrl);
 function createBaseQueryUpgradedClientStateRequest(): QueryUpgradedClientStateRequest {
   return {};
 }
@@ -2687,7 +2707,7 @@ function createBaseQueryUpgradedClientStateRequest(): QueryUpgradedClientStateRe
  */
 export const QueryUpgradedClientStateRequest = {
   typeUrl: "/ibc.core.client.v1.QueryUpgradedClientStateRequest",
-  aminoType: "cosmos-sdk/QueryUpgradedClientStateRequest",
+  aminoType: "/ibc.core.client.v1.QueryUpgradedClientStateRequest",
   is(o: any): o is QueryUpgradedClientStateRequest {
     return o && o.$typeUrl === QueryUpgradedClientStateRequest.typeUrl;
   },
@@ -2731,7 +2751,7 @@ export const QueryUpgradedClientStateRequest = {
   },
   toAminoMsg(message: QueryUpgradedClientStateRequest): QueryUpgradedClientStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedClientStateRequest",
+      type: "/ibc.core.client.v1.QueryUpgradedClientStateRequest",
       value: QueryUpgradedClientStateRequest.toAmino(message)
     };
   },
@@ -2749,6 +2769,8 @@ export const QueryUpgradedClientStateRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryUpgradedClientStateRequest.typeUrl, QueryUpgradedClientStateRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryUpgradedClientStateRequest.aminoType, QueryUpgradedClientStateRequest.typeUrl);
 function createBaseQueryUpgradedClientStateResponse(): QueryUpgradedClientStateResponse {
   return {
     upgradedClientState: undefined
@@ -2763,7 +2785,7 @@ function createBaseQueryUpgradedClientStateResponse(): QueryUpgradedClientStateR
  */
 export const QueryUpgradedClientStateResponse = {
   typeUrl: "/ibc.core.client.v1.QueryUpgradedClientStateResponse",
-  aminoType: "cosmos-sdk/QueryUpgradedClientStateResponse",
+  aminoType: "/ibc.core.client.v1.QueryUpgradedClientStateResponse",
   is(o: any): o is QueryUpgradedClientStateResponse {
     return o && o.$typeUrl === QueryUpgradedClientStateResponse.typeUrl;
   },
@@ -2804,13 +2826,13 @@ export const QueryUpgradedClientStateResponse = {
   fromAmino(object: QueryUpgradedClientStateResponseAmino): QueryUpgradedClientStateResponse {
     const message = createBaseQueryUpgradedClientStateResponse();
     if (object.upgraded_client_state !== undefined && object.upgraded_client_state !== null) {
-      message.upgradedClientState = Any.fromAmino(object.upgraded_client_state);
+      message.upgradedClientState = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.upgraded_client_state));
     }
     return message;
   },
   toAmino(message: QueryUpgradedClientStateResponse): QueryUpgradedClientStateResponseAmino {
     const obj: any = {};
-    obj.upgraded_client_state = message.upgradedClientState ? Any.toAmino(message.upgradedClientState) : undefined;
+    obj.upgraded_client_state = message.upgradedClientState ? GlobalDecoderRegistry.toAminoMsg(message.upgradedClientState) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryUpgradedClientStateResponseAminoMsg): QueryUpgradedClientStateResponse {
@@ -2818,7 +2840,7 @@ export const QueryUpgradedClientStateResponse = {
   },
   toAminoMsg(message: QueryUpgradedClientStateResponse): QueryUpgradedClientStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedClientStateResponse",
+      type: "/ibc.core.client.v1.QueryUpgradedClientStateResponse",
       value: QueryUpgradedClientStateResponse.toAmino(message)
     };
   },
@@ -2836,6 +2858,8 @@ export const QueryUpgradedClientStateResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryUpgradedClientStateResponse.typeUrl, QueryUpgradedClientStateResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryUpgradedClientStateResponse.aminoType, QueryUpgradedClientStateResponse.typeUrl);
 function createBaseQueryUpgradedConsensusStateRequest(): QueryUpgradedConsensusStateRequest {
   return {};
 }
@@ -2848,7 +2872,7 @@ function createBaseQueryUpgradedConsensusStateRequest(): QueryUpgradedConsensusS
  */
 export const QueryUpgradedConsensusStateRequest = {
   typeUrl: "/ibc.core.client.v1.QueryUpgradedConsensusStateRequest",
-  aminoType: "cosmos-sdk/QueryUpgradedConsensusStateRequest",
+  aminoType: "/ibc.core.client.v1.QueryUpgradedConsensusStateRequest",
   is(o: any): o is QueryUpgradedConsensusStateRequest {
     return o && o.$typeUrl === QueryUpgradedConsensusStateRequest.typeUrl;
   },
@@ -2892,7 +2916,7 @@ export const QueryUpgradedConsensusStateRequest = {
   },
   toAminoMsg(message: QueryUpgradedConsensusStateRequest): QueryUpgradedConsensusStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedConsensusStateRequest",
+      type: "/ibc.core.client.v1.QueryUpgradedConsensusStateRequest",
       value: QueryUpgradedConsensusStateRequest.toAmino(message)
     };
   },
@@ -2910,6 +2934,8 @@ export const QueryUpgradedConsensusStateRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryUpgradedConsensusStateRequest.typeUrl, QueryUpgradedConsensusStateRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryUpgradedConsensusStateRequest.aminoType, QueryUpgradedConsensusStateRequest.typeUrl);
 function createBaseQueryUpgradedConsensusStateResponse(): QueryUpgradedConsensusStateResponse {
   return {
     upgradedConsensusState: undefined
@@ -2924,7 +2950,7 @@ function createBaseQueryUpgradedConsensusStateResponse(): QueryUpgradedConsensus
  */
 export const QueryUpgradedConsensusStateResponse = {
   typeUrl: "/ibc.core.client.v1.QueryUpgradedConsensusStateResponse",
-  aminoType: "cosmos-sdk/QueryUpgradedConsensusStateResponse",
+  aminoType: "/ibc.core.client.v1.QueryUpgradedConsensusStateResponse",
   is(o: any): o is QueryUpgradedConsensusStateResponse {
     return o && o.$typeUrl === QueryUpgradedConsensusStateResponse.typeUrl;
   },
@@ -2965,13 +2991,13 @@ export const QueryUpgradedConsensusStateResponse = {
   fromAmino(object: QueryUpgradedConsensusStateResponseAmino): QueryUpgradedConsensusStateResponse {
     const message = createBaseQueryUpgradedConsensusStateResponse();
     if (object.upgraded_consensus_state !== undefined && object.upgraded_consensus_state !== null) {
-      message.upgradedConsensusState = Any.fromAmino(object.upgraded_consensus_state);
+      message.upgradedConsensusState = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.upgraded_consensus_state));
     }
     return message;
   },
   toAmino(message: QueryUpgradedConsensusStateResponse): QueryUpgradedConsensusStateResponseAmino {
     const obj: any = {};
-    obj.upgraded_consensus_state = message.upgradedConsensusState ? Any.toAmino(message.upgradedConsensusState) : undefined;
+    obj.upgraded_consensus_state = message.upgradedConsensusState ? GlobalDecoderRegistry.toAminoMsg(message.upgradedConsensusState) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryUpgradedConsensusStateResponseAminoMsg): QueryUpgradedConsensusStateResponse {
@@ -2979,7 +3005,7 @@ export const QueryUpgradedConsensusStateResponse = {
   },
   toAminoMsg(message: QueryUpgradedConsensusStateResponse): QueryUpgradedConsensusStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedConsensusStateResponse",
+      type: "/ibc.core.client.v1.QueryUpgradedConsensusStateResponse",
       value: QueryUpgradedConsensusStateResponse.toAmino(message)
     };
   },
@@ -2997,6 +3023,8 @@ export const QueryUpgradedConsensusStateResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryUpgradedConsensusStateResponse.typeUrl, QueryUpgradedConsensusStateResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryUpgradedConsensusStateResponse.aminoType, QueryUpgradedConsensusStateResponse.typeUrl);
 function createBaseQueryVerifyMembershipRequest(): QueryVerifyMembershipRequest {
   return {
     clientId: "",
@@ -3016,7 +3044,7 @@ function createBaseQueryVerifyMembershipRequest(): QueryVerifyMembershipRequest 
  */
 export const QueryVerifyMembershipRequest = {
   typeUrl: "/ibc.core.client.v1.QueryVerifyMembershipRequest",
-  aminoType: "cosmos-sdk/QueryVerifyMembershipRequest",
+  aminoType: "/ibc.core.client.v1.QueryVerifyMembershipRequest",
   is(o: any): o is QueryVerifyMembershipRequest {
     return o && (o.$typeUrl === QueryVerifyMembershipRequest.typeUrl || typeof o.clientId === "string" && (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight) && (o.value instanceof Uint8Array || typeof o.value === "string") && typeof o.timeDelay === "bigint" && typeof o.blockDelay === "bigint" && MerklePath.is(o.merklePath));
   },
@@ -3123,13 +3151,13 @@ export const QueryVerifyMembershipRequest = {
   },
   toAmino(message: QueryVerifyMembershipRequest): QueryVerifyMembershipRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
-    obj.time_delay = message.timeDelay !== BigInt(0) ? message.timeDelay?.toString() : undefined;
-    obj.block_delay = message.blockDelay !== BigInt(0) ? message.blockDelay?.toString() : undefined;
-    obj.merkle_path = message.merklePath ? MerklePath.toAmino(message.merklePath) : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
+    obj.time_delay = message.timeDelay ? message.timeDelay.toString() : undefined;
+    obj.block_delay = message.blockDelay ? message.blockDelay.toString() : undefined;
+    obj.merkle_path = MerklePath.toAmino(message.merklePath ?? MerklePath.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryVerifyMembershipRequestAminoMsg): QueryVerifyMembershipRequest {
@@ -3137,7 +3165,7 @@ export const QueryVerifyMembershipRequest = {
   },
   toAminoMsg(message: QueryVerifyMembershipRequest): QueryVerifyMembershipRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryVerifyMembershipRequest",
+      type: "/ibc.core.client.v1.QueryVerifyMembershipRequest",
       value: QueryVerifyMembershipRequest.toAmino(message)
     };
   },
@@ -3161,6 +3189,8 @@ export const QueryVerifyMembershipRequest = {
     MerklePath.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryVerifyMembershipRequest.typeUrl, QueryVerifyMembershipRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryVerifyMembershipRequest.aminoType, QueryVerifyMembershipRequest.typeUrl);
 function createBaseQueryVerifyMembershipResponse(): QueryVerifyMembershipResponse {
   return {
     success: false
@@ -3174,7 +3204,7 @@ function createBaseQueryVerifyMembershipResponse(): QueryVerifyMembershipRespons
  */
 export const QueryVerifyMembershipResponse = {
   typeUrl: "/ibc.core.client.v1.QueryVerifyMembershipResponse",
-  aminoType: "cosmos-sdk/QueryVerifyMembershipResponse",
+  aminoType: "/ibc.core.client.v1.QueryVerifyMembershipResponse",
   is(o: any): o is QueryVerifyMembershipResponse {
     return o && (o.$typeUrl === QueryVerifyMembershipResponse.typeUrl || typeof o.success === "boolean");
   },
@@ -3221,7 +3251,7 @@ export const QueryVerifyMembershipResponse = {
   },
   toAmino(message: QueryVerifyMembershipResponse): QueryVerifyMembershipResponseAmino {
     const obj: any = {};
-    obj.success = message.success === false ? undefined : message.success;
+    obj.success = message.success ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryVerifyMembershipResponseAminoMsg): QueryVerifyMembershipResponse {
@@ -3229,7 +3259,7 @@ export const QueryVerifyMembershipResponse = {
   },
   toAminoMsg(message: QueryVerifyMembershipResponse): QueryVerifyMembershipResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryVerifyMembershipResponse",
+      type: "/ibc.core.client.v1.QueryVerifyMembershipResponse",
       value: QueryVerifyMembershipResponse.toAmino(message)
     };
   },
@@ -3247,3 +3277,5 @@ export const QueryVerifyMembershipResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryVerifyMembershipResponse.typeUrl, QueryVerifyMembershipResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryVerifyMembershipResponse.aminoType, QueryVerifyMembershipResponse.typeUrl);

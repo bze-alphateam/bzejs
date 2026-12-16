@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * Params defines the parameters for the module.
  * @name Params
@@ -249,18 +250,18 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.createMarketFee = message.createMarketFee === "" ? undefined : message.createMarketFee;
-    obj.marketMakerFee = message.marketMakerFee === "" ? undefined : message.marketMakerFee;
-    obj.marketTakerFee = message.marketTakerFee === "" ? undefined : message.marketTakerFee;
-    obj.makerFeeDestination = message.makerFeeDestination === "" ? undefined : message.makerFeeDestination;
-    obj.takerFeeDestination = message.takerFeeDestination === "" ? undefined : message.takerFeeDestination;
-    obj.native_denom = message.nativeDenom === "" ? undefined : message.nativeDenom;
-    obj.orderBookExtraGasWindow = message.orderBookExtraGasWindow !== BigInt(0) ? message.orderBookExtraGasWindow?.toString() : undefined;
-    obj.orderBookQueueExtraGas = message.orderBookQueueExtraGas !== BigInt(0) ? message.orderBookQueueExtraGas?.toString() : undefined;
-    obj.fillOrdersExtraGas = message.fillOrdersExtraGas !== BigInt(0) ? message.fillOrdersExtraGas?.toString() : undefined;
-    obj.minNativeLiquidityForModuleSwap = message.minNativeLiquidityForModuleSwap === "" ? undefined : message.minNativeLiquidityForModuleSwap;
-    obj.orderBookPerBlockMessages = message.orderBookPerBlockMessages !== BigInt(0) ? message.orderBookPerBlockMessages?.toString() : undefined;
-    obj.orderBookQueueMessageScanExtraGas = message.orderBookQueueMessageScanExtraGas !== BigInt(0) ? message.orderBookQueueMessageScanExtraGas?.toString() : undefined;
+    obj.createMarketFee = message.createMarketFee ? message.createMarketFee : undefined;
+    obj.marketMakerFee = message.marketMakerFee ? message.marketMakerFee : undefined;
+    obj.marketTakerFee = message.marketTakerFee ? message.marketTakerFee : undefined;
+    obj.makerFeeDestination = message.makerFeeDestination ? message.makerFeeDestination : undefined;
+    obj.takerFeeDestination = message.takerFeeDestination ? message.takerFeeDestination : undefined;
+    obj.native_denom = message.nativeDenom ? message.nativeDenom : undefined;
+    obj.orderBookExtraGasWindow = message.orderBookExtraGasWindow ? message.orderBookExtraGasWindow.toString() : undefined;
+    obj.orderBookQueueExtraGas = message.orderBookQueueExtraGas ? message.orderBookQueueExtraGas.toString() : undefined;
+    obj.fillOrdersExtraGas = message.fillOrdersExtraGas ? message.fillOrdersExtraGas.toString() : undefined;
+    obj.minNativeLiquidityForModuleSwap = message.minNativeLiquidityForModuleSwap ? message.minNativeLiquidityForModuleSwap : "0";
+    obj.orderBookPerBlockMessages = message.orderBookPerBlockMessages ? message.orderBookPerBlockMessages.toString() : undefined;
+    obj.orderBookQueueMessageScanExtraGas = message.orderBookQueueMessageScanExtraGas ? message.orderBookQueueMessageScanExtraGas.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -286,3 +287,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

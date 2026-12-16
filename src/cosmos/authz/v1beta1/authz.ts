@@ -260,7 +260,7 @@ export const GenericAuthorization = {
   },
   toAmino(message: GenericAuthorization): GenericAuthorizationAmino {
     const obj: any = {};
-    obj.msg = message.msg === "" ? undefined : message.msg;
+    obj.msg = message.msg ? message.msg : undefined;
     return obj;
   },
   fromAminoMsg(object: GenericAuthorizationAminoMsg): GenericAuthorization {
@@ -292,6 +292,8 @@ export const GenericAuthorization = {
     GlobalDecoderRegistry.registerAminoProtoMapping(GenericAuthorization.aminoType, GenericAuthorization.typeUrl);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenericAuthorization.typeUrl, GenericAuthorization);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenericAuthorization.aminoType, GenericAuthorization.typeUrl);
 function createBaseGrant(): Grant {
   return {
     authorization: undefined,
@@ -307,7 +309,7 @@ function createBaseGrant(): Grant {
  */
 export const Grant = {
   typeUrl: "/cosmos.authz.v1beta1.Grant",
-  aminoType: "cosmos-sdk/Grant",
+  aminoType: "/cosmos.authz.v1beta1.Grant",
   is(o: any): o is Grant {
     return o && o.$typeUrl === Grant.typeUrl;
   },
@@ -373,7 +375,7 @@ export const Grant = {
   },
   toAminoMsg(message: Grant): GrantAminoMsg {
     return {
-      type: "cosmos-sdk/Grant",
+      type: "/cosmos.authz.v1beta1.Grant",
       value: Grant.toAmino(message)
     };
   },
@@ -399,6 +401,8 @@ export const Grant = {
     TransferAuthorization.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Grant.typeUrl, Grant);
+GlobalDecoderRegistry.registerAminoProtoMapping(Grant.aminoType, Grant.typeUrl);
 function createBaseGrantAuthorization(): GrantAuthorization {
   return {
     granter: "",
@@ -416,7 +420,7 @@ function createBaseGrantAuthorization(): GrantAuthorization {
  */
 export const GrantAuthorization = {
   typeUrl: "/cosmos.authz.v1beta1.GrantAuthorization",
-  aminoType: "cosmos-sdk/GrantAuthorization",
+  aminoType: "/cosmos.authz.v1beta1.GrantAuthorization",
   is(o: any): o is GrantAuthorization {
     return o && (o.$typeUrl === GrantAuthorization.typeUrl || typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -493,8 +497,8 @@ export const GrantAuthorization = {
   },
   toAmino(message: GrantAuthorization): GrantAuthorizationAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     obj.authorization = message.authorization ? GlobalDecoderRegistry.toAminoMsg(message.authorization) : undefined;
     obj.expiration = message.expiration ? Timestamp.toAmino(toTimestamp(message.expiration)) : undefined;
     return obj;
@@ -504,7 +508,7 @@ export const GrantAuthorization = {
   },
   toAminoMsg(message: GrantAuthorization): GrantAuthorizationAminoMsg {
     return {
-      type: "cosmos-sdk/GrantAuthorization",
+      type: "/cosmos.authz.v1beta1.GrantAuthorization",
       value: GrantAuthorization.toAmino(message)
     };
   },
@@ -530,6 +534,8 @@ export const GrantAuthorization = {
     TransferAuthorization.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GrantAuthorization.typeUrl, GrantAuthorization);
+GlobalDecoderRegistry.registerAminoProtoMapping(GrantAuthorization.aminoType, GrantAuthorization.typeUrl);
 function createBaseGrantQueueItem(): GrantQueueItem {
   return {
     msgTypeUrls: []
@@ -543,7 +549,7 @@ function createBaseGrantQueueItem(): GrantQueueItem {
  */
 export const GrantQueueItem = {
   typeUrl: "/cosmos.authz.v1beta1.GrantQueueItem",
-  aminoType: "cosmos-sdk/GrantQueueItem",
+  aminoType: "/cosmos.authz.v1beta1.GrantQueueItem",
   is(o: any): o is GrantQueueItem {
     return o && (o.$typeUrl === GrantQueueItem.typeUrl || Array.isArray(o.msgTypeUrls) && (!o.msgTypeUrls.length || typeof o.msgTypeUrls[0] === "string"));
   },
@@ -588,11 +594,7 @@ export const GrantQueueItem = {
   },
   toAmino(message: GrantQueueItem): GrantQueueItemAmino {
     const obj: any = {};
-    if (message.msgTypeUrls) {
-      obj.msg_type_urls = message.msgTypeUrls.map(e => e);
-    } else {
-      obj.msg_type_urls = message.msgTypeUrls;
-    }
+    obj.msg_type_urls = message.msgTypeUrls?.length ? message.msgTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: GrantQueueItemAminoMsg): GrantQueueItem {
@@ -600,7 +602,7 @@ export const GrantQueueItem = {
   },
   toAminoMsg(message: GrantQueueItem): GrantQueueItemAminoMsg {
     return {
-      type: "cosmos-sdk/GrantQueueItem",
+      type: "/cosmos.authz.v1beta1.GrantQueueItem",
       value: GrantQueueItem.toAmino(message)
     };
   },
@@ -618,3 +620,5 @@ export const GrantQueueItem = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GrantQueueItem.typeUrl, GrantQueueItem);
+GlobalDecoderRegistry.registerAminoProtoMapping(GrantQueueItem.aminoType, GrantQueueItem.typeUrl);

@@ -72,7 +72,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/ibc.applications.transfer.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/ibc.applications.transfer.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || typeof o.portId === "string" && Array.isArray(o.denoms) && (!o.denoms.length || Denom.is(o.denoms[0])) && Params.is(o.params) && Array.isArray(o.totalEscrowed) && (!o.totalEscrowed.length || Coin.is(o.totalEscrowed[0])));
   },
@@ -145,18 +145,10 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    if (message.denoms) {
-      obj.denoms = message.denoms.map(e => e ? Denom.toAmino(e) : undefined);
-    } else {
-      obj.denoms = message.denoms;
-    }
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
-    if (message.totalEscrowed) {
-      obj.total_escrowed = message.totalEscrowed.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.total_escrowed = message.totalEscrowed;
-    }
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.denoms = message.denoms?.length ? message.denoms.map(e => e ? Denom.toAmino(e) : undefined) : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.total_escrowed = message.totalEscrowed?.length ? message.totalEscrowed.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -164,7 +156,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/ibc.applications.transfer.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -189,3 +181,5 @@ export const GenesisState = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

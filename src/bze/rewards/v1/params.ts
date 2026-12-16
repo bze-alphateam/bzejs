@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * Params defines the parameters for the module.
  * @name Params
@@ -108,8 +109,8 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.createStakingRewardFee = message.createStakingRewardFee === "" ? undefined : message.createStakingRewardFee;
-    obj.createTradingRewardFee = message.createTradingRewardFee === "" ? undefined : message.createTradingRewardFee;
+    obj.createStakingRewardFee = message.createStakingRewardFee ? message.createStakingRewardFee : undefined;
+    obj.createTradingRewardFee = message.createTradingRewardFee ? message.createTradingRewardFee : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -129,3 +130,4 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);

@@ -3,6 +3,7 @@ import { Timestamp } from "../../google/protobuf/timestamp";
 import { Duration, DurationAmino, DurationSDKType } from "../../google/protobuf/duration";
 import { BinaryReader, BinaryWriter } from "../../binary";
 import { toTimestamp, fromTimestamp } from "../../helpers";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * EpochInfo is a struct that describes the data going into
  * a timer defined by the x/epochs module.
@@ -279,13 +280,13 @@ export const EpochInfo = {
   },
   toAmino(message: EpochInfo): EpochInfoAmino {
     const obj: any = {};
-    obj.identifier = message.identifier === "" ? undefined : message.identifier;
-    obj.start_time = message.startTime ? Timestamp.toAmino(toTimestamp(message.startTime)) : undefined;
-    obj.duration = message.duration ? Duration.toAmino(message.duration) : undefined;
-    obj.current_epoch = message.currentEpoch !== BigInt(0) ? message.currentEpoch?.toString() : undefined;
-    obj.current_epoch_start_time = message.currentEpochStartTime ? Timestamp.toAmino(toTimestamp(message.currentEpochStartTime)) : undefined;
-    obj.epoch_counting_started = message.epochCountingStarted === false ? undefined : message.epochCountingStarted;
-    obj.current_epoch_start_height = message.currentEpochStartHeight !== BigInt(0) ? message.currentEpochStartHeight?.toString() : undefined;
+    obj.identifier = message.identifier ? message.identifier : undefined;
+    obj.start_time = Timestamp.toAmino(toTimestamp(message.startTime ?? new Date(-62135596800000)));
+    obj.duration = Duration.toAmino(message.duration ?? Duration.fromPartial({}));
+    obj.current_epoch = message.currentEpoch ? message.currentEpoch.toString() : undefined;
+    obj.current_epoch_start_time = Timestamp.toAmino(toTimestamp(message.currentEpochStartTime ?? new Date(-62135596800000)));
+    obj.epoch_counting_started = message.epochCountingStarted ? true : undefined;
+    obj.current_epoch_start_height = message.currentEpochStartHeight ? message.currentEpochStartHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EpochInfoAminoMsg): EpochInfo {
@@ -305,3 +306,4 @@ export const EpochInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EpochInfo.typeUrl, EpochInfo);

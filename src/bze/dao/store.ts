@@ -6,6 +6,7 @@ import { isSet } from "../../helpers";
 import { BinaryReader, BinaryWriter } from "../../binary";
 import { Decimal } from "@interchainjs/math";
 import { GlobalDecoderRegistry } from "../../registry";
+import { legacyDecToAmino } from "../../helpers";
 /** DaoType is the kind of electorate a DAO has. The two kinds are never mixed. */
 export enum DaoType {
   /** DAO_TYPE_STATIC_LIST - DAO_TYPE_STATIC_LIST is a fixed list of member addresses, one vote each. */
@@ -1181,19 +1182,19 @@ export const DaoConfig = {
   },
   toAmino(message: DaoConfig): DaoConfigAmino {
     const obj: any = {};
-    obj.min_quorum = message.minQuorum === "" ? undefined : Decimal.fromUserInput(message.minQuorum, 18).atomics;
-    obj.threshold = message.threshold === "" ? undefined : Decimal.fromUserInput(message.threshold, 18).atomics;
-    obj.voting_period = message.votingPeriod ? Duration.toAmino(message.votingPeriod) : undefined;
-    obj.allow_expedite = message.allowExpedite === false ? undefined : message.allowExpedite;
-    obj.expedited_period = message.expeditedPeriod ? Duration.toAmino(message.expeditedPeriod) : undefined;
-    obj.expedite_quorum = message.expediteQuorum === "" ? undefined : Decimal.fromUserInput(message.expediteQuorum, 18).atomics;
-    obj.expedite_threshold = message.expediteThreshold === "" ? undefined : Decimal.fromUserInput(message.expediteThreshold, 18).atomics;
-    obj.open_submission = message.openSubmission === false ? undefined : message.openSubmission;
+    obj.min_quorum = legacyDecToAmino(message.minQuorum);
+    obj.threshold = legacyDecToAmino(message.threshold);
+    obj.voting_period = Duration.toAmino(message.votingPeriod ?? Duration.fromPartial({}));
+    obj.allow_expedite = message.allowExpedite ? true : undefined;
+    obj.expedited_period = Duration.toAmino(message.expeditedPeriod ?? Duration.fromPartial({}));
+    obj.expedite_quorum = legacyDecToAmino(message.expediteQuorum);
+    obj.expedite_threshold = legacyDecToAmino(message.expediteThreshold);
+    obj.open_submission = message.openSubmission ? true : undefined;
     obj.proposal_cost = message.proposalCost ? Coin.toAmino(message.proposalCost) : undefined;
     obj.proposal_deposit = message.proposalDeposit ? Coin.toAmino(message.proposalDeposit) : undefined;
-    obj.deposit_refund_policy = message.depositRefundPolicy === 0 ? undefined : message.depositRefundPolicy;
-    obj.cost_destination = message.costDestination === 0 ? undefined : message.costDestination;
-    obj.kept_deposit_destination = message.keptDepositDestination === 0 ? undefined : message.keptDepositDestination;
+    obj.deposit_refund_policy = message.depositRefundPolicy ? message.depositRefundPolicy : undefined;
+    obj.cost_destination = message.costDestination ? message.costDestination : undefined;
+    obj.kept_deposit_destination = message.keptDepositDestination ? message.keptDepositDestination : undefined;
     return obj;
   },
   fromAminoMsg(object: DaoConfigAminoMsg): DaoConfig {
@@ -1218,6 +1219,7 @@ export const DaoConfig = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DaoConfig.typeUrl, DaoConfig);
 function createBaseStakeElectorate(): StakeElectorate {
   return {
     srIds: [],
@@ -1286,12 +1288,8 @@ export const StakeElectorate = {
   },
   toAmino(message: StakeElectorate): StakeElectorateAmino {
     const obj: any = {};
-    if (message.srIds) {
-      obj.sr_ids = message.srIds.map(e => e);
-    } else {
-      obj.sr_ids = message.srIds;
-    }
-    obj.dr_denom = message.drDenom === "" ? undefined : message.drDenom;
+    obj.sr_ids = message.srIds?.length ? message.srIds.map(e => e) : undefined;
+    obj.dr_denom = message.drDenom ? message.drDenom : undefined;
     return obj;
   },
   fromAminoMsg(object: StakeElectorateAminoMsg): StakeElectorate {
@@ -1311,6 +1309,7 @@ export const StakeElectorate = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakeElectorate.typeUrl, StakeElectorate);
 function createBaseDao(): Dao {
   return {
     id: BigInt(0),
@@ -1500,23 +1499,19 @@ export const Dao = {
   },
   toAmino(message: Dao): DaoAmino {
     const obj: any = {};
-    obj.id = message.id !== BigInt(0) ? message.id?.toString() : undefined;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.admin = message.admin === "" ? undefined : message.admin;
-    obj.pending_admin = message.pendingAdmin === "" ? undefined : message.pendingAdmin;
-    obj.type = message.type === 0 ? undefined : message.type;
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.config = message.config ? DaoConfig.toAmino(message.config) : undefined;
-    if (message.members) {
-      obj.members = message.members.map(e => e);
-    } else {
-      obj.members = message.members;
-    }
+    obj.id = message.id ? message.id.toString() : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.admin = message.admin ? message.admin : undefined;
+    obj.pending_admin = message.pendingAdmin ? message.pendingAdmin : undefined;
+    obj.type = message.type ? message.type : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.config = DaoConfig.toAmino(message.config ?? DaoConfig.fromPartial({}));
+    obj.members = message.members?.length ? message.members.map(e => e) : undefined;
     obj.electorate = message.electorate ? StakeElectorate.toAmino(message.electorate) : undefined;
-    obj.created_at = message.createdAt !== BigInt(0) ? message.createdAt?.toString() : undefined;
-    obj.admin_seq = message.adminSeq !== BigInt(0) ? message.adminSeq?.toString() : undefined;
-    obj.pending_admin_seq = message.pendingAdminSeq !== BigInt(0) ? message.pendingAdminSeq?.toString() : undefined;
+    obj.created_at = message.createdAt ? message.createdAt.toString() : undefined;
+    obj.admin_seq = message.adminSeq ? message.adminSeq.toString() : undefined;
+    obj.pending_admin_seq = message.pendingAdminSeq ? message.pendingAdminSeq.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: DaoAminoMsg): Dao {
@@ -1542,6 +1537,7 @@ export const Dao = {
     StakeElectorate.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Dao.typeUrl, Dao);
 function createBaseProposal(): Proposal {
   return {
     id: BigInt(0),
@@ -1798,29 +1794,25 @@ export const Proposal = {
   },
   toAmino(message: Proposal): ProposalAmino {
     const obj: any = {};
-    obj.id = message.id !== BigInt(0) ? message.id?.toString() : undefined;
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    obj.proposer = message.proposer === "" ? undefined : message.proposer;
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.summary = message.summary === "" ? undefined : message.summary;
-    if (message.msgs) {
-      obj.msgs = message.msgs.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined);
-    } else {
-      obj.msgs = message.msgs;
-    }
-    obj.expedited = message.expedited === false ? undefined : message.expedited;
-    obj.status = message.status === 0 ? undefined : message.status;
-    obj.submit_height = message.submitHeight !== BigInt(0) ? message.submitHeight?.toString() : undefined;
-    obj.submit_time = message.submitTime !== BigInt(0) ? message.submitTime?.toString() : undefined;
-    obj.voting_end = message.votingEnd !== BigInt(0) ? message.votingEnd?.toString() : undefined;
-    obj.pinned_config = message.pinnedConfig ? DaoConfig.toAmino(message.pinnedConfig) : undefined;
+    obj.id = message.id ? message.id.toString() : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.proposer = message.proposer ? message.proposer : undefined;
+    obj.title = message.title ? message.title : undefined;
+    obj.summary = message.summary ? message.summary : undefined;
+    obj.msgs = message.msgs?.length ? message.msgs.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
+    obj.expedited = message.expedited ? true : undefined;
+    obj.status = message.status ? message.status : undefined;
+    obj.submit_height = message.submitHeight ? message.submitHeight.toString() : undefined;
+    obj.submit_time = message.submitTime ? message.submitTime.toString() : undefined;
+    obj.voting_end = message.votingEnd ? message.votingEnd.toString() : undefined;
+    obj.pinned_config = DaoConfig.toAmino(message.pinnedConfig ?? DaoConfig.fromPartial({}));
     obj.pinned_electorate = message.pinnedElectorate ? StakeElectorate.toAmino(message.pinnedElectorate) : undefined;
-    obj.pinned_denominator = message.pinnedDenominator === "" ? undefined : message.pinnedDenominator;
+    obj.pinned_denominator = message.pinnedDenominator ? message.pinnedDenominator : "0";
     obj.pinned_deposit = message.pinnedDeposit ? Coin.toAmino(message.pinnedDeposit) : undefined;
-    obj.yes = message.yes === "" ? undefined : message.yes;
-    obj.no = message.no === "" ? undefined : message.no;
-    obj.abstain = message.abstain === "" ? undefined : message.abstain;
-    obj.cleanup_cursor = message.cleanupCursor === "" ? undefined : message.cleanupCursor;
+    obj.yes = message.yes ? message.yes : "0";
+    obj.no = message.no ? message.no : "0";
+    obj.abstain = message.abstain ? message.abstain : "0";
+    obj.cleanup_cursor = message.cleanupCursor ? message.cleanupCursor : undefined;
     return obj;
   },
   fromAminoMsg(object: ProposalAminoMsg): Proposal {
@@ -1847,6 +1839,7 @@ export const Proposal = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Proposal.typeUrl, Proposal);
 function createBaseBallotShare(): BallotShare {
   return {
     source: "",
@@ -1917,8 +1910,8 @@ export const BallotShare = {
   },
   toAmino(message: BallotShare): BallotShareAmino {
     const obj: any = {};
-    obj.source = message.source === "" ? undefined : message.source;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.source = message.source ? message.source : undefined;
+    obj.amount = message.amount ? message.amount : "0";
     return obj;
   },
   fromAminoMsg(object: BallotShareAminoMsg): BallotShare {
@@ -1938,6 +1931,7 @@ export const BallotShare = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(BallotShare.typeUrl, BallotShare);
 function createBaseBallot(): Ballot {
   return {
     proposalId: BigInt(0),
@@ -2039,15 +2033,11 @@ export const Ballot = {
   },
   toAmino(message: Ballot): BallotAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
-    obj.voter = message.voter === "" ? undefined : message.voter;
-    obj.option = message.option === 0 ? undefined : message.option;
-    obj.weight = message.weight === "" ? undefined : message.weight;
-    if (message.shares) {
-      obj.shares = message.shares.map(e => e ? BallotShare.toAmino(e) : undefined);
-    } else {
-      obj.shares = message.shares;
-    }
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.voter = message.voter ? message.voter : undefined;
+    obj.option = message.option ? message.option : undefined;
+    obj.weight = message.weight ? message.weight : "0";
+    obj.shares = message.shares?.length ? message.shares.map(e => e ? BallotShare.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: BallotAminoMsg): Ballot {
@@ -2072,6 +2062,7 @@ export const Ballot = {
     BallotShare.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Ballot.typeUrl, Ballot);
 function createBaseJoinRecord(): JoinRecord {
   return {
     source: "",
@@ -2155,9 +2146,9 @@ export const JoinRecord = {
   },
   toAmino(message: JoinRecord): JoinRecordAmino {
     const obj: any = {};
-    obj.source = message.source === "" ? undefined : message.source;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
+    obj.source = message.source ? message.source : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: JoinRecordAminoMsg): JoinRecord {
@@ -2177,6 +2168,7 @@ export const JoinRecord = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(JoinRecord.typeUrl, JoinRecord);
 function createBaseMemberRecord(): MemberRecord {
   return {
     daoId: BigInt(0),
@@ -2260,9 +2252,9 @@ export const MemberRecord = {
   },
   toAmino(message: MemberRecord): MemberRecordAmino {
     const obj: any = {};
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MemberRecordAminoMsg): MemberRecord {
@@ -2282,6 +2274,7 @@ export const MemberRecord = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MemberRecord.typeUrl, MemberRecord);
 function createBaseTopUpRecord(): TopUpRecord {
   return {
     source: "",
@@ -2377,10 +2370,10 @@ export const TopUpRecord = {
   },
   toAmino(message: TopUpRecord): TopUpRecordAmino {
     const obj: any = {};
-    obj.source = message.source === "" ? undefined : message.source;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.source = message.source ? message.source : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.amount = message.amount ? message.amount : "0";
     return obj;
   },
   fromAminoMsg(object: TopUpRecordAminoMsg): TopUpRecord {
@@ -2400,3 +2393,4 @@ export const TopUpRecord = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TopUpRecord.typeUrl, TopUpRecord);

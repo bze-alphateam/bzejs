@@ -797,7 +797,7 @@ function createBaseQueryAccountsRequest(): QueryAccountsRequest {
  */
 export const QueryAccountsRequest = {
   typeUrl: "/cosmos.auth.v1beta1.QueryAccountsRequest",
-  aminoType: "cosmos-sdk/QueryAccountsRequest",
+  aminoType: "/cosmos.auth.v1beta1.QueryAccountsRequest",
   is(o: any): o is QueryAccountsRequest {
     return o && o.$typeUrl === QueryAccountsRequest.typeUrl;
   },
@@ -852,7 +852,7 @@ export const QueryAccountsRequest = {
   },
   toAminoMsg(message: QueryAccountsRequest): QueryAccountsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountsRequest",
+      type: "/cosmos.auth.v1beta1.QueryAccountsRequest",
       value: QueryAccountsRequest.toAmino(message)
     };
   },
@@ -875,6 +875,8 @@ export const QueryAccountsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountsRequest.typeUrl, QueryAccountsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountsRequest.aminoType, QueryAccountsRequest.typeUrl);
 function createBaseQueryAccountsResponse(): QueryAccountsResponse {
   return {
     accounts: [],
@@ -889,7 +891,7 @@ function createBaseQueryAccountsResponse(): QueryAccountsResponse {
  */
 export const QueryAccountsResponse = {
   typeUrl: "/cosmos.auth.v1beta1.QueryAccountsResponse",
-  aminoType: "cosmos-sdk/QueryAccountsResponse",
+  aminoType: "/cosmos.auth.v1beta1.QueryAccountsResponse",
   is(o: any): o is QueryAccountsResponse {
     return o && (o.$typeUrl === QueryAccountsResponse.typeUrl || Array.isArray(o.accounts) && (!o.accounts.length || BaseAccount.is(o.accounts[0]) || Any.is(o.accounts[0])));
   },
@@ -944,11 +946,7 @@ export const QueryAccountsResponse = {
   },
   toAmino(message: QueryAccountsResponse): QueryAccountsResponseAmino {
     const obj: any = {};
-    if (message.accounts) {
-      obj.accounts = message.accounts.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined);
-    } else {
-      obj.accounts = message.accounts;
-    }
+    obj.accounts = message.accounts?.length ? message.accounts.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -957,7 +955,7 @@ export const QueryAccountsResponse = {
   },
   toAminoMsg(message: QueryAccountsResponse): QueryAccountsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountsResponse",
+      type: "/cosmos.auth.v1beta1.QueryAccountsResponse",
       value: QueryAccountsResponse.toAmino(message)
     };
   },
@@ -981,6 +979,8 @@ export const QueryAccountsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountsResponse.typeUrl, QueryAccountsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountsResponse.aminoType, QueryAccountsResponse.typeUrl);
 function createBaseQueryAccountRequest(): QueryAccountRequest {
   return {
     address: ""
@@ -994,7 +994,7 @@ function createBaseQueryAccountRequest(): QueryAccountRequest {
  */
 export const QueryAccountRequest = {
   typeUrl: "/cosmos.auth.v1beta1.QueryAccountRequest",
-  aminoType: "cosmos-sdk/QueryAccountRequest",
+  aminoType: "/cosmos.auth.v1beta1.QueryAccountRequest",
   is(o: any): o is QueryAccountRequest {
     return o && (o.$typeUrl === QueryAccountRequest.typeUrl || typeof o.address === "string");
   },
@@ -1041,7 +1041,7 @@ export const QueryAccountRequest = {
   },
   toAmino(message: QueryAccountRequest): QueryAccountRequestAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAccountRequestAminoMsg): QueryAccountRequest {
@@ -1049,7 +1049,7 @@ export const QueryAccountRequest = {
   },
   toAminoMsg(message: QueryAccountRequest): QueryAccountRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountRequest",
+      type: "/cosmos.auth.v1beta1.QueryAccountRequest",
       value: QueryAccountRequest.toAmino(message)
     };
   },
@@ -1067,6 +1067,8 @@ export const QueryAccountRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountRequest.typeUrl, QueryAccountRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountRequest.aminoType, QueryAccountRequest.typeUrl);
 function createBaseQueryAccountResponse(): QueryAccountResponse {
   return {
     account: undefined
@@ -1080,7 +1082,7 @@ function createBaseQueryAccountResponse(): QueryAccountResponse {
  */
 export const QueryAccountResponse = {
   typeUrl: "/cosmos.auth.v1beta1.QueryAccountResponse",
-  aminoType: "cosmos-sdk/QueryAccountResponse",
+  aminoType: "/cosmos.auth.v1beta1.QueryAccountResponse",
   is(o: any): o is QueryAccountResponse {
     return o && o.$typeUrl === QueryAccountResponse.typeUrl;
   },
@@ -1135,7 +1137,7 @@ export const QueryAccountResponse = {
   },
   toAminoMsg(message: QueryAccountResponse): QueryAccountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountResponse",
+      type: "/cosmos.auth.v1beta1.QueryAccountResponse",
       value: QueryAccountResponse.toAmino(message)
     };
   },
@@ -1158,6 +1160,8 @@ export const QueryAccountResponse = {
     BaseAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountResponse.typeUrl, QueryAccountResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountResponse.aminoType, QueryAccountResponse.typeUrl);
 function createBaseQueryParamsRequest(): QueryParamsRequest {
   return {};
 }
@@ -1169,7 +1173,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.auth.v1beta1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/cosmos.auth.v1beta1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && o.$typeUrl === QueryParamsRequest.typeUrl;
   },
@@ -1213,7 +1217,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/cosmos.auth.v1beta1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -1231,6 +1235,8 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsRequest.aminoType, QueryParamsRequest.typeUrl);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: Params.fromPartial({})
@@ -1244,7 +1250,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.auth.v1beta1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/cosmos.auth.v1beta1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && (o.$typeUrl === QueryParamsResponse.typeUrl || Params.is(o.params));
   },
@@ -1291,7 +1297,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -1299,7 +1305,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/cosmos.auth.v1beta1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -1322,6 +1328,8 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsResponse.aminoType, QueryParamsResponse.typeUrl);
 function createBaseQueryModuleAccountsRequest(): QueryModuleAccountsRequest {
   return {};
 }
@@ -1333,7 +1341,7 @@ function createBaseQueryModuleAccountsRequest(): QueryModuleAccountsRequest {
  */
 export const QueryModuleAccountsRequest = {
   typeUrl: "/cosmos.auth.v1beta1.QueryModuleAccountsRequest",
-  aminoType: "cosmos-sdk/QueryModuleAccountsRequest",
+  aminoType: "/cosmos.auth.v1beta1.QueryModuleAccountsRequest",
   is(o: any): o is QueryModuleAccountsRequest {
     return o && o.$typeUrl === QueryModuleAccountsRequest.typeUrl;
   },
@@ -1377,7 +1385,7 @@ export const QueryModuleAccountsRequest = {
   },
   toAminoMsg(message: QueryModuleAccountsRequest): QueryModuleAccountsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryModuleAccountsRequest",
+      type: "/cosmos.auth.v1beta1.QueryModuleAccountsRequest",
       value: QueryModuleAccountsRequest.toAmino(message)
     };
   },
@@ -1395,6 +1403,8 @@ export const QueryModuleAccountsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryModuleAccountsRequest.typeUrl, QueryModuleAccountsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryModuleAccountsRequest.aminoType, QueryModuleAccountsRequest.typeUrl);
 function createBaseQueryModuleAccountsResponse(): QueryModuleAccountsResponse {
   return {
     accounts: []
@@ -1408,7 +1418,7 @@ function createBaseQueryModuleAccountsResponse(): QueryModuleAccountsResponse {
  */
 export const QueryModuleAccountsResponse = {
   typeUrl: "/cosmos.auth.v1beta1.QueryModuleAccountsResponse",
-  aminoType: "cosmos-sdk/QueryModuleAccountsResponse",
+  aminoType: "/cosmos.auth.v1beta1.QueryModuleAccountsResponse",
   is(o: any): o is QueryModuleAccountsResponse {
     return o && (o.$typeUrl === QueryModuleAccountsResponse.typeUrl || Array.isArray(o.accounts) && (!o.accounts.length || ModuleAccount.is(o.accounts[0]) || Any.is(o.accounts[0])));
   },
@@ -1453,11 +1463,7 @@ export const QueryModuleAccountsResponse = {
   },
   toAmino(message: QueryModuleAccountsResponse): QueryModuleAccountsResponseAmino {
     const obj: any = {};
-    if (message.accounts) {
-      obj.accounts = message.accounts.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined);
-    } else {
-      obj.accounts = message.accounts;
-    }
+    obj.accounts = message.accounts?.length ? message.accounts.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryModuleAccountsResponseAminoMsg): QueryModuleAccountsResponse {
@@ -1465,7 +1471,7 @@ export const QueryModuleAccountsResponse = {
   },
   toAminoMsg(message: QueryModuleAccountsResponse): QueryModuleAccountsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryModuleAccountsResponse",
+      type: "/cosmos.auth.v1beta1.QueryModuleAccountsResponse",
       value: QueryModuleAccountsResponse.toAmino(message)
     };
   },
@@ -1488,6 +1494,8 @@ export const QueryModuleAccountsResponse = {
     ModuleAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryModuleAccountsResponse.typeUrl, QueryModuleAccountsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryModuleAccountsResponse.aminoType, QueryModuleAccountsResponse.typeUrl);
 function createBaseQueryModuleAccountByNameRequest(): QueryModuleAccountByNameRequest {
   return {
     name: ""
@@ -1501,7 +1509,7 @@ function createBaseQueryModuleAccountByNameRequest(): QueryModuleAccountByNameRe
  */
 export const QueryModuleAccountByNameRequest = {
   typeUrl: "/cosmos.auth.v1beta1.QueryModuleAccountByNameRequest",
-  aminoType: "cosmos-sdk/QueryModuleAccountByNameRequest",
+  aminoType: "/cosmos.auth.v1beta1.QueryModuleAccountByNameRequest",
   is(o: any): o is QueryModuleAccountByNameRequest {
     return o && (o.$typeUrl === QueryModuleAccountByNameRequest.typeUrl || typeof o.name === "string");
   },
@@ -1548,7 +1556,7 @@ export const QueryModuleAccountByNameRequest = {
   },
   toAmino(message: QueryModuleAccountByNameRequest): QueryModuleAccountByNameRequestAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
+    obj.name = message.name ? message.name : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryModuleAccountByNameRequestAminoMsg): QueryModuleAccountByNameRequest {
@@ -1556,7 +1564,7 @@ export const QueryModuleAccountByNameRequest = {
   },
   toAminoMsg(message: QueryModuleAccountByNameRequest): QueryModuleAccountByNameRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryModuleAccountByNameRequest",
+      type: "/cosmos.auth.v1beta1.QueryModuleAccountByNameRequest",
       value: QueryModuleAccountByNameRequest.toAmino(message)
     };
   },
@@ -1574,6 +1582,8 @@ export const QueryModuleAccountByNameRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryModuleAccountByNameRequest.typeUrl, QueryModuleAccountByNameRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryModuleAccountByNameRequest.aminoType, QueryModuleAccountByNameRequest.typeUrl);
 function createBaseQueryModuleAccountByNameResponse(): QueryModuleAccountByNameResponse {
   return {
     account: undefined
@@ -1587,7 +1597,7 @@ function createBaseQueryModuleAccountByNameResponse(): QueryModuleAccountByNameR
  */
 export const QueryModuleAccountByNameResponse = {
   typeUrl: "/cosmos.auth.v1beta1.QueryModuleAccountByNameResponse",
-  aminoType: "cosmos-sdk/QueryModuleAccountByNameResponse",
+  aminoType: "/cosmos.auth.v1beta1.QueryModuleAccountByNameResponse",
   is(o: any): o is QueryModuleAccountByNameResponse {
     return o && o.$typeUrl === QueryModuleAccountByNameResponse.typeUrl;
   },
@@ -1642,7 +1652,7 @@ export const QueryModuleAccountByNameResponse = {
   },
   toAminoMsg(message: QueryModuleAccountByNameResponse): QueryModuleAccountByNameResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryModuleAccountByNameResponse",
+      type: "/cosmos.auth.v1beta1.QueryModuleAccountByNameResponse",
       value: QueryModuleAccountByNameResponse.toAmino(message)
     };
   },
@@ -1665,6 +1675,8 @@ export const QueryModuleAccountByNameResponse = {
     ModuleAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryModuleAccountByNameResponse.typeUrl, QueryModuleAccountByNameResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryModuleAccountByNameResponse.aminoType, QueryModuleAccountByNameResponse.typeUrl);
 function createBaseBech32PrefixRequest(): Bech32PrefixRequest {
   return {};
 }
@@ -1676,7 +1688,7 @@ function createBaseBech32PrefixRequest(): Bech32PrefixRequest {
  */
 export const Bech32PrefixRequest = {
   typeUrl: "/cosmos.auth.v1beta1.Bech32PrefixRequest",
-  aminoType: "cosmos-sdk/Bech32PrefixRequest",
+  aminoType: "/cosmos.auth.v1beta1.Bech32PrefixRequest",
   is(o: any): o is Bech32PrefixRequest {
     return o && o.$typeUrl === Bech32PrefixRequest.typeUrl;
   },
@@ -1720,7 +1732,7 @@ export const Bech32PrefixRequest = {
   },
   toAminoMsg(message: Bech32PrefixRequest): Bech32PrefixRequestAminoMsg {
     return {
-      type: "cosmos-sdk/Bech32PrefixRequest",
+      type: "/cosmos.auth.v1beta1.Bech32PrefixRequest",
       value: Bech32PrefixRequest.toAmino(message)
     };
   },
@@ -1738,6 +1750,8 @@ export const Bech32PrefixRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Bech32PrefixRequest.typeUrl, Bech32PrefixRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(Bech32PrefixRequest.aminoType, Bech32PrefixRequest.typeUrl);
 function createBaseBech32PrefixResponse(): Bech32PrefixResponse {
   return {
     bech32Prefix: ""
@@ -1751,7 +1765,7 @@ function createBaseBech32PrefixResponse(): Bech32PrefixResponse {
  */
 export const Bech32PrefixResponse = {
   typeUrl: "/cosmos.auth.v1beta1.Bech32PrefixResponse",
-  aminoType: "cosmos-sdk/Bech32PrefixResponse",
+  aminoType: "/cosmos.auth.v1beta1.Bech32PrefixResponse",
   is(o: any): o is Bech32PrefixResponse {
     return o && (o.$typeUrl === Bech32PrefixResponse.typeUrl || typeof o.bech32Prefix === "string");
   },
@@ -1798,7 +1812,7 @@ export const Bech32PrefixResponse = {
   },
   toAmino(message: Bech32PrefixResponse): Bech32PrefixResponseAmino {
     const obj: any = {};
-    obj.bech32_prefix = message.bech32Prefix === "" ? undefined : message.bech32Prefix;
+    obj.bech32_prefix = message.bech32Prefix ? message.bech32Prefix : undefined;
     return obj;
   },
   fromAminoMsg(object: Bech32PrefixResponseAminoMsg): Bech32PrefixResponse {
@@ -1806,7 +1820,7 @@ export const Bech32PrefixResponse = {
   },
   toAminoMsg(message: Bech32PrefixResponse): Bech32PrefixResponseAminoMsg {
     return {
-      type: "cosmos-sdk/Bech32PrefixResponse",
+      type: "/cosmos.auth.v1beta1.Bech32PrefixResponse",
       value: Bech32PrefixResponse.toAmino(message)
     };
   },
@@ -1824,6 +1838,8 @@ export const Bech32PrefixResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Bech32PrefixResponse.typeUrl, Bech32PrefixResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(Bech32PrefixResponse.aminoType, Bech32PrefixResponse.typeUrl);
 function createBaseAddressBytesToStringRequest(): AddressBytesToStringRequest {
   return {
     addressBytes: new Uint8Array()
@@ -1837,7 +1853,7 @@ function createBaseAddressBytesToStringRequest(): AddressBytesToStringRequest {
  */
 export const AddressBytesToStringRequest = {
   typeUrl: "/cosmos.auth.v1beta1.AddressBytesToStringRequest",
-  aminoType: "cosmos-sdk/AddressBytesToStringRequest",
+  aminoType: "/cosmos.auth.v1beta1.AddressBytesToStringRequest",
   is(o: any): o is AddressBytesToStringRequest {
     return o && (o.$typeUrl === AddressBytesToStringRequest.typeUrl || o.addressBytes instanceof Uint8Array || typeof o.addressBytes === "string");
   },
@@ -1884,7 +1900,7 @@ export const AddressBytesToStringRequest = {
   },
   toAmino(message: AddressBytesToStringRequest): AddressBytesToStringRequestAmino {
     const obj: any = {};
-    obj.address_bytes = message.addressBytes ? base64FromBytes(message.addressBytes) : undefined;
+    obj.address_bytes = message.addressBytes?.length ? base64FromBytes(message.addressBytes) : undefined;
     return obj;
   },
   fromAminoMsg(object: AddressBytesToStringRequestAminoMsg): AddressBytesToStringRequest {
@@ -1892,7 +1908,7 @@ export const AddressBytesToStringRequest = {
   },
   toAminoMsg(message: AddressBytesToStringRequest): AddressBytesToStringRequestAminoMsg {
     return {
-      type: "cosmos-sdk/AddressBytesToStringRequest",
+      type: "/cosmos.auth.v1beta1.AddressBytesToStringRequest",
       value: AddressBytesToStringRequest.toAmino(message)
     };
   },
@@ -1910,6 +1926,8 @@ export const AddressBytesToStringRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(AddressBytesToStringRequest.typeUrl, AddressBytesToStringRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(AddressBytesToStringRequest.aminoType, AddressBytesToStringRequest.typeUrl);
 function createBaseAddressBytesToStringResponse(): AddressBytesToStringResponse {
   return {
     addressString: ""
@@ -1923,7 +1941,7 @@ function createBaseAddressBytesToStringResponse(): AddressBytesToStringResponse 
  */
 export const AddressBytesToStringResponse = {
   typeUrl: "/cosmos.auth.v1beta1.AddressBytesToStringResponse",
-  aminoType: "cosmos-sdk/AddressBytesToStringResponse",
+  aminoType: "/cosmos.auth.v1beta1.AddressBytesToStringResponse",
   is(o: any): o is AddressBytesToStringResponse {
     return o && (o.$typeUrl === AddressBytesToStringResponse.typeUrl || typeof o.addressString === "string");
   },
@@ -1970,7 +1988,7 @@ export const AddressBytesToStringResponse = {
   },
   toAmino(message: AddressBytesToStringResponse): AddressBytesToStringResponseAmino {
     const obj: any = {};
-    obj.address_string = message.addressString === "" ? undefined : message.addressString;
+    obj.address_string = message.addressString ? message.addressString : undefined;
     return obj;
   },
   fromAminoMsg(object: AddressBytesToStringResponseAminoMsg): AddressBytesToStringResponse {
@@ -1978,7 +1996,7 @@ export const AddressBytesToStringResponse = {
   },
   toAminoMsg(message: AddressBytesToStringResponse): AddressBytesToStringResponseAminoMsg {
     return {
-      type: "cosmos-sdk/AddressBytesToStringResponse",
+      type: "/cosmos.auth.v1beta1.AddressBytesToStringResponse",
       value: AddressBytesToStringResponse.toAmino(message)
     };
   },
@@ -1996,6 +2014,8 @@ export const AddressBytesToStringResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(AddressBytesToStringResponse.typeUrl, AddressBytesToStringResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(AddressBytesToStringResponse.aminoType, AddressBytesToStringResponse.typeUrl);
 function createBaseAddressStringToBytesRequest(): AddressStringToBytesRequest {
   return {
     addressString: ""
@@ -2009,7 +2029,7 @@ function createBaseAddressStringToBytesRequest(): AddressStringToBytesRequest {
  */
 export const AddressStringToBytesRequest = {
   typeUrl: "/cosmos.auth.v1beta1.AddressStringToBytesRequest",
-  aminoType: "cosmos-sdk/AddressStringToBytesRequest",
+  aminoType: "/cosmos.auth.v1beta1.AddressStringToBytesRequest",
   is(o: any): o is AddressStringToBytesRequest {
     return o && (o.$typeUrl === AddressStringToBytesRequest.typeUrl || typeof o.addressString === "string");
   },
@@ -2056,7 +2076,7 @@ export const AddressStringToBytesRequest = {
   },
   toAmino(message: AddressStringToBytesRequest): AddressStringToBytesRequestAmino {
     const obj: any = {};
-    obj.address_string = message.addressString === "" ? undefined : message.addressString;
+    obj.address_string = message.addressString ? message.addressString : undefined;
     return obj;
   },
   fromAminoMsg(object: AddressStringToBytesRequestAminoMsg): AddressStringToBytesRequest {
@@ -2064,7 +2084,7 @@ export const AddressStringToBytesRequest = {
   },
   toAminoMsg(message: AddressStringToBytesRequest): AddressStringToBytesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/AddressStringToBytesRequest",
+      type: "/cosmos.auth.v1beta1.AddressStringToBytesRequest",
       value: AddressStringToBytesRequest.toAmino(message)
     };
   },
@@ -2082,6 +2102,8 @@ export const AddressStringToBytesRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(AddressStringToBytesRequest.typeUrl, AddressStringToBytesRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(AddressStringToBytesRequest.aminoType, AddressStringToBytesRequest.typeUrl);
 function createBaseAddressStringToBytesResponse(): AddressStringToBytesResponse {
   return {
     addressBytes: new Uint8Array()
@@ -2095,7 +2117,7 @@ function createBaseAddressStringToBytesResponse(): AddressStringToBytesResponse 
  */
 export const AddressStringToBytesResponse = {
   typeUrl: "/cosmos.auth.v1beta1.AddressStringToBytesResponse",
-  aminoType: "cosmos-sdk/AddressStringToBytesResponse",
+  aminoType: "/cosmos.auth.v1beta1.AddressStringToBytesResponse",
   is(o: any): o is AddressStringToBytesResponse {
     return o && (o.$typeUrl === AddressStringToBytesResponse.typeUrl || o.addressBytes instanceof Uint8Array || typeof o.addressBytes === "string");
   },
@@ -2142,7 +2164,7 @@ export const AddressStringToBytesResponse = {
   },
   toAmino(message: AddressStringToBytesResponse): AddressStringToBytesResponseAmino {
     const obj: any = {};
-    obj.address_bytes = message.addressBytes ? base64FromBytes(message.addressBytes) : undefined;
+    obj.address_bytes = message.addressBytes?.length ? base64FromBytes(message.addressBytes) : undefined;
     return obj;
   },
   fromAminoMsg(object: AddressStringToBytesResponseAminoMsg): AddressStringToBytesResponse {
@@ -2150,7 +2172,7 @@ export const AddressStringToBytesResponse = {
   },
   toAminoMsg(message: AddressStringToBytesResponse): AddressStringToBytesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/AddressStringToBytesResponse",
+      type: "/cosmos.auth.v1beta1.AddressStringToBytesResponse",
       value: AddressStringToBytesResponse.toAmino(message)
     };
   },
@@ -2168,6 +2190,8 @@ export const AddressStringToBytesResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(AddressStringToBytesResponse.typeUrl, AddressStringToBytesResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(AddressStringToBytesResponse.aminoType, AddressStringToBytesResponse.typeUrl);
 function createBaseQueryAccountAddressByIDRequest(): QueryAccountAddressByIDRequest {
   return {
     id: BigInt(0),
@@ -2182,7 +2206,7 @@ function createBaseQueryAccountAddressByIDRequest(): QueryAccountAddressByIDRequ
  */
 export const QueryAccountAddressByIDRequest = {
   typeUrl: "/cosmos.auth.v1beta1.QueryAccountAddressByIDRequest",
-  aminoType: "cosmos-sdk/QueryAccountAddressByIDRequest",
+  aminoType: "/cosmos.auth.v1beta1.QueryAccountAddressByIDRequest",
   is(o: any): o is QueryAccountAddressByIDRequest {
     return o && (o.$typeUrl === QueryAccountAddressByIDRequest.typeUrl || typeof o.id === "bigint" && typeof o.accountId === "bigint");
   },
@@ -2239,8 +2263,8 @@ export const QueryAccountAddressByIDRequest = {
   },
   toAmino(message: QueryAccountAddressByIDRequest): QueryAccountAddressByIDRequestAmino {
     const obj: any = {};
-    obj.id = message.id !== BigInt(0) ? message.id?.toString() : undefined;
-    obj.account_id = message.accountId !== BigInt(0) ? message.accountId?.toString() : undefined;
+    obj.id = message.id ? message.id.toString() : undefined;
+    obj.account_id = message.accountId ? message.accountId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAccountAddressByIDRequestAminoMsg): QueryAccountAddressByIDRequest {
@@ -2248,7 +2272,7 @@ export const QueryAccountAddressByIDRequest = {
   },
   toAminoMsg(message: QueryAccountAddressByIDRequest): QueryAccountAddressByIDRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountAddressByIDRequest",
+      type: "/cosmos.auth.v1beta1.QueryAccountAddressByIDRequest",
       value: QueryAccountAddressByIDRequest.toAmino(message)
     };
   },
@@ -2266,6 +2290,8 @@ export const QueryAccountAddressByIDRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountAddressByIDRequest.typeUrl, QueryAccountAddressByIDRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountAddressByIDRequest.aminoType, QueryAccountAddressByIDRequest.typeUrl);
 function createBaseQueryAccountAddressByIDResponse(): QueryAccountAddressByIDResponse {
   return {
     accountAddress: ""
@@ -2279,7 +2305,7 @@ function createBaseQueryAccountAddressByIDResponse(): QueryAccountAddressByIDRes
  */
 export const QueryAccountAddressByIDResponse = {
   typeUrl: "/cosmos.auth.v1beta1.QueryAccountAddressByIDResponse",
-  aminoType: "cosmos-sdk/QueryAccountAddressByIDResponse",
+  aminoType: "/cosmos.auth.v1beta1.QueryAccountAddressByIDResponse",
   is(o: any): o is QueryAccountAddressByIDResponse {
     return o && (o.$typeUrl === QueryAccountAddressByIDResponse.typeUrl || typeof o.accountAddress === "string");
   },
@@ -2326,7 +2352,7 @@ export const QueryAccountAddressByIDResponse = {
   },
   toAmino(message: QueryAccountAddressByIDResponse): QueryAccountAddressByIDResponseAmino {
     const obj: any = {};
-    obj.account_address = message.accountAddress === "" ? undefined : message.accountAddress;
+    obj.account_address = message.accountAddress ? message.accountAddress : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAccountAddressByIDResponseAminoMsg): QueryAccountAddressByIDResponse {
@@ -2334,7 +2360,7 @@ export const QueryAccountAddressByIDResponse = {
   },
   toAminoMsg(message: QueryAccountAddressByIDResponse): QueryAccountAddressByIDResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountAddressByIDResponse",
+      type: "/cosmos.auth.v1beta1.QueryAccountAddressByIDResponse",
       value: QueryAccountAddressByIDResponse.toAmino(message)
     };
   },
@@ -2352,6 +2378,8 @@ export const QueryAccountAddressByIDResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountAddressByIDResponse.typeUrl, QueryAccountAddressByIDResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountAddressByIDResponse.aminoType, QueryAccountAddressByIDResponse.typeUrl);
 function createBaseQueryAccountInfoRequest(): QueryAccountInfoRequest {
   return {
     address: ""
@@ -2365,7 +2393,7 @@ function createBaseQueryAccountInfoRequest(): QueryAccountInfoRequest {
  */
 export const QueryAccountInfoRequest = {
   typeUrl: "/cosmos.auth.v1beta1.QueryAccountInfoRequest",
-  aminoType: "cosmos-sdk/QueryAccountInfoRequest",
+  aminoType: "/cosmos.auth.v1beta1.QueryAccountInfoRequest",
   is(o: any): o is QueryAccountInfoRequest {
     return o && (o.$typeUrl === QueryAccountInfoRequest.typeUrl || typeof o.address === "string");
   },
@@ -2412,7 +2440,7 @@ export const QueryAccountInfoRequest = {
   },
   toAmino(message: QueryAccountInfoRequest): QueryAccountInfoRequestAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAccountInfoRequestAminoMsg): QueryAccountInfoRequest {
@@ -2420,7 +2448,7 @@ export const QueryAccountInfoRequest = {
   },
   toAminoMsg(message: QueryAccountInfoRequest): QueryAccountInfoRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountInfoRequest",
+      type: "/cosmos.auth.v1beta1.QueryAccountInfoRequest",
       value: QueryAccountInfoRequest.toAmino(message)
     };
   },
@@ -2438,6 +2466,8 @@ export const QueryAccountInfoRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountInfoRequest.typeUrl, QueryAccountInfoRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountInfoRequest.aminoType, QueryAccountInfoRequest.typeUrl);
 function createBaseQueryAccountInfoResponse(): QueryAccountInfoResponse {
   return {
     info: undefined
@@ -2451,7 +2481,7 @@ function createBaseQueryAccountInfoResponse(): QueryAccountInfoResponse {
  */
 export const QueryAccountInfoResponse = {
   typeUrl: "/cosmos.auth.v1beta1.QueryAccountInfoResponse",
-  aminoType: "cosmos-sdk/QueryAccountInfoResponse",
+  aminoType: "/cosmos.auth.v1beta1.QueryAccountInfoResponse",
   is(o: any): o is QueryAccountInfoResponse {
     return o && o.$typeUrl === QueryAccountInfoResponse.typeUrl;
   },
@@ -2506,7 +2536,7 @@ export const QueryAccountInfoResponse = {
   },
   toAminoMsg(message: QueryAccountInfoResponse): QueryAccountInfoResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountInfoResponse",
+      type: "/cosmos.auth.v1beta1.QueryAccountInfoResponse",
       value: QueryAccountInfoResponse.toAmino(message)
     };
   },
@@ -2529,3 +2559,5 @@ export const QueryAccountInfoResponse = {
     BaseAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountInfoResponse.typeUrl, QueryAccountInfoResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountInfoResponse.aminoType, QueryAccountInfoResponse.typeUrl);

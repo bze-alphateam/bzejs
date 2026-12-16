@@ -376,22 +376,10 @@ export const BaseVestingAccount = {
   toAmino(message: BaseVestingAccount): BaseVestingAccountAmino {
     const obj: any = {};
     obj.base_account = message.baseAccount ? BaseAccount.toAmino(message.baseAccount) : undefined;
-    if (message.originalVesting) {
-      obj.original_vesting = message.originalVesting.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.original_vesting = message.originalVesting;
-    }
-    if (message.delegatedFree) {
-      obj.delegated_free = message.delegatedFree.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.delegated_free = message.delegatedFree;
-    }
-    if (message.delegatedVesting) {
-      obj.delegated_vesting = message.delegatedVesting.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.delegated_vesting = message.delegatedVesting;
-    }
-    obj.end_time = message.endTime !== BigInt(0) ? message.endTime?.toString() : undefined;
+    obj.original_vesting = message.originalVesting?.length ? message.originalVesting.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.delegated_free = message.delegatedFree?.length ? message.delegatedFree.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.delegated_vesting = message.delegatedVesting?.length ? message.delegatedVesting.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.end_time = message.endTime ? message.endTime.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: BaseVestingAccountAminoMsg): BaseVestingAccount {
@@ -423,6 +411,8 @@ export const BaseVestingAccount = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BaseVestingAccount.typeUrl, BaseVestingAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(BaseVestingAccount.aminoType, BaseVestingAccount.typeUrl);
 function createBaseContinuousVestingAccount(): ContinuousVestingAccount {
   return {
     baseVestingAccount: undefined,
@@ -496,7 +486,7 @@ export const ContinuousVestingAccount = {
   toAmino(message: ContinuousVestingAccount): ContinuousVestingAccountAmino {
     const obj: any = {};
     obj.base_vesting_account = message.baseVestingAccount ? BaseVestingAccount.toAmino(message.baseVestingAccount) : undefined;
-    obj.start_time = message.startTime !== BigInt(0) ? message.startTime?.toString() : undefined;
+    obj.start_time = message.startTime ? message.startTime.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ContinuousVestingAccountAminoMsg): ContinuousVestingAccount {
@@ -527,6 +517,8 @@ export const ContinuousVestingAccount = {
     BaseVestingAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ContinuousVestingAccount.typeUrl, ContinuousVestingAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(ContinuousVestingAccount.aminoType, ContinuousVestingAccount.typeUrl);
 function createBaseDelayedVestingAccount(): DelayedVestingAccount {
   return {
     baseVestingAccount: undefined
@@ -620,6 +612,8 @@ export const DelayedVestingAccount = {
     BaseVestingAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DelayedVestingAccount.typeUrl, DelayedVestingAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(DelayedVestingAccount.aminoType, DelayedVestingAccount.typeUrl);
 function createBasePeriod(): Period {
   return {
     length: BigInt(0),
@@ -634,7 +628,7 @@ function createBasePeriod(): Period {
  */
 export const Period = {
   typeUrl: "/cosmos.vesting.v1beta1.Period",
-  aminoType: "cosmos-sdk/Period",
+  aminoType: "/cosmos.vesting.v1beta1.Period",
   is(o: any): o is Period {
     return o && (o.$typeUrl === Period.typeUrl || typeof o.length === "bigint" && Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -689,12 +683,8 @@ export const Period = {
   },
   toAmino(message: Period): PeriodAmino {
     const obj: any = {};
-    obj.length = message.length !== BigInt(0) ? message.length?.toString() : undefined;
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
+    obj.length = message.length ? message.length.toString() : undefined;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : [];
     return obj;
   },
   fromAminoMsg(object: PeriodAminoMsg): Period {
@@ -702,7 +692,7 @@ export const Period = {
   },
   toAminoMsg(message: Period): PeriodAminoMsg {
     return {
-      type: "cosmos-sdk/Period",
+      type: "/cosmos.vesting.v1beta1.Period",
       value: Period.toAmino(message)
     };
   },
@@ -725,6 +715,8 @@ export const Period = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Period.typeUrl, Period);
+GlobalDecoderRegistry.registerAminoProtoMapping(Period.aminoType, Period.typeUrl);
 function createBasePeriodicVestingAccount(): PeriodicVestingAccount {
   return {
     baseVestingAccount: undefined,
@@ -807,12 +799,8 @@ export const PeriodicVestingAccount = {
   toAmino(message: PeriodicVestingAccount): PeriodicVestingAccountAmino {
     const obj: any = {};
     obj.base_vesting_account = message.baseVestingAccount ? BaseVestingAccount.toAmino(message.baseVestingAccount) : undefined;
-    obj.start_time = message.startTime !== BigInt(0) ? message.startTime?.toString() : undefined;
-    if (message.vestingPeriods) {
-      obj.vesting_periods = message.vestingPeriods.map(e => e ? Period.toAmino(e) : undefined);
-    } else {
-      obj.vesting_periods = message.vestingPeriods;
-    }
+    obj.start_time = message.startTime ? message.startTime.toString() : undefined;
+    obj.vesting_periods = message.vestingPeriods?.length ? message.vestingPeriods.map(e => e ? Period.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: PeriodicVestingAccountAminoMsg): PeriodicVestingAccount {
@@ -844,6 +832,8 @@ export const PeriodicVestingAccount = {
     Period.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(PeriodicVestingAccount.typeUrl, PeriodicVestingAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(PeriodicVestingAccount.aminoType, PeriodicVestingAccount.typeUrl);
 function createBasePermanentLockedAccount(): PermanentLockedAccount {
   return {
     baseVestingAccount: undefined
@@ -937,3 +927,5 @@ export const PermanentLockedAccount = {
     BaseVestingAccount.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(PermanentLockedAccount.typeUrl, PermanentLockedAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(PermanentLockedAccount.aminoType, PermanentLockedAccount.typeUrl);

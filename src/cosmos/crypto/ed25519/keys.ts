@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../../helpers";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * PubKey is an ed25519 public key for handling Tendermint keys in SDK.
  * It's needed for Any serialization and SDK compatibility.
@@ -28,9 +29,7 @@ export interface PubKeyProtoMsg {
  * @package cosmos.crypto.ed25519
  * @see proto type: cosmos.crypto.ed25519.PubKey
  */
-export interface PubKeyAmino {
-  key?: string;
-}
+export type PubKeyAmino = string | null;
 export interface PubKeyAminoMsg {
   type: "tendermint/PubKeyEd25519";
   value: PubKeyAmino;
@@ -69,9 +68,7 @@ export interface PrivKeyProtoMsg {
  * @package cosmos.crypto.ed25519
  * @see proto type: cosmos.crypto.ed25519.PrivKey
  */
-export interface PrivKeyAmino {
-  key?: string;
-}
+export type PrivKeyAmino = string | null;
 export interface PrivKeyAminoMsg {
   type: "tendermint/PrivKeyEd25519";
   value: PrivKeyAmino;
@@ -111,7 +108,7 @@ export const PubKey = {
     return o && (o.$typeUrl === PubKey.typeUrl || o.key instanceof Uint8Array || typeof o.key === "string");
   },
   isAmino(o: any): o is PubKeyAmino {
-    return o && (o.$typeUrl === PubKey.typeUrl || o.key instanceof Uint8Array || typeof o.key === "string");
+    return typeof o === "string";
   },
   encode(message: PubKey, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
     if (message.key.length !== 0) {
@@ -143,15 +140,13 @@ export const PubKey = {
   },
   fromAmino(object: PubKeyAmino): PubKey {
     const message = createBasePubKey();
-    if (object.key !== undefined && object.key !== null) {
-      message.key = bytesFromBase64(object.key);
+    if (object !== undefined && object !== null) {
+      message.key = bytesFromBase64(object);
     }
     return message;
   },
   toAmino(message: PubKey): PubKeyAmino {
-    const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    return obj;
+    return message.key?.length ? base64FromBytes(message.key) : null;
   },
   fromAminoMsg(object: PubKeyAminoMsg): PubKey {
     return PubKey.fromAmino(object.value);
@@ -176,6 +171,8 @@ export const PubKey = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PubKey.typeUrl, PubKey);
+GlobalDecoderRegistry.registerAminoProtoMapping(PubKey.aminoType, PubKey.typeUrl);
 function createBasePrivKey(): PrivKey {
   return {
     key: new Uint8Array()
@@ -198,7 +195,7 @@ export const PrivKey = {
     return o && (o.$typeUrl === PrivKey.typeUrl || o.key instanceof Uint8Array || typeof o.key === "string");
   },
   isAmino(o: any): o is PrivKeyAmino {
-    return o && (o.$typeUrl === PrivKey.typeUrl || o.key instanceof Uint8Array || typeof o.key === "string");
+    return typeof o === "string";
   },
   encode(message: PrivKey, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
     if (message.key.length !== 0) {
@@ -230,15 +227,13 @@ export const PrivKey = {
   },
   fromAmino(object: PrivKeyAmino): PrivKey {
     const message = createBasePrivKey();
-    if (object.key !== undefined && object.key !== null) {
-      message.key = bytesFromBase64(object.key);
+    if (object !== undefined && object !== null) {
+      message.key = bytesFromBase64(object);
     }
     return message;
   },
   toAmino(message: PrivKey): PrivKeyAmino {
-    const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    return obj;
+    return message.key?.length ? base64FromBytes(message.key) : null;
   },
   fromAminoMsg(object: PrivKeyAminoMsg): PrivKey {
     return PrivKey.fromAmino(object.value);
@@ -263,3 +258,5 @@ export const PrivKey = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PrivKey.typeUrl, PrivKey);
+GlobalDecoderRegistry.registerAminoProtoMapping(PrivKey.aminoType, PrivKey.typeUrl);

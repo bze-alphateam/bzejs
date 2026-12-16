@@ -181,7 +181,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.staking.v1beta1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.staking.v1beta1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Params.is(o.params) && (o.lastTotalPower instanceof Uint8Array || typeof o.lastTotalPower === "string") && Array.isArray(o.lastValidatorPowers) && (!o.lastValidatorPowers.length || LastValidatorPower.is(o.lastValidatorPowers[0])) && Array.isArray(o.validators) && (!o.validators.length || Validator.is(o.validators[0])) && Array.isArray(o.delegations) && (!o.delegations.length || Delegation.is(o.delegations[0])) && Array.isArray(o.unbondingDelegations) && (!o.unbondingDelegations.length || UnbondingDelegation.is(o.unbondingDelegations[0])) && Array.isArray(o.redelegations) && (!o.redelegations.length || Redelegation.is(o.redelegations[0])) && typeof o.exported === "boolean");
   },
@@ -288,34 +288,14 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    obj.last_total_power = message.lastTotalPower ? base64FromBytes(message.lastTotalPower) : "";
-    if (message.lastValidatorPowers) {
-      obj.last_validator_powers = message.lastValidatorPowers.map(e => e ? LastValidatorPower.toAmino(e) : undefined);
-    } else {
-      obj.last_validator_powers = message.lastValidatorPowers;
-    }
-    if (message.validators) {
-      obj.validators = message.validators.map(e => e ? Validator.toAmino(e) : undefined);
-    } else {
-      obj.validators = message.validators;
-    }
-    if (message.delegations) {
-      obj.delegations = message.delegations.map(e => e ? Delegation.toAmino(e) : undefined);
-    } else {
-      obj.delegations = message.delegations;
-    }
-    if (message.unbondingDelegations) {
-      obj.unbonding_delegations = message.unbondingDelegations.map(e => e ? UnbondingDelegation.toAmino(e) : undefined);
-    } else {
-      obj.unbonding_delegations = message.unbondingDelegations;
-    }
-    if (message.redelegations) {
-      obj.redelegations = message.redelegations.map(e => e ? Redelegation.toAmino(e) : undefined);
-    } else {
-      obj.redelegations = message.redelegations;
-    }
-    obj.exported = message.exported === false ? undefined : message.exported;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.last_total_power = message.lastTotalPower?.length ? base64FromBytes(message.lastTotalPower) : "";
+    obj.last_validator_powers = message.lastValidatorPowers?.length ? message.lastValidatorPowers.map(e => e ? LastValidatorPower.toAmino(e) : undefined) : null;
+    obj.validators = message.validators?.length ? message.validators.map(e => e ? Validator.toAmino(e) : undefined) : null;
+    obj.delegations = message.delegations?.length ? message.delegations.map(e => e ? Delegation.toAmino(e) : undefined) : null;
+    obj.unbonding_delegations = message.unbondingDelegations?.length ? message.unbondingDelegations.map(e => e ? UnbondingDelegation.toAmino(e) : undefined) : null;
+    obj.redelegations = message.redelegations?.length ? message.redelegations.map(e => e ? Redelegation.toAmino(e) : undefined) : null;
+    obj.exported = message.exported ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -323,7 +303,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.staking.v1beta1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -351,6 +331,8 @@ export const GenesisState = {
     Redelegation.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);
 function createBaseLastValidatorPower(): LastValidatorPower {
   return {
     address: "",
@@ -365,7 +347,7 @@ function createBaseLastValidatorPower(): LastValidatorPower {
  */
 export const LastValidatorPower = {
   typeUrl: "/cosmos.staking.v1beta1.LastValidatorPower",
-  aminoType: "cosmos-sdk/LastValidatorPower",
+  aminoType: "/cosmos.staking.v1beta1.LastValidatorPower",
   is(o: any): o is LastValidatorPower {
     return o && (o.$typeUrl === LastValidatorPower.typeUrl || typeof o.address === "string" && typeof o.power === "bigint");
   },
@@ -422,8 +404,8 @@ export const LastValidatorPower = {
   },
   toAmino(message: LastValidatorPower): LastValidatorPowerAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.power = message.power !== BigInt(0) ? message.power?.toString() : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.power = message.power ? message.power.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: LastValidatorPowerAminoMsg): LastValidatorPower {
@@ -431,7 +413,7 @@ export const LastValidatorPower = {
   },
   toAminoMsg(message: LastValidatorPower): LastValidatorPowerAminoMsg {
     return {
-      type: "cosmos-sdk/LastValidatorPower",
+      type: "/cosmos.staking.v1beta1.LastValidatorPower",
       value: LastValidatorPower.toAmino(message)
     };
   },
@@ -449,3 +431,5 @@ export const LastValidatorPower = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(LastValidatorPower.typeUrl, LastValidatorPower);
+GlobalDecoderRegistry.registerAminoProtoMapping(LastValidatorPower.aminoType, LastValidatorPower.typeUrl);

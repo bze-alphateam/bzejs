@@ -175,7 +175,7 @@ function createBaseQueryCounterpartyInfoRequest(): QueryCounterpartyInfoRequest 
  */
 export const QueryCounterpartyInfoRequest = {
   typeUrl: "/ibc.core.client.v2.QueryCounterpartyInfoRequest",
-  aminoType: "cosmos-sdk/QueryCounterpartyInfoRequest",
+  aminoType: "/ibc.core.client.v2.QueryCounterpartyInfoRequest",
   is(o: any): o is QueryCounterpartyInfoRequest {
     return o && (o.$typeUrl === QueryCounterpartyInfoRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -222,7 +222,7 @@ export const QueryCounterpartyInfoRequest = {
   },
   toAmino(message: QueryCounterpartyInfoRequest): QueryCounterpartyInfoRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryCounterpartyInfoRequestAminoMsg): QueryCounterpartyInfoRequest {
@@ -230,7 +230,7 @@ export const QueryCounterpartyInfoRequest = {
   },
   toAminoMsg(message: QueryCounterpartyInfoRequest): QueryCounterpartyInfoRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCounterpartyInfoRequest",
+      type: "/ibc.core.client.v2.QueryCounterpartyInfoRequest",
       value: QueryCounterpartyInfoRequest.toAmino(message)
     };
   },
@@ -248,6 +248,8 @@ export const QueryCounterpartyInfoRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCounterpartyInfoRequest.typeUrl, QueryCounterpartyInfoRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryCounterpartyInfoRequest.aminoType, QueryCounterpartyInfoRequest.typeUrl);
 function createBaseQueryCounterpartyInfoResponse(): QueryCounterpartyInfoResponse {
   return {
     counterpartyInfo: undefined
@@ -262,7 +264,7 @@ function createBaseQueryCounterpartyInfoResponse(): QueryCounterpartyInfoRespons
  */
 export const QueryCounterpartyInfoResponse = {
   typeUrl: "/ibc.core.client.v2.QueryCounterpartyInfoResponse",
-  aminoType: "cosmos-sdk/QueryCounterpartyInfoResponse",
+  aminoType: "/ibc.core.client.v2.QueryCounterpartyInfoResponse",
   is(o: any): o is QueryCounterpartyInfoResponse {
     return o && o.$typeUrl === QueryCounterpartyInfoResponse.typeUrl;
   },
@@ -317,7 +319,7 @@ export const QueryCounterpartyInfoResponse = {
   },
   toAminoMsg(message: QueryCounterpartyInfoResponse): QueryCounterpartyInfoResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCounterpartyInfoResponse",
+      type: "/ibc.core.client.v2.QueryCounterpartyInfoResponse",
       value: QueryCounterpartyInfoResponse.toAmino(message)
     };
   },
@@ -340,6 +342,8 @@ export const QueryCounterpartyInfoResponse = {
     CounterpartyInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCounterpartyInfoResponse.typeUrl, QueryCounterpartyInfoResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryCounterpartyInfoResponse.aminoType, QueryCounterpartyInfoResponse.typeUrl);
 function createBaseQueryConfigRequest(): QueryConfigRequest {
   return {
     clientId: ""
@@ -353,7 +357,7 @@ function createBaseQueryConfigRequest(): QueryConfigRequest {
  */
 export const QueryConfigRequest = {
   typeUrl: "/ibc.core.client.v2.QueryConfigRequest",
-  aminoType: "cosmos-sdk/QueryConfigRequest",
+  aminoType: "/ibc.core.client.v2.QueryConfigRequest",
   is(o: any): o is QueryConfigRequest {
     return o && (o.$typeUrl === QueryConfigRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -400,7 +404,7 @@ export const QueryConfigRequest = {
   },
   toAmino(message: QueryConfigRequest): QueryConfigRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryConfigRequestAminoMsg): QueryConfigRequest {
@@ -408,7 +412,7 @@ export const QueryConfigRequest = {
   },
   toAminoMsg(message: QueryConfigRequest): QueryConfigRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConfigRequest",
+      type: "/ibc.core.client.v2.QueryConfigRequest",
       value: QueryConfigRequest.toAmino(message)
     };
   },
@@ -426,6 +430,8 @@ export const QueryConfigRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConfigRequest.typeUrl, QueryConfigRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConfigRequest.aminoType, QueryConfigRequest.typeUrl);
 function createBaseQueryConfigResponse(): QueryConfigResponse {
   return {
     config: undefined
@@ -439,7 +445,7 @@ function createBaseQueryConfigResponse(): QueryConfigResponse {
  */
 export const QueryConfigResponse = {
   typeUrl: "/ibc.core.client.v2.QueryConfigResponse",
-  aminoType: "cosmos-sdk/QueryConfigResponse",
+  aminoType: "/ibc.core.client.v2.QueryConfigResponse",
   is(o: any): o is QueryConfigResponse {
     return o && o.$typeUrl === QueryConfigResponse.typeUrl;
   },
@@ -494,7 +500,7 @@ export const QueryConfigResponse = {
   },
   toAminoMsg(message: QueryConfigResponse): QueryConfigResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConfigResponse",
+      type: "/ibc.core.client.v2.QueryConfigResponse",
       value: QueryConfigResponse.toAmino(message)
     };
   },
@@ -517,3 +523,5 @@ export const QueryConfigResponse = {
     Config.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConfigResponse.typeUrl, QueryConfigResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConfigResponse.aminoType, QueryConfigResponse.typeUrl);

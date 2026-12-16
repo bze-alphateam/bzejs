@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * EventGrant is emitted on Msg/Grant
  * @name EventGrant
@@ -133,7 +134,7 @@ function createBaseEventGrant(): EventGrant {
  */
 export const EventGrant = {
   typeUrl: "/cosmos.authz.v1beta1.EventGrant",
-  aminoType: "cosmos-sdk/EventGrant",
+  aminoType: "/cosmos.authz.v1beta1.EventGrant",
   is(o: any): o is EventGrant {
     return o && (o.$typeUrl === EventGrant.typeUrl || typeof o.msgTypeUrl === "string" && typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -200,9 +201,9 @@ export const EventGrant = {
   },
   toAmino(message: EventGrant): EventGrantAmino {
     const obj: any = {};
-    obj.msg_type_url = message.msgTypeUrl === "" ? undefined : message.msgTypeUrl;
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.msg_type_url = message.msgTypeUrl ? message.msgTypeUrl : undefined;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     return obj;
   },
   fromAminoMsg(object: EventGrantAminoMsg): EventGrant {
@@ -210,7 +211,7 @@ export const EventGrant = {
   },
   toAminoMsg(message: EventGrant): EventGrantAminoMsg {
     return {
-      type: "cosmos-sdk/EventGrant",
+      type: "/cosmos.authz.v1beta1.EventGrant",
       value: EventGrant.toAmino(message)
     };
   },
@@ -228,6 +229,8 @@ export const EventGrant = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EventGrant.typeUrl, EventGrant);
+GlobalDecoderRegistry.registerAminoProtoMapping(EventGrant.aminoType, EventGrant.typeUrl);
 function createBaseEventRevoke(): EventRevoke {
   return {
     msgTypeUrl: "",
@@ -243,7 +246,7 @@ function createBaseEventRevoke(): EventRevoke {
  */
 export const EventRevoke = {
   typeUrl: "/cosmos.authz.v1beta1.EventRevoke",
-  aminoType: "cosmos-sdk/EventRevoke",
+  aminoType: "/cosmos.authz.v1beta1.EventRevoke",
   is(o: any): o is EventRevoke {
     return o && (o.$typeUrl === EventRevoke.typeUrl || typeof o.msgTypeUrl === "string" && typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -310,9 +313,9 @@ export const EventRevoke = {
   },
   toAmino(message: EventRevoke): EventRevokeAmino {
     const obj: any = {};
-    obj.msg_type_url = message.msgTypeUrl === "" ? undefined : message.msgTypeUrl;
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.msg_type_url = message.msgTypeUrl ? message.msgTypeUrl : undefined;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     return obj;
   },
   fromAminoMsg(object: EventRevokeAminoMsg): EventRevoke {
@@ -320,7 +323,7 @@ export const EventRevoke = {
   },
   toAminoMsg(message: EventRevoke): EventRevokeAminoMsg {
     return {
-      type: "cosmos-sdk/EventRevoke",
+      type: "/cosmos.authz.v1beta1.EventRevoke",
       value: EventRevoke.toAmino(message)
     };
   },
@@ -338,3 +341,5 @@ export const EventRevoke = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EventRevoke.typeUrl, EventRevoke);
+GlobalDecoderRegistry.registerAminoProtoMapping(EventRevoke.aminoType, EventRevoke.typeUrl);

@@ -332,8 +332,8 @@ export const MsgGrantAllowance = {
   },
   toAmino(message: MsgGrantAllowance): MsgGrantAllowanceAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     obj.allowance = message.allowance ? GlobalDecoderRegistry.toAminoMsg(message.allowance) : undefined;
     return obj;
   },
@@ -367,6 +367,8 @@ export const MsgGrantAllowance = {
     AllowedMsgAllowance.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgGrantAllowance.typeUrl, MsgGrantAllowance);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgGrantAllowance.aminoType, MsgGrantAllowance.typeUrl);
 function createBaseMsgGrantAllowanceResponse(): MsgGrantAllowanceResponse {
   return {};
 }
@@ -378,7 +380,7 @@ function createBaseMsgGrantAllowanceResponse(): MsgGrantAllowanceResponse {
  */
 export const MsgGrantAllowanceResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.MsgGrantAllowanceResponse",
-  aminoType: "cosmos-sdk/MsgGrantAllowanceResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.MsgGrantAllowanceResponse",
   is(o: any): o is MsgGrantAllowanceResponse {
     return o && o.$typeUrl === MsgGrantAllowanceResponse.typeUrl;
   },
@@ -422,7 +424,7 @@ export const MsgGrantAllowanceResponse = {
   },
   toAminoMsg(message: MsgGrantAllowanceResponse): MsgGrantAllowanceResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgGrantAllowanceResponse",
+      type: "/cosmos.feegrant.v1beta1.MsgGrantAllowanceResponse",
       value: MsgGrantAllowanceResponse.toAmino(message)
     };
   },
@@ -440,6 +442,8 @@ export const MsgGrantAllowanceResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgGrantAllowanceResponse.typeUrl, MsgGrantAllowanceResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgGrantAllowanceResponse.aminoType, MsgGrantAllowanceResponse.typeUrl);
 function createBaseMsgRevokeAllowance(): MsgRevokeAllowance {
   return {
     granter: "",
@@ -511,8 +515,8 @@ export const MsgRevokeAllowance = {
   },
   toAmino(message: MsgRevokeAllowance): MsgRevokeAllowanceAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgRevokeAllowanceAminoMsg): MsgRevokeAllowance {
@@ -538,6 +542,8 @@ export const MsgRevokeAllowance = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRevokeAllowance.typeUrl, MsgRevokeAllowance);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRevokeAllowance.aminoType, MsgRevokeAllowance.typeUrl);
 function createBaseMsgRevokeAllowanceResponse(): MsgRevokeAllowanceResponse {
   return {};
 }
@@ -549,7 +555,7 @@ function createBaseMsgRevokeAllowanceResponse(): MsgRevokeAllowanceResponse {
  */
 export const MsgRevokeAllowanceResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.MsgRevokeAllowanceResponse",
-  aminoType: "cosmos-sdk/MsgRevokeAllowanceResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.MsgRevokeAllowanceResponse",
   is(o: any): o is MsgRevokeAllowanceResponse {
     return o && o.$typeUrl === MsgRevokeAllowanceResponse.typeUrl;
   },
@@ -593,7 +599,7 @@ export const MsgRevokeAllowanceResponse = {
   },
   toAminoMsg(message: MsgRevokeAllowanceResponse): MsgRevokeAllowanceResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRevokeAllowanceResponse",
+      type: "/cosmos.feegrant.v1beta1.MsgRevokeAllowanceResponse",
       value: MsgRevokeAllowanceResponse.toAmino(message)
     };
   },
@@ -611,6 +617,8 @@ export const MsgRevokeAllowanceResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRevokeAllowanceResponse.typeUrl, MsgRevokeAllowanceResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRevokeAllowanceResponse.aminoType, MsgRevokeAllowanceResponse.typeUrl);
 function createBaseMsgPruneAllowances(): MsgPruneAllowances {
   return {
     pruner: ""
@@ -624,7 +632,7 @@ function createBaseMsgPruneAllowances(): MsgPruneAllowances {
  */
 export const MsgPruneAllowances = {
   typeUrl: "/cosmos.feegrant.v1beta1.MsgPruneAllowances",
-  aminoType: "cosmos-sdk/MsgPruneAllowances",
+  aminoType: "/cosmos.feegrant.v1beta1.MsgPruneAllowances",
   is(o: any): o is MsgPruneAllowances {
     return o && (o.$typeUrl === MsgPruneAllowances.typeUrl || typeof o.pruner === "string");
   },
@@ -671,7 +679,7 @@ export const MsgPruneAllowances = {
   },
   toAmino(message: MsgPruneAllowances): MsgPruneAllowancesAmino {
     const obj: any = {};
-    obj.pruner = message.pruner === "" ? undefined : message.pruner;
+    obj.pruner = message.pruner ? message.pruner : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgPruneAllowancesAminoMsg): MsgPruneAllowances {
@@ -679,7 +687,7 @@ export const MsgPruneAllowances = {
   },
   toAminoMsg(message: MsgPruneAllowances): MsgPruneAllowancesAminoMsg {
     return {
-      type: "cosmos-sdk/MsgPruneAllowances",
+      type: "/cosmos.feegrant.v1beta1.MsgPruneAllowances",
       value: MsgPruneAllowances.toAmino(message)
     };
   },
@@ -697,6 +705,8 @@ export const MsgPruneAllowances = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgPruneAllowances.typeUrl, MsgPruneAllowances);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgPruneAllowances.aminoType, MsgPruneAllowances.typeUrl);
 function createBaseMsgPruneAllowancesResponse(): MsgPruneAllowancesResponse {
   return {};
 }
@@ -708,7 +718,7 @@ function createBaseMsgPruneAllowancesResponse(): MsgPruneAllowancesResponse {
  */
 export const MsgPruneAllowancesResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.MsgPruneAllowancesResponse",
-  aminoType: "cosmos-sdk/MsgPruneAllowancesResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.MsgPruneAllowancesResponse",
   is(o: any): o is MsgPruneAllowancesResponse {
     return o && o.$typeUrl === MsgPruneAllowancesResponse.typeUrl;
   },
@@ -752,7 +762,7 @@ export const MsgPruneAllowancesResponse = {
   },
   toAminoMsg(message: MsgPruneAllowancesResponse): MsgPruneAllowancesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgPruneAllowancesResponse",
+      type: "/cosmos.feegrant.v1beta1.MsgPruneAllowancesResponse",
       value: MsgPruneAllowancesResponse.toAmino(message)
     };
   },
@@ -770,3 +780,5 @@ export const MsgPruneAllowancesResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgPruneAllowancesResponse.typeUrl, MsgPruneAllowancesResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgPruneAllowancesResponse.aminoType, MsgPruneAllowancesResponse.typeUrl);

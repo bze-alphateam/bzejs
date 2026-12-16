@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Params defines the set of IBC transfer parameters.
  * NOTE: To prevent a single token from being transferred, set the
@@ -80,7 +81,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/ibc.applications.transfer.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/ibc.applications.transfer.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || typeof o.sendEnabled === "boolean" && typeof o.receiveEnabled === "boolean");
   },
@@ -137,8 +138,8 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.send_enabled = message.sendEnabled === false ? undefined : message.sendEnabled;
-    obj.receive_enabled = message.receiveEnabled === false ? undefined : message.receiveEnabled;
+    obj.send_enabled = message.sendEnabled ? true : undefined;
+    obj.receive_enabled = message.receiveEnabled ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -146,7 +147,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/ibc.applications.transfer.v1.Params",
       value: Params.toAmino(message)
     };
   },
@@ -164,3 +165,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

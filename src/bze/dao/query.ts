@@ -1242,6 +1242,7 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: Params.fromPartial({})
@@ -1301,7 +1302,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -1326,6 +1327,7 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
 function createBaseQueryDaoRequest(): QueryDaoRequest {
   return {
     id: BigInt(0)
@@ -1385,7 +1387,7 @@ export const QueryDaoRequest = {
   },
   toAmino(message: QueryDaoRequest): QueryDaoRequestAmino {
     const obj: any = {};
-    obj.id = message.id !== BigInt(0) ? message.id?.toString() : undefined;
+    obj.id = message.id ? message.id.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDaoRequestAminoMsg): QueryDaoRequest {
@@ -1405,6 +1407,7 @@ export const QueryDaoRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaoRequest.typeUrl, QueryDaoRequest);
 function createBaseQueryDaoResponse(): QueryDaoResponse {
   return {
     dao: Dao.fromPartial({})
@@ -1464,7 +1467,7 @@ export const QueryDaoResponse = {
   },
   toAmino(message: QueryDaoResponse): QueryDaoResponseAmino {
     const obj: any = {};
-    obj.dao = message.dao ? Dao.toAmino(message.dao) : Dao.toAmino(Dao.fromPartial({}));
+    obj.dao = Dao.toAmino(message.dao ?? Dao.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryDaoResponseAminoMsg): QueryDaoResponse {
@@ -1489,6 +1492,7 @@ export const QueryDaoResponse = {
     Dao.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaoResponse.typeUrl, QueryDaoResponse);
 function createBaseQueryDaoByAddressRequest(): QueryDaoByAddressRequest {
   return {
     address: ""
@@ -1548,7 +1552,7 @@ export const QueryDaoByAddressRequest = {
   },
   toAmino(message: QueryDaoByAddressRequest): QueryDaoByAddressRequestAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDaoByAddressRequestAminoMsg): QueryDaoByAddressRequest {
@@ -1568,6 +1572,7 @@ export const QueryDaoByAddressRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaoByAddressRequest.typeUrl, QueryDaoByAddressRequest);
 function createBaseQueryDaoByAddressResponse(): QueryDaoByAddressResponse {
   return {
     dao: Dao.fromPartial({})
@@ -1627,7 +1632,7 @@ export const QueryDaoByAddressResponse = {
   },
   toAmino(message: QueryDaoByAddressResponse): QueryDaoByAddressResponseAmino {
     const obj: any = {};
-    obj.dao = message.dao ? Dao.toAmino(message.dao) : Dao.toAmino(Dao.fromPartial({}));
+    obj.dao = Dao.toAmino(message.dao ?? Dao.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryDaoByAddressResponseAminoMsg): QueryDaoByAddressResponse {
@@ -1652,6 +1657,7 @@ export const QueryDaoByAddressResponse = {
     Dao.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaoByAddressResponse.typeUrl, QueryDaoByAddressResponse);
 function createBaseQueryDaoControllerRequest(): QueryDaoControllerRequest {
   return {
     daoId: BigInt(0)
@@ -1711,7 +1717,7 @@ export const QueryDaoControllerRequest = {
   },
   toAmino(message: QueryDaoControllerRequest): QueryDaoControllerRequestAmino {
     const obj: any = {};
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDaoControllerRequestAminoMsg): QueryDaoControllerRequest {
@@ -1731,6 +1737,7 @@ export const QueryDaoControllerRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaoControllerRequest.typeUrl, QueryDaoControllerRequest);
 function createBaseQueryDaoControllerResponse(): QueryDaoControllerResponse {
   return {
     controller: "",
@@ -1810,13 +1817,9 @@ export const QueryDaoControllerResponse = {
   },
   toAmino(message: QueryDaoControllerResponse): QueryDaoControllerResponseAmino {
     const obj: any = {};
-    obj.controller = message.controller === "" ? undefined : message.controller;
-    obj.end_reason = message.endReason ?? 0;
-    if (message.path) {
-      obj.path = message.path.map(e => e);
-    } else {
-      obj.path = message.path;
-    }
+    obj.controller = message.controller ? message.controller : undefined;
+    obj.end_reason = message.endReason ? message.endReason : 0;
+    obj.path = message.path?.length ? message.path.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDaoControllerResponseAminoMsg): QueryDaoControllerResponse {
@@ -1836,6 +1839,7 @@ export const QueryDaoControllerResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaoControllerResponse.typeUrl, QueryDaoControllerResponse);
 function createBaseQueryProposalRequest(): QueryProposalRequest {
   return {
     id: BigInt(0)
@@ -1895,7 +1899,7 @@ export const QueryProposalRequest = {
   },
   toAmino(message: QueryProposalRequest): QueryProposalRequestAmino {
     const obj: any = {};
-    obj.id = message.id !== BigInt(0) ? message.id?.toString() : undefined;
+    obj.id = message.id ? message.id.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryProposalRequestAminoMsg): QueryProposalRequest {
@@ -1915,6 +1919,7 @@ export const QueryProposalRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryProposalRequest.typeUrl, QueryProposalRequest);
 function createBaseQueryProposalResponse(): QueryProposalResponse {
   return {
     proposal: Proposal.fromPartial({}),
@@ -2008,10 +2013,10 @@ export const QueryProposalResponse = {
   },
   toAmino(message: QueryProposalResponse): QueryProposalResponseAmino {
     const obj: any = {};
-    obj.proposal = message.proposal ? Proposal.toAmino(message.proposal) : Proposal.toAmino(Proposal.fromPartial({}));
-    obj.voting_ended = message.votingEnded ?? false;
-    obj.retry_deadline = message.retryDeadline ? message.retryDeadline?.toString() : "0";
-    obj.expedite_settleable = message.expediteSettleable ?? false;
+    obj.proposal = Proposal.toAmino(message.proposal ?? Proposal.fromPartial({}));
+    obj.voting_ended = message.votingEnded ? true : false;
+    obj.retry_deadline = message.retryDeadline ? message.retryDeadline.toString() : "0";
+    obj.expedite_settleable = message.expediteSettleable ? true : false;
     return obj;
   },
   fromAminoMsg(object: QueryProposalResponseAminoMsg): QueryProposalResponse {
@@ -2036,6 +2041,7 @@ export const QueryProposalResponse = {
     Proposal.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryProposalResponse.typeUrl, QueryProposalResponse);
 function createBaseQueryBallotRequest(): QueryBallotRequest {
   return {
     proposalId: BigInt(0),
@@ -2106,8 +2112,8 @@ export const QueryBallotRequest = {
   },
   toAmino(message: QueryBallotRequest): QueryBallotRequestAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
-    obj.voter = message.voter === "" ? undefined : message.voter;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.voter = message.voter ? message.voter : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryBallotRequestAminoMsg): QueryBallotRequest {
@@ -2127,6 +2133,7 @@ export const QueryBallotRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryBallotRequest.typeUrl, QueryBallotRequest);
 function createBaseQueryBallotResponse(): QueryBallotResponse {
   return {
     ballot: Ballot.fromPartial({})
@@ -2186,7 +2193,7 @@ export const QueryBallotResponse = {
   },
   toAmino(message: QueryBallotResponse): QueryBallotResponseAmino {
     const obj: any = {};
-    obj.ballot = message.ballot ? Ballot.toAmino(message.ballot) : Ballot.toAmino(Ballot.fromPartial({}));
+    obj.ballot = Ballot.toAmino(message.ballot ?? Ballot.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryBallotResponseAminoMsg): QueryBallotResponse {
@@ -2211,6 +2218,7 @@ export const QueryBallotResponse = {
     Ballot.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryBallotResponse.typeUrl, QueryBallotResponse);
 function createBaseQueryVotingPowerRequest(): QueryVotingPowerRequest {
   return {
     daoId: BigInt(0),
@@ -2281,8 +2289,8 @@ export const QueryVotingPowerRequest = {
   },
   toAmino(message: QueryVotingPowerRequest): QueryVotingPowerRequestAmino {
     const obj: any = {};
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryVotingPowerRequestAminoMsg): QueryVotingPowerRequest {
@@ -2302,6 +2310,7 @@ export const QueryVotingPowerRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryVotingPowerRequest.typeUrl, QueryVotingPowerRequest);
 function createBaseProposalVotingPower(): ProposalVotingPower {
   return {
     proposalId: BigInt(0),
@@ -2381,13 +2390,9 @@ export const ProposalVotingPower = {
   },
   toAmino(message: ProposalVotingPower): ProposalVotingPowerAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
-    obj.eligible_weight = message.eligibleWeight === "" ? undefined : message.eligibleWeight;
-    if (message.shares) {
-      obj.shares = message.shares.map(e => e ? BallotShare.toAmino(e) : undefined);
-    } else {
-      obj.shares = message.shares;
-    }
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.eligible_weight = message.eligibleWeight ? message.eligibleWeight : "0";
+    obj.shares = message.shares?.length ? message.shares.map(e => e ? BallotShare.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ProposalVotingPowerAminoMsg): ProposalVotingPower {
@@ -2412,6 +2417,7 @@ export const ProposalVotingPower = {
     BallotShare.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ProposalVotingPower.typeUrl, ProposalVotingPower);
 function createBaseQueryVotingPowerResponse(): QueryVotingPowerResponse {
   return {
     current: "",
@@ -2480,12 +2486,8 @@ export const QueryVotingPowerResponse = {
   },
   toAmino(message: QueryVotingPowerResponse): QueryVotingPowerResponseAmino {
     const obj: any = {};
-    obj.current = message.current === "" ? undefined : message.current;
-    if (message.proposals) {
-      obj.proposals = message.proposals.map(e => e ? ProposalVotingPower.toAmino(e) : undefined);
-    } else {
-      obj.proposals = message.proposals;
-    }
+    obj.current = message.current ? message.current : "0";
+    obj.proposals = message.proposals?.length ? message.proposals.map(e => e ? ProposalVotingPower.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryVotingPowerResponseAminoMsg): QueryVotingPowerResponse {
@@ -2510,6 +2512,7 @@ export const QueryVotingPowerResponse = {
     ProposalVotingPower.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryVotingPowerResponse.typeUrl, QueryVotingPowerResponse);
 function createBaseQueryJoinRecordRequest(): QueryJoinRecordRequest {
   return {
     source: "",
@@ -2580,8 +2583,8 @@ export const QueryJoinRecordRequest = {
   },
   toAmino(message: QueryJoinRecordRequest): QueryJoinRecordRequestAmino {
     const obj: any = {};
-    obj.source = message.source === "" ? undefined : message.source;
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.source = message.source ? message.source : undefined;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryJoinRecordRequestAminoMsg): QueryJoinRecordRequest {
@@ -2601,6 +2604,7 @@ export const QueryJoinRecordRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryJoinRecordRequest.typeUrl, QueryJoinRecordRequest);
 function createBaseQueryJoinRecordResponse(): QueryJoinRecordResponse {
   return {
     height: BigInt(0)
@@ -2660,7 +2664,7 @@ export const QueryJoinRecordResponse = {
   },
   toAmino(message: QueryJoinRecordResponse): QueryJoinRecordResponseAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height?.toString() : "0";
+    obj.height = message.height ? message.height.toString() : "0";
     return obj;
   },
   fromAminoMsg(object: QueryJoinRecordResponseAminoMsg): QueryJoinRecordResponse {
@@ -2680,6 +2684,7 @@ export const QueryJoinRecordResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryJoinRecordResponse.typeUrl, QueryJoinRecordResponse);
 function createBaseQueryTopUpRecordsRequest(): QueryTopUpRecordsRequest {
   return {
     source: "",
@@ -2761,8 +2766,8 @@ export const QueryTopUpRecordsRequest = {
   },
   toAmino(message: QueryTopUpRecordsRequest): QueryTopUpRecordsRequestAmino {
     const obj: any = {};
-    obj.source = message.source === "" ? undefined : message.source;
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.source = message.source ? message.source : undefined;
+    obj.address = message.address ? message.address : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2788,6 +2793,7 @@ export const QueryTopUpRecordsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryTopUpRecordsRequest.typeUrl, QueryTopUpRecordsRequest);
 function createBaseQueryTopUpRecordsResponse(): QueryTopUpRecordsResponse {
   return {
     records: [],
@@ -2856,11 +2862,7 @@ export const QueryTopUpRecordsResponse = {
   },
   toAmino(message: QueryTopUpRecordsResponse): QueryTopUpRecordsResponseAmino {
     const obj: any = {};
-    if (message.records) {
-      obj.records = message.records.map(e => e ? TopUpRecord.toAmino(e) : undefined);
-    } else {
-      obj.records = message.records;
-    }
+    obj.records = message.records?.length ? message.records.map(e => e ? TopUpRecord.toAmino(e) : undefined) : null;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2887,6 +2889,7 @@ export const QueryTopUpRecordsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryTopUpRecordsResponse.typeUrl, QueryTopUpRecordsResponse);
 function createBaseQueryDaosRequest(): QueryDaosRequest {
   return {
     pagination: undefined
@@ -2971,6 +2974,7 @@ export const QueryDaosRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaosRequest.typeUrl, QueryDaosRequest);
 function createBaseQueryDaosResponse(): QueryDaosResponse {
   return {
     daos: [],
@@ -3039,11 +3043,7 @@ export const QueryDaosResponse = {
   },
   toAmino(message: QueryDaosResponse): QueryDaosResponseAmino {
     const obj: any = {};
-    if (message.daos) {
-      obj.daos = message.daos.map(e => e ? Dao.toAmino(e) : undefined);
-    } else {
-      obj.daos = message.daos;
-    }
+    obj.daos = message.daos?.length ? message.daos.map(e => e ? Dao.toAmino(e) : undefined) : null;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3070,6 +3070,7 @@ export const QueryDaosResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaosResponse.typeUrl, QueryDaosResponse);
 function createBaseQueryDaosByAdminRequest(): QueryDaosByAdminRequest {
   return {
     admin: "",
@@ -3140,7 +3141,7 @@ export const QueryDaosByAdminRequest = {
   },
   toAmino(message: QueryDaosByAdminRequest): QueryDaosByAdminRequestAmino {
     const obj: any = {};
-    obj.admin = message.admin === "" ? undefined : message.admin;
+    obj.admin = message.admin ? message.admin : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3166,6 +3167,7 @@ export const QueryDaosByAdminRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaosByAdminRequest.typeUrl, QueryDaosByAdminRequest);
 function createBaseQueryDaosByAdminResponse(): QueryDaosByAdminResponse {
   return {
     daos: [],
@@ -3234,11 +3236,7 @@ export const QueryDaosByAdminResponse = {
   },
   toAmino(message: QueryDaosByAdminResponse): QueryDaosByAdminResponseAmino {
     const obj: any = {};
-    if (message.daos) {
-      obj.daos = message.daos.map(e => e ? Dao.toAmino(e) : undefined);
-    } else {
-      obj.daos = message.daos;
-    }
+    obj.daos = message.daos?.length ? message.daos.map(e => e ? Dao.toAmino(e) : undefined) : null;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3265,6 +3263,7 @@ export const QueryDaosByAdminResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDaosByAdminResponse.typeUrl, QueryDaosByAdminResponse);
 function createBaseQueryProposalsRequest(): QueryProposalsRequest {
   return {
     daoId: BigInt(0),
@@ -3353,12 +3352,8 @@ export const QueryProposalsRequest = {
   },
   toAmino(message: QueryProposalsRequest): QueryProposalsRequestAmino {
     const obj: any = {};
-    obj.dao_id = message.daoId !== BigInt(0) ? message.daoId?.toString() : undefined;
-    if (message.statuses) {
-      obj.statuses = message.statuses.map(e => e);
-    } else {
-      obj.statuses = message.statuses;
-    }
+    obj.dao_id = message.daoId ? message.daoId.toString() : undefined;
+    obj.statuses = message.statuses?.length ? message.statuses.map(e => e) : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3384,6 +3379,7 @@ export const QueryProposalsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryProposalsRequest.typeUrl, QueryProposalsRequest);
 function createBaseQueryProposalsResponse(): QueryProposalsResponse {
   return {
     proposals: [],
@@ -3454,11 +3450,7 @@ export const QueryProposalsResponse = {
   },
   toAmino(message: QueryProposalsResponse): QueryProposalsResponseAmino {
     const obj: any = {};
-    if (message.proposals) {
-      obj.proposals = message.proposals.map(e => e ? Proposal.toAmino(e) : undefined);
-    } else {
-      obj.proposals = message.proposals;
-    }
+    obj.proposals = message.proposals?.length ? message.proposals.map(e => e ? Proposal.toAmino(e) : undefined) : null;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3485,6 +3477,7 @@ export const QueryProposalsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryProposalsResponse.typeUrl, QueryProposalsResponse);
 function createBaseQueryBallotsRequest(): QueryBallotsRequest {
   return {
     proposalId: BigInt(0),
@@ -3555,7 +3548,7 @@ export const QueryBallotsRequest = {
   },
   toAmino(message: QueryBallotsRequest): QueryBallotsRequestAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3581,6 +3574,7 @@ export const QueryBallotsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryBallotsRequest.typeUrl, QueryBallotsRequest);
 function createBaseQueryBallotsResponse(): QueryBallotsResponse {
   return {
     ballots: [],
@@ -3649,11 +3643,7 @@ export const QueryBallotsResponse = {
   },
   toAmino(message: QueryBallotsResponse): QueryBallotsResponseAmino {
     const obj: any = {};
-    if (message.ballots) {
-      obj.ballots = message.ballots.map(e => e ? Ballot.toAmino(e) : undefined);
-    } else {
-      obj.ballots = message.ballots;
-    }
+    obj.ballots = message.ballots?.length ? message.ballots.map(e => e ? Ballot.toAmino(e) : undefined) : null;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3680,3 +3670,4 @@ export const QueryBallotsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryBallotsResponse.typeUrl, QueryBallotsResponse);

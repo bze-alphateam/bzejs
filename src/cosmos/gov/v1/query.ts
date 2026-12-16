@@ -878,7 +878,7 @@ function createBaseQueryConstitutionRequest(): QueryConstitutionRequest {
  */
 export const QueryConstitutionRequest = {
   typeUrl: "/cosmos.gov.v1.QueryConstitutionRequest",
-  aminoType: "cosmos-sdk/v1/QueryConstitutionRequest",
+  aminoType: "/cosmos.gov.v1.QueryConstitutionRequest",
   is(o: any): o is QueryConstitutionRequest {
     return o && o.$typeUrl === QueryConstitutionRequest.typeUrl;
   },
@@ -922,7 +922,7 @@ export const QueryConstitutionRequest = {
   },
   toAminoMsg(message: QueryConstitutionRequest): QueryConstitutionRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryConstitutionRequest",
+      type: "/cosmos.gov.v1.QueryConstitutionRequest",
       value: QueryConstitutionRequest.toAmino(message)
     };
   },
@@ -940,6 +940,8 @@ export const QueryConstitutionRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConstitutionRequest.typeUrl, QueryConstitutionRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConstitutionRequest.aminoType, QueryConstitutionRequest.typeUrl);
 function createBaseQueryConstitutionResponse(): QueryConstitutionResponse {
   return {
     constitution: ""
@@ -953,7 +955,7 @@ function createBaseQueryConstitutionResponse(): QueryConstitutionResponse {
  */
 export const QueryConstitutionResponse = {
   typeUrl: "/cosmos.gov.v1.QueryConstitutionResponse",
-  aminoType: "cosmos-sdk/v1/QueryConstitutionResponse",
+  aminoType: "/cosmos.gov.v1.QueryConstitutionResponse",
   is(o: any): o is QueryConstitutionResponse {
     return o && (o.$typeUrl === QueryConstitutionResponse.typeUrl || typeof o.constitution === "string");
   },
@@ -1000,7 +1002,7 @@ export const QueryConstitutionResponse = {
   },
   toAmino(message: QueryConstitutionResponse): QueryConstitutionResponseAmino {
     const obj: any = {};
-    obj.constitution = message.constitution === "" ? undefined : message.constitution;
+    obj.constitution = message.constitution ? message.constitution : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryConstitutionResponseAminoMsg): QueryConstitutionResponse {
@@ -1008,7 +1010,7 @@ export const QueryConstitutionResponse = {
   },
   toAminoMsg(message: QueryConstitutionResponse): QueryConstitutionResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryConstitutionResponse",
+      type: "/cosmos.gov.v1.QueryConstitutionResponse",
       value: QueryConstitutionResponse.toAmino(message)
     };
   },
@@ -1026,6 +1028,8 @@ export const QueryConstitutionResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConstitutionResponse.typeUrl, QueryConstitutionResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConstitutionResponse.aminoType, QueryConstitutionResponse.typeUrl);
 function createBaseQueryProposalRequest(): QueryProposalRequest {
   return {
     proposalId: BigInt(0)
@@ -1039,7 +1043,7 @@ function createBaseQueryProposalRequest(): QueryProposalRequest {
  */
 export const QueryProposalRequest = {
   typeUrl: "/cosmos.gov.v1.QueryProposalRequest",
-  aminoType: "cosmos-sdk/v1/QueryProposalRequest",
+  aminoType: "/cosmos.gov.v1.QueryProposalRequest",
   is(o: any): o is QueryProposalRequest {
     return o && (o.$typeUrl === QueryProposalRequest.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -1086,7 +1090,7 @@ export const QueryProposalRequest = {
   },
   toAmino(message: QueryProposalRequest): QueryProposalRequestAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryProposalRequestAminoMsg): QueryProposalRequest {
@@ -1094,7 +1098,7 @@ export const QueryProposalRequest = {
   },
   toAminoMsg(message: QueryProposalRequest): QueryProposalRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryProposalRequest",
+      type: "/cosmos.gov.v1.QueryProposalRequest",
       value: QueryProposalRequest.toAmino(message)
     };
   },
@@ -1112,6 +1116,8 @@ export const QueryProposalRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryProposalRequest.typeUrl, QueryProposalRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryProposalRequest.aminoType, QueryProposalRequest.typeUrl);
 function createBaseQueryProposalResponse(): QueryProposalResponse {
   return {
     proposal: undefined
@@ -1125,7 +1131,7 @@ function createBaseQueryProposalResponse(): QueryProposalResponse {
  */
 export const QueryProposalResponse = {
   typeUrl: "/cosmos.gov.v1.QueryProposalResponse",
-  aminoType: "cosmos-sdk/v1/QueryProposalResponse",
+  aminoType: "/cosmos.gov.v1.QueryProposalResponse",
   is(o: any): o is QueryProposalResponse {
     return o && o.$typeUrl === QueryProposalResponse.typeUrl;
   },
@@ -1180,7 +1186,7 @@ export const QueryProposalResponse = {
   },
   toAminoMsg(message: QueryProposalResponse): QueryProposalResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryProposalResponse",
+      type: "/cosmos.gov.v1.QueryProposalResponse",
       value: QueryProposalResponse.toAmino(message)
     };
   },
@@ -1203,6 +1209,8 @@ export const QueryProposalResponse = {
     Proposal.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryProposalResponse.typeUrl, QueryProposalResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryProposalResponse.aminoType, QueryProposalResponse.typeUrl);
 function createBaseQueryProposalsRequest(): QueryProposalsRequest {
   return {
     proposalStatus: 0,
@@ -1219,7 +1227,7 @@ function createBaseQueryProposalsRequest(): QueryProposalsRequest {
  */
 export const QueryProposalsRequest = {
   typeUrl: "/cosmos.gov.v1.QueryProposalsRequest",
-  aminoType: "cosmos-sdk/v1/QueryProposalsRequest",
+  aminoType: "/cosmos.gov.v1.QueryProposalsRequest",
   is(o: any): o is QueryProposalsRequest {
     return o && (o.$typeUrl === QueryProposalsRequest.typeUrl || isSet(o.proposalStatus) && typeof o.voter === "string" && typeof o.depositor === "string");
   },
@@ -1296,9 +1304,9 @@ export const QueryProposalsRequest = {
   },
   toAmino(message: QueryProposalsRequest): QueryProposalsRequestAmino {
     const obj: any = {};
-    obj.proposal_status = message.proposalStatus === 0 ? undefined : message.proposalStatus;
-    obj.voter = message.voter === "" ? undefined : message.voter;
-    obj.depositor = message.depositor === "" ? undefined : message.depositor;
+    obj.proposal_status = message.proposalStatus ? message.proposalStatus : undefined;
+    obj.voter = message.voter ? message.voter : undefined;
+    obj.depositor = message.depositor ? message.depositor : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1307,7 +1315,7 @@ export const QueryProposalsRequest = {
   },
   toAminoMsg(message: QueryProposalsRequest): QueryProposalsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryProposalsRequest",
+      type: "/cosmos.gov.v1.QueryProposalsRequest",
       value: QueryProposalsRequest.toAmino(message)
     };
   },
@@ -1330,6 +1338,8 @@ export const QueryProposalsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryProposalsRequest.typeUrl, QueryProposalsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryProposalsRequest.aminoType, QueryProposalsRequest.typeUrl);
 function createBaseQueryProposalsResponse(): QueryProposalsResponse {
   return {
     proposals: [],
@@ -1345,7 +1355,7 @@ function createBaseQueryProposalsResponse(): QueryProposalsResponse {
  */
 export const QueryProposalsResponse = {
   typeUrl: "/cosmos.gov.v1.QueryProposalsResponse",
-  aminoType: "cosmos-sdk/v1/QueryProposalsResponse",
+  aminoType: "/cosmos.gov.v1.QueryProposalsResponse",
   is(o: any): o is QueryProposalsResponse {
     return o && (o.$typeUrl === QueryProposalsResponse.typeUrl || Array.isArray(o.proposals) && (!o.proposals.length || Proposal.is(o.proposals[0])));
   },
@@ -1400,11 +1410,7 @@ export const QueryProposalsResponse = {
   },
   toAmino(message: QueryProposalsResponse): QueryProposalsResponseAmino {
     const obj: any = {};
-    if (message.proposals) {
-      obj.proposals = message.proposals.map(e => e ? Proposal.toAmino(e) : undefined);
-    } else {
-      obj.proposals = message.proposals;
-    }
+    obj.proposals = message.proposals?.length ? message.proposals.map(e => e ? Proposal.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1413,7 +1419,7 @@ export const QueryProposalsResponse = {
   },
   toAminoMsg(message: QueryProposalsResponse): QueryProposalsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryProposalsResponse",
+      type: "/cosmos.gov.v1.QueryProposalsResponse",
       value: QueryProposalsResponse.toAmino(message)
     };
   },
@@ -1437,6 +1443,8 @@ export const QueryProposalsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryProposalsResponse.typeUrl, QueryProposalsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryProposalsResponse.aminoType, QueryProposalsResponse.typeUrl);
 function createBaseQueryVoteRequest(): QueryVoteRequest {
   return {
     proposalId: BigInt(0),
@@ -1451,7 +1459,7 @@ function createBaseQueryVoteRequest(): QueryVoteRequest {
  */
 export const QueryVoteRequest = {
   typeUrl: "/cosmos.gov.v1.QueryVoteRequest",
-  aminoType: "cosmos-sdk/v1/QueryVoteRequest",
+  aminoType: "/cosmos.gov.v1.QueryVoteRequest",
   is(o: any): o is QueryVoteRequest {
     return o && (o.$typeUrl === QueryVoteRequest.typeUrl || typeof o.proposalId === "bigint" && typeof o.voter === "string");
   },
@@ -1508,8 +1516,8 @@ export const QueryVoteRequest = {
   },
   toAmino(message: QueryVoteRequest): QueryVoteRequestAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
-    obj.voter = message.voter === "" ? undefined : message.voter;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.voter = message.voter ? message.voter : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryVoteRequestAminoMsg): QueryVoteRequest {
@@ -1517,7 +1525,7 @@ export const QueryVoteRequest = {
   },
   toAminoMsg(message: QueryVoteRequest): QueryVoteRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryVoteRequest",
+      type: "/cosmos.gov.v1.QueryVoteRequest",
       value: QueryVoteRequest.toAmino(message)
     };
   },
@@ -1535,6 +1543,8 @@ export const QueryVoteRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryVoteRequest.typeUrl, QueryVoteRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryVoteRequest.aminoType, QueryVoteRequest.typeUrl);
 function createBaseQueryVoteResponse(): QueryVoteResponse {
   return {
     vote: undefined
@@ -1548,7 +1558,7 @@ function createBaseQueryVoteResponse(): QueryVoteResponse {
  */
 export const QueryVoteResponse = {
   typeUrl: "/cosmos.gov.v1.QueryVoteResponse",
-  aminoType: "cosmos-sdk/v1/QueryVoteResponse",
+  aminoType: "/cosmos.gov.v1.QueryVoteResponse",
   is(o: any): o is QueryVoteResponse {
     return o && o.$typeUrl === QueryVoteResponse.typeUrl;
   },
@@ -1603,7 +1613,7 @@ export const QueryVoteResponse = {
   },
   toAminoMsg(message: QueryVoteResponse): QueryVoteResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryVoteResponse",
+      type: "/cosmos.gov.v1.QueryVoteResponse",
       value: QueryVoteResponse.toAmino(message)
     };
   },
@@ -1626,6 +1636,8 @@ export const QueryVoteResponse = {
     Vote.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryVoteResponse.typeUrl, QueryVoteResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryVoteResponse.aminoType, QueryVoteResponse.typeUrl);
 function createBaseQueryVotesRequest(): QueryVotesRequest {
   return {
     proposalId: BigInt(0),
@@ -1640,7 +1652,7 @@ function createBaseQueryVotesRequest(): QueryVotesRequest {
  */
 export const QueryVotesRequest = {
   typeUrl: "/cosmos.gov.v1.QueryVotesRequest",
-  aminoType: "cosmos-sdk/v1/QueryVotesRequest",
+  aminoType: "/cosmos.gov.v1.QueryVotesRequest",
   is(o: any): o is QueryVotesRequest {
     return o && (o.$typeUrl === QueryVotesRequest.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -1697,7 +1709,7 @@ export const QueryVotesRequest = {
   },
   toAmino(message: QueryVotesRequest): QueryVotesRequestAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1706,7 +1718,7 @@ export const QueryVotesRequest = {
   },
   toAminoMsg(message: QueryVotesRequest): QueryVotesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryVotesRequest",
+      type: "/cosmos.gov.v1.QueryVotesRequest",
       value: QueryVotesRequest.toAmino(message)
     };
   },
@@ -1729,6 +1741,8 @@ export const QueryVotesRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryVotesRequest.typeUrl, QueryVotesRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryVotesRequest.aminoType, QueryVotesRequest.typeUrl);
 function createBaseQueryVotesResponse(): QueryVotesResponse {
   return {
     votes: [],
@@ -1743,7 +1757,7 @@ function createBaseQueryVotesResponse(): QueryVotesResponse {
  */
 export const QueryVotesResponse = {
   typeUrl: "/cosmos.gov.v1.QueryVotesResponse",
-  aminoType: "cosmos-sdk/v1/QueryVotesResponse",
+  aminoType: "/cosmos.gov.v1.QueryVotesResponse",
   is(o: any): o is QueryVotesResponse {
     return o && (o.$typeUrl === QueryVotesResponse.typeUrl || Array.isArray(o.votes) && (!o.votes.length || Vote.is(o.votes[0])));
   },
@@ -1798,11 +1812,7 @@ export const QueryVotesResponse = {
   },
   toAmino(message: QueryVotesResponse): QueryVotesResponseAmino {
     const obj: any = {};
-    if (message.votes) {
-      obj.votes = message.votes.map(e => e ? Vote.toAmino(e) : undefined);
-    } else {
-      obj.votes = message.votes;
-    }
+    obj.votes = message.votes?.length ? message.votes.map(e => e ? Vote.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1811,7 +1821,7 @@ export const QueryVotesResponse = {
   },
   toAminoMsg(message: QueryVotesResponse): QueryVotesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryVotesResponse",
+      type: "/cosmos.gov.v1.QueryVotesResponse",
       value: QueryVotesResponse.toAmino(message)
     };
   },
@@ -1835,6 +1845,8 @@ export const QueryVotesResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryVotesResponse.typeUrl, QueryVotesResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryVotesResponse.aminoType, QueryVotesResponse.typeUrl);
 function createBaseQueryParamsRequest(): QueryParamsRequest {
   return {
     paramsType: ""
@@ -1848,7 +1860,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.gov.v1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/v1/QueryParamsRequest",
+  aminoType: "/cosmos.gov.v1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && (o.$typeUrl === QueryParamsRequest.typeUrl || typeof o.paramsType === "string");
   },
@@ -1895,7 +1907,7 @@ export const QueryParamsRequest = {
   },
   toAmino(message: QueryParamsRequest): QueryParamsRequestAmino {
     const obj: any = {};
-    obj.params_type = message.paramsType === "" ? undefined : message.paramsType;
+    obj.params_type = message.paramsType ? message.paramsType : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryParamsRequestAminoMsg): QueryParamsRequest {
@@ -1903,7 +1915,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryParamsRequest",
+      type: "/cosmos.gov.v1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -1921,6 +1933,8 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsRequest.aminoType, QueryParamsRequest.typeUrl);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     votingParams: undefined,
@@ -1937,7 +1951,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.gov.v1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/v1/QueryParamsResponse",
+  aminoType: "/cosmos.gov.v1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && o.$typeUrl === QueryParamsResponse.typeUrl;
   },
@@ -2025,7 +2039,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryParamsResponse",
+      type: "/cosmos.gov.v1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -2051,6 +2065,8 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsResponse.aminoType, QueryParamsResponse.typeUrl);
 function createBaseQueryDepositRequest(): QueryDepositRequest {
   return {
     proposalId: BigInt(0),
@@ -2065,7 +2081,7 @@ function createBaseQueryDepositRequest(): QueryDepositRequest {
  */
 export const QueryDepositRequest = {
   typeUrl: "/cosmos.gov.v1.QueryDepositRequest",
-  aminoType: "cosmos-sdk/v1/QueryDepositRequest",
+  aminoType: "/cosmos.gov.v1.QueryDepositRequest",
   is(o: any): o is QueryDepositRequest {
     return o && (o.$typeUrl === QueryDepositRequest.typeUrl || typeof o.proposalId === "bigint" && typeof o.depositor === "string");
   },
@@ -2122,8 +2138,8 @@ export const QueryDepositRequest = {
   },
   toAmino(message: QueryDepositRequest): QueryDepositRequestAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
-    obj.depositor = message.depositor === "" ? undefined : message.depositor;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.depositor = message.depositor ? message.depositor : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDepositRequestAminoMsg): QueryDepositRequest {
@@ -2131,7 +2147,7 @@ export const QueryDepositRequest = {
   },
   toAminoMsg(message: QueryDepositRequest): QueryDepositRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryDepositRequest",
+      type: "/cosmos.gov.v1.QueryDepositRequest",
       value: QueryDepositRequest.toAmino(message)
     };
   },
@@ -2149,6 +2165,8 @@ export const QueryDepositRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDepositRequest.typeUrl, QueryDepositRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryDepositRequest.aminoType, QueryDepositRequest.typeUrl);
 function createBaseQueryDepositResponse(): QueryDepositResponse {
   return {
     deposit: undefined
@@ -2162,7 +2180,7 @@ function createBaseQueryDepositResponse(): QueryDepositResponse {
  */
 export const QueryDepositResponse = {
   typeUrl: "/cosmos.gov.v1.QueryDepositResponse",
-  aminoType: "cosmos-sdk/v1/QueryDepositResponse",
+  aminoType: "/cosmos.gov.v1.QueryDepositResponse",
   is(o: any): o is QueryDepositResponse {
     return o && o.$typeUrl === QueryDepositResponse.typeUrl;
   },
@@ -2217,7 +2235,7 @@ export const QueryDepositResponse = {
   },
   toAminoMsg(message: QueryDepositResponse): QueryDepositResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryDepositResponse",
+      type: "/cosmos.gov.v1.QueryDepositResponse",
       value: QueryDepositResponse.toAmino(message)
     };
   },
@@ -2240,6 +2258,8 @@ export const QueryDepositResponse = {
     Deposit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDepositResponse.typeUrl, QueryDepositResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryDepositResponse.aminoType, QueryDepositResponse.typeUrl);
 function createBaseQueryDepositsRequest(): QueryDepositsRequest {
   return {
     proposalId: BigInt(0),
@@ -2254,7 +2274,7 @@ function createBaseQueryDepositsRequest(): QueryDepositsRequest {
  */
 export const QueryDepositsRequest = {
   typeUrl: "/cosmos.gov.v1.QueryDepositsRequest",
-  aminoType: "cosmos-sdk/v1/QueryDepositsRequest",
+  aminoType: "/cosmos.gov.v1.QueryDepositsRequest",
   is(o: any): o is QueryDepositsRequest {
     return o && (o.$typeUrl === QueryDepositsRequest.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -2311,7 +2331,7 @@ export const QueryDepositsRequest = {
   },
   toAmino(message: QueryDepositsRequest): QueryDepositsRequestAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2320,7 +2340,7 @@ export const QueryDepositsRequest = {
   },
   toAminoMsg(message: QueryDepositsRequest): QueryDepositsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryDepositsRequest",
+      type: "/cosmos.gov.v1.QueryDepositsRequest",
       value: QueryDepositsRequest.toAmino(message)
     };
   },
@@ -2343,6 +2363,8 @@ export const QueryDepositsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDepositsRequest.typeUrl, QueryDepositsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryDepositsRequest.aminoType, QueryDepositsRequest.typeUrl);
 function createBaseQueryDepositsResponse(): QueryDepositsResponse {
   return {
     deposits: [],
@@ -2357,7 +2379,7 @@ function createBaseQueryDepositsResponse(): QueryDepositsResponse {
  */
 export const QueryDepositsResponse = {
   typeUrl: "/cosmos.gov.v1.QueryDepositsResponse",
-  aminoType: "cosmos-sdk/v1/QueryDepositsResponse",
+  aminoType: "/cosmos.gov.v1.QueryDepositsResponse",
   is(o: any): o is QueryDepositsResponse {
     return o && (o.$typeUrl === QueryDepositsResponse.typeUrl || Array.isArray(o.deposits) && (!o.deposits.length || Deposit.is(o.deposits[0])));
   },
@@ -2412,11 +2434,7 @@ export const QueryDepositsResponse = {
   },
   toAmino(message: QueryDepositsResponse): QueryDepositsResponseAmino {
     const obj: any = {};
-    if (message.deposits) {
-      obj.deposits = message.deposits.map(e => e ? Deposit.toAmino(e) : undefined);
-    } else {
-      obj.deposits = message.deposits;
-    }
+    obj.deposits = message.deposits?.length ? message.deposits.map(e => e ? Deposit.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2425,7 +2443,7 @@ export const QueryDepositsResponse = {
   },
   toAminoMsg(message: QueryDepositsResponse): QueryDepositsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryDepositsResponse",
+      type: "/cosmos.gov.v1.QueryDepositsResponse",
       value: QueryDepositsResponse.toAmino(message)
     };
   },
@@ -2449,6 +2467,8 @@ export const QueryDepositsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDepositsResponse.typeUrl, QueryDepositsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryDepositsResponse.aminoType, QueryDepositsResponse.typeUrl);
 function createBaseQueryTallyResultRequest(): QueryTallyResultRequest {
   return {
     proposalId: BigInt(0)
@@ -2462,7 +2482,7 @@ function createBaseQueryTallyResultRequest(): QueryTallyResultRequest {
  */
 export const QueryTallyResultRequest = {
   typeUrl: "/cosmos.gov.v1.QueryTallyResultRequest",
-  aminoType: "cosmos-sdk/v1/QueryTallyResultRequest",
+  aminoType: "/cosmos.gov.v1.QueryTallyResultRequest",
   is(o: any): o is QueryTallyResultRequest {
     return o && (o.$typeUrl === QueryTallyResultRequest.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -2509,7 +2529,7 @@ export const QueryTallyResultRequest = {
   },
   toAmino(message: QueryTallyResultRequest): QueryTallyResultRequestAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryTallyResultRequestAminoMsg): QueryTallyResultRequest {
@@ -2517,7 +2537,7 @@ export const QueryTallyResultRequest = {
   },
   toAminoMsg(message: QueryTallyResultRequest): QueryTallyResultRequestAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryTallyResultRequest",
+      type: "/cosmos.gov.v1.QueryTallyResultRequest",
       value: QueryTallyResultRequest.toAmino(message)
     };
   },
@@ -2535,6 +2555,8 @@ export const QueryTallyResultRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryTallyResultRequest.typeUrl, QueryTallyResultRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryTallyResultRequest.aminoType, QueryTallyResultRequest.typeUrl);
 function createBaseQueryTallyResultResponse(): QueryTallyResultResponse {
   return {
     tally: undefined
@@ -2548,7 +2570,7 @@ function createBaseQueryTallyResultResponse(): QueryTallyResultResponse {
  */
 export const QueryTallyResultResponse = {
   typeUrl: "/cosmos.gov.v1.QueryTallyResultResponse",
-  aminoType: "cosmos-sdk/v1/QueryTallyResultResponse",
+  aminoType: "/cosmos.gov.v1.QueryTallyResultResponse",
   is(o: any): o is QueryTallyResultResponse {
     return o && o.$typeUrl === QueryTallyResultResponse.typeUrl;
   },
@@ -2603,7 +2625,7 @@ export const QueryTallyResultResponse = {
   },
   toAminoMsg(message: QueryTallyResultResponse): QueryTallyResultResponseAminoMsg {
     return {
-      type: "cosmos-sdk/v1/QueryTallyResultResponse",
+      type: "/cosmos.gov.v1.QueryTallyResultResponse",
       value: QueryTallyResultResponse.toAmino(message)
     };
   },
@@ -2626,3 +2648,5 @@ export const QueryTallyResultResponse = {
     TallyResult.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryTallyResultResponse.typeUrl, QueryTallyResultResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryTallyResultResponse.aminoType, QueryTallyResultResponse.typeUrl);

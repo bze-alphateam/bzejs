@@ -261,7 +261,7 @@ function createBaseModuleDescriptor(): ModuleDescriptor {
  */
 export const ModuleDescriptor = {
   typeUrl: "/cosmos.app.v1alpha1.ModuleDescriptor",
-  aminoType: "cosmos-sdk/ModuleDescriptor",
+  aminoType: "/cosmos.app.v1alpha1.ModuleDescriptor",
   is(o: any): o is ModuleDescriptor {
     return o && (o.$typeUrl === ModuleDescriptor.typeUrl || typeof o.goImport === "string" && Array.isArray(o.usePackage) && (!o.usePackage.length || PackageReference.is(o.usePackage[0])) && Array.isArray(o.canMigrateFrom) && (!o.canMigrateFrom.length || MigrateFromInfo.is(o.canMigrateFrom[0])));
   },
@@ -324,17 +324,9 @@ export const ModuleDescriptor = {
   },
   toAmino(message: ModuleDescriptor): ModuleDescriptorAmino {
     const obj: any = {};
-    obj.go_import = message.goImport === "" ? undefined : message.goImport;
-    if (message.usePackage) {
-      obj.use_package = message.usePackage.map(e => e ? PackageReference.toAmino(e) : undefined);
-    } else {
-      obj.use_package = message.usePackage;
-    }
-    if (message.canMigrateFrom) {
-      obj.can_migrate_from = message.canMigrateFrom.map(e => e ? MigrateFromInfo.toAmino(e) : undefined);
-    } else {
-      obj.can_migrate_from = message.canMigrateFrom;
-    }
+    obj.go_import = message.goImport ? message.goImport : undefined;
+    obj.use_package = message.usePackage?.length ? message.usePackage.map(e => e ? PackageReference.toAmino(e) : undefined) : undefined;
+    obj.can_migrate_from = message.canMigrateFrom?.length ? message.canMigrateFrom.map(e => e ? MigrateFromInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleDescriptorAminoMsg): ModuleDescriptor {
@@ -342,7 +334,7 @@ export const ModuleDescriptor = {
   },
   toAminoMsg(message: ModuleDescriptor): ModuleDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/ModuleDescriptor",
+      type: "/cosmos.app.v1alpha1.ModuleDescriptor",
       value: ModuleDescriptor.toAmino(message)
     };
   },
@@ -366,6 +358,8 @@ export const ModuleDescriptor = {
     MigrateFromInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ModuleDescriptor.typeUrl, ModuleDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModuleDescriptor.aminoType, ModuleDescriptor.typeUrl);
 function createBasePackageReference(): PackageReference {
   return {
     name: "",
@@ -380,7 +374,7 @@ function createBasePackageReference(): PackageReference {
  */
 export const PackageReference = {
   typeUrl: "/cosmos.app.v1alpha1.PackageReference",
-  aminoType: "cosmos-sdk/PackageReference",
+  aminoType: "/cosmos.app.v1alpha1.PackageReference",
   is(o: any): o is PackageReference {
     return o && (o.$typeUrl === PackageReference.typeUrl || typeof o.name === "string" && typeof o.revision === "number");
   },
@@ -437,8 +431,8 @@ export const PackageReference = {
   },
   toAmino(message: PackageReference): PackageReferenceAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.revision = message.revision === 0 ? undefined : message.revision;
+    obj.name = message.name ? message.name : undefined;
+    obj.revision = message.revision ? message.revision : undefined;
     return obj;
   },
   fromAminoMsg(object: PackageReferenceAminoMsg): PackageReference {
@@ -446,7 +440,7 @@ export const PackageReference = {
   },
   toAminoMsg(message: PackageReference): PackageReferenceAminoMsg {
     return {
-      type: "cosmos-sdk/PackageReference",
+      type: "/cosmos.app.v1alpha1.PackageReference",
       value: PackageReference.toAmino(message)
     };
   },
@@ -464,6 +458,8 @@ export const PackageReference = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PackageReference.typeUrl, PackageReference);
+GlobalDecoderRegistry.registerAminoProtoMapping(PackageReference.aminoType, PackageReference.typeUrl);
 function createBaseMigrateFromInfo(): MigrateFromInfo {
   return {
     module: ""
@@ -478,7 +474,7 @@ function createBaseMigrateFromInfo(): MigrateFromInfo {
  */
 export const MigrateFromInfo = {
   typeUrl: "/cosmos.app.v1alpha1.MigrateFromInfo",
-  aminoType: "cosmos-sdk/MigrateFromInfo",
+  aminoType: "/cosmos.app.v1alpha1.MigrateFromInfo",
   is(o: any): o is MigrateFromInfo {
     return o && (o.$typeUrl === MigrateFromInfo.typeUrl || typeof o.module === "string");
   },
@@ -525,7 +521,7 @@ export const MigrateFromInfo = {
   },
   toAmino(message: MigrateFromInfo): MigrateFromInfoAmino {
     const obj: any = {};
-    obj.module = message.module === "" ? undefined : message.module;
+    obj.module = message.module ? message.module : undefined;
     return obj;
   },
   fromAminoMsg(object: MigrateFromInfoAminoMsg): MigrateFromInfo {
@@ -533,7 +529,7 @@ export const MigrateFromInfo = {
   },
   toAminoMsg(message: MigrateFromInfo): MigrateFromInfoAminoMsg {
     return {
-      type: "cosmos-sdk/MigrateFromInfo",
+      type: "/cosmos.app.v1alpha1.MigrateFromInfo",
       value: MigrateFromInfo.toAmino(message)
     };
   },
@@ -551,3 +547,5 @@ export const MigrateFromInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MigrateFromInfo.typeUrl, MigrateFromInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(MigrateFromInfo.aminoType, MigrateFromInfo.typeUrl);

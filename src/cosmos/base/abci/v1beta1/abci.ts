@@ -772,7 +772,7 @@ function createBaseTxResponse(): TxResponse {
  */
 export const TxResponse = {
   typeUrl: "/cosmos.base.abci.v1beta1.TxResponse",
-  aminoType: "cosmos-sdk/TxResponse",
+  aminoType: "/cosmos.base.abci.v1beta1.TxResponse",
   is(o: any): o is TxResponse {
     return o && (o.$typeUrl === TxResponse.typeUrl || typeof o.height === "bigint" && typeof o.txhash === "string" && typeof o.codespace === "string" && typeof o.code === "number" && typeof o.data === "string" && typeof o.rawLog === "string" && Array.isArray(o.logs) && (!o.logs.length || ABCIMessageLog.is(o.logs[0])) && typeof o.info === "string" && typeof o.gasWanted === "bigint" && typeof o.gasUsed === "bigint" && typeof o.timestamp === "string" && Array.isArray(o.events) && (!o.events.length || Event.is(o.events[0])));
   },
@@ -925,7 +925,7 @@ export const TxResponse = {
       message.gasUsed = BigInt(object.gas_used);
     }
     if (object.tx !== undefined && object.tx !== null) {
-      message.tx = Any.fromAmino(object.tx);
+      message.tx = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.tx));
     }
     if (object.timestamp !== undefined && object.timestamp !== null) {
       message.timestamp = object.timestamp;
@@ -935,27 +935,19 @@ export const TxResponse = {
   },
   toAmino(message: TxResponse): TxResponseAmino {
     const obj: any = {};
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.txhash = message.txhash === "" ? undefined : message.txhash;
-    obj.codespace = message.codespace === "" ? undefined : message.codespace;
-    obj.code = message.code === 0 ? undefined : message.code;
-    obj.data = message.data === "" ? undefined : message.data;
-    obj.raw_log = message.rawLog === "" ? undefined : message.rawLog;
-    if (message.logs) {
-      obj.logs = message.logs.map(e => e ? ABCIMessageLog.toAmino(e) : undefined);
-    } else {
-      obj.logs = message.logs;
-    }
-    obj.info = message.info === "" ? undefined : message.info;
-    obj.gas_wanted = message.gasWanted !== BigInt(0) ? message.gasWanted?.toString() : undefined;
-    obj.gas_used = message.gasUsed !== BigInt(0) ? message.gasUsed?.toString() : undefined;
-    obj.tx = message.tx ? Any.toAmino(message.tx) : undefined;
-    obj.timestamp = message.timestamp === "" ? undefined : message.timestamp;
-    if (message.events) {
-      obj.events = message.events.map(e => e ? Event.toAmino(e) : undefined);
-    } else {
-      obj.events = message.events;
-    }
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.txhash = message.txhash ? message.txhash : undefined;
+    obj.codespace = message.codespace ? message.codespace : undefined;
+    obj.code = message.code ? message.code : undefined;
+    obj.data = message.data ? message.data : undefined;
+    obj.raw_log = message.rawLog ? message.rawLog : undefined;
+    obj.logs = message.logs?.length ? message.logs.map(e => e ? ABCIMessageLog.toAmino(e) : undefined) : undefined;
+    obj.info = message.info ? message.info : undefined;
+    obj.gas_wanted = message.gasWanted ? message.gasWanted.toString() : undefined;
+    obj.gas_used = message.gasUsed ? message.gasUsed.toString() : undefined;
+    obj.tx = message.tx ? GlobalDecoderRegistry.toAminoMsg(message.tx) : undefined;
+    obj.timestamp = message.timestamp ? message.timestamp : undefined;
+    obj.events = message.events?.length ? message.events.map(e => e ? Event.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxResponseAminoMsg): TxResponse {
@@ -963,7 +955,7 @@ export const TxResponse = {
   },
   toAminoMsg(message: TxResponse): TxResponseAminoMsg {
     return {
-      type: "cosmos-sdk/TxResponse",
+      type: "/cosmos.base.abci.v1beta1.TxResponse",
       value: TxResponse.toAmino(message)
     };
   },
@@ -986,6 +978,8 @@ export const TxResponse = {
     Event.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TxResponse.typeUrl, TxResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxResponse.aminoType, TxResponse.typeUrl);
 function createBaseABCIMessageLog(): ABCIMessageLog {
   return {
     msgIndex: 0,
@@ -1001,7 +995,7 @@ function createBaseABCIMessageLog(): ABCIMessageLog {
  */
 export const ABCIMessageLog = {
   typeUrl: "/cosmos.base.abci.v1beta1.ABCIMessageLog",
-  aminoType: "cosmos-sdk/ABCIMessageLog",
+  aminoType: "/cosmos.base.abci.v1beta1.ABCIMessageLog",
   is(o: any): o is ABCIMessageLog {
     return o && (o.$typeUrl === ABCIMessageLog.typeUrl || typeof o.msgIndex === "number" && typeof o.log === "string" && Array.isArray(o.events) && (!o.events.length || StringEvent.is(o.events[0])));
   },
@@ -1066,13 +1060,9 @@ export const ABCIMessageLog = {
   },
   toAmino(message: ABCIMessageLog): ABCIMessageLogAmino {
     const obj: any = {};
-    obj.msg_index = message.msgIndex ?? 0;
-    obj.log = message.log === "" ? undefined : message.log;
-    if (message.events) {
-      obj.events = message.events.map(e => e ? StringEvent.toAmino(e) : undefined);
-    } else {
-      obj.events = message.events;
-    }
+    obj.msg_index = message.msgIndex ? message.msgIndex : undefined;
+    obj.log = message.log ? message.log : undefined;
+    obj.events = message.events?.length ? message.events.map(e => e ? StringEvent.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ABCIMessageLogAminoMsg): ABCIMessageLog {
@@ -1080,7 +1070,7 @@ export const ABCIMessageLog = {
   },
   toAminoMsg(message: ABCIMessageLog): ABCIMessageLogAminoMsg {
     return {
-      type: "cosmos-sdk/ABCIMessageLog",
+      type: "/cosmos.base.abci.v1beta1.ABCIMessageLog",
       value: ABCIMessageLog.toAmino(message)
     };
   },
@@ -1103,6 +1093,8 @@ export const ABCIMessageLog = {
     StringEvent.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ABCIMessageLog.typeUrl, ABCIMessageLog);
+GlobalDecoderRegistry.registerAminoProtoMapping(ABCIMessageLog.aminoType, ABCIMessageLog.typeUrl);
 function createBaseStringEvent(): StringEvent {
   return {
     type: "",
@@ -1118,7 +1110,7 @@ function createBaseStringEvent(): StringEvent {
  */
 export const StringEvent = {
   typeUrl: "/cosmos.base.abci.v1beta1.StringEvent",
-  aminoType: "cosmos-sdk/StringEvent",
+  aminoType: "/cosmos.base.abci.v1beta1.StringEvent",
   is(o: any): o is StringEvent {
     return o && (o.$typeUrl === StringEvent.typeUrl || typeof o.type === "string" && Array.isArray(o.attributes) && (!o.attributes.length || Attribute.is(o.attributes[0])));
   },
@@ -1173,12 +1165,8 @@ export const StringEvent = {
   },
   toAmino(message: StringEvent): StringEventAmino {
     const obj: any = {};
-    obj.type = message.type === "" ? undefined : message.type;
-    if (message.attributes) {
-      obj.attributes = message.attributes.map(e => e ? Attribute.toAmino(e) : undefined);
-    } else {
-      obj.attributes = message.attributes;
-    }
+    obj.type = message.type ? message.type : undefined;
+    obj.attributes = message.attributes?.length ? message.attributes.map(e => e ? Attribute.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: StringEventAminoMsg): StringEvent {
@@ -1186,7 +1174,7 @@ export const StringEvent = {
   },
   toAminoMsg(message: StringEvent): StringEventAminoMsg {
     return {
-      type: "cosmos-sdk/StringEvent",
+      type: "/cosmos.base.abci.v1beta1.StringEvent",
       value: StringEvent.toAmino(message)
     };
   },
@@ -1209,6 +1197,8 @@ export const StringEvent = {
     Attribute.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(StringEvent.typeUrl, StringEvent);
+GlobalDecoderRegistry.registerAminoProtoMapping(StringEvent.aminoType, StringEvent.typeUrl);
 function createBaseAttribute(): Attribute {
   return {
     key: "",
@@ -1224,7 +1214,7 @@ function createBaseAttribute(): Attribute {
  */
 export const Attribute = {
   typeUrl: "/cosmos.base.abci.v1beta1.Attribute",
-  aminoType: "cosmos-sdk/Attribute",
+  aminoType: "/cosmos.base.abci.v1beta1.Attribute",
   is(o: any): o is Attribute {
     return o && (o.$typeUrl === Attribute.typeUrl || typeof o.key === "string" && typeof o.value === "string");
   },
@@ -1281,8 +1271,8 @@ export const Attribute = {
   },
   toAmino(message: Attribute): AttributeAmino {
     const obj: any = {};
-    obj.key = message.key === "" ? undefined : message.key;
-    obj.value = message.value === "" ? undefined : message.value;
+    obj.key = message.key ? message.key : undefined;
+    obj.value = message.value ? message.value : undefined;
     return obj;
   },
   fromAminoMsg(object: AttributeAminoMsg): Attribute {
@@ -1290,7 +1280,7 @@ export const Attribute = {
   },
   toAminoMsg(message: Attribute): AttributeAminoMsg {
     return {
-      type: "cosmos-sdk/Attribute",
+      type: "/cosmos.base.abci.v1beta1.Attribute",
       value: Attribute.toAmino(message)
     };
   },
@@ -1308,6 +1298,8 @@ export const Attribute = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Attribute.typeUrl, Attribute);
+GlobalDecoderRegistry.registerAminoProtoMapping(Attribute.aminoType, Attribute.typeUrl);
 function createBaseGasInfo(): GasInfo {
   return {
     gasWanted: BigInt(0),
@@ -1322,7 +1314,7 @@ function createBaseGasInfo(): GasInfo {
  */
 export const GasInfo = {
   typeUrl: "/cosmos.base.abci.v1beta1.GasInfo",
-  aminoType: "cosmos-sdk/GasInfo",
+  aminoType: "/cosmos.base.abci.v1beta1.GasInfo",
   is(o: any): o is GasInfo {
     return o && (o.$typeUrl === GasInfo.typeUrl || typeof o.gasWanted === "bigint" && typeof o.gasUsed === "bigint");
   },
@@ -1379,8 +1371,8 @@ export const GasInfo = {
   },
   toAmino(message: GasInfo): GasInfoAmino {
     const obj: any = {};
-    obj.gas_wanted = message.gasWanted !== BigInt(0) ? message.gasWanted?.toString() : undefined;
-    obj.gas_used = message.gasUsed !== BigInt(0) ? message.gasUsed?.toString() : undefined;
+    obj.gas_wanted = message.gasWanted ? message.gasWanted.toString() : undefined;
+    obj.gas_used = message.gasUsed ? message.gasUsed.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: GasInfoAminoMsg): GasInfo {
@@ -1388,7 +1380,7 @@ export const GasInfo = {
   },
   toAminoMsg(message: GasInfo): GasInfoAminoMsg {
     return {
-      type: "cosmos-sdk/GasInfo",
+      type: "/cosmos.base.abci.v1beta1.GasInfo",
       value: GasInfo.toAmino(message)
     };
   },
@@ -1406,6 +1398,8 @@ export const GasInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GasInfo.typeUrl, GasInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(GasInfo.aminoType, GasInfo.typeUrl);
 function createBaseResult(): Result {
   return {
     data: new Uint8Array(),
@@ -1422,7 +1416,7 @@ function createBaseResult(): Result {
  */
 export const Result = {
   typeUrl: "/cosmos.base.abci.v1beta1.Result",
-  aminoType: "cosmos-sdk/Result",
+  aminoType: "/cosmos.base.abci.v1beta1.Result",
   is(o: any): o is Result {
     return o && (o.$typeUrl === Result.typeUrl || (o.data instanceof Uint8Array || typeof o.data === "string") && typeof o.log === "string" && Array.isArray(o.events) && (!o.events.length || Event.is(o.events[0])) && Array.isArray(o.msgResponses) && (!o.msgResponses.length || Any.is(o.msgResponses[0])));
   },
@@ -1490,23 +1484,15 @@ export const Result = {
       message.log = object.log;
     }
     message.events = object.events?.map(e => Event.fromAmino(e)) || [];
-    message.msgResponses = object.msg_responses?.map(e => Any.fromAmino(e)) || [];
+    message.msgResponses = object.msg_responses?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
     return message;
   },
   toAmino(message: Result): ResultAmino {
     const obj: any = {};
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
-    obj.log = message.log === "" ? undefined : message.log;
-    if (message.events) {
-      obj.events = message.events.map(e => e ? Event.toAmino(e) : undefined);
-    } else {
-      obj.events = message.events;
-    }
-    if (message.msgResponses) {
-      obj.msg_responses = message.msgResponses.map(e => e ? Any.toAmino(e) : undefined);
-    } else {
-      obj.msg_responses = message.msgResponses;
-    }
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
+    obj.log = message.log ? message.log : undefined;
+    obj.events = message.events?.length ? message.events.map(e => e ? Event.toAmino(e) : undefined) : undefined;
+    obj.msg_responses = message.msgResponses?.length ? message.msgResponses.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ResultAminoMsg): Result {
@@ -1514,7 +1500,7 @@ export const Result = {
   },
   toAminoMsg(message: Result): ResultAminoMsg {
     return {
-      type: "cosmos-sdk/Result",
+      type: "/cosmos.base.abci.v1beta1.Result",
       value: Result.toAmino(message)
     };
   },
@@ -1532,6 +1518,8 @@ export const Result = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Result.typeUrl, Result);
+GlobalDecoderRegistry.registerAminoProtoMapping(Result.aminoType, Result.typeUrl);
 function createBaseSimulationResponse(): SimulationResponse {
   return {
     gasInfo: GasInfo.fromPartial({}),
@@ -1547,7 +1535,7 @@ function createBaseSimulationResponse(): SimulationResponse {
  */
 export const SimulationResponse = {
   typeUrl: "/cosmos.base.abci.v1beta1.SimulationResponse",
-  aminoType: "cosmos-sdk/SimulationResponse",
+  aminoType: "/cosmos.base.abci.v1beta1.SimulationResponse",
   is(o: any): o is SimulationResponse {
     return o && (o.$typeUrl === SimulationResponse.typeUrl || GasInfo.is(o.gasInfo));
   },
@@ -1604,7 +1592,7 @@ export const SimulationResponse = {
   },
   toAmino(message: SimulationResponse): SimulationResponseAmino {
     const obj: any = {};
-    obj.gas_info = message.gasInfo ? GasInfo.toAmino(message.gasInfo) : undefined;
+    obj.gas_info = GasInfo.toAmino(message.gasInfo ?? GasInfo.fromPartial({}));
     obj.result = message.result ? Result.toAmino(message.result) : undefined;
     return obj;
   },
@@ -1613,7 +1601,7 @@ export const SimulationResponse = {
   },
   toAminoMsg(message: SimulationResponse): SimulationResponseAminoMsg {
     return {
-      type: "cosmos-sdk/SimulationResponse",
+      type: "/cosmos.base.abci.v1beta1.SimulationResponse",
       value: SimulationResponse.toAmino(message)
     };
   },
@@ -1637,6 +1625,8 @@ export const SimulationResponse = {
     Result.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SimulationResponse.typeUrl, SimulationResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(SimulationResponse.aminoType, SimulationResponse.typeUrl);
 function createBaseMsgData(): MsgData {
   return {
     msgType: "",
@@ -1653,7 +1643,7 @@ function createBaseMsgData(): MsgData {
  */
 export const MsgData = {
   typeUrl: "/cosmos.base.abci.v1beta1.MsgData",
-  aminoType: "cosmos-sdk/MsgData",
+  aminoType: "/cosmos.base.abci.v1beta1.MsgData",
   is(o: any): o is MsgData {
     return o && (o.$typeUrl === MsgData.typeUrl || typeof o.msgType === "string" && (o.data instanceof Uint8Array || typeof o.data === "string"));
   },
@@ -1710,8 +1700,8 @@ export const MsgData = {
   },
   toAmino(message: MsgData): MsgDataAmino {
     const obj: any = {};
-    obj.msg_type = message.msgType === "" ? undefined : message.msgType;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.msg_type = message.msgType ? message.msgType : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgDataAminoMsg): MsgData {
@@ -1719,7 +1709,7 @@ export const MsgData = {
   },
   toAminoMsg(message: MsgData): MsgDataAminoMsg {
     return {
-      type: "cosmos-sdk/MsgData",
+      type: "/cosmos.base.abci.v1beta1.MsgData",
       value: MsgData.toAmino(message)
     };
   },
@@ -1737,6 +1727,8 @@ export const MsgData = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgData.typeUrl, MsgData);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgData.aminoType, MsgData.typeUrl);
 function createBaseTxMsgData(): TxMsgData {
   return {
     data: [],
@@ -1752,7 +1744,7 @@ function createBaseTxMsgData(): TxMsgData {
  */
 export const TxMsgData = {
   typeUrl: "/cosmos.base.abci.v1beta1.TxMsgData",
-  aminoType: "cosmos-sdk/TxMsgData",
+  aminoType: "/cosmos.base.abci.v1beta1.TxMsgData",
   is(o: any): o is TxMsgData {
     return o && (o.$typeUrl === TxMsgData.typeUrl || Array.isArray(o.data) && (!o.data.length || MsgData.is(o.data[0])) && Array.isArray(o.msgResponses) && (!o.msgResponses.length || Any.is(o.msgResponses[0])));
   },
@@ -1800,21 +1792,13 @@ export const TxMsgData = {
   fromAmino(object: TxMsgDataAmino): TxMsgData {
     const message = createBaseTxMsgData();
     message.data = object.data?.map(e => MsgData.fromAmino(e)) || [];
-    message.msgResponses = object.msg_responses?.map(e => Any.fromAmino(e)) || [];
+    message.msgResponses = object.msg_responses?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
     return message;
   },
   toAmino(message: TxMsgData): TxMsgDataAmino {
     const obj: any = {};
-    if (message.data) {
-      obj.data = message.data.map(e => e ? MsgData.toAmino(e) : undefined);
-    } else {
-      obj.data = message.data;
-    }
-    if (message.msgResponses) {
-      obj.msg_responses = message.msgResponses.map(e => e ? Any.toAmino(e) : undefined);
-    } else {
-      obj.msg_responses = message.msgResponses;
-    }
+    obj.data = message.data?.length ? message.data.map(e => e ? MsgData.toAmino(e) : undefined) : undefined;
+    obj.msg_responses = message.msgResponses?.length ? message.msgResponses.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxMsgDataAminoMsg): TxMsgData {
@@ -1822,7 +1806,7 @@ export const TxMsgData = {
   },
   toAminoMsg(message: TxMsgData): TxMsgDataAminoMsg {
     return {
-      type: "cosmos-sdk/TxMsgData",
+      type: "/cosmos.base.abci.v1beta1.TxMsgData",
       value: TxMsgData.toAmino(message)
     };
   },
@@ -1840,6 +1824,8 @@ export const TxMsgData = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxMsgData.typeUrl, TxMsgData);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxMsgData.aminoType, TxMsgData.typeUrl);
 function createBaseSearchTxsResult(): SearchTxsResult {
   return {
     totalCount: BigInt(0),
@@ -1858,7 +1844,7 @@ function createBaseSearchTxsResult(): SearchTxsResult {
  */
 export const SearchTxsResult = {
   typeUrl: "/cosmos.base.abci.v1beta1.SearchTxsResult",
-  aminoType: "cosmos-sdk/SearchTxsResult",
+  aminoType: "/cosmos.base.abci.v1beta1.SearchTxsResult",
   is(o: any): o is SearchTxsResult {
     return o && (o.$typeUrl === SearchTxsResult.typeUrl || typeof o.totalCount === "bigint" && typeof o.count === "bigint" && typeof o.pageNumber === "bigint" && typeof o.pageTotal === "bigint" && typeof o.limit === "bigint" && Array.isArray(o.txs) && (!o.txs.length || TxResponse.is(o.txs[0])));
   },
@@ -1953,16 +1939,12 @@ export const SearchTxsResult = {
   },
   toAmino(message: SearchTxsResult): SearchTxsResultAmino {
     const obj: any = {};
-    obj.total_count = message.totalCount !== BigInt(0) ? message.totalCount?.toString() : undefined;
-    obj.count = message.count !== BigInt(0) ? message.count?.toString() : undefined;
-    obj.page_number = message.pageNumber !== BigInt(0) ? message.pageNumber?.toString() : undefined;
-    obj.page_total = message.pageTotal !== BigInt(0) ? message.pageTotal?.toString() : undefined;
-    obj.limit = message.limit !== BigInt(0) ? message.limit?.toString() : undefined;
-    if (message.txs) {
-      obj.txs = message.txs.map(e => e ? TxResponse.toAmino(e) : undefined);
-    } else {
-      obj.txs = message.txs;
-    }
+    obj.total_count = message.totalCount ? message.totalCount.toString() : undefined;
+    obj.count = message.count ? message.count.toString() : undefined;
+    obj.page_number = message.pageNumber ? message.pageNumber.toString() : undefined;
+    obj.page_total = message.pageTotal ? message.pageTotal.toString() : undefined;
+    obj.limit = message.limit ? message.limit.toString() : undefined;
+    obj.txs = message.txs?.length ? message.txs.map(e => e ? TxResponse.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: SearchTxsResultAminoMsg): SearchTxsResult {
@@ -1970,7 +1952,7 @@ export const SearchTxsResult = {
   },
   toAminoMsg(message: SearchTxsResult): SearchTxsResultAminoMsg {
     return {
-      type: "cosmos-sdk/SearchTxsResult",
+      type: "/cosmos.base.abci.v1beta1.SearchTxsResult",
       value: SearchTxsResult.toAmino(message)
     };
   },
@@ -1993,6 +1975,8 @@ export const SearchTxsResult = {
     TxResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SearchTxsResult.typeUrl, SearchTxsResult);
+GlobalDecoderRegistry.registerAminoProtoMapping(SearchTxsResult.aminoType, SearchTxsResult.typeUrl);
 function createBaseSearchBlocksResult(): SearchBlocksResult {
   return {
     totalCount: BigInt(0),
@@ -2011,7 +1995,7 @@ function createBaseSearchBlocksResult(): SearchBlocksResult {
  */
 export const SearchBlocksResult = {
   typeUrl: "/cosmos.base.abci.v1beta1.SearchBlocksResult",
-  aminoType: "cosmos-sdk/SearchBlocksResult",
+  aminoType: "/cosmos.base.abci.v1beta1.SearchBlocksResult",
   is(o: any): o is SearchBlocksResult {
     return o && (o.$typeUrl === SearchBlocksResult.typeUrl || typeof o.totalCount === "bigint" && typeof o.count === "bigint" && typeof o.pageNumber === "bigint" && typeof o.pageTotal === "bigint" && typeof o.limit === "bigint" && Array.isArray(o.blocks) && (!o.blocks.length || Block.is(o.blocks[0])));
   },
@@ -2106,16 +2090,12 @@ export const SearchBlocksResult = {
   },
   toAmino(message: SearchBlocksResult): SearchBlocksResultAmino {
     const obj: any = {};
-    obj.total_count = message.totalCount !== BigInt(0) ? message.totalCount?.toString() : undefined;
-    obj.count = message.count !== BigInt(0) ? message.count?.toString() : undefined;
-    obj.page_number = message.pageNumber !== BigInt(0) ? message.pageNumber?.toString() : undefined;
-    obj.page_total = message.pageTotal !== BigInt(0) ? message.pageTotal?.toString() : undefined;
-    obj.limit = message.limit !== BigInt(0) ? message.limit?.toString() : undefined;
-    if (message.blocks) {
-      obj.blocks = message.blocks.map(e => e ? Block.toAmino(e) : undefined);
-    } else {
-      obj.blocks = message.blocks;
-    }
+    obj.total_count = message.totalCount ? message.totalCount.toString() : undefined;
+    obj.count = message.count ? message.count.toString() : undefined;
+    obj.page_number = message.pageNumber ? message.pageNumber.toString() : undefined;
+    obj.page_total = message.pageTotal ? message.pageTotal.toString() : undefined;
+    obj.limit = message.limit ? message.limit.toString() : undefined;
+    obj.blocks = message.blocks?.length ? message.blocks.map(e => e ? Block.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: SearchBlocksResultAminoMsg): SearchBlocksResult {
@@ -2123,7 +2103,7 @@ export const SearchBlocksResult = {
   },
   toAminoMsg(message: SearchBlocksResult): SearchBlocksResultAminoMsg {
     return {
-      type: "cosmos-sdk/SearchBlocksResult",
+      type: "/cosmos.base.abci.v1beta1.SearchBlocksResult",
       value: SearchBlocksResult.toAmino(message)
     };
   },
@@ -2146,3 +2126,5 @@ export const SearchBlocksResult = {
     Block.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SearchBlocksResult.typeUrl, SearchBlocksResult);
+GlobalDecoderRegistry.registerAminoProtoMapping(SearchBlocksResult.aminoType, SearchBlocksResult.typeUrl);

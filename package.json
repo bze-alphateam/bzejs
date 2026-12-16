@@ -1,6 +1,6 @@
 {
   "name": "@bze/bzejs",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "author": "faneaatiku <alphateam@getbze.com>",
   "description": "BeeZee JS library",
   "main": "dist/index.js",
@@ -49,13 +49,14 @@
     "build": "npm run clean && tsc && tsc -p tsconfig.esm.json",
     "build:dev": "npm run clean && npm run codegen && tsc --declarationMap && tsc -p tsconfig.esm.json",
     "lint": "eslint . --fix",
-    "test": "jest",
+    "test": "tsc -p test/tsconfig.json && node --require ts-node/register/transpile-only --test \"test/**/*.test.ts\"",
+    "fixtures:amino": "ts-node scripts/fixtures-amino.ts",
     "publish:npm": "npm run build && npm publish",
     "check:pack": "bash scripts/ci/check-pack.sh",
     "check:smoke": "bash scripts/ci/smoke.sh",
     "check:codegen": "bash scripts/ci/check-codegen.sh",
     "check:audit": "npm audit --omit=dev --audit-level=high",
-    "check": "npm run build && npm run check:pack && npm run check:smoke && npm run check:codegen && npm run check:audit"
+    "check": "npm run build && npm run test && npm run check:pack && npm run check:smoke && npm run check:codegen && npm run check:audit"
   },
   "dependencies": {
     "@cosmology/lcd": "^0.16.0",
@@ -69,6 +70,7 @@
   },
   "devDependencies": {
     "@hyperweb/telescope": "^2.2.1",
+    "@interchainjs/amino": "1.21.0",
     "@types/node": "^22.14.1",
     "rimraf": "^6.0.1",
     "ts-node": "^10.9.2",

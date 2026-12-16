@@ -133,7 +133,7 @@ function createBaseStoreKVPair(): StoreKVPair {
  */
 export const StoreKVPair = {
   typeUrl: "/cosmos.store.v1beta1.StoreKVPair",
-  aminoType: "cosmos-sdk/StoreKVPair",
+  aminoType: "/cosmos.store.v1beta1.StoreKVPair",
   is(o: any): o is StoreKVPair {
     return o && (o.$typeUrl === StoreKVPair.typeUrl || typeof o.storeKey === "string" && typeof o.delete === "boolean" && (o.key instanceof Uint8Array || typeof o.key === "string") && (o.value instanceof Uint8Array || typeof o.value === "string"));
   },
@@ -210,10 +210,10 @@ export const StoreKVPair = {
   },
   toAmino(message: StoreKVPair): StoreKVPairAmino {
     const obj: any = {};
-    obj.store_key = message.storeKey === "" ? undefined : message.storeKey;
-    obj.delete = message.delete === false ? undefined : message.delete;
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.store_key = message.storeKey ? message.storeKey : undefined;
+    obj.delete = message.delete ? true : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     return obj;
   },
   fromAminoMsg(object: StoreKVPairAminoMsg): StoreKVPair {
@@ -221,7 +221,7 @@ export const StoreKVPair = {
   },
   toAminoMsg(message: StoreKVPair): StoreKVPairAminoMsg {
     return {
-      type: "cosmos-sdk/StoreKVPair",
+      type: "/cosmos.store.v1beta1.StoreKVPair",
       value: StoreKVPair.toAmino(message)
     };
   },
@@ -239,6 +239,8 @@ export const StoreKVPair = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StoreKVPair.typeUrl, StoreKVPair);
+GlobalDecoderRegistry.registerAminoProtoMapping(StoreKVPair.aminoType, StoreKVPair.typeUrl);
 function createBaseBlockMetadata(): BlockMetadata {
   return {
     responseCommit: undefined,
@@ -255,7 +257,7 @@ function createBaseBlockMetadata(): BlockMetadata {
  */
 export const BlockMetadata = {
   typeUrl: "/cosmos.store.v1beta1.BlockMetadata",
-  aminoType: "cosmos-sdk/BlockMetadata",
+  aminoType: "/cosmos.store.v1beta1.BlockMetadata",
   is(o: any): o is BlockMetadata {
     return o && o.$typeUrl === BlockMetadata.typeUrl;
   },
@@ -332,7 +334,7 @@ export const BlockMetadata = {
   },
   toAminoMsg(message: BlockMetadata): BlockMetadataAminoMsg {
     return {
-      type: "cosmos-sdk/BlockMetadata",
+      type: "/cosmos.store.v1beta1.BlockMetadata",
       value: BlockMetadata.toAmino(message)
     };
   },
@@ -357,3 +359,5 @@ export const BlockMetadata = {
     ResponseFinalizeBlock.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BlockMetadata.typeUrl, BlockMetadata);
+GlobalDecoderRegistry.registerAminoProtoMapping(BlockMetadata.aminoType, BlockMetadata.typeUrl);

@@ -6,6 +6,7 @@ import { BinaryReader, BinaryWriter } from "../../../binary";
 import { GlobalDecoderRegistry } from "../../../registry";
 import { Decimal } from "@interchainjs/math";
 import { toTimestamp, fromTimestamp } from "../../../helpers";
+import { legacyDecToAmino } from "../../../helpers";
 /**
  * MsgFundCommunityPool allows an account to directly
  * fund the community pool.
@@ -474,7 +475,7 @@ function createBaseMsgFundCommunityPool(): MsgFundCommunityPool {
  */
 export const MsgFundCommunityPool = {
   typeUrl: "/cosmos.protocolpool.v1.MsgFundCommunityPool",
-  aminoType: "cosmos-sdk/MsgFundCommunityPool",
+  aminoType: "/cosmos.protocolpool.v1.MsgFundCommunityPool",
   is(o: any): o is MsgFundCommunityPool {
     return o && (o.$typeUrl === MsgFundCommunityPool.typeUrl || typeof o.depositor === "string" && Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -529,12 +530,8 @@ export const MsgFundCommunityPool = {
   },
   toAmino(message: MsgFundCommunityPool): MsgFundCommunityPoolAmino {
     const obj: any = {};
-    obj.depositor = message.depositor === "" ? undefined : message.depositor;
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
+    obj.depositor = message.depositor ? message.depositor : undefined;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgFundCommunityPoolAminoMsg): MsgFundCommunityPool {
@@ -542,7 +539,7 @@ export const MsgFundCommunityPool = {
   },
   toAminoMsg(message: MsgFundCommunityPool): MsgFundCommunityPoolAminoMsg {
     return {
-      type: "cosmos-sdk/MsgFundCommunityPool",
+      type: "/cosmos.protocolpool.v1.MsgFundCommunityPool",
       value: MsgFundCommunityPool.toAmino(message)
     };
   },
@@ -565,6 +562,8 @@ export const MsgFundCommunityPool = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgFundCommunityPool.typeUrl, MsgFundCommunityPool);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgFundCommunityPool.aminoType, MsgFundCommunityPool.typeUrl);
 function createBaseMsgFundCommunityPoolResponse(): MsgFundCommunityPoolResponse {
   return {};
 }
@@ -576,7 +575,7 @@ function createBaseMsgFundCommunityPoolResponse(): MsgFundCommunityPoolResponse 
  */
 export const MsgFundCommunityPoolResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgFundCommunityPoolResponse",
-  aminoType: "cosmos-sdk/MsgFundCommunityPoolResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgFundCommunityPoolResponse",
   is(o: any): o is MsgFundCommunityPoolResponse {
     return o && o.$typeUrl === MsgFundCommunityPoolResponse.typeUrl;
   },
@@ -620,7 +619,7 @@ export const MsgFundCommunityPoolResponse = {
   },
   toAminoMsg(message: MsgFundCommunityPoolResponse): MsgFundCommunityPoolResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgFundCommunityPoolResponse",
+      type: "/cosmos.protocolpool.v1.MsgFundCommunityPoolResponse",
       value: MsgFundCommunityPoolResponse.toAmino(message)
     };
   },
@@ -638,6 +637,8 @@ export const MsgFundCommunityPoolResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgFundCommunityPoolResponse.typeUrl, MsgFundCommunityPoolResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgFundCommunityPoolResponse.aminoType, MsgFundCommunityPoolResponse.typeUrl);
 function createBaseMsgCommunityPoolSpend(): MsgCommunityPoolSpend {
   return {
     authority: "",
@@ -655,7 +656,7 @@ function createBaseMsgCommunityPoolSpend(): MsgCommunityPoolSpend {
  */
 export const MsgCommunityPoolSpend = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCommunityPoolSpend",
-  aminoType: "cosmos-sdk/MsgCommunityPoolSpend",
+  aminoType: "/cosmos.protocolpool.v1.MsgCommunityPoolSpend",
   is(o: any): o is MsgCommunityPoolSpend {
     return o && (o.$typeUrl === MsgCommunityPoolSpend.typeUrl || typeof o.authority === "string" && typeof o.recipient === "string" && Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -720,13 +721,9 @@ export const MsgCommunityPoolSpend = {
   },
   toAmino(message: MsgCommunityPoolSpend): MsgCommunityPoolSpendAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCommunityPoolSpendAminoMsg): MsgCommunityPoolSpend {
@@ -734,7 +731,7 @@ export const MsgCommunityPoolSpend = {
   },
   toAminoMsg(message: MsgCommunityPoolSpend): MsgCommunityPoolSpendAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCommunityPoolSpend",
+      type: "/cosmos.protocolpool.v1.MsgCommunityPoolSpend",
       value: MsgCommunityPoolSpend.toAmino(message)
     };
   },
@@ -757,6 +754,8 @@ export const MsgCommunityPoolSpend = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCommunityPoolSpend.typeUrl, MsgCommunityPoolSpend);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCommunityPoolSpend.aminoType, MsgCommunityPoolSpend.typeUrl);
 function createBaseMsgCommunityPoolSpendResponse(): MsgCommunityPoolSpendResponse {
   return {};
 }
@@ -769,7 +768,7 @@ function createBaseMsgCommunityPoolSpendResponse(): MsgCommunityPoolSpendRespons
  */
 export const MsgCommunityPoolSpendResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCommunityPoolSpendResponse",
-  aminoType: "cosmos-sdk/MsgCommunityPoolSpendResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgCommunityPoolSpendResponse",
   is(o: any): o is MsgCommunityPoolSpendResponse {
     return o && o.$typeUrl === MsgCommunityPoolSpendResponse.typeUrl;
   },
@@ -813,7 +812,7 @@ export const MsgCommunityPoolSpendResponse = {
   },
   toAminoMsg(message: MsgCommunityPoolSpendResponse): MsgCommunityPoolSpendResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCommunityPoolSpendResponse",
+      type: "/cosmos.protocolpool.v1.MsgCommunityPoolSpendResponse",
       value: MsgCommunityPoolSpendResponse.toAmino(message)
     };
   },
@@ -831,6 +830,8 @@ export const MsgCommunityPoolSpendResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCommunityPoolSpendResponse.typeUrl, MsgCommunityPoolSpendResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCommunityPoolSpendResponse.aminoType, MsgCommunityPoolSpendResponse.typeUrl);
 function createBaseMsgCreateContinuousFund(): MsgCreateContinuousFund {
   return {
     authority: "",
@@ -847,7 +848,7 @@ function createBaseMsgCreateContinuousFund(): MsgCreateContinuousFund {
  */
 export const MsgCreateContinuousFund = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCreateContinuousFund",
-  aminoType: "cosmos-sdk/MsgCreateContinuousFund",
+  aminoType: "/cosmos.protocolpool.v1.MsgCreateContinuousFund",
   is(o: any): o is MsgCreateContinuousFund {
     return o && (o.$typeUrl === MsgCreateContinuousFund.typeUrl || typeof o.authority === "string" && typeof o.recipient === "string" && typeof o.percentage === "string");
   },
@@ -924,9 +925,9 @@ export const MsgCreateContinuousFund = {
   },
   toAmino(message: MsgCreateContinuousFund): MsgCreateContinuousFundAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
-    obj.percentage = message.percentage === "" ? undefined : Decimal.fromUserInput(message.percentage, 18).atomics;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
+    obj.percentage = legacyDecToAmino(message.percentage);
     obj.expiry = message.expiry ? Timestamp.toAmino(toTimestamp(message.expiry)) : undefined;
     return obj;
   },
@@ -935,7 +936,7 @@ export const MsgCreateContinuousFund = {
   },
   toAminoMsg(message: MsgCreateContinuousFund): MsgCreateContinuousFundAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCreateContinuousFund",
+      type: "/cosmos.protocolpool.v1.MsgCreateContinuousFund",
       value: MsgCreateContinuousFund.toAmino(message)
     };
   },
@@ -953,6 +954,8 @@ export const MsgCreateContinuousFund = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateContinuousFund.typeUrl, MsgCreateContinuousFund);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCreateContinuousFund.aminoType, MsgCreateContinuousFund.typeUrl);
 function createBaseMsgCreateContinuousFundResponse(): MsgCreateContinuousFundResponse {
   return {};
 }
@@ -965,7 +968,7 @@ function createBaseMsgCreateContinuousFundResponse(): MsgCreateContinuousFundRes
  */
 export const MsgCreateContinuousFundResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCreateContinuousFundResponse",
-  aminoType: "cosmos-sdk/MsgCreateContinuousFundResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgCreateContinuousFundResponse",
   is(o: any): o is MsgCreateContinuousFundResponse {
     return o && o.$typeUrl === MsgCreateContinuousFundResponse.typeUrl;
   },
@@ -1009,7 +1012,7 @@ export const MsgCreateContinuousFundResponse = {
   },
   toAminoMsg(message: MsgCreateContinuousFundResponse): MsgCreateContinuousFundResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCreateContinuousFundResponse",
+      type: "/cosmos.protocolpool.v1.MsgCreateContinuousFundResponse",
       value: MsgCreateContinuousFundResponse.toAmino(message)
     };
   },
@@ -1027,6 +1030,8 @@ export const MsgCreateContinuousFundResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateContinuousFundResponse.typeUrl, MsgCreateContinuousFundResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCreateContinuousFundResponse.aminoType, MsgCreateContinuousFundResponse.typeUrl);
 function createBaseMsgCancelContinuousFund(): MsgCancelContinuousFund {
   return {
     authority: "",
@@ -1041,7 +1046,7 @@ function createBaseMsgCancelContinuousFund(): MsgCancelContinuousFund {
  */
 export const MsgCancelContinuousFund = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCancelContinuousFund",
-  aminoType: "cosmos-sdk/MsgCancelContinuousFund",
+  aminoType: "/cosmos.protocolpool.v1.MsgCancelContinuousFund",
   is(o: any): o is MsgCancelContinuousFund {
     return o && (o.$typeUrl === MsgCancelContinuousFund.typeUrl || typeof o.authority === "string" && typeof o.recipient === "string");
   },
@@ -1098,8 +1103,8 @@ export const MsgCancelContinuousFund = {
   },
   toAmino(message: MsgCancelContinuousFund): MsgCancelContinuousFundAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCancelContinuousFundAminoMsg): MsgCancelContinuousFund {
@@ -1107,7 +1112,7 @@ export const MsgCancelContinuousFund = {
   },
   toAminoMsg(message: MsgCancelContinuousFund): MsgCancelContinuousFundAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCancelContinuousFund",
+      type: "/cosmos.protocolpool.v1.MsgCancelContinuousFund",
       value: MsgCancelContinuousFund.toAmino(message)
     };
   },
@@ -1125,6 +1130,8 @@ export const MsgCancelContinuousFund = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelContinuousFund.typeUrl, MsgCancelContinuousFund);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCancelContinuousFund.aminoType, MsgCancelContinuousFund.typeUrl);
 function createBaseMsgCancelContinuousFundResponse(): MsgCancelContinuousFundResponse {
   return {
     canceledTime: new Date(),
@@ -1141,7 +1148,7 @@ function createBaseMsgCancelContinuousFundResponse(): MsgCancelContinuousFundRes
  */
 export const MsgCancelContinuousFundResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCancelContinuousFundResponse",
-  aminoType: "cosmos-sdk/MsgCancelContinuousFundResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgCancelContinuousFundResponse",
   is(o: any): o is MsgCancelContinuousFundResponse {
     return o && (o.$typeUrl === MsgCancelContinuousFundResponse.typeUrl || Timestamp.is(o.canceledTime) && typeof o.canceledHeight === "bigint" && typeof o.recipient === "string");
   },
@@ -1208,9 +1215,9 @@ export const MsgCancelContinuousFundResponse = {
   },
   toAmino(message: MsgCancelContinuousFundResponse): MsgCancelContinuousFundResponseAmino {
     const obj: any = {};
-    obj.canceled_time = message.canceledTime ? Timestamp.toAmino(toTimestamp(message.canceledTime)) : undefined;
-    obj.canceled_height = message.canceledHeight !== BigInt(0) ? message.canceledHeight?.toString() : undefined;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
+    obj.canceled_time = Timestamp.toAmino(toTimestamp(message.canceledTime ?? new Date(-62135596800000)));
+    obj.canceled_height = message.canceledHeight ? message.canceledHeight.toString() : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCancelContinuousFundResponseAminoMsg): MsgCancelContinuousFundResponse {
@@ -1218,7 +1225,7 @@ export const MsgCancelContinuousFundResponse = {
   },
   toAminoMsg(message: MsgCancelContinuousFundResponse): MsgCancelContinuousFundResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCancelContinuousFundResponse",
+      type: "/cosmos.protocolpool.v1.MsgCancelContinuousFundResponse",
       value: MsgCancelContinuousFundResponse.toAmino(message)
     };
   },
@@ -1236,6 +1243,8 @@ export const MsgCancelContinuousFundResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelContinuousFundResponse.typeUrl, MsgCancelContinuousFundResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCancelContinuousFundResponse.aminoType, MsgCancelContinuousFundResponse.typeUrl);
 function createBaseMsgUpdateParams(): MsgUpdateParams {
   return {
     authority: "",
@@ -1250,7 +1259,7 @@ function createBaseMsgUpdateParams(): MsgUpdateParams {
  */
 export const MsgUpdateParams = {
   typeUrl: "/cosmos.protocolpool.v1.MsgUpdateParams",
-  aminoType: "cosmos-sdk/MsgUpdateParams",
+  aminoType: "/cosmos.protocolpool.v1.MsgUpdateParams",
   is(o: any): o is MsgUpdateParams {
     return o && (o.$typeUrl === MsgUpdateParams.typeUrl || typeof o.authority === "string" && Params.is(o.params));
   },
@@ -1307,8 +1316,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -1316,7 +1325,7 @@ export const MsgUpdateParams = {
   },
   toAminoMsg(message: MsgUpdateParams): MsgUpdateParamsAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParams",
+      type: "/cosmos.protocolpool.v1.MsgUpdateParams",
       value: MsgUpdateParams.toAmino(message)
     };
   },
@@ -1339,6 +1348,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -1351,7 +1362,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -1395,7 +1406,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/cosmos.protocolpool.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },
@@ -1413,3 +1424,5 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParamsResponse.aminoType, MsgUpdateParamsResponse.typeUrl);

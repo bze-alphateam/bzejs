@@ -169,13 +169,9 @@ export const ParameterChangeProposal = {
   },
   toAmino(message: ParameterChangeProposal): ParameterChangeProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
-    if (message.changes) {
-      obj.changes = message.changes.map(e => e ? ParamChange.toAmino(e) : undefined);
-    } else {
-      obj.changes = message.changes;
-    }
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.changes = message.changes?.length ? message.changes.map(e => e ? ParamChange.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ParameterChangeProposalAminoMsg): ParameterChangeProposal {
@@ -208,6 +204,8 @@ export const ParameterChangeProposal = {
     ParamChange.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ParameterChangeProposal.typeUrl, ParameterChangeProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(ParameterChangeProposal.aminoType, ParameterChangeProposal.typeUrl);
 function createBaseParamChange(): ParamChange {
   return {
     subspace: "",
@@ -224,7 +222,7 @@ function createBaseParamChange(): ParamChange {
  */
 export const ParamChange = {
   typeUrl: "/cosmos.params.v1beta1.ParamChange",
-  aminoType: "cosmos-sdk/ParamChange",
+  aminoType: "/cosmos.params.v1beta1.ParamChange",
   is(o: any): o is ParamChange {
     return o && (o.$typeUrl === ParamChange.typeUrl || typeof o.subspace === "string" && typeof o.key === "string" && typeof o.value === "string");
   },
@@ -291,9 +289,9 @@ export const ParamChange = {
   },
   toAmino(message: ParamChange): ParamChangeAmino {
     const obj: any = {};
-    obj.subspace = message.subspace === "" ? undefined : message.subspace;
-    obj.key = message.key === "" ? undefined : message.key;
-    obj.value = message.value === "" ? undefined : message.value;
+    obj.subspace = message.subspace ? message.subspace : undefined;
+    obj.key = message.key ? message.key : undefined;
+    obj.value = message.value ? message.value : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamChangeAminoMsg): ParamChange {
@@ -301,7 +299,7 @@ export const ParamChange = {
   },
   toAminoMsg(message: ParamChange): ParamChangeAminoMsg {
     return {
-      type: "cosmos-sdk/ParamChange",
+      type: "/cosmos.params.v1beta1.ParamChange",
       value: ParamChange.toAmino(message)
     };
   },
@@ -319,3 +317,5 @@ export const ParamChange = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ParamChange.typeUrl, ParamChange);
+GlobalDecoderRegistry.registerAminoProtoMapping(ParamChange.aminoType, ParamChange.typeUrl);

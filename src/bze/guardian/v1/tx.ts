@@ -1011,8 +1011,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -1043,6 +1043,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -1110,6 +1112,7 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
 function createBaseMsgTightenRateLimit(): MsgTightenRateLimit {
   return {
     signer: "",
@@ -1214,11 +1217,11 @@ export const MsgTightenRateLimit = {
   },
   toAmino(message: MsgTightenRateLimit): MsgTightenRateLimitAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.max_percent_send = message.maxPercentSend === "" ? undefined : message.maxPercentSend;
-    obj.max_percent_recv = message.maxPercentRecv === "" ? undefined : message.maxPercentRecv;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.max_percent_send = message.maxPercentSend ? message.maxPercentSend : "0";
+    obj.max_percent_recv = message.maxPercentRecv ? message.maxPercentRecv : "0";
     return obj;
   },
   fromAminoMsg(object: MsgTightenRateLimitAminoMsg): MsgTightenRateLimit {
@@ -1244,6 +1247,8 @@ export const MsgTightenRateLimit = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgTightenRateLimit.typeUrl, MsgTightenRateLimit);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgTightenRateLimit.aminoType, MsgTightenRateLimit.typeUrl);
 function createBaseMsgTightenRateLimitResponse(): MsgTightenRateLimitResponse {
   return {};
 }
@@ -1311,6 +1316,7 @@ export const MsgTightenRateLimitResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgTightenRateLimitResponse.typeUrl, MsgTightenRateLimitResponse);
 function createBaseMsgBlockDenom(): MsgBlockDenom {
   return {
     signer: "",
@@ -1382,8 +1388,8 @@ export const MsgBlockDenom = {
   },
   toAmino(message: MsgBlockDenom): MsgBlockDenomAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgBlockDenomAminoMsg): MsgBlockDenom {
@@ -1409,6 +1415,8 @@ export const MsgBlockDenom = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgBlockDenom.typeUrl, MsgBlockDenom);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgBlockDenom.aminoType, MsgBlockDenom.typeUrl);
 function createBaseMsgBlockDenomResponse(): MsgBlockDenomResponse {
   return {};
 }
@@ -1476,6 +1484,7 @@ export const MsgBlockDenomResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgBlockDenomResponse.typeUrl, MsgBlockDenomResponse);
 function createBaseMsgUnblockDenom(): MsgUnblockDenom {
   return {
     authority: "",
@@ -1547,8 +1556,8 @@ export const MsgUnblockDenom = {
   },
   toAmino(message: MsgUnblockDenom): MsgUnblockDenomAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgUnblockDenomAminoMsg): MsgUnblockDenom {
@@ -1574,6 +1583,8 @@ export const MsgUnblockDenom = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUnblockDenom.typeUrl, MsgUnblockDenom);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUnblockDenom.aminoType, MsgUnblockDenom.typeUrl);
 function createBaseMsgUnblockDenomResponse(): MsgUnblockDenomResponse {
   return {};
 }
@@ -1641,6 +1652,7 @@ export const MsgUnblockDenomResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUnblockDenomResponse.typeUrl, MsgUnblockDenomResponse);
 function createBaseMsgDisableMessages(): MsgDisableMessages {
   return {
     signer: "",
@@ -1710,12 +1722,8 @@ export const MsgDisableMessages = {
   },
   toAmino(message: MsgDisableMessages): MsgDisableMessagesAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    if (message.msgTypeUrls) {
-      obj.msg_type_urls = message.msgTypeUrls.map(e => e);
-    } else {
-      obj.msg_type_urls = message.msgTypeUrls;
-    }
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.msg_type_urls = message.msgTypeUrls?.length ? message.msgTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgDisableMessagesAminoMsg): MsgDisableMessages {
@@ -1741,6 +1749,8 @@ export const MsgDisableMessages = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgDisableMessages.typeUrl, MsgDisableMessages);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgDisableMessages.aminoType, MsgDisableMessages.typeUrl);
 function createBaseMsgDisableMessagesResponse(): MsgDisableMessagesResponse {
   return {};
 }
@@ -1808,6 +1818,7 @@ export const MsgDisableMessagesResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgDisableMessagesResponse.typeUrl, MsgDisableMessagesResponse);
 function createBaseMsgHaltTradingDenoms(): MsgHaltTradingDenoms {
   return {
     signer: "",
@@ -1877,12 +1888,8 @@ export const MsgHaltTradingDenoms = {
   },
   toAmino(message: MsgHaltTradingDenoms): MsgHaltTradingDenomsAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    if (message.denoms) {
-      obj.denoms = message.denoms.map(e => e);
-    } else {
-      obj.denoms = message.denoms;
-    }
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.denoms = message.denoms?.length ? message.denoms.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgHaltTradingDenomsAminoMsg): MsgHaltTradingDenoms {
@@ -1908,6 +1915,8 @@ export const MsgHaltTradingDenoms = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgHaltTradingDenoms.typeUrl, MsgHaltTradingDenoms);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgHaltTradingDenoms.aminoType, MsgHaltTradingDenoms.typeUrl);
 function createBaseMsgHaltTradingDenomsResponse(): MsgHaltTradingDenomsResponse {
   return {};
 }
@@ -1975,6 +1984,7 @@ export const MsgHaltTradingDenomsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgHaltTradingDenomsResponse.typeUrl, MsgHaltTradingDenomsResponse);
 function createBaseMsgHaltChain(): MsgHaltChain {
   return {
     signer: "",
@@ -2046,8 +2056,8 @@ export const MsgHaltChain = {
   },
   toAmino(message: MsgHaltChain): MsgHaltChainAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.reason = message.reason === "" ? undefined : message.reason;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.reason = message.reason ? message.reason : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgHaltChainAminoMsg): MsgHaltChain {
@@ -2073,6 +2083,8 @@ export const MsgHaltChain = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgHaltChain.typeUrl, MsgHaltChain);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgHaltChain.aminoType, MsgHaltChain.typeUrl);
 function createBaseMsgHaltChainResponse(): MsgHaltChainResponse {
   return {
     name: "",
@@ -2144,8 +2156,8 @@ export const MsgHaltChainResponse = {
   },
   toAmino(message: MsgHaltChainResponse): MsgHaltChainResponseAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgHaltChainResponseAminoMsg): MsgHaltChainResponse {
@@ -2165,6 +2177,7 @@ export const MsgHaltChainResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgHaltChainResponse.typeUrl, MsgHaltChainResponse);
 function createBaseMsgPauseAutomation(): MsgPauseAutomation {
   return {
     signer: ""
@@ -2225,7 +2238,7 @@ export const MsgPauseAutomation = {
   },
   toAmino(message: MsgPauseAutomation): MsgPauseAutomationAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
+    obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgPauseAutomationAminoMsg): MsgPauseAutomation {
@@ -2251,6 +2264,8 @@ export const MsgPauseAutomation = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgPauseAutomation.typeUrl, MsgPauseAutomation);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgPauseAutomation.aminoType, MsgPauseAutomation.typeUrl);
 function createBaseMsgPauseAutomationResponse(): MsgPauseAutomationResponse {
   return {};
 }
@@ -2318,6 +2333,7 @@ export const MsgPauseAutomationResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgPauseAutomationResponse.typeUrl, MsgPauseAutomationResponse);
 function createBaseMsgResumeAutomation(): MsgResumeAutomation {
   return {
     authority: ""
@@ -2378,7 +2394,7 @@ export const MsgResumeAutomation = {
   },
   toAmino(message: MsgResumeAutomation): MsgResumeAutomationAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
+    obj.authority = message.authority ? message.authority : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgResumeAutomationAminoMsg): MsgResumeAutomation {
@@ -2404,6 +2420,8 @@ export const MsgResumeAutomation = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgResumeAutomation.typeUrl, MsgResumeAutomation);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgResumeAutomation.aminoType, MsgResumeAutomation.typeUrl);
 function createBaseMsgResumeAutomationResponse(): MsgResumeAutomationResponse {
   return {};
 }
@@ -2471,6 +2489,7 @@ export const MsgResumeAutomationResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgResumeAutomationResponse.typeUrl, MsgResumeAutomationResponse);
 function createBaseMsgCloseChannel(): MsgCloseChannel {
   return {
     signer: "",
@@ -2542,8 +2561,8 @@ export const MsgCloseChannel = {
   },
   toAmino(message: MsgCloseChannel): MsgCloseChannelAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCloseChannelAminoMsg): MsgCloseChannel {
@@ -2569,6 +2588,8 @@ export const MsgCloseChannel = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCloseChannel.typeUrl, MsgCloseChannel);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCloseChannel.aminoType, MsgCloseChannel.typeUrl);
 function createBaseMsgCloseChannelResponse(): MsgCloseChannelResponse {
   return {};
 }
@@ -2636,6 +2657,7 @@ export const MsgCloseChannelResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCloseChannelResponse.typeUrl, MsgCloseChannelResponse);
 function createBaseMsgReopenChannel(): MsgReopenChannel {
   return {
     authority: "",
@@ -2707,8 +2729,8 @@ export const MsgReopenChannel = {
   },
   toAmino(message: MsgReopenChannel): MsgReopenChannelAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgReopenChannelAminoMsg): MsgReopenChannel {
@@ -2734,6 +2756,8 @@ export const MsgReopenChannel = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgReopenChannel.typeUrl, MsgReopenChannel);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgReopenChannel.aminoType, MsgReopenChannel.typeUrl);
 function createBaseMsgReopenChannelResponse(): MsgReopenChannelResponse {
   return {};
 }
@@ -2801,3 +2825,4 @@ export const MsgReopenChannelResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgReopenChannelResponse.typeUrl, MsgReopenChannelResponse);

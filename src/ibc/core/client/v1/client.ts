@@ -307,7 +307,7 @@ function createBaseIdentifiedClientState(): IdentifiedClientState {
  */
 export const IdentifiedClientState = {
   typeUrl: "/ibc.core.client.v1.IdentifiedClientState",
-  aminoType: "cosmos-sdk/IdentifiedClientState",
+  aminoType: "/ibc.core.client.v1.IdentifiedClientState",
   is(o: any): o is IdentifiedClientState {
     return o && (o.$typeUrl === IdentifiedClientState.typeUrl || typeof o.clientId === "string");
   },
@@ -358,14 +358,14 @@ export const IdentifiedClientState = {
       message.clientId = object.client_id;
     }
     if (object.client_state !== undefined && object.client_state !== null) {
-      message.clientState = Any.fromAmino(object.client_state);
+      message.clientState = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.client_state));
     }
     return message;
   },
   toAmino(message: IdentifiedClientState): IdentifiedClientStateAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.client_state = message.clientState ? Any.toAmino(message.clientState) : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.client_state = message.clientState ? GlobalDecoderRegistry.toAminoMsg(message.clientState) : undefined;
     return obj;
   },
   fromAminoMsg(object: IdentifiedClientStateAminoMsg): IdentifiedClientState {
@@ -373,7 +373,7 @@ export const IdentifiedClientState = {
   },
   toAminoMsg(message: IdentifiedClientState): IdentifiedClientStateAminoMsg {
     return {
-      type: "cosmos-sdk/IdentifiedClientState",
+      type: "/ibc.core.client.v1.IdentifiedClientState",
       value: IdentifiedClientState.toAmino(message)
     };
   },
@@ -391,6 +391,8 @@ export const IdentifiedClientState = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(IdentifiedClientState.typeUrl, IdentifiedClientState);
+GlobalDecoderRegistry.registerAminoProtoMapping(IdentifiedClientState.aminoType, IdentifiedClientState.typeUrl);
 function createBaseConsensusStateWithHeight(): ConsensusStateWithHeight {
   return {
     height: Height.fromPartial({}),
@@ -406,7 +408,7 @@ function createBaseConsensusStateWithHeight(): ConsensusStateWithHeight {
  */
 export const ConsensusStateWithHeight = {
   typeUrl: "/ibc.core.client.v1.ConsensusStateWithHeight",
-  aminoType: "cosmos-sdk/ConsensusStateWithHeight",
+  aminoType: "/ibc.core.client.v1.ConsensusStateWithHeight",
   is(o: any): o is ConsensusStateWithHeight {
     return o && (o.$typeUrl === ConsensusStateWithHeight.typeUrl || Height.is(o.height));
   },
@@ -457,14 +459,14 @@ export const ConsensusStateWithHeight = {
       message.height = Height.fromAmino(object.height);
     }
     if (object.consensus_state !== undefined && object.consensus_state !== null) {
-      message.consensusState = Any.fromAmino(object.consensus_state);
+      message.consensusState = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.consensus_state));
     }
     return message;
   },
   toAmino(message: ConsensusStateWithHeight): ConsensusStateWithHeightAmino {
     const obj: any = {};
-    obj.height = message.height ? Height.toAmino(message.height) : undefined;
-    obj.consensus_state = message.consensusState ? Any.toAmino(message.consensusState) : undefined;
+    obj.height = Height.toAmino(message.height ?? Height.fromPartial({}));
+    obj.consensus_state = message.consensusState ? GlobalDecoderRegistry.toAminoMsg(message.consensusState) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConsensusStateWithHeightAminoMsg): ConsensusStateWithHeight {
@@ -472,7 +474,7 @@ export const ConsensusStateWithHeight = {
   },
   toAminoMsg(message: ConsensusStateWithHeight): ConsensusStateWithHeightAminoMsg {
     return {
-      type: "cosmos-sdk/ConsensusStateWithHeight",
+      type: "/ibc.core.client.v1.ConsensusStateWithHeight",
       value: ConsensusStateWithHeight.toAmino(message)
     };
   },
@@ -490,6 +492,8 @@ export const ConsensusStateWithHeight = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConsensusStateWithHeight.typeUrl, ConsensusStateWithHeight);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConsensusStateWithHeight.aminoType, ConsensusStateWithHeight.typeUrl);
 function createBaseClientConsensusStates(): ClientConsensusStates {
   return {
     clientId: "",
@@ -505,7 +509,7 @@ function createBaseClientConsensusStates(): ClientConsensusStates {
  */
 export const ClientConsensusStates = {
   typeUrl: "/ibc.core.client.v1.ClientConsensusStates",
-  aminoType: "cosmos-sdk/ClientConsensusStates",
+  aminoType: "/ibc.core.client.v1.ClientConsensusStates",
   is(o: any): o is ClientConsensusStates {
     return o && (o.$typeUrl === ClientConsensusStates.typeUrl || typeof o.clientId === "string" && Array.isArray(o.consensusStates) && (!o.consensusStates.length || ConsensusStateWithHeight.is(o.consensusStates[0])));
   },
@@ -560,12 +564,8 @@ export const ClientConsensusStates = {
   },
   toAmino(message: ClientConsensusStates): ClientConsensusStatesAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.consensusStates) {
-      obj.consensus_states = message.consensusStates.map(e => e ? ConsensusStateWithHeight.toAmino(e) : undefined);
-    } else {
-      obj.consensus_states = message.consensusStates;
-    }
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.consensus_states = message.consensusStates?.length ? message.consensusStates.map(e => e ? ConsensusStateWithHeight.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ClientConsensusStatesAminoMsg): ClientConsensusStates {
@@ -573,7 +573,7 @@ export const ClientConsensusStates = {
   },
   toAminoMsg(message: ClientConsensusStates): ClientConsensusStatesAminoMsg {
     return {
-      type: "cosmos-sdk/ClientConsensusStates",
+      type: "/ibc.core.client.v1.ClientConsensusStates",
       value: ClientConsensusStates.toAmino(message)
     };
   },
@@ -596,6 +596,8 @@ export const ClientConsensusStates = {
     ConsensusStateWithHeight.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientConsensusStates.typeUrl, ClientConsensusStates);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientConsensusStates.aminoType, ClientConsensusStates.typeUrl);
 function createBaseHeight(): Height {
   return {
     revisionNumber: BigInt(0),
@@ -622,7 +624,7 @@ function createBaseHeight(): Height {
  */
 export const Height = {
   typeUrl: "/ibc.core.client.v1.Height",
-  aminoType: "cosmos-sdk/Height",
+  aminoType: "/ibc.core.client.v1.Height",
   is(o: any): o is Height {
     return o && (o.$typeUrl === Height.typeUrl || typeof o.revisionNumber === "bigint" && typeof o.revisionHeight === "bigint");
   },
@@ -675,8 +677,8 @@ export const Height = {
   },
   toAmino(message: Height): HeightAmino {
     const obj: any = {};
-    obj.revision_number = message.revisionNumber ? message.revisionNumber?.toString() : "0";
-    obj.revision_height = message.revisionHeight ? message.revisionHeight?.toString() : "0";
+    obj.revision_number = message.revisionNumber ? message.revisionNumber.toString() : undefined;
+    obj.revision_height = message.revisionHeight ? message.revisionHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: HeightAminoMsg): Height {
@@ -684,7 +686,7 @@ export const Height = {
   },
   toAminoMsg(message: Height): HeightAminoMsg {
     return {
-      type: "cosmos-sdk/Height",
+      type: "/ibc.core.client.v1.Height",
       value: Height.toAmino(message)
     };
   },
@@ -702,6 +704,8 @@ export const Height = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Height.typeUrl, Height);
+GlobalDecoderRegistry.registerAminoProtoMapping(Height.aminoType, Height.typeUrl);
 function createBaseParams(): Params {
   return {
     allowedClients: []
@@ -715,7 +719,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/ibc.core.client.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/ibc.core.client.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || Array.isArray(o.allowedClients) && (!o.allowedClients.length || typeof o.allowedClients[0] === "string"));
   },
@@ -760,11 +764,7 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    if (message.allowedClients) {
-      obj.allowed_clients = message.allowedClients.map(e => e);
-    } else {
-      obj.allowed_clients = message.allowedClients;
-    }
+    obj.allowed_clients = message.allowedClients?.length ? message.allowedClients.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -772,7 +772,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/ibc.core.client.v1.Params",
       value: Params.toAmino(message)
     };
   },
@@ -790,3 +790,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

@@ -315,7 +315,7 @@ function createBaseSnapshot(): Snapshot {
  */
 export const Snapshot = {
   typeUrl: "/cosmos.store.snapshots.v1.Snapshot",
-  aminoType: "cosmos-sdk/Snapshot",
+  aminoType: "/cosmos.store.snapshots.v1.Snapshot",
   is(o: any): o is Snapshot {
     return o && (o.$typeUrl === Snapshot.typeUrl || typeof o.height === "bigint" && typeof o.format === "number" && typeof o.chunks === "number" && (o.hash instanceof Uint8Array || typeof o.hash === "string") && Metadata.is(o.metadata));
   },
@@ -402,11 +402,11 @@ export const Snapshot = {
   },
   toAmino(message: Snapshot): SnapshotAmino {
     const obj: any = {};
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.format = message.format === 0 ? undefined : message.format;
-    obj.chunks = message.chunks === 0 ? undefined : message.chunks;
-    obj.hash = message.hash ? base64FromBytes(message.hash) : undefined;
-    obj.metadata = message.metadata ? Metadata.toAmino(message.metadata) : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.format = message.format ? message.format : undefined;
+    obj.chunks = message.chunks ? message.chunks : undefined;
+    obj.hash = message.hash?.length ? base64FromBytes(message.hash) : undefined;
+    obj.metadata = Metadata.toAmino(message.metadata ?? Metadata.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: SnapshotAminoMsg): Snapshot {
@@ -414,7 +414,7 @@ export const Snapshot = {
   },
   toAminoMsg(message: Snapshot): SnapshotAminoMsg {
     return {
-      type: "cosmos-sdk/Snapshot",
+      type: "/cosmos.store.snapshots.v1.Snapshot",
       value: Snapshot.toAmino(message)
     };
   },
@@ -437,6 +437,8 @@ export const Snapshot = {
     Metadata.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Snapshot.typeUrl, Snapshot);
+GlobalDecoderRegistry.registerAminoProtoMapping(Snapshot.aminoType, Snapshot.typeUrl);
 function createBaseMetadata(): Metadata {
   return {
     chunkHashes: []
@@ -450,7 +452,7 @@ function createBaseMetadata(): Metadata {
  */
 export const Metadata = {
   typeUrl: "/cosmos.store.snapshots.v1.Metadata",
-  aminoType: "cosmos-sdk/Metadata",
+  aminoType: "/cosmos.store.snapshots.v1.Metadata",
   is(o: any): o is Metadata {
     return o && (o.$typeUrl === Metadata.typeUrl || Array.isArray(o.chunkHashes) && (!o.chunkHashes.length || o.chunkHashes[0] instanceof Uint8Array || typeof o.chunkHashes[0] === "string"));
   },
@@ -495,11 +497,7 @@ export const Metadata = {
   },
   toAmino(message: Metadata): MetadataAmino {
     const obj: any = {};
-    if (message.chunkHashes) {
-      obj.chunk_hashes = message.chunkHashes.map(e => base64FromBytes(e));
-    } else {
-      obj.chunk_hashes = message.chunkHashes;
-    }
+    obj.chunk_hashes = message.chunkHashes?.length ? message.chunkHashes.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: MetadataAminoMsg): Metadata {
@@ -507,7 +505,7 @@ export const Metadata = {
   },
   toAminoMsg(message: Metadata): MetadataAminoMsg {
     return {
-      type: "cosmos-sdk/Metadata",
+      type: "/cosmos.store.snapshots.v1.Metadata",
       value: Metadata.toAmino(message)
     };
   },
@@ -525,6 +523,8 @@ export const Metadata = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Metadata.typeUrl, Metadata);
+GlobalDecoderRegistry.registerAminoProtoMapping(Metadata.aminoType, Metadata.typeUrl);
 function createBaseSnapshotItem(): SnapshotItem {
   return {
     store: undefined,
@@ -541,7 +541,7 @@ function createBaseSnapshotItem(): SnapshotItem {
  */
 export const SnapshotItem = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotItem",
-  aminoType: "cosmos-sdk/SnapshotItem",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotItem",
   is(o: any): o is SnapshotItem {
     return o && o.$typeUrl === SnapshotItem.typeUrl;
   },
@@ -629,7 +629,7 @@ export const SnapshotItem = {
   },
   toAminoMsg(message: SnapshotItem): SnapshotItemAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotItem",
+      type: "/cosmos.store.snapshots.v1.SnapshotItem",
       value: SnapshotItem.toAmino(message)
     };
   },
@@ -655,6 +655,8 @@ export const SnapshotItem = {
     SnapshotExtensionPayload.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SnapshotItem.typeUrl, SnapshotItem);
+GlobalDecoderRegistry.registerAminoProtoMapping(SnapshotItem.aminoType, SnapshotItem.typeUrl);
 function createBaseSnapshotStoreItem(): SnapshotStoreItem {
   return {
     name: ""
@@ -668,7 +670,7 @@ function createBaseSnapshotStoreItem(): SnapshotStoreItem {
  */
 export const SnapshotStoreItem = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotStoreItem",
-  aminoType: "cosmos-sdk/SnapshotStoreItem",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotStoreItem",
   is(o: any): o is SnapshotStoreItem {
     return o && (o.$typeUrl === SnapshotStoreItem.typeUrl || typeof o.name === "string");
   },
@@ -715,7 +717,7 @@ export const SnapshotStoreItem = {
   },
   toAmino(message: SnapshotStoreItem): SnapshotStoreItemAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
+    obj.name = message.name ? message.name : undefined;
     return obj;
   },
   fromAminoMsg(object: SnapshotStoreItemAminoMsg): SnapshotStoreItem {
@@ -723,7 +725,7 @@ export const SnapshotStoreItem = {
   },
   toAminoMsg(message: SnapshotStoreItem): SnapshotStoreItemAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotStoreItem",
+      type: "/cosmos.store.snapshots.v1.SnapshotStoreItem",
       value: SnapshotStoreItem.toAmino(message)
     };
   },
@@ -741,6 +743,8 @@ export const SnapshotStoreItem = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SnapshotStoreItem.typeUrl, SnapshotStoreItem);
+GlobalDecoderRegistry.registerAminoProtoMapping(SnapshotStoreItem.aminoType, SnapshotStoreItem.typeUrl);
 function createBaseSnapshotIAVLItem(): SnapshotIAVLItem {
   return {
     key: new Uint8Array(),
@@ -757,7 +761,7 @@ function createBaseSnapshotIAVLItem(): SnapshotIAVLItem {
  */
 export const SnapshotIAVLItem = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotIAVLItem",
-  aminoType: "cosmos-sdk/SnapshotIAVLItem",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotIAVLItem",
   is(o: any): o is SnapshotIAVLItem {
     return o && (o.$typeUrl === SnapshotIAVLItem.typeUrl || (o.key instanceof Uint8Array || typeof o.key === "string") && (o.value instanceof Uint8Array || typeof o.value === "string") && typeof o.version === "bigint" && typeof o.height === "number");
   },
@@ -834,10 +838,10 @@ export const SnapshotIAVLItem = {
   },
   toAmino(message: SnapshotIAVLItem): SnapshotIAVLItemAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
-    obj.version = message.version !== BigInt(0) ? message.version?.toString() : undefined;
-    obj.height = message.height === 0 ? undefined : message.height;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
+    obj.version = message.version ? message.version.toString() : undefined;
+    obj.height = message.height ? message.height : undefined;
     return obj;
   },
   fromAminoMsg(object: SnapshotIAVLItemAminoMsg): SnapshotIAVLItem {
@@ -845,7 +849,7 @@ export const SnapshotIAVLItem = {
   },
   toAminoMsg(message: SnapshotIAVLItem): SnapshotIAVLItemAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotIAVLItem",
+      type: "/cosmos.store.snapshots.v1.SnapshotIAVLItem",
       value: SnapshotIAVLItem.toAmino(message)
     };
   },
@@ -863,6 +867,8 @@ export const SnapshotIAVLItem = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SnapshotIAVLItem.typeUrl, SnapshotIAVLItem);
+GlobalDecoderRegistry.registerAminoProtoMapping(SnapshotIAVLItem.aminoType, SnapshotIAVLItem.typeUrl);
 function createBaseSnapshotExtensionMeta(): SnapshotExtensionMeta {
   return {
     name: "",
@@ -877,7 +883,7 @@ function createBaseSnapshotExtensionMeta(): SnapshotExtensionMeta {
  */
 export const SnapshotExtensionMeta = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotExtensionMeta",
-  aminoType: "cosmos-sdk/SnapshotExtensionMeta",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotExtensionMeta",
   is(o: any): o is SnapshotExtensionMeta {
     return o && (o.$typeUrl === SnapshotExtensionMeta.typeUrl || typeof o.name === "string" && typeof o.format === "number");
   },
@@ -934,8 +940,8 @@ export const SnapshotExtensionMeta = {
   },
   toAmino(message: SnapshotExtensionMeta): SnapshotExtensionMetaAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.format = message.format === 0 ? undefined : message.format;
+    obj.name = message.name ? message.name : undefined;
+    obj.format = message.format ? message.format : undefined;
     return obj;
   },
   fromAminoMsg(object: SnapshotExtensionMetaAminoMsg): SnapshotExtensionMeta {
@@ -943,7 +949,7 @@ export const SnapshotExtensionMeta = {
   },
   toAminoMsg(message: SnapshotExtensionMeta): SnapshotExtensionMetaAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotExtensionMeta",
+      type: "/cosmos.store.snapshots.v1.SnapshotExtensionMeta",
       value: SnapshotExtensionMeta.toAmino(message)
     };
   },
@@ -961,6 +967,8 @@ export const SnapshotExtensionMeta = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SnapshotExtensionMeta.typeUrl, SnapshotExtensionMeta);
+GlobalDecoderRegistry.registerAminoProtoMapping(SnapshotExtensionMeta.aminoType, SnapshotExtensionMeta.typeUrl);
 function createBaseSnapshotExtensionPayload(): SnapshotExtensionPayload {
   return {
     payload: new Uint8Array()
@@ -974,7 +982,7 @@ function createBaseSnapshotExtensionPayload(): SnapshotExtensionPayload {
  */
 export const SnapshotExtensionPayload = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotExtensionPayload",
-  aminoType: "cosmos-sdk/SnapshotExtensionPayload",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotExtensionPayload",
   is(o: any): o is SnapshotExtensionPayload {
     return o && (o.$typeUrl === SnapshotExtensionPayload.typeUrl || o.payload instanceof Uint8Array || typeof o.payload === "string");
   },
@@ -1021,7 +1029,7 @@ export const SnapshotExtensionPayload = {
   },
   toAmino(message: SnapshotExtensionPayload): SnapshotExtensionPayloadAmino {
     const obj: any = {};
-    obj.payload = message.payload ? base64FromBytes(message.payload) : undefined;
+    obj.payload = message.payload?.length ? base64FromBytes(message.payload) : undefined;
     return obj;
   },
   fromAminoMsg(object: SnapshotExtensionPayloadAminoMsg): SnapshotExtensionPayload {
@@ -1029,7 +1037,7 @@ export const SnapshotExtensionPayload = {
   },
   toAminoMsg(message: SnapshotExtensionPayload): SnapshotExtensionPayloadAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotExtensionPayload",
+      type: "/cosmos.store.snapshots.v1.SnapshotExtensionPayload",
       value: SnapshotExtensionPayload.toAmino(message)
     };
   },
@@ -1047,3 +1055,5 @@ export const SnapshotExtensionPayload = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SnapshotExtensionPayload.typeUrl, SnapshotExtensionPayload);
+GlobalDecoderRegistry.registerAminoProtoMapping(SnapshotExtensionPayload.aminoType, SnapshotExtensionPayload.typeUrl);

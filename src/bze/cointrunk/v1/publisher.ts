@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * @name Publisher
  * @package bze.cointrunk.v1
@@ -160,12 +161,12 @@ export const Publisher = {
   },
   toAmino(message: Publisher): PublisherAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.active = message.active === false ? undefined : message.active;
-    obj.articles_count = message.articlesCount === 0 ? undefined : message.articlesCount;
-    obj.created_at = message.createdAt !== BigInt(0) ? message.createdAt?.toString() : undefined;
-    obj.respect = message.respect !== BigInt(0) ? message.respect?.toString() : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.active = message.active ? true : undefined;
+    obj.articles_count = message.articlesCount ? message.articlesCount : undefined;
+    obj.created_at = message.createdAt ? message.createdAt.toString() : undefined;
+    obj.respect = message.respect ? message.respect.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: PublisherAminoMsg): Publisher {
@@ -185,3 +186,4 @@ export const Publisher = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Publisher.typeUrl, Publisher);

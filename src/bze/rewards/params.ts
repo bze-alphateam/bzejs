@@ -229,16 +229,16 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.createStakingRewardFee = message.createStakingRewardFee ? Coin.toAmino(message.createStakingRewardFee) : undefined;
-    obj.createTradingRewardFee = message.createTradingRewardFee ? Coin.toAmino(message.createTradingRewardFee) : undefined;
-    obj.extraGasForExitStake = message.extraGasForExitStake !== BigInt(0) ? message.extraGasForExitStake?.toString() : undefined;
-    obj.createDenomRewardFee = message.createDenomRewardFee ? Coin.toAmino(message.createDenomRewardFee) : undefined;
-    obj.createDenomRewardPrizeFee = message.createDenomRewardPrizeFee ? Coin.toAmino(message.createDenomRewardPrizeFee) : undefined;
-    obj.addDenomRewardScheduleFee = message.addDenomRewardScheduleFee ? Coin.toAmino(message.addDenomRewardScheduleFee) : undefined;
-    obj.maxPrizeDenomsPerDr = message.maxPrizeDenomsPerDr === 0 ? undefined : message.maxPrizeDenomsPerDr;
-    obj.extraGasForDenomExit = message.extraGasForDenomExit !== BigInt(0) ? message.extraGasForDenomExit?.toString() : undefined;
-    obj.denomRewardLock = message.denomRewardLock === 0 ? undefined : message.denomRewardLock;
-    obj.denomRewardMinStake = message.denomRewardMinStake !== BigInt(0) ? message.denomRewardMinStake?.toString() : undefined;
+    obj.createStakingRewardFee = Coin.toAmino(message.createStakingRewardFee ?? Coin.fromPartial({}));
+    obj.createTradingRewardFee = Coin.toAmino(message.createTradingRewardFee ?? Coin.fromPartial({}));
+    obj.extraGasForExitStake = message.extraGasForExitStake ? message.extraGasForExitStake.toString() : undefined;
+    obj.createDenomRewardFee = Coin.toAmino(message.createDenomRewardFee ?? Coin.fromPartial({}));
+    obj.createDenomRewardPrizeFee = Coin.toAmino(message.createDenomRewardPrizeFee ?? Coin.fromPartial({}));
+    obj.addDenomRewardScheduleFee = Coin.toAmino(message.addDenomRewardScheduleFee ?? Coin.fromPartial({}));
+    obj.maxPrizeDenomsPerDr = message.maxPrizeDenomsPerDr ? message.maxPrizeDenomsPerDr : undefined;
+    obj.extraGasForDenomExit = message.extraGasForDenomExit ? message.extraGasForDenomExit.toString() : undefined;
+    obj.denomRewardLock = message.denomRewardLock ? message.denomRewardLock : undefined;
+    obj.denomRewardMinStake = message.denomRewardMinStake ? message.denomRewardMinStake.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -269,3 +269,5 @@ export const Params = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

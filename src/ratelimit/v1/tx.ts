@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * Gov tx to add a new rate limit
  * @name MsgAddRateLimit
@@ -529,12 +530,12 @@ export const MsgAddRateLimit = {
   },
   toAmino(message: MsgAddRateLimit): MsgAddRateLimitAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.channel_or_client_id = message.channelOrClientId === "" ? undefined : message.channelOrClientId;
-    obj.max_percent_send = message.maxPercentSend === "" ? undefined : message.maxPercentSend;
-    obj.max_percent_recv = message.maxPercentRecv === "" ? undefined : message.maxPercentRecv;
-    obj.duration_hours = message.durationHours !== BigInt(0) ? message.durationHours?.toString() : undefined;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.channel_or_client_id = message.channelOrClientId ? message.channelOrClientId : undefined;
+    obj.max_percent_send = message.maxPercentSend ? message.maxPercentSend : "0";
+    obj.max_percent_recv = message.maxPercentRecv ? message.maxPercentRecv : "0";
+    obj.duration_hours = message.durationHours ? message.durationHours.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgAddRateLimitAminoMsg): MsgAddRateLimit {
@@ -560,6 +561,8 @@ export const MsgAddRateLimit = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAddRateLimit.typeUrl, MsgAddRateLimit);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAddRateLimit.aminoType, MsgAddRateLimit.typeUrl);
 function createBaseMsgAddRateLimitResponse(): MsgAddRateLimitResponse {
   return {};
 }
@@ -625,6 +628,7 @@ export const MsgAddRateLimitResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAddRateLimitResponse.typeUrl, MsgAddRateLimitResponse);
 function createBaseMsgUpdateRateLimit(): MsgUpdateRateLimit {
   return {
     authority: "",
@@ -740,12 +744,12 @@ export const MsgUpdateRateLimit = {
   },
   toAmino(message: MsgUpdateRateLimit): MsgUpdateRateLimitAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.channel_or_client_id = message.channelOrClientId === "" ? undefined : message.channelOrClientId;
-    obj.max_percent_send = message.maxPercentSend === "" ? undefined : message.maxPercentSend;
-    obj.max_percent_recv = message.maxPercentRecv === "" ? undefined : message.maxPercentRecv;
-    obj.duration_hours = message.durationHours !== BigInt(0) ? message.durationHours?.toString() : undefined;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.channel_or_client_id = message.channelOrClientId ? message.channelOrClientId : undefined;
+    obj.max_percent_send = message.maxPercentSend ? message.maxPercentSend : "0";
+    obj.max_percent_recv = message.maxPercentRecv ? message.maxPercentRecv : "0";
+    obj.duration_hours = message.durationHours ? message.durationHours.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgUpdateRateLimitAminoMsg): MsgUpdateRateLimit {
@@ -771,6 +775,8 @@ export const MsgUpdateRateLimit = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateRateLimit.typeUrl, MsgUpdateRateLimit);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateRateLimit.aminoType, MsgUpdateRateLimit.typeUrl);
 function createBaseMsgUpdateRateLimitResponse(): MsgUpdateRateLimitResponse {
   return {};
 }
@@ -836,6 +842,7 @@ export const MsgUpdateRateLimitResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateRateLimitResponse.typeUrl, MsgUpdateRateLimitResponse);
 function createBaseMsgRemoveRateLimit(): MsgRemoveRateLimit {
   return {
     authority: "",
@@ -918,9 +925,9 @@ export const MsgRemoveRateLimit = {
   },
   toAmino(message: MsgRemoveRateLimit): MsgRemoveRateLimitAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.channel_or_client_id = message.channelOrClientId === "" ? undefined : message.channelOrClientId;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.channel_or_client_id = message.channelOrClientId ? message.channelOrClientId : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgRemoveRateLimitAminoMsg): MsgRemoveRateLimit {
@@ -946,6 +953,8 @@ export const MsgRemoveRateLimit = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRemoveRateLimit.typeUrl, MsgRemoveRateLimit);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRemoveRateLimit.aminoType, MsgRemoveRateLimit.typeUrl);
 function createBaseMsgRemoveRateLimitResponse(): MsgRemoveRateLimitResponse {
   return {};
 }
@@ -1011,6 +1020,7 @@ export const MsgRemoveRateLimitResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRemoveRateLimitResponse.typeUrl, MsgRemoveRateLimitResponse);
 function createBaseMsgResetRateLimit(): MsgResetRateLimit {
   return {
     authority: "",
@@ -1093,9 +1103,9 @@ export const MsgResetRateLimit = {
   },
   toAmino(message: MsgResetRateLimit): MsgResetRateLimitAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.channel_or_client_id = message.channelOrClientId === "" ? undefined : message.channelOrClientId;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.channel_or_client_id = message.channelOrClientId ? message.channelOrClientId : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgResetRateLimitAminoMsg): MsgResetRateLimit {
@@ -1121,6 +1131,8 @@ export const MsgResetRateLimit = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgResetRateLimit.typeUrl, MsgResetRateLimit);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgResetRateLimit.aminoType, MsgResetRateLimit.typeUrl);
 function createBaseMsgResetRateLimitResponse(): MsgResetRateLimitResponse {
   return {};
 }
@@ -1186,3 +1198,4 @@ export const MsgResetRateLimitResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgResetRateLimitResponse.typeUrl, MsgResetRateLimitResponse);

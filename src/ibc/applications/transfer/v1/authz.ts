@@ -144,7 +144,7 @@ function createBaseAllocation(): Allocation {
  */
 export const Allocation = {
   typeUrl: "/ibc.applications.transfer.v1.Allocation",
-  aminoType: "cosmos-sdk/Allocation",
+  aminoType: "/ibc.applications.transfer.v1.Allocation",
   is(o: any): o is Allocation {
     return o && (o.$typeUrl === Allocation.typeUrl || typeof o.sourcePort === "string" && typeof o.sourceChannel === "string" && Array.isArray(o.spendLimit) && (!o.spendLimit.length || Coin.is(o.spendLimit[0])) && Array.isArray(o.allowList) && (!o.allowList.length || typeof o.allowList[0] === "string") && Array.isArray(o.allowedPacketData) && (!o.allowedPacketData.length || typeof o.allowedPacketData[0] === "string"));
   },
@@ -225,23 +225,11 @@ export const Allocation = {
   },
   toAmino(message: Allocation): AllocationAmino {
     const obj: any = {};
-    obj.source_port = message.sourcePort === "" ? undefined : message.sourcePort;
-    obj.source_channel = message.sourceChannel === "" ? undefined : message.sourceChannel;
-    if (message.spendLimit) {
-      obj.spend_limit = message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.spend_limit = message.spendLimit;
-    }
-    if (message.allowList) {
-      obj.allow_list = message.allowList.map(e => e);
-    } else {
-      obj.allow_list = message.allowList;
-    }
-    if (message.allowedPacketData) {
-      obj.allowed_packet_data = message.allowedPacketData.map(e => e);
-    } else {
-      obj.allowed_packet_data = message.allowedPacketData;
-    }
+    obj.source_port = message.sourcePort ? message.sourcePort : undefined;
+    obj.source_channel = message.sourceChannel ? message.sourceChannel : undefined;
+    obj.spend_limit = message.spendLimit?.length ? message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
+    obj.allow_list = message.allowList?.length ? message.allowList.map(e => e) : undefined;
+    obj.allowed_packet_data = message.allowedPacketData?.length ? message.allowedPacketData.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: AllocationAminoMsg): Allocation {
@@ -249,7 +237,7 @@ export const Allocation = {
   },
   toAminoMsg(message: Allocation): AllocationAminoMsg {
     return {
-      type: "cosmos-sdk/Allocation",
+      type: "/ibc.applications.transfer.v1.Allocation",
       value: Allocation.toAmino(message)
     };
   },
@@ -272,6 +260,8 @@ export const Allocation = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Allocation.typeUrl, Allocation);
+GlobalDecoderRegistry.registerAminoProtoMapping(Allocation.aminoType, Allocation.typeUrl);
 function createBaseTransferAuthorization(): TransferAuthorization {
   return {
     $typeUrl: "/ibc.applications.transfer.v1.TransferAuthorization",
@@ -287,7 +277,7 @@ function createBaseTransferAuthorization(): TransferAuthorization {
  */
 export const TransferAuthorization = {
   typeUrl: "/ibc.applications.transfer.v1.TransferAuthorization",
-  aminoType: "cosmos-sdk/TransferAuthorization",
+  aminoType: "/ibc.applications.transfer.v1.TransferAuthorization",
   is(o: any): o is TransferAuthorization {
     return o && (o.$typeUrl === TransferAuthorization.typeUrl || Array.isArray(o.allocations) && (!o.allocations.length || Allocation.is(o.allocations[0])));
   },
@@ -332,11 +322,7 @@ export const TransferAuthorization = {
   },
   toAmino(message: TransferAuthorization): TransferAuthorizationAmino {
     const obj: any = {};
-    if (message.allocations) {
-      obj.allocations = message.allocations.map(e => e ? Allocation.toAmino(e) : undefined);
-    } else {
-      obj.allocations = message.allocations;
-    }
+    obj.allocations = message.allocations?.length ? message.allocations.map(e => e ? Allocation.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: TransferAuthorizationAminoMsg): TransferAuthorization {
@@ -344,7 +330,7 @@ export const TransferAuthorization = {
   },
   toAminoMsg(message: TransferAuthorization): TransferAuthorizationAminoMsg {
     return {
-      type: "cosmos-sdk/TransferAuthorization",
+      type: "/ibc.applications.transfer.v1.TransferAuthorization",
       value: TransferAuthorization.toAmino(message)
     };
   },
@@ -369,3 +355,5 @@ export const TransferAuthorization = {
     Allocation.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TransferAuthorization.typeUrl, TransferAuthorization);
+GlobalDecoderRegistry.registerAminoProtoMapping(TransferAuthorization.aminoType, TransferAuthorization.typeUrl);

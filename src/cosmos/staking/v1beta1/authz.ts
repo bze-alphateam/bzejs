@@ -265,7 +265,7 @@ export const StakeAuthorization = {
     obj.max_tokens = message.maxTokens ? Coin.toAmino(message.maxTokens) : undefined;
     obj.allow_list = message.allowList ? StakeAuthorization_Validators.toAmino(message.allowList) : undefined;
     obj.deny_list = message.denyList ? StakeAuthorization_Validators.toAmino(message.denyList) : undefined;
-    obj.authorization_type = message.authorizationType === 0 ? undefined : message.authorizationType;
+    obj.authorization_type = message.authorizationType ? message.authorizationType : undefined;
     return obj;
   },
   fromAminoMsg(object: StakeAuthorizationAminoMsg): StakeAuthorization {
@@ -299,6 +299,8 @@ export const StakeAuthorization = {
     StakeAuthorization_Validators.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(StakeAuthorization.typeUrl, StakeAuthorization);
+GlobalDecoderRegistry.registerAminoProtoMapping(StakeAuthorization.aminoType, StakeAuthorization.typeUrl);
 function createBaseStakeAuthorization_Validators(): StakeAuthorization_Validators {
   return {
     address: []
@@ -312,7 +314,7 @@ function createBaseStakeAuthorization_Validators(): StakeAuthorization_Validator
  */
 export const StakeAuthorization_Validators = {
   typeUrl: "/cosmos.staking.v1beta1.Validators",
-  aminoType: "cosmos-sdk/Validators",
+  aminoType: "/cosmos.staking.v1beta1.Validators",
   is(o: any): o is StakeAuthorization_Validators {
     return o && (o.$typeUrl === StakeAuthorization_Validators.typeUrl || Array.isArray(o.address) && (!o.address.length || typeof o.address[0] === "string"));
   },
@@ -357,11 +359,7 @@ export const StakeAuthorization_Validators = {
   },
   toAmino(message: StakeAuthorization_Validators): StakeAuthorization_ValidatorsAmino {
     const obj: any = {};
-    if (message.address) {
-      obj.address = message.address.map(e => e);
-    } else {
-      obj.address = message.address;
-    }
+    obj.address = message.address?.length ? message.address.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: StakeAuthorization_ValidatorsAminoMsg): StakeAuthorization_Validators {
@@ -369,7 +367,7 @@ export const StakeAuthorization_Validators = {
   },
   toAminoMsg(message: StakeAuthorization_Validators): StakeAuthorization_ValidatorsAminoMsg {
     return {
-      type: "cosmos-sdk/Validators",
+      type: "/cosmos.staking.v1beta1.Validators",
       value: StakeAuthorization_Validators.toAmino(message)
     };
   },
@@ -387,3 +385,5 @@ export const StakeAuthorization_Validators = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakeAuthorization_Validators.typeUrl, StakeAuthorization_Validators);
+GlobalDecoderRegistry.registerAminoProtoMapping(StakeAuthorization_Validators.aminoType, StakeAuthorization_Validators.typeUrl);

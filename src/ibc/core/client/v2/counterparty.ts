@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../../../helpers";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * CounterpartyInfo defines the key that the counterparty will use to message our client
  * @name CounterpartyInfo
@@ -65,7 +66,7 @@ function createBaseCounterpartyInfo(): CounterpartyInfo {
  */
 export const CounterpartyInfo = {
   typeUrl: "/ibc.core.client.v2.CounterpartyInfo",
-  aminoType: "cosmos-sdk/CounterpartyInfo",
+  aminoType: "/ibc.core.client.v2.CounterpartyInfo",
   is(o: any): o is CounterpartyInfo {
     return o && (o.$typeUrl === CounterpartyInfo.typeUrl || Array.isArray(o.merklePrefix) && (!o.merklePrefix.length || o.merklePrefix[0] instanceof Uint8Array || typeof o.merklePrefix[0] === "string") && typeof o.clientId === "string");
   },
@@ -120,12 +121,8 @@ export const CounterpartyInfo = {
   },
   toAmino(message: CounterpartyInfo): CounterpartyInfoAmino {
     const obj: any = {};
-    if (message.merklePrefix) {
-      obj.merkle_prefix = message.merklePrefix.map(e => base64FromBytes(e));
-    } else {
-      obj.merkle_prefix = message.merklePrefix;
-    }
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.merkle_prefix = message.merklePrefix?.length ? message.merklePrefix.map(e => base64FromBytes(e)) : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: CounterpartyInfoAminoMsg): CounterpartyInfo {
@@ -133,7 +130,7 @@ export const CounterpartyInfo = {
   },
   toAminoMsg(message: CounterpartyInfo): CounterpartyInfoAminoMsg {
     return {
-      type: "cosmos-sdk/CounterpartyInfo",
+      type: "/ibc.core.client.v2.CounterpartyInfo",
       value: CounterpartyInfo.toAmino(message)
     };
   },
@@ -151,3 +148,5 @@ export const CounterpartyInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CounterpartyInfo.typeUrl, CounterpartyInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(CounterpartyInfo.aminoType, CounterpartyInfo.typeUrl);

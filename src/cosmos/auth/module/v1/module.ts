@@ -141,7 +141,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.auth.module.v1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.auth.module.v1.Module",
   is(o: any): o is Module {
     return o && (o.$typeUrl === Module.typeUrl || typeof o.bech32Prefix === "string" && Array.isArray(o.moduleAccountPermissions) && (!o.moduleAccountPermissions.length || ModuleAccountPermission.is(o.moduleAccountPermissions[0])) && typeof o.authority === "string" && typeof o.enableUnorderedTransactions === "boolean");
   },
@@ -216,14 +216,10 @@ export const Module = {
   },
   toAmino(message: Module): ModuleAmino {
     const obj: any = {};
-    obj.bech32_prefix = message.bech32Prefix === "" ? undefined : message.bech32Prefix;
-    if (message.moduleAccountPermissions) {
-      obj.module_account_permissions = message.moduleAccountPermissions.map(e => e ? ModuleAccountPermission.toAmino(e) : undefined);
-    } else {
-      obj.module_account_permissions = message.moduleAccountPermissions;
-    }
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.enable_unordered_transactions = message.enableUnorderedTransactions === false ? undefined : message.enableUnorderedTransactions;
+    obj.bech32_prefix = message.bech32Prefix ? message.bech32Prefix : undefined;
+    obj.module_account_permissions = message.moduleAccountPermissions?.length ? message.moduleAccountPermissions.map(e => e ? ModuleAccountPermission.toAmino(e) : undefined) : undefined;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.enable_unordered_transactions = message.enableUnorderedTransactions ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleAminoMsg): Module {
@@ -231,7 +227,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.auth.module.v1.Module",
       value: Module.toAmino(message)
     };
   },
@@ -254,6 +250,8 @@ export const Module = {
     ModuleAccountPermission.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Module.typeUrl, Module);
+GlobalDecoderRegistry.registerAminoProtoMapping(Module.aminoType, Module.typeUrl);
 function createBaseModuleAccountPermission(): ModuleAccountPermission {
   return {
     account: "",
@@ -268,7 +266,7 @@ function createBaseModuleAccountPermission(): ModuleAccountPermission {
  */
 export const ModuleAccountPermission = {
   typeUrl: "/cosmos.auth.module.v1.ModuleAccountPermission",
-  aminoType: "cosmos-sdk/ModuleAccountPermission",
+  aminoType: "/cosmos.auth.module.v1.ModuleAccountPermission",
   is(o: any): o is ModuleAccountPermission {
     return o && (o.$typeUrl === ModuleAccountPermission.typeUrl || typeof o.account === "string" && Array.isArray(o.permissions) && (!o.permissions.length || typeof o.permissions[0] === "string"));
   },
@@ -323,12 +321,8 @@ export const ModuleAccountPermission = {
   },
   toAmino(message: ModuleAccountPermission): ModuleAccountPermissionAmino {
     const obj: any = {};
-    obj.account = message.account === "" ? undefined : message.account;
-    if (message.permissions) {
-      obj.permissions = message.permissions.map(e => e);
-    } else {
-      obj.permissions = message.permissions;
-    }
+    obj.account = message.account ? message.account : undefined;
+    obj.permissions = message.permissions?.length ? message.permissions.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleAccountPermissionAminoMsg): ModuleAccountPermission {
@@ -336,7 +330,7 @@ export const ModuleAccountPermission = {
   },
   toAminoMsg(message: ModuleAccountPermission): ModuleAccountPermissionAminoMsg {
     return {
-      type: "cosmos-sdk/ModuleAccountPermission",
+      type: "/cosmos.auth.module.v1.ModuleAccountPermission",
       value: ModuleAccountPermission.toAmino(message)
     };
   },
@@ -354,3 +348,5 @@ export const ModuleAccountPermission = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ModuleAccountPermission.typeUrl, ModuleAccountPermission);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModuleAccountPermission.aminoType, ModuleAccountPermission.typeUrl);

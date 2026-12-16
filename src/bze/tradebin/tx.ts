@@ -5,6 +5,7 @@ import { FeeDestination, FeeDestinationAmino, FeeDestinationSDKType } from "./st
 import { BinaryReader, BinaryWriter } from "../../binary";
 import { GlobalDecoderRegistry } from "../../registry";
 import { Decimal } from "@interchainjs/math";
+import { legacyDecToAmino } from "../../helpers";
 /**
  * MsgUpdateParams is the Msg/UpdateParams request type.
  * @name MsgUpdateParams
@@ -1076,8 +1077,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -1108,6 +1109,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -1175,6 +1178,7 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
 function createBaseMsgCreateMarket(): MsgCreateMarket {
   return {
     creator: "",
@@ -1256,9 +1260,9 @@ export const MsgCreateMarket = {
   },
   toAmino(message: MsgCreateMarket): MsgCreateMarketAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.base = message.base === "" ? undefined : message.base;
-    obj.quote = message.quote === "" ? undefined : message.quote;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.base = message.base ? message.base : undefined;
+    obj.quote = message.quote ? message.quote : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCreateMarketAminoMsg): MsgCreateMarket {
@@ -1284,6 +1288,8 @@ export const MsgCreateMarket = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateMarket.typeUrl, MsgCreateMarket);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCreateMarket.aminoType, MsgCreateMarket.typeUrl);
 function createBaseMsgCreateMarketResponse(): MsgCreateMarketResponse {
   return {};
 }
@@ -1349,6 +1355,7 @@ export const MsgCreateMarketResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateMarketResponse.typeUrl, MsgCreateMarketResponse);
 function createBaseMsgCreateOrder(): MsgCreateOrder {
   return {
     creator: "",
@@ -1452,11 +1459,11 @@ export const MsgCreateOrder = {
   },
   toAmino(message: MsgCreateOrder): MsgCreateOrderAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.price = message.price ? message.price : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCreateOrderAminoMsg): MsgCreateOrder {
@@ -1482,6 +1489,8 @@ export const MsgCreateOrder = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateOrder.typeUrl, MsgCreateOrder);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCreateOrder.aminoType, MsgCreateOrder.typeUrl);
 function createBaseMsgCreateOrderResponse(): MsgCreateOrderResponse {
   return {};
 }
@@ -1547,6 +1556,7 @@ export const MsgCreateOrderResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateOrderResponse.typeUrl, MsgCreateOrderResponse);
 function createBaseMsgCancelOrder(): MsgCancelOrder {
   return {
     creator: "",
@@ -1639,10 +1649,10 @@ export const MsgCancelOrder = {
   },
   toAmino(message: MsgCancelOrder): MsgCancelOrderAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_id = message.orderId === "" ? undefined : message.orderId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_id = message.orderId ? message.orderId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCancelOrderAminoMsg): MsgCancelOrder {
@@ -1668,6 +1678,8 @@ export const MsgCancelOrder = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelOrder.typeUrl, MsgCancelOrder);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCancelOrder.aminoType, MsgCancelOrder.typeUrl);
 function createBaseMsgCancelOrderResponse(): MsgCancelOrderResponse {
   return {};
 }
@@ -1733,6 +1745,7 @@ export const MsgCancelOrderResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCancelOrderResponse.typeUrl, MsgCancelOrderResponse);
 function createBaseMsgFillOrders(): MsgFillOrders {
   return {
     creator: "",
@@ -1823,14 +1836,10 @@ export const MsgFillOrders = {
   },
   toAmino(message: MsgFillOrders): MsgFillOrdersAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    if (message.orders) {
-      obj.orders = message.orders.map(e => e ? FillOrderItem.toAmino(e) : undefined);
-    } else {
-      obj.orders = message.orders;
-    }
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.orders = message.orders?.length ? message.orders.map(e => e ? FillOrderItem.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgFillOrdersAminoMsg): MsgFillOrders {
@@ -1861,6 +1870,8 @@ export const MsgFillOrders = {
     FillOrderItem.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgFillOrders.typeUrl, MsgFillOrders);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgFillOrders.aminoType, MsgFillOrders.typeUrl);
 function createBaseFillOrderItem(): FillOrderItem {
   return {
     price: "",
@@ -1930,8 +1941,8 @@ export const FillOrderItem = {
   },
   toAmino(message: FillOrderItem): FillOrderItemAmino {
     const obj: any = {};
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.price = message.price ? message.price : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: FillOrderItemAminoMsg): FillOrderItem {
@@ -1951,6 +1962,7 @@ export const FillOrderItem = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FillOrderItem.typeUrl, FillOrderItem);
 function createBaseMsgFillOrdersResponse(): MsgFillOrdersResponse {
   return {};
 }
@@ -2016,6 +2028,7 @@ export const MsgFillOrdersResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgFillOrdersResponse.typeUrl, MsgFillOrdersResponse);
 function createBaseMsgCreateLiquidityPool(): MsgCreateLiquidityPool {
   return {
     creator: "",
@@ -2152,14 +2165,14 @@ export const MsgCreateLiquidityPool = {
   },
   toAmino(message: MsgCreateLiquidityPool): MsgCreateLiquidityPoolAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.base = message.base === "" ? undefined : message.base;
-    obj.quote = message.quote === "" ? undefined : message.quote;
-    obj.fee = message.fee === "" ? undefined : message.fee;
-    obj.fee_dest = message.feeDest === "" ? undefined : message.feeDest;
-    obj.stable = message.stable === false ? undefined : message.stable;
-    obj.initial_base = message.initialBase === "" ? undefined : message.initialBase;
-    obj.initial_quote = message.initialQuote === "" ? undefined : message.initialQuote;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.base = message.base ? message.base : undefined;
+    obj.quote = message.quote ? message.quote : undefined;
+    obj.fee = message.fee ? message.fee : undefined;
+    obj.fee_dest = message.feeDest ? message.feeDest : undefined;
+    obj.stable = message.stable ? true : undefined;
+    obj.initial_base = message.initialBase ? message.initialBase : "0";
+    obj.initial_quote = message.initialQuote ? message.initialQuote : "0";
     return obj;
   },
   fromAminoMsg(object: MsgCreateLiquidityPoolAminoMsg): MsgCreateLiquidityPool {
@@ -2185,6 +2198,8 @@ export const MsgCreateLiquidityPool = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateLiquidityPool.typeUrl, MsgCreateLiquidityPool);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgCreateLiquidityPool.aminoType, MsgCreateLiquidityPool.typeUrl);
 function createBaseMsgCreateLiquidityPoolResponse(): MsgCreateLiquidityPoolResponse {
   return {
     id: "",
@@ -2254,8 +2269,8 @@ export const MsgCreateLiquidityPoolResponse = {
   },
   toAmino(message: MsgCreateLiquidityPoolResponse): MsgCreateLiquidityPoolResponseAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.lp_denom = message.lpDenom === "" ? undefined : message.lpDenom;
+    obj.id = message.id ? message.id : undefined;
+    obj.lp_denom = message.lpDenom ? message.lpDenom : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgCreateLiquidityPoolResponseAminoMsg): MsgCreateLiquidityPoolResponse {
@@ -2275,6 +2290,7 @@ export const MsgCreateLiquidityPoolResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgCreateLiquidityPoolResponse.typeUrl, MsgCreateLiquidityPoolResponse);
 function createBaseMsgAddLiquidity(): MsgAddLiquidity {
   return {
     creator: "",
@@ -2378,11 +2394,11 @@ export const MsgAddLiquidity = {
   },
   toAmino(message: MsgAddLiquidity): MsgAddLiquidityAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.pool_id = message.poolId === "" ? undefined : message.poolId;
-    obj.base_amount = message.baseAmount === "" ? undefined : message.baseAmount;
-    obj.quote_amount = message.quoteAmount === "" ? undefined : message.quoteAmount;
-    obj.min_lp_tokens = message.minLpTokens === "" ? undefined : message.minLpTokens;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.pool_id = message.poolId ? message.poolId : undefined;
+    obj.base_amount = message.baseAmount ? message.baseAmount : "0";
+    obj.quote_amount = message.quoteAmount ? message.quoteAmount : "0";
+    obj.min_lp_tokens = message.minLpTokens ? message.minLpTokens : "0";
     return obj;
   },
   fromAminoMsg(object: MsgAddLiquidityAminoMsg): MsgAddLiquidity {
@@ -2408,6 +2424,8 @@ export const MsgAddLiquidity = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAddLiquidity.typeUrl, MsgAddLiquidity);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAddLiquidity.aminoType, MsgAddLiquidity.typeUrl);
 function createBaseMsgAddLiquidityResponse(): MsgAddLiquidityResponse {
   return {
     mintedAmount: ""
@@ -2466,7 +2484,7 @@ export const MsgAddLiquidityResponse = {
   },
   toAmino(message: MsgAddLiquidityResponse): MsgAddLiquidityResponseAmino {
     const obj: any = {};
-    obj.minted_amount = message.mintedAmount === "" ? undefined : message.mintedAmount;
+    obj.minted_amount = message.mintedAmount ? message.mintedAmount : "0";
     return obj;
   },
   fromAminoMsg(object: MsgAddLiquidityResponseAminoMsg): MsgAddLiquidityResponse {
@@ -2486,6 +2504,7 @@ export const MsgAddLiquidityResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAddLiquidityResponse.typeUrl, MsgAddLiquidityResponse);
 function createBaseMsgRemoveLiquidity(): MsgRemoveLiquidity {
   return {
     creator: "",
@@ -2589,11 +2608,11 @@ export const MsgRemoveLiquidity = {
   },
   toAmino(message: MsgRemoveLiquidity): MsgRemoveLiquidityAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.pool_id = message.poolId === "" ? undefined : message.poolId;
-    obj.lp_tokens = message.lpTokens === "" ? undefined : message.lpTokens;
-    obj.min_base = message.minBase === "" ? undefined : message.minBase;
-    obj.min_quote = message.minQuote === "" ? undefined : message.minQuote;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.pool_id = message.poolId ? message.poolId : undefined;
+    obj.lp_tokens = message.lpTokens ? message.lpTokens : "0";
+    obj.min_base = message.minBase ? message.minBase : "0";
+    obj.min_quote = message.minQuote ? message.minQuote : "0";
     return obj;
   },
   fromAminoMsg(object: MsgRemoveLiquidityAminoMsg): MsgRemoveLiquidity {
@@ -2619,6 +2638,8 @@ export const MsgRemoveLiquidity = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRemoveLiquidity.typeUrl, MsgRemoveLiquidity);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRemoveLiquidity.aminoType, MsgRemoveLiquidity.typeUrl);
 function createBaseMsgRemoveLiquidityResponse(): MsgRemoveLiquidityResponse {
   return {
     base: "",
@@ -2688,8 +2709,8 @@ export const MsgRemoveLiquidityResponse = {
   },
   toAmino(message: MsgRemoveLiquidityResponse): MsgRemoveLiquidityResponseAmino {
     const obj: any = {};
-    obj.base = message.base === "" ? undefined : message.base;
-    obj.quote = message.quote === "" ? undefined : message.quote;
+    obj.base = message.base ? message.base : "0";
+    obj.quote = message.quote ? message.quote : "0";
     return obj;
   },
   fromAminoMsg(object: MsgRemoveLiquidityResponseAminoMsg): MsgRemoveLiquidityResponse {
@@ -2709,6 +2730,7 @@ export const MsgRemoveLiquidityResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRemoveLiquidityResponse.typeUrl, MsgRemoveLiquidityResponse);
 function createBaseMsgMultiSwap(): MsgMultiSwap {
   return {
     creator: "",
@@ -2799,14 +2821,10 @@ export const MsgMultiSwap = {
   },
   toAmino(message: MsgMultiSwap): MsgMultiSwapAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    if (message.routes) {
-      obj.routes = message.routes.map(e => e);
-    } else {
-      obj.routes = message.routes;
-    }
-    obj.input = message.input ? Coin.toAmino(message.input) : undefined;
-    obj.min_output = message.minOutput ? Coin.toAmino(message.minOutput) : undefined;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.routes = message.routes?.length ? message.routes.map(e => e) : undefined;
+    obj.input = Coin.toAmino(message.input ?? Coin.fromPartial({}));
+    obj.min_output = Coin.toAmino(message.minOutput ?? Coin.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgMultiSwapAminoMsg): MsgMultiSwap {
@@ -2837,6 +2855,8 @@ export const MsgMultiSwap = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgMultiSwap.typeUrl, MsgMultiSwap);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgMultiSwap.aminoType, MsgMultiSwap.typeUrl);
 function createBaseMsgMultiSwapResponse(): MsgMultiSwapResponse {
   return {
     output: Coin.fromPartial({})
@@ -2895,7 +2915,7 @@ export const MsgMultiSwapResponse = {
   },
   toAmino(message: MsgMultiSwapResponse): MsgMultiSwapResponseAmino {
     const obj: any = {};
-    obj.output = message.output ? Coin.toAmino(message.output) : undefined;
+    obj.output = Coin.toAmino(message.output ?? Coin.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgMultiSwapResponseAminoMsg): MsgMultiSwapResponse {
@@ -2920,6 +2940,7 @@ export const MsgMultiSwapResponse = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgMultiSwapResponse.typeUrl, MsgMultiSwapResponse);
 function createBaseMsgHaltDenoms(): MsgHaltDenoms {
   return {
     authority: "",
@@ -2992,12 +3013,8 @@ export const MsgHaltDenoms = {
   },
   toAmino(message: MsgHaltDenoms): MsgHaltDenomsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    if (message.denoms) {
-      obj.denoms = message.denoms.map(e => e);
-    } else {
-      obj.denoms = message.denoms;
-    }
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.denoms = message.denoms?.length ? message.denoms.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgHaltDenomsAminoMsg): MsgHaltDenoms {
@@ -3023,6 +3040,8 @@ export const MsgHaltDenoms = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgHaltDenoms.typeUrl, MsgHaltDenoms);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgHaltDenoms.aminoType, MsgHaltDenoms.typeUrl);
 function createBaseMsgHaltDenomsResponse(): MsgHaltDenomsResponse {
   return {};
 }
@@ -3088,6 +3107,7 @@ export const MsgHaltDenomsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgHaltDenomsResponse.typeUrl, MsgHaltDenomsResponse);
 function createBaseMsgUnhaltDenoms(): MsgUnhaltDenoms {
   return {
     authority: "",
@@ -3158,12 +3178,8 @@ export const MsgUnhaltDenoms = {
   },
   toAmino(message: MsgUnhaltDenoms): MsgUnhaltDenomsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    if (message.denoms) {
-      obj.denoms = message.denoms.map(e => e);
-    } else {
-      obj.denoms = message.denoms;
-    }
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.denoms = message.denoms?.length ? message.denoms.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgUnhaltDenomsAminoMsg): MsgUnhaltDenoms {
@@ -3189,6 +3205,8 @@ export const MsgUnhaltDenoms = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUnhaltDenoms.typeUrl, MsgUnhaltDenoms);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUnhaltDenoms.aminoType, MsgUnhaltDenoms.typeUrl);
 function createBaseMsgUnhaltDenomsResponse(): MsgUnhaltDenomsResponse {
   return {};
 }
@@ -3254,6 +3272,7 @@ export const MsgUnhaltDenomsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUnhaltDenomsResponse.typeUrl, MsgUnhaltDenomsResponse);
 function createBaseMsgUpdatePools(): MsgUpdatePools {
   return {
     authority: "",
@@ -3326,12 +3345,8 @@ export const MsgUpdatePools = {
   },
   toAmino(message: MsgUpdatePools): MsgUpdatePoolsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    if (message.updates) {
-      obj.updates = message.updates.map(e => e ? PoolUpdate.toAmino(e) : undefined);
-    } else {
-      obj.updates = message.updates;
-    }
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.updates = message.updates?.length ? message.updates.map(e => e ? PoolUpdate.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: MsgUpdatePoolsAminoMsg): MsgUpdatePools {
@@ -3362,6 +3377,8 @@ export const MsgUpdatePools = {
     PoolUpdate.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdatePools.typeUrl, MsgUpdatePools);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdatePools.aminoType, MsgUpdatePools.typeUrl);
 function createBasePoolUpdate(): PoolUpdate {
   return {
     poolId: "",
@@ -3444,9 +3461,9 @@ export const PoolUpdate = {
   },
   toAmino(message: PoolUpdate): PoolUpdateAmino {
     const obj: any = {};
-    obj.pool_id = message.poolId === "" ? undefined : message.poolId;
-    obj.fee = message.fee === "" ? undefined : Decimal.fromUserInput(message.fee, 18).atomics;
-    obj.fee_dest = message.feeDest ? FeeDestination.toAmino(message.feeDest) : FeeDestination.toAmino(FeeDestination.fromPartial({}));
+    obj.pool_id = message.poolId ? message.poolId : undefined;
+    obj.fee = legacyDecToAmino(message.fee);
+    obj.fee_dest = FeeDestination.toAmino(message.feeDest ?? FeeDestination.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: PoolUpdateAminoMsg): PoolUpdate {
@@ -3471,6 +3488,7 @@ export const PoolUpdate = {
     FeeDestination.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(PoolUpdate.typeUrl, PoolUpdate);
 function createBaseMsgUpdatePoolsResponse(): MsgUpdatePoolsResponse {
   return {};
 }
@@ -3536,3 +3554,4 @@ export const MsgUpdatePoolsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdatePoolsResponse.typeUrl, MsgUpdatePoolsResponse);

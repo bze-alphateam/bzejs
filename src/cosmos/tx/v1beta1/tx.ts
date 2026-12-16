@@ -1031,7 +1031,7 @@ function createBaseTx(): Tx {
  */
 export const Tx = {
   typeUrl: "/cosmos.tx.v1beta1.Tx",
-  aminoType: "cosmos-sdk/Tx",
+  aminoType: "/cosmos.tx.v1beta1.Tx",
   is(o: any): o is Tx {
     return o && (o.$typeUrl === Tx.typeUrl || Array.isArray(o.signatures) && (!o.signatures.length || o.signatures[0] instanceof Uint8Array || typeof o.signatures[0] === "string"));
   },
@@ -1098,11 +1098,7 @@ export const Tx = {
     const obj: any = {};
     obj.body = message.body ? TxBody.toAmino(message.body) : undefined;
     obj.auth_info = message.authInfo ? AuthInfo.toAmino(message.authInfo) : undefined;
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => base64FromBytes(e));
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxAminoMsg): Tx {
@@ -1110,7 +1106,7 @@ export const Tx = {
   },
   toAminoMsg(message: Tx): TxAminoMsg {
     return {
-      type: "cosmos-sdk/Tx",
+      type: "/cosmos.tx.v1beta1.Tx",
       value: Tx.toAmino(message)
     };
   },
@@ -1134,6 +1130,8 @@ export const Tx = {
     AuthInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Tx.typeUrl, Tx);
+GlobalDecoderRegistry.registerAminoProtoMapping(Tx.aminoType, Tx.typeUrl);
 function createBaseTxRaw(): TxRaw {
   return {
     bodyBytes: new Uint8Array(),
@@ -1153,7 +1151,7 @@ function createBaseTxRaw(): TxRaw {
  */
 export const TxRaw = {
   typeUrl: "/cosmos.tx.v1beta1.TxRaw",
-  aminoType: "cosmos-sdk/TxRaw",
+  aminoType: "/cosmos.tx.v1beta1.TxRaw",
   is(o: any): o is TxRaw {
     return o && (o.$typeUrl === TxRaw.typeUrl || (o.bodyBytes instanceof Uint8Array || typeof o.bodyBytes === "string") && (o.authInfoBytes instanceof Uint8Array || typeof o.authInfoBytes === "string") && Array.isArray(o.signatures) && (!o.signatures.length || o.signatures[0] instanceof Uint8Array || typeof o.signatures[0] === "string"));
   },
@@ -1218,13 +1216,9 @@ export const TxRaw = {
   },
   toAmino(message: TxRaw): TxRawAmino {
     const obj: any = {};
-    obj.body_bytes = message.bodyBytes ? base64FromBytes(message.bodyBytes) : undefined;
-    obj.auth_info_bytes = message.authInfoBytes ? base64FromBytes(message.authInfoBytes) : undefined;
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => base64FromBytes(e));
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.body_bytes = message.bodyBytes?.length ? base64FromBytes(message.bodyBytes) : undefined;
+    obj.auth_info_bytes = message.authInfoBytes?.length ? base64FromBytes(message.authInfoBytes) : undefined;
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxRawAminoMsg): TxRaw {
@@ -1232,7 +1226,7 @@ export const TxRaw = {
   },
   toAminoMsg(message: TxRaw): TxRawAminoMsg {
     return {
-      type: "cosmos-sdk/TxRaw",
+      type: "/cosmos.tx.v1beta1.TxRaw",
       value: TxRaw.toAmino(message)
     };
   },
@@ -1250,6 +1244,8 @@ export const TxRaw = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxRaw.typeUrl, TxRaw);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxRaw.aminoType, TxRaw.typeUrl);
 function createBaseSignDoc(): SignDoc {
   return {
     bodyBytes: new Uint8Array(),
@@ -1266,7 +1262,7 @@ function createBaseSignDoc(): SignDoc {
  */
 export const SignDoc = {
   typeUrl: "/cosmos.tx.v1beta1.SignDoc",
-  aminoType: "cosmos-sdk/SignDoc",
+  aminoType: "/cosmos.tx.v1beta1.SignDoc",
   is(o: any): o is SignDoc {
     return o && (o.$typeUrl === SignDoc.typeUrl || (o.bodyBytes instanceof Uint8Array || typeof o.bodyBytes === "string") && (o.authInfoBytes instanceof Uint8Array || typeof o.authInfoBytes === "string") && typeof o.chainId === "string" && typeof o.accountNumber === "bigint");
   },
@@ -1343,10 +1339,10 @@ export const SignDoc = {
   },
   toAmino(message: SignDoc): SignDocAmino {
     const obj: any = {};
-    obj.body_bytes = message.bodyBytes ? base64FromBytes(message.bodyBytes) : undefined;
-    obj.auth_info_bytes = message.authInfoBytes ? base64FromBytes(message.authInfoBytes) : undefined;
-    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
-    obj.account_number = message.accountNumber !== BigInt(0) ? message.accountNumber?.toString() : undefined;
+    obj.body_bytes = message.bodyBytes?.length ? base64FromBytes(message.bodyBytes) : undefined;
+    obj.auth_info_bytes = message.authInfoBytes?.length ? base64FromBytes(message.authInfoBytes) : undefined;
+    obj.chain_id = message.chainId ? message.chainId : undefined;
+    obj.account_number = message.accountNumber ? message.accountNumber.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: SignDocAminoMsg): SignDoc {
@@ -1354,7 +1350,7 @@ export const SignDoc = {
   },
   toAminoMsg(message: SignDoc): SignDocAminoMsg {
     return {
-      type: "cosmos-sdk/SignDoc",
+      type: "/cosmos.tx.v1beta1.SignDoc",
       value: SignDoc.toAmino(message)
     };
   },
@@ -1372,6 +1368,8 @@ export const SignDoc = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SignDoc.typeUrl, SignDoc);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignDoc.aminoType, SignDoc.typeUrl);
 function createBaseSignDocDirectAux(): SignDocDirectAux {
   return {
     bodyBytes: new Uint8Array(),
@@ -1391,7 +1389,7 @@ function createBaseSignDocDirectAux(): SignDocDirectAux {
  */
 export const SignDocDirectAux = {
   typeUrl: "/cosmos.tx.v1beta1.SignDocDirectAux",
-  aminoType: "cosmos-sdk/SignDocDirectAux",
+  aminoType: "/cosmos.tx.v1beta1.SignDocDirectAux",
   is(o: any): o is SignDocDirectAux {
     return o && (o.$typeUrl === SignDocDirectAux.typeUrl || (o.bodyBytes instanceof Uint8Array || typeof o.bodyBytes === "string") && typeof o.chainId === "string" && typeof o.accountNumber === "bigint" && typeof o.sequence === "bigint");
   },
@@ -1470,7 +1468,7 @@ export const SignDocDirectAux = {
       message.bodyBytes = bytesFromBase64(object.body_bytes);
     }
     if (object.public_key !== undefined && object.public_key !== null) {
-      message.publicKey = Any.fromAmino(object.public_key);
+      message.publicKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.public_key));
     }
     if (object.chain_id !== undefined && object.chain_id !== null) {
       message.chainId = object.chain_id;
@@ -1488,11 +1486,11 @@ export const SignDocDirectAux = {
   },
   toAmino(message: SignDocDirectAux): SignDocDirectAuxAmino {
     const obj: any = {};
-    obj.body_bytes = message.bodyBytes ? base64FromBytes(message.bodyBytes) : undefined;
-    obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
-    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
-    obj.account_number = message.accountNumber !== BigInt(0) ? message.accountNumber?.toString() : undefined;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.body_bytes = message.bodyBytes?.length ? base64FromBytes(message.bodyBytes) : undefined;
+    obj.public_key = message.publicKey ? GlobalDecoderRegistry.toAminoMsg(message.publicKey) : undefined;
+    obj.chain_id = message.chainId ? message.chainId : undefined;
+    obj.account_number = message.accountNumber ? message.accountNumber.toString() : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     obj.tip = message.tip ? Tip.toAmino(message.tip) : undefined;
     return obj;
   },
@@ -1501,7 +1499,7 @@ export const SignDocDirectAux = {
   },
   toAminoMsg(message: SignDocDirectAux): SignDocDirectAuxAminoMsg {
     return {
-      type: "cosmos-sdk/SignDocDirectAux",
+      type: "/cosmos.tx.v1beta1.SignDocDirectAux",
       value: SignDocDirectAux.toAmino(message)
     };
   },
@@ -1524,6 +1522,8 @@ export const SignDocDirectAux = {
     Tip.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignDocDirectAux.typeUrl, SignDocDirectAux);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignDocDirectAux.aminoType, SignDocDirectAux.typeUrl);
 function createBaseTxBody(): TxBody {
   return {
     messages: [],
@@ -1543,7 +1543,7 @@ function createBaseTxBody(): TxBody {
  */
 export const TxBody = {
   typeUrl: "/cosmos.tx.v1beta1.TxBody",
-  aminoType: "cosmos-sdk/TxBody",
+  aminoType: "/cosmos.tx.v1beta1.TxBody",
   is(o: any): o is TxBody {
     return o && (o.$typeUrl === TxBody.typeUrl || Array.isArray(o.messages) && (!o.messages.length || Any.is(o.messages[0])) && typeof o.memo === "string" && typeof o.timeoutHeight === "bigint" && typeof o.unordered === "boolean" && Array.isArray(o.extensionOptions) && (!o.extensionOptions.length || Any.is(o.extensionOptions[0])) && Array.isArray(o.nonCriticalExtensionOptions) && (!o.nonCriticalExtensionOptions.length || Any.is(o.nonCriticalExtensionOptions[0])));
   },
@@ -1625,7 +1625,7 @@ export const TxBody = {
   },
   fromAmino(object: TxBodyAmino): TxBody {
     const message = createBaseTxBody();
-    message.messages = object.messages?.map(e => Any.fromAmino(e)) || [];
+    message.messages = object.messages?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
     if (object.memo !== undefined && object.memo !== null) {
       message.memo = object.memo;
     }
@@ -1638,31 +1638,19 @@ export const TxBody = {
     if (object.timeout_timestamp !== undefined && object.timeout_timestamp !== null) {
       message.timeoutTimestamp = fromTimestamp(Timestamp.fromAmino(object.timeout_timestamp));
     }
-    message.extensionOptions = object.extension_options?.map(e => Any.fromAmino(e)) || [];
-    message.nonCriticalExtensionOptions = object.non_critical_extension_options?.map(e => Any.fromAmino(e)) || [];
+    message.extensionOptions = object.extension_options?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
+    message.nonCriticalExtensionOptions = object.non_critical_extension_options?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
     return message;
   },
   toAmino(message: TxBody): TxBodyAmino {
     const obj: any = {};
-    if (message.messages) {
-      obj.messages = message.messages.map(e => e ? Any.toAmino(e) : undefined);
-    } else {
-      obj.messages = message.messages;
-    }
-    obj.memo = message.memo === "" ? undefined : message.memo;
-    obj.timeout_height = message.timeoutHeight !== BigInt(0) ? message.timeoutHeight?.toString() : undefined;
-    obj.unordered = message.unordered === false ? undefined : message.unordered;
+    obj.messages = message.messages?.length ? message.messages.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
+    obj.memo = message.memo ? message.memo : undefined;
+    obj.timeout_height = message.timeoutHeight ? message.timeoutHeight.toString() : undefined;
+    obj.unordered = message.unordered ? true : undefined;
     obj.timeout_timestamp = message.timeoutTimestamp ? Timestamp.toAmino(toTimestamp(message.timeoutTimestamp)) : undefined;
-    if (message.extensionOptions) {
-      obj.extension_options = message.extensionOptions.map(e => e ? Any.toAmino(e) : undefined);
-    } else {
-      obj.extension_options = message.extensionOptions;
-    }
-    if (message.nonCriticalExtensionOptions) {
-      obj.non_critical_extension_options = message.nonCriticalExtensionOptions.map(e => e ? Any.toAmino(e) : undefined);
-    } else {
-      obj.non_critical_extension_options = message.nonCriticalExtensionOptions;
-    }
+    obj.extension_options = message.extensionOptions?.length ? message.extensionOptions.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
+    obj.non_critical_extension_options = message.nonCriticalExtensionOptions?.length ? message.nonCriticalExtensionOptions.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxBodyAminoMsg): TxBody {
@@ -1670,7 +1658,7 @@ export const TxBody = {
   },
   toAminoMsg(message: TxBody): TxBodyAminoMsg {
     return {
-      type: "cosmos-sdk/TxBody",
+      type: "/cosmos.tx.v1beta1.TxBody",
       value: TxBody.toAmino(message)
     };
   },
@@ -1688,6 +1676,8 @@ export const TxBody = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxBody.typeUrl, TxBody);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxBody.aminoType, TxBody.typeUrl);
 function createBaseAuthInfo(): AuthInfo {
   return {
     signerInfos: [],
@@ -1704,7 +1694,7 @@ function createBaseAuthInfo(): AuthInfo {
  */
 export const AuthInfo = {
   typeUrl: "/cosmos.tx.v1beta1.AuthInfo",
-  aminoType: "cosmos-sdk/AuthInfo",
+  aminoType: "/cosmos.tx.v1beta1.AuthInfo",
   is(o: any): o is AuthInfo {
     return o && (o.$typeUrl === AuthInfo.typeUrl || Array.isArray(o.signerInfos) && (!o.signerInfos.length || SignerInfo.is(o.signerInfos[0])));
   },
@@ -1769,11 +1759,7 @@ export const AuthInfo = {
   },
   toAmino(message: AuthInfo): AuthInfoAmino {
     const obj: any = {};
-    if (message.signerInfos) {
-      obj.signer_infos = message.signerInfos.map(e => e ? SignerInfo.toAmino(e) : undefined);
-    } else {
-      obj.signer_infos = message.signerInfos;
-    }
+    obj.signer_infos = message.signerInfos?.length ? message.signerInfos.map(e => e ? SignerInfo.toAmino(e) : undefined) : undefined;
     obj.fee = message.fee ? Fee.toAmino(message.fee) : undefined;
     obj.tip = message.tip ? Tip.toAmino(message.tip) : undefined;
     return obj;
@@ -1783,7 +1769,7 @@ export const AuthInfo = {
   },
   toAminoMsg(message: AuthInfo): AuthInfoAminoMsg {
     return {
-      type: "cosmos-sdk/AuthInfo",
+      type: "/cosmos.tx.v1beta1.AuthInfo",
       value: AuthInfo.toAmino(message)
     };
   },
@@ -1808,6 +1794,8 @@ export const AuthInfo = {
     Tip.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AuthInfo.typeUrl, AuthInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(AuthInfo.aminoType, AuthInfo.typeUrl);
 function createBaseSignerInfo(): SignerInfo {
   return {
     publicKey: undefined,
@@ -1824,7 +1812,7 @@ function createBaseSignerInfo(): SignerInfo {
  */
 export const SignerInfo = {
   typeUrl: "/cosmos.tx.v1beta1.SignerInfo",
-  aminoType: "cosmos-sdk/SignerInfo",
+  aminoType: "/cosmos.tx.v1beta1.SignerInfo",
   is(o: any): o is SignerInfo {
     return o && (o.$typeUrl === SignerInfo.typeUrl || typeof o.sequence === "bigint");
   },
@@ -1879,7 +1867,7 @@ export const SignerInfo = {
   fromAmino(object: SignerInfoAmino): SignerInfo {
     const message = createBaseSignerInfo();
     if (object.public_key !== undefined && object.public_key !== null) {
-      message.publicKey = Any.fromAmino(object.public_key);
+      message.publicKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.public_key));
     }
     if (object.mode_info !== undefined && object.mode_info !== null) {
       message.modeInfo = ModeInfo.fromAmino(object.mode_info);
@@ -1891,9 +1879,9 @@ export const SignerInfo = {
   },
   toAmino(message: SignerInfo): SignerInfoAmino {
     const obj: any = {};
-    obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
+    obj.public_key = message.publicKey ? GlobalDecoderRegistry.toAminoMsg(message.publicKey) : undefined;
     obj.mode_info = message.modeInfo ? ModeInfo.toAmino(message.modeInfo) : undefined;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: SignerInfoAminoMsg): SignerInfo {
@@ -1901,7 +1889,7 @@ export const SignerInfo = {
   },
   toAminoMsg(message: SignerInfo): SignerInfoAminoMsg {
     return {
-      type: "cosmos-sdk/SignerInfo",
+      type: "/cosmos.tx.v1beta1.SignerInfo",
       value: SignerInfo.toAmino(message)
     };
   },
@@ -1924,6 +1912,8 @@ export const SignerInfo = {
     ModeInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignerInfo.typeUrl, SignerInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignerInfo.aminoType, SignerInfo.typeUrl);
 function createBaseModeInfo(): ModeInfo {
   return {
     single: undefined,
@@ -1938,7 +1928,7 @@ function createBaseModeInfo(): ModeInfo {
  */
 export const ModeInfo = {
   typeUrl: "/cosmos.tx.v1beta1.ModeInfo",
-  aminoType: "cosmos-sdk/ModeInfo",
+  aminoType: "/cosmos.tx.v1beta1.ModeInfo",
   is(o: any): o is ModeInfo {
     return o && o.$typeUrl === ModeInfo.typeUrl;
   },
@@ -2004,7 +1994,7 @@ export const ModeInfo = {
   },
   toAminoMsg(message: ModeInfo): ModeInfoAminoMsg {
     return {
-      type: "cosmos-sdk/ModeInfo",
+      type: "/cosmos.tx.v1beta1.ModeInfo",
       value: ModeInfo.toAmino(message)
     };
   },
@@ -2028,6 +2018,8 @@ export const ModeInfo = {
     ModeInfo_Multi.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ModeInfo.typeUrl, ModeInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModeInfo.aminoType, ModeInfo.typeUrl);
 function createBaseModeInfo_Single(): ModeInfo_Single {
   return {
     mode: 0
@@ -2043,7 +2035,7 @@ function createBaseModeInfo_Single(): ModeInfo_Single {
  */
 export const ModeInfo_Single = {
   typeUrl: "/cosmos.tx.v1beta1.Single",
-  aminoType: "cosmos-sdk/Single",
+  aminoType: "/cosmos.tx.v1beta1.Single",
   is(o: any): o is ModeInfo_Single {
     return o && (o.$typeUrl === ModeInfo_Single.typeUrl || isSet(o.mode));
   },
@@ -2090,7 +2082,7 @@ export const ModeInfo_Single = {
   },
   toAmino(message: ModeInfo_Single): ModeInfo_SingleAmino {
     const obj: any = {};
-    obj.mode = message.mode === 0 ? undefined : message.mode;
+    obj.mode = message.mode ? message.mode : undefined;
     return obj;
   },
   fromAminoMsg(object: ModeInfo_SingleAminoMsg): ModeInfo_Single {
@@ -2098,7 +2090,7 @@ export const ModeInfo_Single = {
   },
   toAminoMsg(message: ModeInfo_Single): ModeInfo_SingleAminoMsg {
     return {
-      type: "cosmos-sdk/Single",
+      type: "/cosmos.tx.v1beta1.Single",
       value: ModeInfo_Single.toAmino(message)
     };
   },
@@ -2116,6 +2108,8 @@ export const ModeInfo_Single = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ModeInfo_Single.typeUrl, ModeInfo_Single);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModeInfo_Single.aminoType, ModeInfo_Single.typeUrl);
 function createBaseModeInfo_Multi(): ModeInfo_Multi {
   return {
     bitarray: undefined,
@@ -2130,7 +2124,7 @@ function createBaseModeInfo_Multi(): ModeInfo_Multi {
  */
 export const ModeInfo_Multi = {
   typeUrl: "/cosmos.tx.v1beta1.Multi",
-  aminoType: "cosmos-sdk/Multi",
+  aminoType: "/cosmos.tx.v1beta1.Multi",
   is(o: any): o is ModeInfo_Multi {
     return o && (o.$typeUrl === ModeInfo_Multi.typeUrl || Array.isArray(o.modeInfos) && (!o.modeInfos.length || ModeInfo.is(o.modeInfos[0])));
   },
@@ -2186,11 +2180,7 @@ export const ModeInfo_Multi = {
   toAmino(message: ModeInfo_Multi): ModeInfo_MultiAmino {
     const obj: any = {};
     obj.bitarray = message.bitarray ? CompactBitArray.toAmino(message.bitarray) : undefined;
-    if (message.modeInfos) {
-      obj.mode_infos = message.modeInfos.map(e => e ? ModeInfo.toAmino(e) : undefined);
-    } else {
-      obj.mode_infos = message.modeInfos;
-    }
+    obj.mode_infos = message.modeInfos?.length ? message.modeInfos.map(e => e ? ModeInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ModeInfo_MultiAminoMsg): ModeInfo_Multi {
@@ -2198,7 +2188,7 @@ export const ModeInfo_Multi = {
   },
   toAminoMsg(message: ModeInfo_Multi): ModeInfo_MultiAminoMsg {
     return {
-      type: "cosmos-sdk/Multi",
+      type: "/cosmos.tx.v1beta1.Multi",
       value: ModeInfo_Multi.toAmino(message)
     };
   },
@@ -2222,6 +2212,8 @@ export const ModeInfo_Multi = {
     ModeInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ModeInfo_Multi.typeUrl, ModeInfo_Multi);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModeInfo_Multi.aminoType, ModeInfo_Multi.typeUrl);
 function createBaseFee(): Fee {
   return {
     amount: [],
@@ -2240,7 +2232,7 @@ function createBaseFee(): Fee {
  */
 export const Fee = {
   typeUrl: "/cosmos.tx.v1beta1.Fee",
-  aminoType: "cosmos-sdk/Fee",
+  aminoType: "/cosmos.tx.v1beta1.Fee",
   is(o: any): o is Fee {
     return o && (o.$typeUrl === Fee.typeUrl || Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])) && typeof o.gasLimit === "bigint" && typeof o.payer === "string" && typeof o.granter === "string");
   },
@@ -2315,14 +2307,10 @@ export const Fee = {
   },
   toAmino(message: Fee): FeeAmino {
     const obj: any = {};
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
-    obj.gas_limit = message.gasLimit !== BigInt(0) ? message.gasLimit?.toString() : undefined;
-    obj.payer = message.payer === "" ? undefined : message.payer;
-    obj.granter = message.granter === "" ? undefined : message.granter;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.gas_limit = message.gasLimit ? message.gasLimit.toString() : undefined;
+    obj.payer = message.payer ? message.payer : undefined;
+    obj.granter = message.granter ? message.granter : undefined;
     return obj;
   },
   fromAminoMsg(object: FeeAminoMsg): Fee {
@@ -2330,7 +2318,7 @@ export const Fee = {
   },
   toAminoMsg(message: Fee): FeeAminoMsg {
     return {
-      type: "cosmos-sdk/Fee",
+      type: "/cosmos.tx.v1beta1.Fee",
       value: Fee.toAmino(message)
     };
   },
@@ -2353,6 +2341,8 @@ export const Fee = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Fee.typeUrl, Fee);
+GlobalDecoderRegistry.registerAminoProtoMapping(Fee.aminoType, Fee.typeUrl);
 function createBaseTip(): Tip {
   return {
     amount: [],
@@ -2368,7 +2358,7 @@ function createBaseTip(): Tip {
  */
 export const Tip = {
   typeUrl: "/cosmos.tx.v1beta1.Tip",
-  aminoType: "cosmos-sdk/Tip",
+  aminoType: "/cosmos.tx.v1beta1.Tip",
   is(o: any): o is Tip {
     return o && (o.$typeUrl === Tip.typeUrl || Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])) && typeof o.tipper === "string");
   },
@@ -2423,12 +2413,8 @@ export const Tip = {
   },
   toAmino(message: Tip): TipAmino {
     const obj: any = {};
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
-    obj.tipper = message.tipper === "" ? undefined : message.tipper;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.tipper = message.tipper ? message.tipper : undefined;
     return obj;
   },
   fromAminoMsg(object: TipAminoMsg): Tip {
@@ -2436,7 +2422,7 @@ export const Tip = {
   },
   toAminoMsg(message: Tip): TipAminoMsg {
     return {
-      type: "cosmos-sdk/Tip",
+      type: "/cosmos.tx.v1beta1.Tip",
       value: Tip.toAmino(message)
     };
   },
@@ -2459,6 +2445,8 @@ export const Tip = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Tip.typeUrl, Tip);
+GlobalDecoderRegistry.registerAminoProtoMapping(Tip.aminoType, Tip.typeUrl);
 function createBaseAuxSignerData(): AuxSignerData {
   return {
     address: "",
@@ -2478,7 +2466,7 @@ function createBaseAuxSignerData(): AuxSignerData {
  */
 export const AuxSignerData = {
   typeUrl: "/cosmos.tx.v1beta1.AuxSignerData",
-  aminoType: "cosmos-sdk/AuxSignerData",
+  aminoType: "/cosmos.tx.v1beta1.AuxSignerData",
   is(o: any): o is AuxSignerData {
     return o && (o.$typeUrl === AuxSignerData.typeUrl || typeof o.address === "string" && isSet(o.mode) && (o.sig instanceof Uint8Array || typeof o.sig === "string"));
   },
@@ -2555,10 +2543,10 @@ export const AuxSignerData = {
   },
   toAmino(message: AuxSignerData): AuxSignerDataAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     obj.sign_doc = message.signDoc ? SignDocDirectAux.toAmino(message.signDoc) : undefined;
-    obj.mode = message.mode === 0 ? undefined : message.mode;
-    obj.sig = message.sig ? base64FromBytes(message.sig) : undefined;
+    obj.mode = message.mode ? message.mode : undefined;
+    obj.sig = message.sig?.length ? base64FromBytes(message.sig) : undefined;
     return obj;
   },
   fromAminoMsg(object: AuxSignerDataAminoMsg): AuxSignerData {
@@ -2566,7 +2554,7 @@ export const AuxSignerData = {
   },
   toAminoMsg(message: AuxSignerData): AuxSignerDataAminoMsg {
     return {
-      type: "cosmos-sdk/AuxSignerData",
+      type: "/cosmos.tx.v1beta1.AuxSignerData",
       value: AuxSignerData.toAmino(message)
     };
   },
@@ -2589,3 +2577,5 @@ export const AuxSignerData = {
     SignDocDirectAux.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AuxSignerData.typeUrl, AuxSignerData);
+GlobalDecoderRegistry.registerAminoProtoMapping(AuxSignerData.aminoType, AuxSignerData.typeUrl);

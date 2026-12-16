@@ -999,16 +999,16 @@ export const StakingReward = {
   },
   toAmino(message: StakingReward): StakingRewardAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.prize_amount = message.prizeAmount === "" ? undefined : message.prizeAmount;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.staking_denom = message.stakingDenom === "" ? undefined : message.stakingDenom;
-    obj.duration = message.duration === 0 ? undefined : message.duration;
-    obj.payouts = message.payouts === 0 ? undefined : message.payouts;
-    obj.min_stake = message.minStake !== BigInt(0) ? message.minStake?.toString() : undefined;
-    obj.lock = message.lock === 0 ? undefined : message.lock;
-    obj.staked_amount = message.stakedAmount === "" ? undefined : message.stakedAmount;
-    obj.distributed_stake = message.distributedStake === "" ? undefined : message.distributedStake;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.prize_amount = message.prizeAmount ? message.prizeAmount : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.staking_denom = message.stakingDenom ? message.stakingDenom : undefined;
+    obj.duration = message.duration ? message.duration : undefined;
+    obj.payouts = message.payouts ? message.payouts : undefined;
+    obj.min_stake = message.minStake ? message.minStake.toString() : undefined;
+    obj.lock = message.lock ? message.lock : undefined;
+    obj.staked_amount = message.stakedAmount ? message.stakedAmount : undefined;
+    obj.distributed_stake = message.distributedStake ? message.distributedStake : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardAminoMsg): StakingReward {
@@ -1028,6 +1028,7 @@ export const StakingReward = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingReward.typeUrl, StakingReward);
 function createBaseStakingRewardParticipant(): StakingRewardParticipant {
   return {
     address: "",
@@ -1119,10 +1120,10 @@ export const StakingRewardParticipant = {
   },
   toAmino(message: StakingRewardParticipant): StakingRewardParticipantAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.joined_at = message.joinedAt === "" ? undefined : message.joinedAt;
+    obj.address = message.address ? message.address : undefined;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.joined_at = message.joinedAt ? message.joinedAt : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardParticipantAminoMsg): StakingRewardParticipant {
@@ -1142,6 +1143,7 @@ export const StakingRewardParticipant = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardParticipant.typeUrl, StakingRewardParticipant);
 function createBasePendingUnlockParticipant(): PendingUnlockParticipant {
   return {
     index: "",
@@ -1233,10 +1235,10 @@ export const PendingUnlockParticipant = {
   },
   toAmino(message: PendingUnlockParticipant): PendingUnlockParticipantAmino {
     const obj: any = {};
-    obj.index = message.index === "" ? undefined : message.index;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.index = message.index ? message.index : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: PendingUnlockParticipantAminoMsg): PendingUnlockParticipant {
@@ -1256,6 +1258,7 @@ export const PendingUnlockParticipant = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PendingUnlockParticipant.typeUrl, PendingUnlockParticipant);
 function createBaseUnlockParticipantsQueue(): UnlockParticipantsQueue {
   return {
     unlockEpochs: []
@@ -1321,11 +1324,7 @@ export const UnlockParticipantsQueue = {
   },
   toAmino(message: UnlockParticipantsQueue): UnlockParticipantsQueueAmino {
     const obj: any = {};
-    if (message.unlockEpochs) {
-      obj.unlockEpochs = message.unlockEpochs.map(e => e.toString());
-    } else {
-      obj.unlockEpochs = message.unlockEpochs;
-    }
+    obj.unlockEpochs = message.unlockEpochs?.length ? message.unlockEpochs.map(e => e.toString()) : undefined;
     return obj;
   },
   fromAminoMsg(object: UnlockParticipantsQueueAminoMsg): UnlockParticipantsQueue {
@@ -1345,6 +1344,7 @@ export const UnlockParticipantsQueue = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(UnlockParticipantsQueue.typeUrl, UnlockParticipantsQueue);
 function createBaseTradingReward(): TradingReward {
   return {
     rewardId: "",
@@ -1469,13 +1469,13 @@ export const TradingReward = {
   },
   toAmino(message: TradingReward): TradingRewardAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.prize_amount = message.prizeAmount === "" ? undefined : message.prizeAmount;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.duration = message.duration === 0 ? undefined : message.duration;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.slots = message.slots === 0 ? undefined : message.slots;
-    obj.expire_at = message.expireAt === 0 ? undefined : message.expireAt;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.prize_amount = message.prizeAmount ? message.prizeAmount : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.duration = message.duration ? message.duration : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.slots = message.slots ? message.slots : undefined;
+    obj.expire_at = message.expireAt ? message.expireAt : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardAminoMsg): TradingReward {
@@ -1495,6 +1495,7 @@ export const TradingReward = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingReward.typeUrl, TradingReward);
 function createBaseTradingRewardExpiration(): TradingRewardExpiration {
   return {
     rewardId: "",
@@ -1564,8 +1565,8 @@ export const TradingRewardExpiration = {
   },
   toAmino(message: TradingRewardExpiration): TradingRewardExpirationAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.expire_at = message.expireAt === 0 ? undefined : message.expireAt;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.expire_at = message.expireAt ? message.expireAt : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardExpirationAminoMsg): TradingRewardExpiration {
@@ -1585,6 +1586,7 @@ export const TradingRewardExpiration = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardExpiration.typeUrl, TradingRewardExpiration);
 function createBaseTradingRewardLeaderboard(): TradingRewardLeaderboard {
   return {
     rewardId: "",
@@ -1652,12 +1654,8 @@ export const TradingRewardLeaderboard = {
   },
   toAmino(message: TradingRewardLeaderboard): TradingRewardLeaderboardAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    if (message.list) {
-      obj.list = message.list.map(e => e ? TradingRewardLeaderboardEntry.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.list = message.list?.length ? message.list.map(e => e ? TradingRewardLeaderboardEntry.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardLeaderboardAminoMsg): TradingRewardLeaderboard {
@@ -1682,6 +1680,7 @@ export const TradingRewardLeaderboard = {
     TradingRewardLeaderboardEntry.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardLeaderboard.typeUrl, TradingRewardLeaderboard);
 function createBaseTradingRewardLeaderboardEntry(): TradingRewardLeaderboardEntry {
   return {
     amount: "",
@@ -1762,9 +1761,9 @@ export const TradingRewardLeaderboardEntry = {
   },
   toAmino(message: TradingRewardLeaderboardEntry): TradingRewardLeaderboardEntryAmino {
     const obj: any = {};
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.created_at = message.createdAt !== BigInt(0) ? message.createdAt?.toString() : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.created_at = message.createdAt ? message.createdAt.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardLeaderboardEntryAminoMsg): TradingRewardLeaderboardEntry {
@@ -1784,6 +1783,7 @@ export const TradingRewardLeaderboardEntry = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardLeaderboardEntry.typeUrl, TradingRewardLeaderboardEntry);
 function createBaseTradingRewardCandidate(): TradingRewardCandidate {
   return {
     rewardId: "",
@@ -1864,9 +1864,9 @@ export const TradingRewardCandidate = {
   },
   toAmino(message: TradingRewardCandidate): TradingRewardCandidateAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardCandidateAminoMsg): TradingRewardCandidate {
@@ -1886,6 +1886,7 @@ export const TradingRewardCandidate = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardCandidate.typeUrl, TradingRewardCandidate);
 function createBaseMarketIdTradingRewardId(): MarketIdTradingRewardId {
   return {
     rewardId: "",
@@ -1955,8 +1956,8 @@ export const MarketIdTradingRewardId = {
   },
   toAmino(message: MarketIdTradingRewardId): MarketIdTradingRewardIdAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
     return obj;
   },
   fromAminoMsg(object: MarketIdTradingRewardIdAminoMsg): MarketIdTradingRewardId {
@@ -1976,6 +1977,7 @@ export const MarketIdTradingRewardId = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MarketIdTradingRewardId.typeUrl, MarketIdTradingRewardId);
 function createBaseStakingRewardsDistributionQueue(): StakingRewardsDistributionQueue {
   return {
     pending: false,
@@ -2045,8 +2047,8 @@ export const StakingRewardsDistributionQueue = {
   },
   toAmino(message: StakingRewardsDistributionQueue): StakingRewardsDistributionQueueAmino {
     const obj: any = {};
-    obj.pending = message.pending === false ? undefined : message.pending;
-    obj.cursor = message.cursor === "" ? undefined : message.cursor;
+    obj.pending = message.pending ? true : undefined;
+    obj.cursor = message.cursor ? message.cursor : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardsDistributionQueueAminoMsg): StakingRewardsDistributionQueue {
@@ -2066,6 +2068,7 @@ export const StakingRewardsDistributionQueue = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardsDistributionQueue.typeUrl, StakingRewardsDistributionQueue);
 function createBaseTradingRewardExpirationQueue(): TradingRewardExpirationQueue {
   return {
     removalEpochs: []
@@ -2131,11 +2134,7 @@ export const TradingRewardExpirationQueue = {
   },
   toAmino(message: TradingRewardExpirationQueue): TradingRewardExpirationQueueAmino {
     const obj: any = {};
-    if (message.removalEpochs) {
-      obj.removal_epochs = message.removalEpochs.map(e => e);
-    } else {
-      obj.removal_epochs = message.removalEpochs;
-    }
+    obj.removal_epochs = message.removalEpochs?.length ? message.removalEpochs.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardExpirationQueueAminoMsg): TradingRewardExpirationQueue {
@@ -2155,6 +2154,7 @@ export const TradingRewardExpirationQueue = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardExpirationQueue.typeUrl, TradingRewardExpirationQueue);
 function createBaseDenomReward(): DenomReward {
   return {
     stakingDenom: "",
@@ -2249,10 +2249,10 @@ export const DenomReward = {
   },
   toAmino(message: DenomReward): DenomRewardAmino {
     const obj: any = {};
-    obj.staking_denom = message.stakingDenom === "" ? undefined : message.stakingDenom;
-    obj.lock = message.lock === 0 ? undefined : message.lock;
-    obj.min_stake = message.minStake !== BigInt(0) ? message.minStake?.toString() : undefined;
-    obj.staked_amount = message.stakedAmount === "" ? undefined : message.stakedAmount;
+    obj.staking_denom = message.stakingDenom ? message.stakingDenom : undefined;
+    obj.lock = message.lock ? message.lock : undefined;
+    obj.min_stake = message.minStake ? message.minStake.toString() : undefined;
+    obj.staked_amount = message.stakedAmount ? message.stakedAmount : "0";
     return obj;
   },
   fromAminoMsg(object: DenomRewardAminoMsg): DenomReward {
@@ -2272,6 +2272,7 @@ export const DenomReward = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomReward.typeUrl, DenomReward);
 function createBaseDenomRewardPrize(): DenomRewardPrize {
   return {
     stakingDenom: "",
@@ -2355,7 +2356,7 @@ export const DenomRewardPrize = {
       message.prizeDenom = object.prize_denom;
     }
     if (object.distributed_stake !== undefined && object.distributed_stake !== null) {
-      message.distributedStake = object.distributed_stake;
+      message.distributedStake = Decimal.fromAtomics(object.distributed_stake, 18).toString();
     }
     if (object.last_distribution_epoch !== undefined && object.last_distribution_epoch !== null) {
       message.lastDistributionEpoch = BigInt(object.last_distribution_epoch);
@@ -2364,10 +2365,10 @@ export const DenomRewardPrize = {
   },
   toAmino(message: DenomRewardPrize): DenomRewardPrizeAmino {
     const obj: any = {};
-    obj.staking_denom = message.stakingDenom === "" ? undefined : message.stakingDenom;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.distributed_stake = message.distributedStake === "" ? undefined : Decimal.fromUserInput(message.distributedStake, 18).atomics;
-    obj.last_distribution_epoch = message.lastDistributionEpoch !== BigInt(0) ? message.lastDistributionEpoch?.toString() : undefined;
+    obj.staking_denom = message.stakingDenom ? message.stakingDenom : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.distributed_stake = Decimal.fromUserInput(message.distributedStake || "0", 18).atomics;
+    obj.last_distribution_epoch = message.lastDistributionEpoch ? message.lastDistributionEpoch.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardPrizeAminoMsg): DenomRewardPrize {
@@ -2387,6 +2388,7 @@ export const DenomRewardPrize = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardPrize.typeUrl, DenomRewardPrize);
 function createBaseDenomRewardParticipant(): DenomRewardParticipant {
   return {
     address: "",
@@ -2468,9 +2470,9 @@ export const DenomRewardParticipant = {
   },
   toAmino(message: DenomRewardParticipant): DenomRewardParticipantAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.staking_denom = message.stakingDenom === "" ? undefined : message.stakingDenom;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.address = message.address ? message.address : undefined;
+    obj.staking_denom = message.stakingDenom ? message.stakingDenom : undefined;
+    obj.amount = message.amount ? message.amount : "0";
     return obj;
   },
   fromAminoMsg(object: DenomRewardParticipantAminoMsg): DenomRewardParticipant {
@@ -2490,6 +2492,7 @@ export const DenomRewardParticipant = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardParticipant.typeUrl, DenomRewardParticipant);
 function createBaseDenomRewardParticipantIndex(): DenomRewardParticipantIndex {
   return {
     address: "",
@@ -2577,16 +2580,16 @@ export const DenomRewardParticipantIndex = {
       message.prizeDenom = object.prize_denom;
     }
     if (object.index !== undefined && object.index !== null) {
-      message.index = object.index;
+      message.index = Decimal.fromAtomics(object.index, 18).toString();
     }
     return message;
   },
   toAmino(message: DenomRewardParticipantIndex): DenomRewardParticipantIndexAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.staking_denom = message.stakingDenom === "" ? undefined : message.stakingDenom;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.index = message.index === "" ? undefined : Decimal.fromUserInput(message.index, 18).atomics;
+    obj.address = message.address ? message.address : undefined;
+    obj.staking_denom = message.stakingDenom ? message.stakingDenom : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.index = Decimal.fromUserInput(message.index || "0", 18).atomics;
     return obj;
   },
   fromAminoMsg(object: DenomRewardParticipantIndexAminoMsg): DenomRewardParticipantIndex {
@@ -2606,6 +2609,7 @@ export const DenomRewardParticipantIndex = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardParticipantIndex.typeUrl, DenomRewardParticipantIndex);
 function createBaseDenomRewardSchedule(): DenomRewardSchedule {
   return {
     scheduleId: "",
@@ -2720,12 +2724,12 @@ export const DenomRewardSchedule = {
   },
   toAmino(message: DenomRewardSchedule): DenomRewardScheduleAmino {
     const obj: any = {};
-    obj.schedule_id = message.scheduleId === "" ? undefined : message.scheduleId;
-    obj.staking_denom = message.stakingDenom === "" ? undefined : message.stakingDenom;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.daily_amount = message.dailyAmount === "" ? undefined : message.dailyAmount;
-    obj.duration = message.duration === 0 ? undefined : message.duration;
-    obj.payouts = message.payouts === 0 ? undefined : message.payouts;
+    obj.schedule_id = message.scheduleId ? message.scheduleId : undefined;
+    obj.staking_denom = message.stakingDenom ? message.stakingDenom : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.daily_amount = message.dailyAmount ? message.dailyAmount : "0";
+    obj.duration = message.duration ? message.duration : undefined;
+    obj.payouts = message.payouts ? message.payouts : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardScheduleAminoMsg): DenomRewardSchedule {
@@ -2745,6 +2749,7 @@ export const DenomRewardSchedule = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardSchedule.typeUrl, DenomRewardSchedule);
 function createBaseDenomRewardsDistributionQueue(): DenomRewardsDistributionQueue {
   return {
     pending: false,
@@ -2816,8 +2821,8 @@ export const DenomRewardsDistributionQueue = {
   },
   toAmino(message: DenomRewardsDistributionQueue): DenomRewardsDistributionQueueAmino {
     const obj: any = {};
-    obj.pending = message.pending === false ? undefined : message.pending;
-    obj.cursor = message.cursor === "" ? undefined : message.cursor;
+    obj.pending = message.pending ? true : undefined;
+    obj.cursor = message.cursor ? message.cursor : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardsDistributionQueueAminoMsg): DenomRewardsDistributionQueue {
@@ -2837,3 +2842,4 @@ export const DenomRewardsDistributionQueue = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardsDistributionQueue.typeUrl, DenomRewardsDistributionQueue);

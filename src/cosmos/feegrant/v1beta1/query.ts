@@ -296,7 +296,7 @@ function createBaseQueryAllowanceRequest(): QueryAllowanceRequest {
  */
 export const QueryAllowanceRequest = {
   typeUrl: "/cosmos.feegrant.v1beta1.QueryAllowanceRequest",
-  aminoType: "cosmos-sdk/QueryAllowanceRequest",
+  aminoType: "/cosmos.feegrant.v1beta1.QueryAllowanceRequest",
   is(o: any): o is QueryAllowanceRequest {
     return o && (o.$typeUrl === QueryAllowanceRequest.typeUrl || typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -353,8 +353,8 @@ export const QueryAllowanceRequest = {
   },
   toAmino(message: QueryAllowanceRequest): QueryAllowanceRequestAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAllowanceRequestAminoMsg): QueryAllowanceRequest {
@@ -362,7 +362,7 @@ export const QueryAllowanceRequest = {
   },
   toAminoMsg(message: QueryAllowanceRequest): QueryAllowanceRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAllowanceRequest",
+      type: "/cosmos.feegrant.v1beta1.QueryAllowanceRequest",
       value: QueryAllowanceRequest.toAmino(message)
     };
   },
@@ -380,6 +380,8 @@ export const QueryAllowanceRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowanceRequest.typeUrl, QueryAllowanceRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowanceRequest.aminoType, QueryAllowanceRequest.typeUrl);
 function createBaseQueryAllowanceResponse(): QueryAllowanceResponse {
   return {
     allowance: undefined
@@ -393,7 +395,7 @@ function createBaseQueryAllowanceResponse(): QueryAllowanceResponse {
  */
 export const QueryAllowanceResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.QueryAllowanceResponse",
-  aminoType: "cosmos-sdk/QueryAllowanceResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.QueryAllowanceResponse",
   is(o: any): o is QueryAllowanceResponse {
     return o && o.$typeUrl === QueryAllowanceResponse.typeUrl;
   },
@@ -448,7 +450,7 @@ export const QueryAllowanceResponse = {
   },
   toAminoMsg(message: QueryAllowanceResponse): QueryAllowanceResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAllowanceResponse",
+      type: "/cosmos.feegrant.v1beta1.QueryAllowanceResponse",
       value: QueryAllowanceResponse.toAmino(message)
     };
   },
@@ -471,6 +473,8 @@ export const QueryAllowanceResponse = {
     Grant.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowanceResponse.typeUrl, QueryAllowanceResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowanceResponse.aminoType, QueryAllowanceResponse.typeUrl);
 function createBaseQueryAllowancesRequest(): QueryAllowancesRequest {
   return {
     grantee: "",
@@ -485,7 +489,7 @@ function createBaseQueryAllowancesRequest(): QueryAllowancesRequest {
  */
 export const QueryAllowancesRequest = {
   typeUrl: "/cosmos.feegrant.v1beta1.QueryAllowancesRequest",
-  aminoType: "cosmos-sdk/QueryAllowancesRequest",
+  aminoType: "/cosmos.feegrant.v1beta1.QueryAllowancesRequest",
   is(o: any): o is QueryAllowancesRequest {
     return o && (o.$typeUrl === QueryAllowancesRequest.typeUrl || typeof o.grantee === "string");
   },
@@ -542,7 +546,7 @@ export const QueryAllowancesRequest = {
   },
   toAmino(message: QueryAllowancesRequest): QueryAllowancesRequestAmino {
     const obj: any = {};
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -551,7 +555,7 @@ export const QueryAllowancesRequest = {
   },
   toAminoMsg(message: QueryAllowancesRequest): QueryAllowancesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAllowancesRequest",
+      type: "/cosmos.feegrant.v1beta1.QueryAllowancesRequest",
       value: QueryAllowancesRequest.toAmino(message)
     };
   },
@@ -574,6 +578,8 @@ export const QueryAllowancesRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowancesRequest.typeUrl, QueryAllowancesRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowancesRequest.aminoType, QueryAllowancesRequest.typeUrl);
 function createBaseQueryAllowancesResponse(): QueryAllowancesResponse {
   return {
     allowances: [],
@@ -588,7 +594,7 @@ function createBaseQueryAllowancesResponse(): QueryAllowancesResponse {
  */
 export const QueryAllowancesResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.QueryAllowancesResponse",
-  aminoType: "cosmos-sdk/QueryAllowancesResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.QueryAllowancesResponse",
   is(o: any): o is QueryAllowancesResponse {
     return o && (o.$typeUrl === QueryAllowancesResponse.typeUrl || Array.isArray(o.allowances) && (!o.allowances.length || Grant.is(o.allowances[0])));
   },
@@ -643,11 +649,7 @@ export const QueryAllowancesResponse = {
   },
   toAmino(message: QueryAllowancesResponse): QueryAllowancesResponseAmino {
     const obj: any = {};
-    if (message.allowances) {
-      obj.allowances = message.allowances.map(e => e ? Grant.toAmino(e) : undefined);
-    } else {
-      obj.allowances = message.allowances;
-    }
+    obj.allowances = message.allowances?.length ? message.allowances.map(e => e ? Grant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -656,7 +658,7 @@ export const QueryAllowancesResponse = {
   },
   toAminoMsg(message: QueryAllowancesResponse): QueryAllowancesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAllowancesResponse",
+      type: "/cosmos.feegrant.v1beta1.QueryAllowancesResponse",
       value: QueryAllowancesResponse.toAmino(message)
     };
   },
@@ -680,6 +682,8 @@ export const QueryAllowancesResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowancesResponse.typeUrl, QueryAllowancesResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowancesResponse.aminoType, QueryAllowancesResponse.typeUrl);
 function createBaseQueryAllowancesByGranterRequest(): QueryAllowancesByGranterRequest {
   return {
     granter: "",
@@ -694,7 +698,7 @@ function createBaseQueryAllowancesByGranterRequest(): QueryAllowancesByGranterRe
  */
 export const QueryAllowancesByGranterRequest = {
   typeUrl: "/cosmos.feegrant.v1beta1.QueryAllowancesByGranterRequest",
-  aminoType: "cosmos-sdk/QueryAllowancesByGranterRequest",
+  aminoType: "/cosmos.feegrant.v1beta1.QueryAllowancesByGranterRequest",
   is(o: any): o is QueryAllowancesByGranterRequest {
     return o && (o.$typeUrl === QueryAllowancesByGranterRequest.typeUrl || typeof o.granter === "string");
   },
@@ -751,7 +755,7 @@ export const QueryAllowancesByGranterRequest = {
   },
   toAmino(message: QueryAllowancesByGranterRequest): QueryAllowancesByGranterRequestAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
+    obj.granter = message.granter ? message.granter : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -760,7 +764,7 @@ export const QueryAllowancesByGranterRequest = {
   },
   toAminoMsg(message: QueryAllowancesByGranterRequest): QueryAllowancesByGranterRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAllowancesByGranterRequest",
+      type: "/cosmos.feegrant.v1beta1.QueryAllowancesByGranterRequest",
       value: QueryAllowancesByGranterRequest.toAmino(message)
     };
   },
@@ -783,6 +787,8 @@ export const QueryAllowancesByGranterRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowancesByGranterRequest.typeUrl, QueryAllowancesByGranterRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowancesByGranterRequest.aminoType, QueryAllowancesByGranterRequest.typeUrl);
 function createBaseQueryAllowancesByGranterResponse(): QueryAllowancesByGranterResponse {
   return {
     allowances: [],
@@ -797,7 +803,7 @@ function createBaseQueryAllowancesByGranterResponse(): QueryAllowancesByGranterR
  */
 export const QueryAllowancesByGranterResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.QueryAllowancesByGranterResponse",
-  aminoType: "cosmos-sdk/QueryAllowancesByGranterResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.QueryAllowancesByGranterResponse",
   is(o: any): o is QueryAllowancesByGranterResponse {
     return o && (o.$typeUrl === QueryAllowancesByGranterResponse.typeUrl || Array.isArray(o.allowances) && (!o.allowances.length || Grant.is(o.allowances[0])));
   },
@@ -852,11 +858,7 @@ export const QueryAllowancesByGranterResponse = {
   },
   toAmino(message: QueryAllowancesByGranterResponse): QueryAllowancesByGranterResponseAmino {
     const obj: any = {};
-    if (message.allowances) {
-      obj.allowances = message.allowances.map(e => e ? Grant.toAmino(e) : undefined);
-    } else {
-      obj.allowances = message.allowances;
-    }
+    obj.allowances = message.allowances?.length ? message.allowances.map(e => e ? Grant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -865,7 +867,7 @@ export const QueryAllowancesByGranterResponse = {
   },
   toAminoMsg(message: QueryAllowancesByGranterResponse): QueryAllowancesByGranterResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAllowancesByGranterResponse",
+      type: "/cosmos.feegrant.v1beta1.QueryAllowancesByGranterResponse",
       value: QueryAllowancesByGranterResponse.toAmino(message)
     };
   },
@@ -889,3 +891,5 @@ export const QueryAllowancesByGranterResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowancesByGranterResponse.typeUrl, QueryAllowancesByGranterResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowancesByGranterResponse.aminoType, QueryAllowancesByGranterResponse.typeUrl);

@@ -148,12 +148,8 @@ export const MsgLoadTest = {
   },
   toAmino(message: MsgLoadTest): MsgLoadTestAmino {
     const obj: any = {};
-    obj.caller = message.caller ? base64FromBytes(message.caller) : undefined;
-    if (message.ops) {
-      obj.ops = message.ops.map(e => e ? Op.toAmino(e) : undefined);
-    } else {
-      obj.ops = message.ops;
-    }
+    obj.caller = message.caller?.length ? base64FromBytes(message.caller) : undefined;
+    obj.ops = message.ops?.length ? message.ops.map(e => e ? Op.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgLoadTestAminoMsg): MsgLoadTest {
@@ -184,6 +180,8 @@ export const MsgLoadTest = {
     Op.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgLoadTest.typeUrl, MsgLoadTest);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgLoadTest.aminoType, MsgLoadTest.typeUrl);
 function createBaseMsgLoadTestResponse(): MsgLoadTestResponse {
   return {
     totalTime: BigInt(0),
@@ -198,7 +196,7 @@ function createBaseMsgLoadTestResponse(): MsgLoadTestResponse {
  */
 export const MsgLoadTestResponse = {
   typeUrl: "/cosmos.benchmark.v1.MsgLoadTestResponse",
-  aminoType: "cosmos-sdk/MsgLoadTestResponse",
+  aminoType: "/cosmos.benchmark.v1.MsgLoadTestResponse",
   is(o: any): o is MsgLoadTestResponse {
     return o && (o.$typeUrl === MsgLoadTestResponse.typeUrl || typeof o.totalTime === "bigint" && typeof o.totalErrors === "bigint");
   },
@@ -255,8 +253,8 @@ export const MsgLoadTestResponse = {
   },
   toAmino(message: MsgLoadTestResponse): MsgLoadTestResponseAmino {
     const obj: any = {};
-    obj.total_time = message.totalTime !== BigInt(0) ? message.totalTime?.toString() : undefined;
-    obj.total_errors = message.totalErrors !== BigInt(0) ? message.totalErrors?.toString() : undefined;
+    obj.total_time = message.totalTime ? message.totalTime.toString() : undefined;
+    obj.total_errors = message.totalErrors ? message.totalErrors.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgLoadTestResponseAminoMsg): MsgLoadTestResponse {
@@ -264,7 +262,7 @@ export const MsgLoadTestResponse = {
   },
   toAminoMsg(message: MsgLoadTestResponse): MsgLoadTestResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgLoadTestResponse",
+      type: "/cosmos.benchmark.v1.MsgLoadTestResponse",
       value: MsgLoadTestResponse.toAmino(message)
     };
   },
@@ -282,3 +280,5 @@ export const MsgLoadTestResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgLoadTestResponse.typeUrl, MsgLoadTestResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgLoadTestResponse.aminoType, MsgLoadTestResponse.typeUrl);

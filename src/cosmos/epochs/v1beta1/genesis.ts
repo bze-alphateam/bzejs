@@ -209,7 +209,7 @@ function createBaseEpochInfo(): EpochInfo {
  */
 export const EpochInfo = {
   typeUrl: "/cosmos.epochs.v1beta1.EpochInfo",
-  aminoType: "cosmos-sdk/EpochInfo",
+  aminoType: "/cosmos.epochs.v1beta1.EpochInfo",
   is(o: any): o is EpochInfo {
     return o && (o.$typeUrl === EpochInfo.typeUrl || typeof o.identifier === "string" && Timestamp.is(o.startTime) && Duration.is(o.duration) && typeof o.currentEpoch === "bigint" && Timestamp.is(o.currentEpochStartTime) && typeof o.epochCountingStarted === "boolean" && typeof o.currentEpochStartHeight === "bigint");
   },
@@ -316,13 +316,13 @@ export const EpochInfo = {
   },
   toAmino(message: EpochInfo): EpochInfoAmino {
     const obj: any = {};
-    obj.identifier = message.identifier === "" ? undefined : message.identifier;
-    obj.start_time = message.startTime ? Timestamp.toAmino(toTimestamp(message.startTime)) : undefined;
-    obj.duration = message.duration ? Duration.toAmino(message.duration) : undefined;
-    obj.current_epoch = message.currentEpoch !== BigInt(0) ? message.currentEpoch?.toString() : undefined;
-    obj.current_epoch_start_time = message.currentEpochStartTime ? Timestamp.toAmino(toTimestamp(message.currentEpochStartTime)) : undefined;
-    obj.epoch_counting_started = message.epochCountingStarted === false ? undefined : message.epochCountingStarted;
-    obj.current_epoch_start_height = message.currentEpochStartHeight !== BigInt(0) ? message.currentEpochStartHeight?.toString() : undefined;
+    obj.identifier = message.identifier ? message.identifier : undefined;
+    obj.start_time = Timestamp.toAmino(toTimestamp(message.startTime ?? new Date(-62135596800000)));
+    obj.duration = Duration.toAmino(message.duration ?? Duration.fromPartial({}));
+    obj.current_epoch = message.currentEpoch ? message.currentEpoch.toString() : undefined;
+    obj.current_epoch_start_time = Timestamp.toAmino(toTimestamp(message.currentEpochStartTime ?? new Date(-62135596800000)));
+    obj.epoch_counting_started = message.epochCountingStarted ? true : undefined;
+    obj.current_epoch_start_height = message.currentEpochStartHeight ? message.currentEpochStartHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EpochInfoAminoMsg): EpochInfo {
@@ -330,7 +330,7 @@ export const EpochInfo = {
   },
   toAminoMsg(message: EpochInfo): EpochInfoAminoMsg {
     return {
-      type: "cosmos-sdk/EpochInfo",
+      type: "/cosmos.epochs.v1beta1.EpochInfo",
       value: EpochInfo.toAmino(message)
     };
   },
@@ -348,6 +348,8 @@ export const EpochInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EpochInfo.typeUrl, EpochInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(EpochInfo.aminoType, EpochInfo.typeUrl);
 function createBaseGenesisState(): GenesisState {
   return {
     epochs: []
@@ -361,7 +363,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.epochs.v1beta1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.epochs.v1beta1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.epochs) && (!o.epochs.length || EpochInfo.is(o.epochs[0])));
   },
@@ -406,11 +408,7 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.epochs) {
-      obj.epochs = message.epochs.map(e => e ? EpochInfo.toAmino(e) : undefined);
-    } else {
-      obj.epochs = message.epochs;
-    }
+    obj.epochs = message.epochs?.length ? message.epochs.map(e => e ? EpochInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -418,7 +416,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.epochs.v1beta1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -441,3 +439,5 @@ export const GenesisState = {
     EpochInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

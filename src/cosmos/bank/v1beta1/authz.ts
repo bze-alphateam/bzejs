@@ -122,16 +122,8 @@ export const SendAuthorization = {
   },
   toAmino(message: SendAuthorization): SendAuthorizationAmino {
     const obj: any = {};
-    if (message.spendLimit) {
-      obj.spend_limit = message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.spend_limit = message.spendLimit;
-    }
-    if (message.allowList) {
-      obj.allow_list = message.allowList.map(e => e);
-    } else {
-      obj.allow_list = message.allowList;
-    }
+    obj.spend_limit = message.spendLimit?.length ? message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.allow_list = message.allowList?.length ? message.allowList.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: SendAuthorizationAminoMsg): SendAuthorization {
@@ -164,3 +156,5 @@ export const SendAuthorization = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SendAuthorization.typeUrl, SendAuthorization);
+GlobalDecoderRegistry.registerAminoProtoMapping(SendAuthorization.aminoType, SendAuthorization.typeUrl);

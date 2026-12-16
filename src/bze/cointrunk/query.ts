@@ -472,6 +472,7 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: Params.fromPartial({})
@@ -531,7 +532,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -556,6 +557,7 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
 function createBaseQueryAcceptedDomainRequest(): QueryAcceptedDomainRequest {
   return {
     pagination: undefined
@@ -639,6 +641,7 @@ export const QueryAcceptedDomainRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAcceptedDomainRequest.typeUrl, QueryAcceptedDomainRequest);
 function createBaseQueryAcceptedDomainResponse(): QueryAcceptedDomainResponse {
   return {
     acceptedDomain: [],
@@ -706,11 +709,7 @@ export const QueryAcceptedDomainResponse = {
   },
   toAmino(message: QueryAcceptedDomainResponse): QueryAcceptedDomainResponseAmino {
     const obj: any = {};
-    if (message.acceptedDomain) {
-      obj.acceptedDomain = message.acceptedDomain.map(e => e ? AcceptedDomain.toAmino(e) : undefined);
-    } else {
-      obj.acceptedDomain = message.acceptedDomain;
-    }
+    obj.acceptedDomain = message.acceptedDomain?.length ? message.acceptedDomain.map(e => e ? AcceptedDomain.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -737,6 +736,7 @@ export const QueryAcceptedDomainResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAcceptedDomainResponse.typeUrl, QueryAcceptedDomainResponse);
 function createBaseQueryAllAnonArticlesCountersRequest(): QueryAllAnonArticlesCountersRequest {
   return {
     pagination: undefined
@@ -820,6 +820,7 @@ export const QueryAllAnonArticlesCountersRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllAnonArticlesCountersRequest.typeUrl, QueryAllAnonArticlesCountersRequest);
 function createBaseQueryAllAnonArticlesCountersResponse(): QueryAllAnonArticlesCountersResponse {
   return {
     anonArticlesCounters: [],
@@ -887,11 +888,7 @@ export const QueryAllAnonArticlesCountersResponse = {
   },
   toAmino(message: QueryAllAnonArticlesCountersResponse): QueryAllAnonArticlesCountersResponseAmino {
     const obj: any = {};
-    if (message.anonArticlesCounters) {
-      obj.AnonArticlesCounters = message.anonArticlesCounters.map(e => e ? AnonArticlesCounter.toAmino(e) : undefined);
-    } else {
-      obj.AnonArticlesCounters = message.anonArticlesCounters;
-    }
+    obj.AnonArticlesCounters = message.anonArticlesCounters?.length ? message.anonArticlesCounters.map(e => e ? AnonArticlesCounter.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -918,6 +915,7 @@ export const QueryAllAnonArticlesCountersResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllAnonArticlesCountersResponse.typeUrl, QueryAllAnonArticlesCountersResponse);
 function createBaseQueryAllArticlesRequest(): QueryAllArticlesRequest {
   return {
     pagination: undefined
@@ -1001,6 +999,7 @@ export const QueryAllArticlesRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllArticlesRequest.typeUrl, QueryAllArticlesRequest);
 function createBaseQueryAllArticlesResponse(): QueryAllArticlesResponse {
   return {
     article: [],
@@ -1068,11 +1067,7 @@ export const QueryAllArticlesResponse = {
   },
   toAmino(message: QueryAllArticlesResponse): QueryAllArticlesResponseAmino {
     const obj: any = {};
-    if (message.article) {
-      obj.article = message.article.map(e => e ? Article.toAmino(e) : undefined);
-    } else {
-      obj.article = message.article;
-    }
+    obj.article = message.article?.length ? message.article.map(e => e ? Article.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1099,6 +1094,7 @@ export const QueryAllArticlesResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllArticlesResponse.typeUrl, QueryAllArticlesResponse);
 function createBaseQueryPublishersRequest(): QueryPublishersRequest {
   return {
     pagination: undefined
@@ -1182,6 +1178,7 @@ export const QueryPublishersRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPublishersRequest.typeUrl, QueryPublishersRequest);
 function createBaseQueryPublishersResponse(): QueryPublishersResponse {
   return {
     publisher: [],
@@ -1249,11 +1246,7 @@ export const QueryPublishersResponse = {
   },
   toAmino(message: QueryPublishersResponse): QueryPublishersResponseAmino {
     const obj: any = {};
-    if (message.publisher) {
-      obj.publisher = message.publisher.map(e => e ? Publisher.toAmino(e) : undefined);
-    } else {
-      obj.publisher = message.publisher;
-    }
+    obj.publisher = message.publisher?.length ? message.publisher.map(e => e ? Publisher.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1280,6 +1273,7 @@ export const QueryPublishersResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPublishersResponse.typeUrl, QueryPublishersResponse);
 function createBaseQueryPublisherRequest(): QueryPublisherRequest {
   return {
     address: ""
@@ -1338,7 +1332,7 @@ export const QueryPublisherRequest = {
   },
   toAmino(message: QueryPublisherRequest): QueryPublisherRequestAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryPublisherRequestAminoMsg): QueryPublisherRequest {
@@ -1358,6 +1352,7 @@ export const QueryPublisherRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPublisherRequest.typeUrl, QueryPublisherRequest);
 function createBaseQueryPublisherResponse(): QueryPublisherResponse {
   return {
     publisher: undefined
@@ -1441,3 +1436,4 @@ export const QueryPublisherResponse = {
     Publisher.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPublisherResponse.typeUrl, QueryPublisherResponse);

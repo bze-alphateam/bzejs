@@ -513,7 +513,7 @@ function createBaseConnectionEnd(): ConnectionEnd {
  */
 export const ConnectionEnd = {
   typeUrl: "/ibc.core.connection.v1.ConnectionEnd",
-  aminoType: "cosmos-sdk/ConnectionEnd",
+  aminoType: "/ibc.core.connection.v1.ConnectionEnd",
   is(o: any): o is ConnectionEnd {
     return o && (o.$typeUrl === ConnectionEnd.typeUrl || typeof o.clientId === "string" && Array.isArray(o.versions) && (!o.versions.length || Version.is(o.versions[0])) && isSet(o.state) && Counterparty.is(o.counterparty) && typeof o.delayPeriod === "bigint");
   },
@@ -598,15 +598,11 @@ export const ConnectionEnd = {
   },
   toAmino(message: ConnectionEnd): ConnectionEndAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.versions) {
-      obj.versions = message.versions.map(e => e ? Version.toAmino(e) : undefined);
-    } else {
-      obj.versions = message.versions;
-    }
-    obj.state = message.state === 0 ? undefined : message.state;
-    obj.counterparty = message.counterparty ? Counterparty.toAmino(message.counterparty) : undefined;
-    obj.delay_period = message.delayPeriod !== BigInt(0) ? message.delayPeriod?.toString() : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.versions = message.versions?.length ? message.versions.map(e => e ? Version.toAmino(e) : undefined) : undefined;
+    obj.state = message.state ? message.state : undefined;
+    obj.counterparty = Counterparty.toAmino(message.counterparty ?? Counterparty.fromPartial({}));
+    obj.delay_period = message.delayPeriod ? message.delayPeriod.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ConnectionEndAminoMsg): ConnectionEnd {
@@ -614,7 +610,7 @@ export const ConnectionEnd = {
   },
   toAminoMsg(message: ConnectionEnd): ConnectionEndAminoMsg {
     return {
-      type: "cosmos-sdk/ConnectionEnd",
+      type: "/ibc.core.connection.v1.ConnectionEnd",
       value: ConnectionEnd.toAmino(message)
     };
   },
@@ -638,6 +634,8 @@ export const ConnectionEnd = {
     Counterparty.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ConnectionEnd.typeUrl, ConnectionEnd);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConnectionEnd.aminoType, ConnectionEnd.typeUrl);
 function createBaseIdentifiedConnection(): IdentifiedConnection {
   return {
     id: "",
@@ -657,7 +655,7 @@ function createBaseIdentifiedConnection(): IdentifiedConnection {
  */
 export const IdentifiedConnection = {
   typeUrl: "/ibc.core.connection.v1.IdentifiedConnection",
-  aminoType: "cosmos-sdk/IdentifiedConnection",
+  aminoType: "/ibc.core.connection.v1.IdentifiedConnection",
   is(o: any): o is IdentifiedConnection {
     return o && (o.$typeUrl === IdentifiedConnection.typeUrl || typeof o.id === "string" && typeof o.clientId === "string" && Array.isArray(o.versions) && (!o.versions.length || Version.is(o.versions[0])) && isSet(o.state) && Counterparty.is(o.counterparty) && typeof o.delayPeriod === "bigint");
   },
@@ -752,16 +750,12 @@ export const IdentifiedConnection = {
   },
   toAmino(message: IdentifiedConnection): IdentifiedConnectionAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.versions) {
-      obj.versions = message.versions.map(e => e ? Version.toAmino(e) : undefined);
-    } else {
-      obj.versions = message.versions;
-    }
-    obj.state = message.state === 0 ? undefined : message.state;
-    obj.counterparty = message.counterparty ? Counterparty.toAmino(message.counterparty) : undefined;
-    obj.delay_period = message.delayPeriod !== BigInt(0) ? message.delayPeriod?.toString() : undefined;
+    obj.id = message.id ? message.id : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.versions = message.versions?.length ? message.versions.map(e => e ? Version.toAmino(e) : undefined) : undefined;
+    obj.state = message.state ? message.state : undefined;
+    obj.counterparty = Counterparty.toAmino(message.counterparty ?? Counterparty.fromPartial({}));
+    obj.delay_period = message.delayPeriod ? message.delayPeriod.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: IdentifiedConnectionAminoMsg): IdentifiedConnection {
@@ -769,7 +763,7 @@ export const IdentifiedConnection = {
   },
   toAminoMsg(message: IdentifiedConnection): IdentifiedConnectionAminoMsg {
     return {
-      type: "cosmos-sdk/IdentifiedConnection",
+      type: "/ibc.core.connection.v1.IdentifiedConnection",
       value: IdentifiedConnection.toAmino(message)
     };
   },
@@ -793,6 +787,8 @@ export const IdentifiedConnection = {
     Counterparty.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(IdentifiedConnection.typeUrl, IdentifiedConnection);
+GlobalDecoderRegistry.registerAminoProtoMapping(IdentifiedConnection.aminoType, IdentifiedConnection.typeUrl);
 function createBaseCounterparty(): Counterparty {
   return {
     clientId: "",
@@ -808,7 +804,7 @@ function createBaseCounterparty(): Counterparty {
  */
 export const Counterparty = {
   typeUrl: "/ibc.core.connection.v1.Counterparty",
-  aminoType: "cosmos-sdk/Counterparty",
+  aminoType: "/ibc.core.connection.v1.Counterparty",
   is(o: any): o is Counterparty {
     return o && (o.$typeUrl === Counterparty.typeUrl || typeof o.clientId === "string" && typeof o.connectionId === "string" && MerklePrefix.is(o.prefix));
   },
@@ -875,9 +871,9 @@ export const Counterparty = {
   },
   toAmino(message: Counterparty): CounterpartyAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.connection_id = message.connectionId === "" ? undefined : message.connectionId;
-    obj.prefix = message.prefix ? MerklePrefix.toAmino(message.prefix) : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.connection_id = message.connectionId ? message.connectionId : undefined;
+    obj.prefix = MerklePrefix.toAmino(message.prefix ?? MerklePrefix.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: CounterpartyAminoMsg): Counterparty {
@@ -885,7 +881,7 @@ export const Counterparty = {
   },
   toAminoMsg(message: Counterparty): CounterpartyAminoMsg {
     return {
-      type: "cosmos-sdk/Counterparty",
+      type: "/ibc.core.connection.v1.Counterparty",
       value: Counterparty.toAmino(message)
     };
   },
@@ -908,6 +904,8 @@ export const Counterparty = {
     MerklePrefix.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Counterparty.typeUrl, Counterparty);
+GlobalDecoderRegistry.registerAminoProtoMapping(Counterparty.aminoType, Counterparty.typeUrl);
 function createBaseClientPaths(): ClientPaths {
   return {
     paths: []
@@ -921,7 +919,7 @@ function createBaseClientPaths(): ClientPaths {
  */
 export const ClientPaths = {
   typeUrl: "/ibc.core.connection.v1.ClientPaths",
-  aminoType: "cosmos-sdk/ClientPaths",
+  aminoType: "/ibc.core.connection.v1.ClientPaths",
   is(o: any): o is ClientPaths {
     return o && (o.$typeUrl === ClientPaths.typeUrl || Array.isArray(o.paths) && (!o.paths.length || typeof o.paths[0] === "string"));
   },
@@ -966,11 +964,7 @@ export const ClientPaths = {
   },
   toAmino(message: ClientPaths): ClientPathsAmino {
     const obj: any = {};
-    if (message.paths) {
-      obj.paths = message.paths.map(e => e);
-    } else {
-      obj.paths = message.paths;
-    }
+    obj.paths = message.paths?.length ? message.paths.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ClientPathsAminoMsg): ClientPaths {
@@ -978,7 +972,7 @@ export const ClientPaths = {
   },
   toAminoMsg(message: ClientPaths): ClientPathsAminoMsg {
     return {
-      type: "cosmos-sdk/ClientPaths",
+      type: "/ibc.core.connection.v1.ClientPaths",
       value: ClientPaths.toAmino(message)
     };
   },
@@ -996,6 +990,8 @@ export const ClientPaths = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientPaths.typeUrl, ClientPaths);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientPaths.aminoType, ClientPaths.typeUrl);
 function createBaseConnectionPaths(): ConnectionPaths {
   return {
     clientId: "",
@@ -1010,7 +1006,7 @@ function createBaseConnectionPaths(): ConnectionPaths {
  */
 export const ConnectionPaths = {
   typeUrl: "/ibc.core.connection.v1.ConnectionPaths",
-  aminoType: "cosmos-sdk/ConnectionPaths",
+  aminoType: "/ibc.core.connection.v1.ConnectionPaths",
   is(o: any): o is ConnectionPaths {
     return o && (o.$typeUrl === ConnectionPaths.typeUrl || typeof o.clientId === "string" && Array.isArray(o.paths) && (!o.paths.length || typeof o.paths[0] === "string"));
   },
@@ -1065,12 +1061,8 @@ export const ConnectionPaths = {
   },
   toAmino(message: ConnectionPaths): ConnectionPathsAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.paths) {
-      obj.paths = message.paths.map(e => e);
-    } else {
-      obj.paths = message.paths;
-    }
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.paths = message.paths?.length ? message.paths.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConnectionPathsAminoMsg): ConnectionPaths {
@@ -1078,7 +1070,7 @@ export const ConnectionPaths = {
   },
   toAminoMsg(message: ConnectionPaths): ConnectionPathsAminoMsg {
     return {
-      type: "cosmos-sdk/ConnectionPaths",
+      type: "/ibc.core.connection.v1.ConnectionPaths",
       value: ConnectionPaths.toAmino(message)
     };
   },
@@ -1096,6 +1088,8 @@ export const ConnectionPaths = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConnectionPaths.typeUrl, ConnectionPaths);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConnectionPaths.aminoType, ConnectionPaths.typeUrl);
 function createBaseVersion(): Version {
   return {
     identifier: "",
@@ -1111,7 +1105,7 @@ function createBaseVersion(): Version {
  */
 export const Version = {
   typeUrl: "/ibc.core.connection.v1.Version",
-  aminoType: "cosmos-sdk/Version",
+  aminoType: "/ibc.core.connection.v1.Version",
   is(o: any): o is Version {
     return o && (o.$typeUrl === Version.typeUrl || typeof o.identifier === "string" && Array.isArray(o.features) && (!o.features.length || typeof o.features[0] === "string"));
   },
@@ -1166,12 +1160,8 @@ export const Version = {
   },
   toAmino(message: Version): VersionAmino {
     const obj: any = {};
-    obj.identifier = message.identifier === "" ? undefined : message.identifier;
-    if (message.features) {
-      obj.features = message.features.map(e => e);
-    } else {
-      obj.features = message.features;
-    }
+    obj.identifier = message.identifier ? message.identifier : undefined;
+    obj.features = message.features?.length ? message.features.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: VersionAminoMsg): Version {
@@ -1179,7 +1169,7 @@ export const Version = {
   },
   toAminoMsg(message: Version): VersionAminoMsg {
     return {
-      type: "cosmos-sdk/Version",
+      type: "/ibc.core.connection.v1.Version",
       value: Version.toAmino(message)
     };
   },
@@ -1197,6 +1187,8 @@ export const Version = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Version.typeUrl, Version);
+GlobalDecoderRegistry.registerAminoProtoMapping(Version.aminoType, Version.typeUrl);
 function createBaseParams(): Params {
   return {
     maxExpectedTimePerBlock: BigInt(0)
@@ -1210,7 +1202,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/ibc.core.connection.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/ibc.core.connection.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || typeof o.maxExpectedTimePerBlock === "bigint");
   },
@@ -1257,7 +1249,7 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.max_expected_time_per_block = message.maxExpectedTimePerBlock !== BigInt(0) ? message.maxExpectedTimePerBlock?.toString() : undefined;
+    obj.max_expected_time_per_block = message.maxExpectedTimePerBlock ? message.maxExpectedTimePerBlock.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -1265,7 +1257,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/ibc.core.connection.v1.Params",
       value: Params.toAmino(message)
     };
   },
@@ -1283,3 +1275,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

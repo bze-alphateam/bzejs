@@ -97,7 +97,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/ibc.lightclients.wasm.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/ibc.lightclients.wasm.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.contracts) && (!o.contracts.length || Contract.is(o.contracts[0])));
   },
@@ -142,11 +142,7 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.contracts) {
-      obj.contracts = message.contracts.map(e => e ? Contract.toAmino(e) : undefined);
-    } else {
-      obj.contracts = message.contracts;
-    }
+    obj.contracts = message.contracts?.length ? message.contracts.map(e => e ? Contract.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -154,7 +150,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/ibc.lightclients.wasm.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -177,6 +173,8 @@ export const GenesisState = {
     Contract.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);
 function createBaseContract(): Contract {
   return {
     codeBytes: new Uint8Array()
@@ -190,7 +188,7 @@ function createBaseContract(): Contract {
  */
 export const Contract = {
   typeUrl: "/ibc.lightclients.wasm.v1.Contract",
-  aminoType: "cosmos-sdk/Contract",
+  aminoType: "/ibc.lightclients.wasm.v1.Contract",
   is(o: any): o is Contract {
     return o && (o.$typeUrl === Contract.typeUrl || o.codeBytes instanceof Uint8Array || typeof o.codeBytes === "string");
   },
@@ -237,7 +235,7 @@ export const Contract = {
   },
   toAmino(message: Contract): ContractAmino {
     const obj: any = {};
-    obj.code_bytes = message.codeBytes ? base64FromBytes(message.codeBytes) : undefined;
+    obj.code_bytes = message.codeBytes?.length ? base64FromBytes(message.codeBytes) : undefined;
     return obj;
   },
   fromAminoMsg(object: ContractAminoMsg): Contract {
@@ -245,7 +243,7 @@ export const Contract = {
   },
   toAminoMsg(message: Contract): ContractAminoMsg {
     return {
-      type: "cosmos-sdk/Contract",
+      type: "/ibc.lightclients.wasm.v1.Contract",
       value: Contract.toAmino(message)
     };
   },
@@ -263,3 +261,5 @@ export const Contract = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Contract.typeUrl, Contract);
+GlobalDecoderRegistry.registerAminoProtoMapping(Contract.aminoType, Contract.typeUrl);

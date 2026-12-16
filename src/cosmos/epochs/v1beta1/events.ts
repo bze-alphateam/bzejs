@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * EventEpochEnd is an event emitted when an epoch end.
  * @name EventEpochEnd
@@ -86,7 +87,7 @@ function createBaseEventEpochEnd(): EventEpochEnd {
  */
 export const EventEpochEnd = {
   typeUrl: "/cosmos.epochs.v1beta1.EventEpochEnd",
-  aminoType: "cosmos-sdk/EventEpochEnd",
+  aminoType: "/cosmos.epochs.v1beta1.EventEpochEnd",
   is(o: any): o is EventEpochEnd {
     return o && (o.$typeUrl === EventEpochEnd.typeUrl || typeof o.epochNumber === "bigint");
   },
@@ -133,7 +134,7 @@ export const EventEpochEnd = {
   },
   toAmino(message: EventEpochEnd): EventEpochEndAmino {
     const obj: any = {};
-    obj.epoch_number = message.epochNumber !== BigInt(0) ? message.epochNumber?.toString() : undefined;
+    obj.epoch_number = message.epochNumber ? message.epochNumber.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EventEpochEndAminoMsg): EventEpochEnd {
@@ -141,7 +142,7 @@ export const EventEpochEnd = {
   },
   toAminoMsg(message: EventEpochEnd): EventEpochEndAminoMsg {
     return {
-      type: "cosmos-sdk/EventEpochEnd",
+      type: "/cosmos.epochs.v1beta1.EventEpochEnd",
       value: EventEpochEnd.toAmino(message)
     };
   },
@@ -159,6 +160,8 @@ export const EventEpochEnd = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EventEpochEnd.typeUrl, EventEpochEnd);
+GlobalDecoderRegistry.registerAminoProtoMapping(EventEpochEnd.aminoType, EventEpochEnd.typeUrl);
 function createBaseEventEpochStart(): EventEpochStart {
   return {
     epochNumber: BigInt(0),
@@ -173,7 +176,7 @@ function createBaseEventEpochStart(): EventEpochStart {
  */
 export const EventEpochStart = {
   typeUrl: "/cosmos.epochs.v1beta1.EventEpochStart",
-  aminoType: "cosmos-sdk/EventEpochStart",
+  aminoType: "/cosmos.epochs.v1beta1.EventEpochStart",
   is(o: any): o is EventEpochStart {
     return o && (o.$typeUrl === EventEpochStart.typeUrl || typeof o.epochNumber === "bigint" && typeof o.epochStartTime === "bigint");
   },
@@ -230,8 +233,8 @@ export const EventEpochStart = {
   },
   toAmino(message: EventEpochStart): EventEpochStartAmino {
     const obj: any = {};
-    obj.epoch_number = message.epochNumber !== BigInt(0) ? message.epochNumber?.toString() : undefined;
-    obj.epoch_start_time = message.epochStartTime !== BigInt(0) ? message.epochStartTime?.toString() : undefined;
+    obj.epoch_number = message.epochNumber ? message.epochNumber.toString() : undefined;
+    obj.epoch_start_time = message.epochStartTime ? message.epochStartTime.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EventEpochStartAminoMsg): EventEpochStart {
@@ -239,7 +242,7 @@ export const EventEpochStart = {
   },
   toAminoMsg(message: EventEpochStart): EventEpochStartAminoMsg {
     return {
-      type: "cosmos-sdk/EventEpochStart",
+      type: "/cosmos.epochs.v1beta1.EventEpochStart",
       value: EventEpochStart.toAmino(message)
     };
   },
@@ -257,3 +260,5 @@ export const EventEpochStart = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EventEpochStart.typeUrl, EventEpochStart);
+GlobalDecoderRegistry.registerAminoProtoMapping(EventEpochStart.aminoType, EventEpochStart.typeUrl);

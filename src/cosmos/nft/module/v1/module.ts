@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Module is the config object of the nft module.
  * @name Module
@@ -40,7 +41,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.nft.module.v1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.nft.module.v1.Module",
   is(o: any): o is Module {
     return o && o.$typeUrl === Module.typeUrl;
   },
@@ -84,7 +85,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.nft.module.v1.Module",
       value: Module.toAmino(message)
     };
   },
@@ -102,3 +103,5 @@ export const Module = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Module.typeUrl, Module);
+GlobalDecoderRegistry.registerAminoProtoMapping(Module.aminoType, Module.typeUrl);

@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../../registry";
 import { bytesFromBase64, base64FromBytes } from "../../../../../helpers";
 /**
  * Params defines the set of on-chain interchain accounts parameters.
@@ -126,7 +127,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/ibc.applications.interchain_accounts.host.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/ibc.applications.interchain_accounts.host.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || typeof o.hostEnabled === "boolean" && Array.isArray(o.allowMessages) && (!o.allowMessages.length || typeof o.allowMessages[0] === "string"));
   },
@@ -181,12 +182,8 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.host_enabled = message.hostEnabled === false ? undefined : message.hostEnabled;
-    if (message.allowMessages) {
-      obj.allow_messages = message.allowMessages.map(e => e);
-    } else {
-      obj.allow_messages = message.allowMessages;
-    }
+    obj.host_enabled = message.hostEnabled ? true : undefined;
+    obj.allow_messages = message.allowMessages?.length ? message.allowMessages.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -194,7 +191,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/ibc.applications.interchain_accounts.host.v1.Params",
       value: Params.toAmino(message)
     };
   },
@@ -212,6 +209,8 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);
 function createBaseQueryRequest(): QueryRequest {
   return {
     path: "",
@@ -227,7 +226,7 @@ function createBaseQueryRequest(): QueryRequest {
  */
 export const QueryRequest = {
   typeUrl: "/ibc.applications.interchain_accounts.host.v1.QueryRequest",
-  aminoType: "cosmos-sdk/QueryRequest",
+  aminoType: "/ibc.applications.interchain_accounts.host.v1.QueryRequest",
   is(o: any): o is QueryRequest {
     return o && (o.$typeUrl === QueryRequest.typeUrl || typeof o.path === "string" && (o.data instanceof Uint8Array || typeof o.data === "string"));
   },
@@ -284,8 +283,8 @@ export const QueryRequest = {
   },
   toAmino(message: QueryRequest): QueryRequestAmino {
     const obj: any = {};
-    obj.path = message.path === "" ? undefined : message.path;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.path = message.path ? message.path : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryRequestAminoMsg): QueryRequest {
@@ -293,7 +292,7 @@ export const QueryRequest = {
   },
   toAminoMsg(message: QueryRequest): QueryRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryRequest",
+      type: "/ibc.applications.interchain_accounts.host.v1.QueryRequest",
       value: QueryRequest.toAmino(message)
     };
   },
@@ -311,3 +310,5 @@ export const QueryRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRequest.typeUrl, QueryRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryRequest.aminoType, QueryRequest.typeUrl);

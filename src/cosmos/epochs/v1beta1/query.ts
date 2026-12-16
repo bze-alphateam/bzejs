@@ -160,7 +160,7 @@ function createBaseQueryEpochInfosRequest(): QueryEpochInfosRequest {
  */
 export const QueryEpochInfosRequest = {
   typeUrl: "/cosmos.epochs.v1beta1.QueryEpochInfosRequest",
-  aminoType: "cosmos-sdk/QueryEpochInfosRequest",
+  aminoType: "/cosmos.epochs.v1beta1.QueryEpochInfosRequest",
   is(o: any): o is QueryEpochInfosRequest {
     return o && o.$typeUrl === QueryEpochInfosRequest.typeUrl;
   },
@@ -204,7 +204,7 @@ export const QueryEpochInfosRequest = {
   },
   toAminoMsg(message: QueryEpochInfosRequest): QueryEpochInfosRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryEpochInfosRequest",
+      type: "/cosmos.epochs.v1beta1.QueryEpochInfosRequest",
       value: QueryEpochInfosRequest.toAmino(message)
     };
   },
@@ -222,6 +222,8 @@ export const QueryEpochInfosRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryEpochInfosRequest.typeUrl, QueryEpochInfosRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryEpochInfosRequest.aminoType, QueryEpochInfosRequest.typeUrl);
 function createBaseQueryEpochInfosResponse(): QueryEpochInfosResponse {
   return {
     epochs: []
@@ -236,7 +238,7 @@ function createBaseQueryEpochInfosResponse(): QueryEpochInfosResponse {
  */
 export const QueryEpochInfosResponse = {
   typeUrl: "/cosmos.epochs.v1beta1.QueryEpochInfosResponse",
-  aminoType: "cosmos-sdk/QueryEpochInfosResponse",
+  aminoType: "/cosmos.epochs.v1beta1.QueryEpochInfosResponse",
   is(o: any): o is QueryEpochInfosResponse {
     return o && (o.$typeUrl === QueryEpochInfosResponse.typeUrl || Array.isArray(o.epochs) && (!o.epochs.length || EpochInfo.is(o.epochs[0])));
   },
@@ -281,11 +283,7 @@ export const QueryEpochInfosResponse = {
   },
   toAmino(message: QueryEpochInfosResponse): QueryEpochInfosResponseAmino {
     const obj: any = {};
-    if (message.epochs) {
-      obj.epochs = message.epochs.map(e => e ? EpochInfo.toAmino(e) : undefined);
-    } else {
-      obj.epochs = message.epochs;
-    }
+    obj.epochs = message.epochs?.length ? message.epochs.map(e => e ? EpochInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryEpochInfosResponseAminoMsg): QueryEpochInfosResponse {
@@ -293,7 +291,7 @@ export const QueryEpochInfosResponse = {
   },
   toAminoMsg(message: QueryEpochInfosResponse): QueryEpochInfosResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryEpochInfosResponse",
+      type: "/cosmos.epochs.v1beta1.QueryEpochInfosResponse",
       value: QueryEpochInfosResponse.toAmino(message)
     };
   },
@@ -316,6 +314,8 @@ export const QueryEpochInfosResponse = {
     EpochInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryEpochInfosResponse.typeUrl, QueryEpochInfosResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryEpochInfosResponse.aminoType, QueryEpochInfosResponse.typeUrl);
 function createBaseQueryCurrentEpochRequest(): QueryCurrentEpochRequest {
   return {
     identifier: ""
@@ -330,7 +330,7 @@ function createBaseQueryCurrentEpochRequest(): QueryCurrentEpochRequest {
  */
 export const QueryCurrentEpochRequest = {
   typeUrl: "/cosmos.epochs.v1beta1.QueryCurrentEpochRequest",
-  aminoType: "cosmos-sdk/QueryCurrentEpochRequest",
+  aminoType: "/cosmos.epochs.v1beta1.QueryCurrentEpochRequest",
   is(o: any): o is QueryCurrentEpochRequest {
     return o && (o.$typeUrl === QueryCurrentEpochRequest.typeUrl || typeof o.identifier === "string");
   },
@@ -377,7 +377,7 @@ export const QueryCurrentEpochRequest = {
   },
   toAmino(message: QueryCurrentEpochRequest): QueryCurrentEpochRequestAmino {
     const obj: any = {};
-    obj.identifier = message.identifier === "" ? undefined : message.identifier;
+    obj.identifier = message.identifier ? message.identifier : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryCurrentEpochRequestAminoMsg): QueryCurrentEpochRequest {
@@ -385,7 +385,7 @@ export const QueryCurrentEpochRequest = {
   },
   toAminoMsg(message: QueryCurrentEpochRequest): QueryCurrentEpochRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCurrentEpochRequest",
+      type: "/cosmos.epochs.v1beta1.QueryCurrentEpochRequest",
       value: QueryCurrentEpochRequest.toAmino(message)
     };
   },
@@ -403,6 +403,8 @@ export const QueryCurrentEpochRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCurrentEpochRequest.typeUrl, QueryCurrentEpochRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryCurrentEpochRequest.aminoType, QueryCurrentEpochRequest.typeUrl);
 function createBaseQueryCurrentEpochResponse(): QueryCurrentEpochResponse {
   return {
     currentEpoch: BigInt(0)
@@ -417,7 +419,7 @@ function createBaseQueryCurrentEpochResponse(): QueryCurrentEpochResponse {
  */
 export const QueryCurrentEpochResponse = {
   typeUrl: "/cosmos.epochs.v1beta1.QueryCurrentEpochResponse",
-  aminoType: "cosmos-sdk/QueryCurrentEpochResponse",
+  aminoType: "/cosmos.epochs.v1beta1.QueryCurrentEpochResponse",
   is(o: any): o is QueryCurrentEpochResponse {
     return o && (o.$typeUrl === QueryCurrentEpochResponse.typeUrl || typeof o.currentEpoch === "bigint");
   },
@@ -464,7 +466,7 @@ export const QueryCurrentEpochResponse = {
   },
   toAmino(message: QueryCurrentEpochResponse): QueryCurrentEpochResponseAmino {
     const obj: any = {};
-    obj.current_epoch = message.currentEpoch !== BigInt(0) ? message.currentEpoch?.toString() : undefined;
+    obj.current_epoch = message.currentEpoch ? message.currentEpoch.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryCurrentEpochResponseAminoMsg): QueryCurrentEpochResponse {
@@ -472,7 +474,7 @@ export const QueryCurrentEpochResponse = {
   },
   toAminoMsg(message: QueryCurrentEpochResponse): QueryCurrentEpochResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCurrentEpochResponse",
+      type: "/cosmos.epochs.v1beta1.QueryCurrentEpochResponse",
       value: QueryCurrentEpochResponse.toAmino(message)
     };
   },
@@ -490,3 +492,5 @@ export const QueryCurrentEpochResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCurrentEpochResponse.typeUrl, QueryCurrentEpochResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryCurrentEpochResponse.aminoType, QueryCurrentEpochResponse.typeUrl);

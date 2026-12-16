@@ -299,7 +299,7 @@ function createBaseMsgAuthorizeCircuitBreaker(): MsgAuthorizeCircuitBreaker {
  */
 export const MsgAuthorizeCircuitBreaker = {
   typeUrl: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreaker",
-  aminoType: "cosmos-sdk/MsgAuthorizeCircuitBreaker",
+  aminoType: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreaker",
   is(o: any): o is MsgAuthorizeCircuitBreaker {
     return o && (o.$typeUrl === MsgAuthorizeCircuitBreaker.typeUrl || typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -366,8 +366,8 @@ export const MsgAuthorizeCircuitBreaker = {
   },
   toAmino(message: MsgAuthorizeCircuitBreaker): MsgAuthorizeCircuitBreakerAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     obj.permissions = message.permissions ? Permissions.toAmino(message.permissions) : undefined;
     return obj;
   },
@@ -376,7 +376,7 @@ export const MsgAuthorizeCircuitBreaker = {
   },
   toAminoMsg(message: MsgAuthorizeCircuitBreaker): MsgAuthorizeCircuitBreakerAminoMsg {
     return {
-      type: "cosmos-sdk/MsgAuthorizeCircuitBreaker",
+      type: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreaker",
       value: MsgAuthorizeCircuitBreaker.toAmino(message)
     };
   },
@@ -399,6 +399,8 @@ export const MsgAuthorizeCircuitBreaker = {
     Permissions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAuthorizeCircuitBreaker.typeUrl, MsgAuthorizeCircuitBreaker);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAuthorizeCircuitBreaker.aminoType, MsgAuthorizeCircuitBreaker.typeUrl);
 function createBaseMsgAuthorizeCircuitBreakerResponse(): MsgAuthorizeCircuitBreakerResponse {
   return {
     success: false
@@ -412,7 +414,7 @@ function createBaseMsgAuthorizeCircuitBreakerResponse(): MsgAuthorizeCircuitBrea
  */
 export const MsgAuthorizeCircuitBreakerResponse = {
   typeUrl: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreakerResponse",
-  aminoType: "cosmos-sdk/MsgAuthorizeCircuitBreakerResponse",
+  aminoType: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreakerResponse",
   is(o: any): o is MsgAuthorizeCircuitBreakerResponse {
     return o && (o.$typeUrl === MsgAuthorizeCircuitBreakerResponse.typeUrl || typeof o.success === "boolean");
   },
@@ -459,7 +461,7 @@ export const MsgAuthorizeCircuitBreakerResponse = {
   },
   toAmino(message: MsgAuthorizeCircuitBreakerResponse): MsgAuthorizeCircuitBreakerResponseAmino {
     const obj: any = {};
-    obj.success = message.success === false ? undefined : message.success;
+    obj.success = message.success ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgAuthorizeCircuitBreakerResponseAminoMsg): MsgAuthorizeCircuitBreakerResponse {
@@ -467,7 +469,7 @@ export const MsgAuthorizeCircuitBreakerResponse = {
   },
   toAminoMsg(message: MsgAuthorizeCircuitBreakerResponse): MsgAuthorizeCircuitBreakerResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgAuthorizeCircuitBreakerResponse",
+      type: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreakerResponse",
       value: MsgAuthorizeCircuitBreakerResponse.toAmino(message)
     };
   },
@@ -485,6 +487,8 @@ export const MsgAuthorizeCircuitBreakerResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAuthorizeCircuitBreakerResponse.typeUrl, MsgAuthorizeCircuitBreakerResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAuthorizeCircuitBreakerResponse.aminoType, MsgAuthorizeCircuitBreakerResponse.typeUrl);
 function createBaseMsgTripCircuitBreaker(): MsgTripCircuitBreaker {
   return {
     authority: "",
@@ -499,7 +503,7 @@ function createBaseMsgTripCircuitBreaker(): MsgTripCircuitBreaker {
  */
 export const MsgTripCircuitBreaker = {
   typeUrl: "/cosmos.circuit.v1.MsgTripCircuitBreaker",
-  aminoType: "cosmos-sdk/MsgTripCircuitBreaker",
+  aminoType: "/cosmos.circuit.v1.MsgTripCircuitBreaker",
   is(o: any): o is MsgTripCircuitBreaker {
     return o && (o.$typeUrl === MsgTripCircuitBreaker.typeUrl || typeof o.authority === "string" && Array.isArray(o.msgTypeUrls) && (!o.msgTypeUrls.length || typeof o.msgTypeUrls[0] === "string"));
   },
@@ -554,12 +558,8 @@ export const MsgTripCircuitBreaker = {
   },
   toAmino(message: MsgTripCircuitBreaker): MsgTripCircuitBreakerAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    if (message.msgTypeUrls) {
-      obj.msg_type_urls = message.msgTypeUrls.map(e => e);
-    } else {
-      obj.msg_type_urls = message.msgTypeUrls;
-    }
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.msg_type_urls = message.msgTypeUrls?.length ? message.msgTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgTripCircuitBreakerAminoMsg): MsgTripCircuitBreaker {
@@ -567,7 +567,7 @@ export const MsgTripCircuitBreaker = {
   },
   toAminoMsg(message: MsgTripCircuitBreaker): MsgTripCircuitBreakerAminoMsg {
     return {
-      type: "cosmos-sdk/MsgTripCircuitBreaker",
+      type: "/cosmos.circuit.v1.MsgTripCircuitBreaker",
       value: MsgTripCircuitBreaker.toAmino(message)
     };
   },
@@ -585,6 +585,8 @@ export const MsgTripCircuitBreaker = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgTripCircuitBreaker.typeUrl, MsgTripCircuitBreaker);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgTripCircuitBreaker.aminoType, MsgTripCircuitBreaker.typeUrl);
 function createBaseMsgTripCircuitBreakerResponse(): MsgTripCircuitBreakerResponse {
   return {
     success: false
@@ -598,7 +600,7 @@ function createBaseMsgTripCircuitBreakerResponse(): MsgTripCircuitBreakerRespons
  */
 export const MsgTripCircuitBreakerResponse = {
   typeUrl: "/cosmos.circuit.v1.MsgTripCircuitBreakerResponse",
-  aminoType: "cosmos-sdk/MsgTripCircuitBreakerResponse",
+  aminoType: "/cosmos.circuit.v1.MsgTripCircuitBreakerResponse",
   is(o: any): o is MsgTripCircuitBreakerResponse {
     return o && (o.$typeUrl === MsgTripCircuitBreakerResponse.typeUrl || typeof o.success === "boolean");
   },
@@ -645,7 +647,7 @@ export const MsgTripCircuitBreakerResponse = {
   },
   toAmino(message: MsgTripCircuitBreakerResponse): MsgTripCircuitBreakerResponseAmino {
     const obj: any = {};
-    obj.success = message.success === false ? undefined : message.success;
+    obj.success = message.success ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgTripCircuitBreakerResponseAminoMsg): MsgTripCircuitBreakerResponse {
@@ -653,7 +655,7 @@ export const MsgTripCircuitBreakerResponse = {
   },
   toAminoMsg(message: MsgTripCircuitBreakerResponse): MsgTripCircuitBreakerResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgTripCircuitBreakerResponse",
+      type: "/cosmos.circuit.v1.MsgTripCircuitBreakerResponse",
       value: MsgTripCircuitBreakerResponse.toAmino(message)
     };
   },
@@ -671,6 +673,8 @@ export const MsgTripCircuitBreakerResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgTripCircuitBreakerResponse.typeUrl, MsgTripCircuitBreakerResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgTripCircuitBreakerResponse.aminoType, MsgTripCircuitBreakerResponse.typeUrl);
 function createBaseMsgResetCircuitBreaker(): MsgResetCircuitBreaker {
   return {
     authority: "",
@@ -685,7 +689,7 @@ function createBaseMsgResetCircuitBreaker(): MsgResetCircuitBreaker {
  */
 export const MsgResetCircuitBreaker = {
   typeUrl: "/cosmos.circuit.v1.MsgResetCircuitBreaker",
-  aminoType: "cosmos-sdk/MsgResetCircuitBreaker",
+  aminoType: "/cosmos.circuit.v1.MsgResetCircuitBreaker",
   is(o: any): o is MsgResetCircuitBreaker {
     return o && (o.$typeUrl === MsgResetCircuitBreaker.typeUrl || typeof o.authority === "string" && Array.isArray(o.msgTypeUrls) && (!o.msgTypeUrls.length || typeof o.msgTypeUrls[0] === "string"));
   },
@@ -740,12 +744,8 @@ export const MsgResetCircuitBreaker = {
   },
   toAmino(message: MsgResetCircuitBreaker): MsgResetCircuitBreakerAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    if (message.msgTypeUrls) {
-      obj.msg_type_urls = message.msgTypeUrls.map(e => e);
-    } else {
-      obj.msg_type_urls = message.msgTypeUrls;
-    }
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.msg_type_urls = message.msgTypeUrls?.length ? message.msgTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgResetCircuitBreakerAminoMsg): MsgResetCircuitBreaker {
@@ -753,7 +753,7 @@ export const MsgResetCircuitBreaker = {
   },
   toAminoMsg(message: MsgResetCircuitBreaker): MsgResetCircuitBreakerAminoMsg {
     return {
-      type: "cosmos-sdk/MsgResetCircuitBreaker",
+      type: "/cosmos.circuit.v1.MsgResetCircuitBreaker",
       value: MsgResetCircuitBreaker.toAmino(message)
     };
   },
@@ -771,6 +771,8 @@ export const MsgResetCircuitBreaker = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgResetCircuitBreaker.typeUrl, MsgResetCircuitBreaker);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgResetCircuitBreaker.aminoType, MsgResetCircuitBreaker.typeUrl);
 function createBaseMsgResetCircuitBreakerResponse(): MsgResetCircuitBreakerResponse {
   return {
     success: false
@@ -784,7 +786,7 @@ function createBaseMsgResetCircuitBreakerResponse(): MsgResetCircuitBreakerRespo
  */
 export const MsgResetCircuitBreakerResponse = {
   typeUrl: "/cosmos.circuit.v1.MsgResetCircuitBreakerResponse",
-  aminoType: "cosmos-sdk/MsgResetCircuitBreakerResponse",
+  aminoType: "/cosmos.circuit.v1.MsgResetCircuitBreakerResponse",
   is(o: any): o is MsgResetCircuitBreakerResponse {
     return o && (o.$typeUrl === MsgResetCircuitBreakerResponse.typeUrl || typeof o.success === "boolean");
   },
@@ -831,7 +833,7 @@ export const MsgResetCircuitBreakerResponse = {
   },
   toAmino(message: MsgResetCircuitBreakerResponse): MsgResetCircuitBreakerResponseAmino {
     const obj: any = {};
-    obj.success = message.success === false ? undefined : message.success;
+    obj.success = message.success ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgResetCircuitBreakerResponseAminoMsg): MsgResetCircuitBreakerResponse {
@@ -839,7 +841,7 @@ export const MsgResetCircuitBreakerResponse = {
   },
   toAminoMsg(message: MsgResetCircuitBreakerResponse): MsgResetCircuitBreakerResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgResetCircuitBreakerResponse",
+      type: "/cosmos.circuit.v1.MsgResetCircuitBreakerResponse",
       value: MsgResetCircuitBreakerResponse.toAmino(message)
     };
   },
@@ -857,3 +859,5 @@ export const MsgResetCircuitBreakerResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgResetCircuitBreakerResponse.typeUrl, MsgResetCircuitBreakerResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgResetCircuitBreakerResponse.aminoType, MsgResetCircuitBreakerResponse.typeUrl);

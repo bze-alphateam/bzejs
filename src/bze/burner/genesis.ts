@@ -206,35 +206,15 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    if (message.burnedCoinsList) {
-      obj.burned_coins_list = message.burnedCoinsList.map(e => e ? BurnedCoins.toAmino(e) : undefined);
-    } else {
-      obj.burned_coins_list = message.burnedCoinsList;
-    }
-    if (message.raffleList) {
-      obj.raffle_list = message.raffleList.map(e => e ? Raffle.toAmino(e) : undefined);
-    } else {
-      obj.raffle_list = message.raffleList;
-    }
-    if (message.raffleWinnersList) {
-      obj.raffle_winners_list = message.raffleWinnersList.map(e => e ? RaffleWinner.toAmino(e) : undefined);
-    } else {
-      obj.raffle_winners_list = message.raffleWinnersList;
-    }
-    if (message.raffleParticipantsList) {
-      obj.raffle_participants_list = message.raffleParticipantsList.map(e => e ? RaffleParticipant.toAmino(e) : undefined);
-    } else {
-      obj.raffle_participants_list = message.raffleParticipantsList;
-    }
-    obj.raffle_participant_counter = message.raffleParticipantCounter ? message.raffleParticipantCounter?.toString() : "0";
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.burned_coins_list = message.burnedCoinsList?.length ? message.burnedCoinsList.map(e => e ? BurnedCoins.toAmino(e) : undefined) : undefined;
+    obj.raffle_list = message.raffleList?.length ? message.raffleList.map(e => e ? Raffle.toAmino(e) : undefined) : undefined;
+    obj.raffle_winners_list = message.raffleWinnersList?.length ? message.raffleWinnersList.map(e => e ? RaffleWinner.toAmino(e) : undefined) : undefined;
+    obj.raffle_participants_list = message.raffleParticipantsList?.length ? message.raffleParticipantsList.map(e => e ? RaffleParticipant.toAmino(e) : undefined) : undefined;
+    obj.raffle_participant_counter = message.raffleParticipantCounter ? message.raffleParticipantCounter.toString() : undefined;
     obj.periodic_burn_queue = message.periodicBurnQueue ? PeriodicBurnQueue.toAmino(message.periodicBurnQueue) : undefined;
     obj.raffle_cleanup_queue = message.raffleCleanupQueue ? RaffleCleanupQueue.toAmino(message.raffleCleanupQueue) : undefined;
-    if (message.ibcMoveLocks) {
-      obj.ibc_move_locks = message.ibcMoveLocks.map(e => e ? IbcMoveLock.toAmino(e) : undefined);
-    } else {
-      obj.ibc_move_locks = message.ibcMoveLocks;
-    }
+    obj.ibc_move_locks = message.ibcMoveLocks?.length ? message.ibcMoveLocks.map(e => e ? IbcMoveLock.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -266,3 +246,4 @@ export const GenesisState = {
     IbcMoveLock.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);

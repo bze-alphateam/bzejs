@@ -299,14 +299,10 @@ export const Proof = {
   },
   toAmino(message: Proof): ProofAmino {
     const obj: any = {};
-    obj.total = message.total !== BigInt(0) ? message.total?.toString() : undefined;
-    obj.index = message.index !== BigInt(0) ? message.index?.toString() : undefined;
-    obj.leaf_hash = message.leafHash ? base64FromBytes(message.leafHash) : undefined;
-    if (message.aunts) {
-      obj.aunts = message.aunts.map(e => base64FromBytes(e));
-    } else {
-      obj.aunts = message.aunts;
-    }
+    obj.total = message.total ? message.total.toString() : undefined;
+    obj.index = message.index ? message.index.toString() : undefined;
+    obj.leaf_hash = message.leafHash?.length ? base64FromBytes(message.leafHash) : undefined;
+    obj.aunts = message.aunts?.length ? message.aunts.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: ProofAminoMsg): Proof {
@@ -326,6 +322,7 @@ export const Proof = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Proof.typeUrl, Proof);
 function createBaseValueOp(): ValueOp {
   return {
     key: new Uint8Array(),
@@ -395,7 +392,7 @@ export const ValueOp = {
   },
   toAmino(message: ValueOp): ValueOpAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
     obj.proof = message.proof ? Proof.toAmino(message.proof) : undefined;
     return obj;
   },
@@ -421,6 +418,7 @@ export const ValueOp = {
     Proof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValueOp.typeUrl, ValueOp);
 function createBaseDominoOp(): DominoOp {
   return {
     key: "",
@@ -501,9 +499,9 @@ export const DominoOp = {
   },
   toAmino(message: DominoOp): DominoOpAmino {
     const obj: any = {};
-    obj.key = message.key === "" ? undefined : message.key;
-    obj.input = message.input === "" ? undefined : message.input;
-    obj.output = message.output === "" ? undefined : message.output;
+    obj.key = message.key ? message.key : undefined;
+    obj.input = message.input ? message.input : undefined;
+    obj.output = message.output ? message.output : undefined;
     return obj;
   },
   fromAminoMsg(object: DominoOpAminoMsg): DominoOp {
@@ -523,6 +521,7 @@ export const DominoOp = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DominoOp.typeUrl, DominoOp);
 function createBaseProofOp(): ProofOp {
   return {
     type: "",
@@ -606,9 +605,9 @@ export const ProofOp = {
   },
   toAmino(message: ProofOp): ProofOpAmino {
     const obj: any = {};
-    obj.type = message.type === "" ? undefined : message.type;
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.type = message.type ? message.type : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: ProofOpAminoMsg): ProofOp {
@@ -628,6 +627,7 @@ export const ProofOp = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ProofOp.typeUrl, ProofOp);
 function createBaseProofOps(): ProofOps {
   return {
     ops: []
@@ -685,11 +685,7 @@ export const ProofOps = {
   },
   toAmino(message: ProofOps): ProofOpsAmino {
     const obj: any = {};
-    if (message.ops) {
-      obj.ops = message.ops.map(e => e ? ProofOp.toAmino(e) : undefined);
-    } else {
-      obj.ops = message.ops;
-    }
+    obj.ops = message.ops?.length ? message.ops.map(e => e ? ProofOp.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ProofOpsAminoMsg): ProofOps {
@@ -714,3 +710,4 @@ export const ProofOps = {
     ProofOp.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ProofOps.typeUrl, ProofOps);
