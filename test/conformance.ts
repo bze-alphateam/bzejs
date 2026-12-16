@@ -16,9 +16,9 @@ import { GlobalDecoderRegistry } from '../src';
 import { Any } from '../src/google/protobuf/any';
 import { MsgExec } from '../src/cosmos/authz/v1beta1/tx';
 import { BaseAccount } from '../src/cosmos/auth/v1beta1/auth';
-import { PubKey as Ed25519PubKey } from '../src/cosmos/crypto/ed25519/keys';
+import { PrivKey as Ed25519PrivKey, PubKey as Ed25519PubKey } from '../src/cosmos/crypto/ed25519/keys';
 import { LegacyAminoPubKey } from '../src/cosmos/crypto/multisig/keys';
-import { PubKey as Secp256k1PubKey } from '../src/cosmos/crypto/secp256k1/keys';
+import { PrivKey as Secp256k1PrivKey, PubKey as Secp256k1PubKey } from '../src/cosmos/crypto/secp256k1/keys';
 import { MsgCreateClient, MsgUpdateClient } from '../src/ibc/core/client/v1/tx';
 import { ClientState, ConsensusState, Header } from '../src/ibc/lightclients/tendermint/v1/tendermint';
 
@@ -256,6 +256,40 @@ export function conformanceSuites(mode: string): void {
       };
       assert.deepEqual(GlobalDecoderRegistry.toAminoMsg(any), want);
       assert.deepEqual(decodePubkey(any), want);
+      roundTrip(any);
+    });
+    it('an empty key is null, and null or "" reads back as an empty key', () => {
+      // the chain's key_field encoder writes null for an empty key
+      for (const codec of [Secp256k1PubKey, Ed25519PubKey, Secp256k1PrivKey, Ed25519PrivKey] as any[]) {
+        assert.equal(codec.toAmino({ key: new Uint8Array() }), null);
+        assert.deepEqual(codec.toAminoMsg({ key: new Uint8Array() }).value, null);
+        for (const amino of [null, '']) {
+          const back = codec.fromAmino(amino);
+          assert.deepEqual(Buffer.from(back.key), Buffer.alloc(0));
+          assert.equal(codec.encode(back).finish().length, 0);
+        }
+      }
+    });
+
+    it('private keys', () => {
+      const secp = new Uint8Array(32).fill(9);
+      const ed = new Uint8Array(64).fill(5);
+      for (const [codec, key, type] of [
+        [Secp256k1PrivKey, secp, 'tendermint/PrivKeySecp256k1'],
+        [Ed25519PrivKey, ed, 'tendermint/PrivKeyEd25519'],
+      ] as [any, Uint8Array, string][]) {
+        const any = { typeUrl: codec.typeUrl, value: codec.encode({ key }).finish() };
+        assert.deepEqual(GlobalDecoderRegistry.toAminoMsg(any), { type, value: b64(key) });
+        assert.equal(codec.toAmino({ key }), b64(key));
+        assert.deepEqual(Buffer.from(codec.fromAmino(b64(key)).key), Buffer.from(key));
+        roundTrip(any);
+      }
+    });
+
+    it('multisig without keys', () => {
+      // the chain's threshold_string encoder writes an empty key list as []
+      const any = { typeUrl: LegacyAminoPubKey.typeUrl, value: LegacyAminoPubKey.encode({ threshold: 1, publicKeys: [] }).finish() };
+      assert.deepEqual(GlobalDecoderRegistry.toAminoMsg(any), { type: 'tendermint/PubKeyMultisigThreshold', value: { pubkeys: [], threshold: '1' } });
       roundTrip(any);
     });
   });
