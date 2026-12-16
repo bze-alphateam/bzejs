@@ -1,5 +1,5 @@
 // Refreshes the amino conformance fixtures from a local checkout of the chain repo
-// (bze-alphateam/bze), which writes them in app/testdata/amino-json/.
+// (bze-alphateam/bze), which writes them in tests/amino/testdata/.
 //
 //   npm run fixtures:amino -- <chain-ref> [path to the chain checkout, default ../bze]
 //
@@ -9,7 +9,7 @@ import { execFileSync } from 'child_process';
 import { writeFileSync } from 'fs';
 import { join, resolve } from 'path';
 
-const FIXTURE_DIR = 'app/testdata/amino-json';
+const FIXTURE_DIR = 'tests/amino/testdata';
 const FILES = ['sign_docs.json', 'README.md'];
 const outDir = join(__dirname, '../test/fixtures/amino');
 
