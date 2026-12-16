@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../../../helpers";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * MsgStoreCode defines the request type for the StoreCode rpc.
  * @name MsgStoreCode
@@ -282,7 +283,7 @@ function createBaseMsgStoreCode(): MsgStoreCode {
  */
 export const MsgStoreCode = {
   typeUrl: "/ibc.lightclients.wasm.v1.MsgStoreCode",
-  aminoType: "cosmos-sdk/MsgStoreCode",
+  aminoType: "/ibc.lightclients.wasm.v1.MsgStoreCode",
   is(o: any): o is MsgStoreCode {
     return o && (o.$typeUrl === MsgStoreCode.typeUrl || typeof o.signer === "string" && (o.wasmByteCode instanceof Uint8Array || typeof o.wasmByteCode === "string"));
   },
@@ -339,8 +340,8 @@ export const MsgStoreCode = {
   },
   toAmino(message: MsgStoreCode): MsgStoreCodeAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.wasm_byte_code = message.wasmByteCode ? base64FromBytes(message.wasmByteCode) : undefined;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.wasm_byte_code = message.wasmByteCode?.length ? base64FromBytes(message.wasmByteCode) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgStoreCodeAminoMsg): MsgStoreCode {
@@ -348,7 +349,7 @@ export const MsgStoreCode = {
   },
   toAminoMsg(message: MsgStoreCode): MsgStoreCodeAminoMsg {
     return {
-      type: "cosmos-sdk/MsgStoreCode",
+      type: "/ibc.lightclients.wasm.v1.MsgStoreCode",
       value: MsgStoreCode.toAmino(message)
     };
   },
@@ -366,6 +367,8 @@ export const MsgStoreCode = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgStoreCode.typeUrl, MsgStoreCode);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgStoreCode.aminoType, MsgStoreCode.typeUrl);
 function createBaseMsgStoreCodeResponse(): MsgStoreCodeResponse {
   return {
     checksum: new Uint8Array()
@@ -426,7 +429,7 @@ export const MsgStoreCodeResponse = {
   },
   toAmino(message: MsgStoreCodeResponse): MsgStoreCodeResponseAmino {
     const obj: any = {};
-    obj.checksum = message.checksum ? base64FromBytes(message.checksum) : undefined;
+    obj.checksum = message.checksum?.length ? base64FromBytes(message.checksum) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgStoreCodeResponseAminoMsg): MsgStoreCodeResponse {
@@ -452,6 +455,8 @@ export const MsgStoreCodeResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgStoreCodeResponse.typeUrl, MsgStoreCodeResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgStoreCodeResponse.aminoType, MsgStoreCodeResponse.typeUrl);
 function createBaseMsgRemoveChecksum(): MsgRemoveChecksum {
   return {
     signer: "",
@@ -466,7 +471,7 @@ function createBaseMsgRemoveChecksum(): MsgRemoveChecksum {
  */
 export const MsgRemoveChecksum = {
   typeUrl: "/ibc.lightclients.wasm.v1.MsgRemoveChecksum",
-  aminoType: "cosmos-sdk/MsgRemoveChecksum",
+  aminoType: "/ibc.lightclients.wasm.v1.MsgRemoveChecksum",
   is(o: any): o is MsgRemoveChecksum {
     return o && (o.$typeUrl === MsgRemoveChecksum.typeUrl || typeof o.signer === "string" && (o.checksum instanceof Uint8Array || typeof o.checksum === "string"));
   },
@@ -523,8 +528,8 @@ export const MsgRemoveChecksum = {
   },
   toAmino(message: MsgRemoveChecksum): MsgRemoveChecksumAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.checksum = message.checksum ? base64FromBytes(message.checksum) : undefined;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.checksum = message.checksum?.length ? base64FromBytes(message.checksum) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgRemoveChecksumAminoMsg): MsgRemoveChecksum {
@@ -532,7 +537,7 @@ export const MsgRemoveChecksum = {
   },
   toAminoMsg(message: MsgRemoveChecksum): MsgRemoveChecksumAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRemoveChecksum",
+      type: "/ibc.lightclients.wasm.v1.MsgRemoveChecksum",
       value: MsgRemoveChecksum.toAmino(message)
     };
   },
@@ -550,6 +555,8 @@ export const MsgRemoveChecksum = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRemoveChecksum.typeUrl, MsgRemoveChecksum);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRemoveChecksum.aminoType, MsgRemoveChecksum.typeUrl);
 function createBaseMsgRemoveChecksumResponse(): MsgRemoveChecksumResponse {
   return {};
 }
@@ -623,6 +630,8 @@ export const MsgRemoveChecksumResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRemoveChecksumResponse.typeUrl, MsgRemoveChecksumResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRemoveChecksumResponse.aminoType, MsgRemoveChecksumResponse.typeUrl);
 function createBaseMsgMigrateContract(): MsgMigrateContract {
   return {
     signer: "",
@@ -639,7 +648,7 @@ function createBaseMsgMigrateContract(): MsgMigrateContract {
  */
 export const MsgMigrateContract = {
   typeUrl: "/ibc.lightclients.wasm.v1.MsgMigrateContract",
-  aminoType: "cosmos-sdk/MsgMigrateContract",
+  aminoType: "/ibc.lightclients.wasm.v1.MsgMigrateContract",
   is(o: any): o is MsgMigrateContract {
     return o && (o.$typeUrl === MsgMigrateContract.typeUrl || typeof o.signer === "string" && typeof o.clientId === "string" && (o.checksum instanceof Uint8Array || typeof o.checksum === "string") && (o.msg instanceof Uint8Array || typeof o.msg === "string"));
   },
@@ -716,10 +725,10 @@ export const MsgMigrateContract = {
   },
   toAmino(message: MsgMigrateContract): MsgMigrateContractAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.checksum = message.checksum ? base64FromBytes(message.checksum) : undefined;
-    obj.msg = message.msg ? base64FromBytes(message.msg) : undefined;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.checksum = message.checksum?.length ? base64FromBytes(message.checksum) : undefined;
+    obj.msg = message.msg?.length ? base64FromBytes(message.msg) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgMigrateContractAminoMsg): MsgMigrateContract {
@@ -727,7 +736,7 @@ export const MsgMigrateContract = {
   },
   toAminoMsg(message: MsgMigrateContract): MsgMigrateContractAminoMsg {
     return {
-      type: "cosmos-sdk/MsgMigrateContract",
+      type: "/ibc.lightclients.wasm.v1.MsgMigrateContract",
       value: MsgMigrateContract.toAmino(message)
     };
   },
@@ -745,6 +754,8 @@ export const MsgMigrateContract = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgMigrateContract.typeUrl, MsgMigrateContract);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgMigrateContract.aminoType, MsgMigrateContract.typeUrl);
 function createBaseMsgMigrateContractResponse(): MsgMigrateContractResponse {
   return {};
 }
@@ -818,3 +829,5 @@ export const MsgMigrateContractResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgMigrateContractResponse.typeUrl, MsgMigrateContractResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgMigrateContractResponse.aminoType, MsgMigrateContractResponse.typeUrl);

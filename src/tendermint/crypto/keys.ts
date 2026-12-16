@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../helpers";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * PublicKey defines the keys available for use with Validators
  * @name PublicKey
@@ -130,3 +131,4 @@ export const PublicKey = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PublicKey.typeUrl, PublicKey);

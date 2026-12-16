@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Module is the config object of the bank module.
  * @name Module
@@ -147,17 +148,9 @@ export const Module = {
   },
   toAmino(message: Module): ModuleAmino {
     const obj: any = {};
-    if (message.blockedModuleAccountsOverride) {
-      obj.blocked_module_accounts_override = message.blockedModuleAccountsOverride.map(e => e);
-    } else {
-      obj.blocked_module_accounts_override = message.blockedModuleAccountsOverride;
-    }
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    if (message.restrictionsOrder) {
-      obj.restrictions_order = message.restrictionsOrder.map(e => e);
-    } else {
-      obj.restrictions_order = message.restrictionsOrder;
-    }
+    obj.blocked_module_accounts_override = message.blockedModuleAccountsOverride?.length ? message.blockedModuleAccountsOverride.map(e => e) : undefined;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.restrictions_order = message.restrictionsOrder?.length ? message.restrictionsOrder.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleAminoMsg): Module {
@@ -183,3 +176,5 @@ export const Module = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Module.typeUrl, Module);
+GlobalDecoderRegistry.registerAminoProtoMapping(Module.aminoType, Module.typeUrl);

@@ -1,6 +1,8 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 import { Decimal } from "@interchainjs/math";
+import { legacyDecToAmino } from "../../helpers";
 /**
  * @name DenomAdminChangeEvent
  * @package bze.tokenfactory
@@ -262,9 +264,9 @@ export const DenomAdminChangeEvent = {
   },
   toAmino(message: DenomAdminChangeEvent): DenomAdminChangeEventAmino {
     const obj: any = {};
-    obj.admin = message.admin === "" ? undefined : message.admin;
-    obj.new_admin = message.newAdmin === "" ? undefined : message.newAdmin;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.admin = message.admin ? message.admin : undefined;
+    obj.new_admin = message.newAdmin ? message.newAdmin : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomAdminChangeEventAminoMsg): DenomAdminChangeEvent {
@@ -284,6 +286,7 @@ export const DenomAdminChangeEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomAdminChangeEvent.typeUrl, DenomAdminChangeEvent);
 function createBaseDenomMetadataChangeEvent(): DenomMetadataChangeEvent {
   return {
     denom: ""
@@ -342,7 +345,7 @@ export const DenomMetadataChangeEvent = {
   },
   toAmino(message: DenomMetadataChangeEvent): DenomMetadataChangeEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomMetadataChangeEventAminoMsg): DenomMetadataChangeEvent {
@@ -362,6 +365,7 @@ export const DenomMetadataChangeEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomMetadataChangeEvent.typeUrl, DenomMetadataChangeEvent);
 function createBaseDenomBrandingChangeEvent(): DenomBrandingChangeEvent {
   return {
     denom: ""
@@ -420,7 +424,7 @@ export const DenomBrandingChangeEvent = {
   },
   toAmino(message: DenomBrandingChangeEvent): DenomBrandingChangeEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomBrandingChangeEventAminoMsg): DenomBrandingChangeEvent {
@@ -440,6 +444,7 @@ export const DenomBrandingChangeEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomBrandingChangeEvent.typeUrl, DenomBrandingChangeEvent);
 function createBaseDenomMintingDisabledEvent(): DenomMintingDisabledEvent {
   return {
     denom: "",
@@ -509,8 +514,8 @@ export const DenomMintingDisabledEvent = {
   },
   toAmino(message: DenomMintingDisabledEvent): DenomMintingDisabledEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.admin = message.admin === "" ? undefined : message.admin;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.admin = message.admin ? message.admin : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomMintingDisabledEventAminoMsg): DenomMintingDisabledEvent {
@@ -530,6 +535,7 @@ export const DenomMintingDisabledEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomMintingDisabledEvent.typeUrl, DenomMintingDisabledEvent);
 function createBaseDenomConfigChangeEvent(): DenomConfigChangeEvent {
   return {
     denom: "",
@@ -622,10 +628,10 @@ export const DenomConfigChangeEvent = {
   },
   toAmino(message: DenomConfigChangeEvent): DenomConfigChangeEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.community_pool = message.communityPool === "" ? undefined : message.communityPool;
-    obj.transfer_fee = message.transferFee === "" ? undefined : Decimal.fromUserInput(message.transferFee, 18).atomics;
-    obj.gas_surcharge = message.gasSurcharge === "" ? undefined : Decimal.fromUserInput(message.gasSurcharge, 18).atomics;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.community_pool = message.communityPool ? message.communityPool : undefined;
+    obj.transfer_fee = legacyDecToAmino(message.transferFee);
+    obj.gas_surcharge = legacyDecToAmino(message.gasSurcharge);
     return obj;
   },
   fromAminoMsg(object: DenomConfigChangeEventAminoMsg): DenomConfigChangeEvent {
@@ -645,3 +651,4 @@ export const DenomConfigChangeEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomConfigChangeEvent.typeUrl, DenomConfigChangeEvent);

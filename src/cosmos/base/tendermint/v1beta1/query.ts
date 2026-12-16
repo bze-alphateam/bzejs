@@ -928,7 +928,7 @@ export const GetValidatorSetByHeightRequest = {
   },
   toAmino(message: GetValidatorSetByHeightRequest): GetValidatorSetByHeightRequestAmino {
     const obj: any = {};
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -960,6 +960,8 @@ export const GetValidatorSetByHeightRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetValidatorSetByHeightRequest.typeUrl, GetValidatorSetByHeightRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetValidatorSetByHeightRequest.aminoType, GetValidatorSetByHeightRequest.typeUrl);
 function createBaseGetValidatorSetByHeightResponse(): GetValidatorSetByHeightResponse {
   return {
     blockHeight: BigInt(0),
@@ -1040,12 +1042,8 @@ export const GetValidatorSetByHeightResponse = {
   },
   toAmino(message: GetValidatorSetByHeightResponse): GetValidatorSetByHeightResponseAmino {
     const obj: any = {};
-    obj.block_height = message.blockHeight !== BigInt(0) ? message.blockHeight?.toString() : undefined;
-    if (message.validators) {
-      obj.validators = message.validators.map(e => e ? Validator.toAmino(e) : undefined);
-    } else {
-      obj.validators = message.validators;
-    }
+    obj.block_height = message.blockHeight ? message.blockHeight.toString() : undefined;
+    obj.validators = message.validators?.length ? message.validators.map(e => e ? Validator.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1078,6 +1076,8 @@ export const GetValidatorSetByHeightResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetValidatorSetByHeightResponse.typeUrl, GetValidatorSetByHeightResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetValidatorSetByHeightResponse.aminoType, GetValidatorSetByHeightResponse.typeUrl);
 function createBaseGetLatestValidatorSetRequest(): GetLatestValidatorSetRequest {
   return {
     pagination: undefined
@@ -1169,6 +1169,8 @@ export const GetLatestValidatorSetRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetLatestValidatorSetRequest.typeUrl, GetLatestValidatorSetRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetLatestValidatorSetRequest.aminoType, GetLatestValidatorSetRequest.typeUrl);
 function createBaseGetLatestValidatorSetResponse(): GetLatestValidatorSetResponse {
   return {
     blockHeight: BigInt(0),
@@ -1249,12 +1251,8 @@ export const GetLatestValidatorSetResponse = {
   },
   toAmino(message: GetLatestValidatorSetResponse): GetLatestValidatorSetResponseAmino {
     const obj: any = {};
-    obj.block_height = message.blockHeight !== BigInt(0) ? message.blockHeight?.toString() : undefined;
-    if (message.validators) {
-      obj.validators = message.validators.map(e => e ? Validator.toAmino(e) : undefined);
-    } else {
-      obj.validators = message.validators;
-    }
+    obj.block_height = message.blockHeight ? message.blockHeight.toString() : undefined;
+    obj.validators = message.validators?.length ? message.validators.map(e => e ? Validator.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1287,6 +1285,8 @@ export const GetLatestValidatorSetResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetLatestValidatorSetResponse.typeUrl, GetLatestValidatorSetResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetLatestValidatorSetResponse.aminoType, GetLatestValidatorSetResponse.typeUrl);
 function createBaseValidator(): Validator {
   return {
     address: "",
@@ -1368,7 +1368,7 @@ export const Validator = {
       message.address = object.address;
     }
     if (object.pub_key !== undefined && object.pub_key !== null) {
-      message.pubKey = Any.fromAmino(object.pub_key);
+      message.pubKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.pub_key));
     }
     if (object.voting_power !== undefined && object.voting_power !== null) {
       message.votingPower = BigInt(object.voting_power);
@@ -1380,10 +1380,10 @@ export const Validator = {
   },
   toAmino(message: Validator): ValidatorAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     obj.pub_key = message.pubKey ? Any.toAmino(message.pubKey) : undefined;
-    obj.voting_power = message.votingPower !== BigInt(0) ? message.votingPower?.toString() : undefined;
-    obj.proposer_priority = message.proposerPriority !== BigInt(0) ? message.proposerPriority?.toString() : undefined;
+    obj.voting_power = message.votingPower ? message.votingPower.toString() : undefined;
+    obj.proposer_priority = message.proposerPriority ? message.proposerPriority.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ValidatorAminoMsg): Validator {
@@ -1409,6 +1409,8 @@ export const Validator = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Validator.typeUrl, Validator);
+GlobalDecoderRegistry.registerAminoProtoMapping(Validator.aminoType, Validator.typeUrl);
 function createBaseGetBlockByHeightRequest(): GetBlockByHeightRequest {
   return {
     height: BigInt(0)
@@ -1469,7 +1471,7 @@ export const GetBlockByHeightRequest = {
   },
   toAmino(message: GetBlockByHeightRequest): GetBlockByHeightRequestAmino {
     const obj: any = {};
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: GetBlockByHeightRequestAminoMsg): GetBlockByHeightRequest {
@@ -1495,6 +1497,8 @@ export const GetBlockByHeightRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetBlockByHeightRequest.typeUrl, GetBlockByHeightRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetBlockByHeightRequest.aminoType, GetBlockByHeightRequest.typeUrl);
 function createBaseGetBlockByHeightResponse(): GetBlockByHeightResponse {
   return {
     blockId: undefined,
@@ -1612,6 +1616,8 @@ export const GetBlockByHeightResponse = {
     Block2.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetBlockByHeightResponse.typeUrl, GetBlockByHeightResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetBlockByHeightResponse.aminoType, GetBlockByHeightResponse.typeUrl);
 function createBaseGetLatestBlockRequest(): GetLatestBlockRequest {
   return {};
 }
@@ -1685,6 +1691,8 @@ export const GetLatestBlockRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetLatestBlockRequest.typeUrl, GetLatestBlockRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetLatestBlockRequest.aminoType, GetLatestBlockRequest.typeUrl);
 function createBaseGetLatestBlockResponse(): GetLatestBlockResponse {
   return {
     blockId: undefined,
@@ -1802,6 +1810,8 @@ export const GetLatestBlockResponse = {
     Block2.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetLatestBlockResponse.typeUrl, GetLatestBlockResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetLatestBlockResponse.aminoType, GetLatestBlockResponse.typeUrl);
 function createBaseGetSyncingRequest(): GetSyncingRequest {
   return {};
 }
@@ -1875,6 +1885,8 @@ export const GetSyncingRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetSyncingRequest.typeUrl, GetSyncingRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetSyncingRequest.aminoType, GetSyncingRequest.typeUrl);
 function createBaseGetSyncingResponse(): GetSyncingResponse {
   return {
     syncing: false
@@ -1935,7 +1947,7 @@ export const GetSyncingResponse = {
   },
   toAmino(message: GetSyncingResponse): GetSyncingResponseAmino {
     const obj: any = {};
-    obj.syncing = message.syncing === false ? undefined : message.syncing;
+    obj.syncing = message.syncing ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: GetSyncingResponseAminoMsg): GetSyncingResponse {
@@ -1961,6 +1973,8 @@ export const GetSyncingResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetSyncingResponse.typeUrl, GetSyncingResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetSyncingResponse.aminoType, GetSyncingResponse.typeUrl);
 function createBaseGetNodeInfoRequest(): GetNodeInfoRequest {
   return {};
 }
@@ -2034,6 +2048,8 @@ export const GetNodeInfoRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetNodeInfoRequest.typeUrl, GetNodeInfoRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetNodeInfoRequest.aminoType, GetNodeInfoRequest.typeUrl);
 function createBaseGetNodeInfoResponse(): GetNodeInfoResponse {
   return {
     defaultNodeInfo: undefined,
@@ -2138,6 +2154,8 @@ export const GetNodeInfoResponse = {
     VersionInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetNodeInfoResponse.typeUrl, GetNodeInfoResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetNodeInfoResponse.aminoType, GetNodeInfoResponse.typeUrl);
 function createBaseVersionInfo(): VersionInfo {
   return {
     name: "",
@@ -2273,18 +2291,14 @@ export const VersionInfo = {
   },
   toAmino(message: VersionInfo): VersionInfoAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.app_name = message.appName === "" ? undefined : message.appName;
-    obj.version = message.version === "" ? undefined : message.version;
-    obj.git_commit = message.gitCommit === "" ? undefined : message.gitCommit;
-    obj.build_tags = message.buildTags === "" ? undefined : message.buildTags;
-    obj.go_version = message.goVersion === "" ? undefined : message.goVersion;
-    if (message.buildDeps) {
-      obj.build_deps = message.buildDeps.map(e => e ? Module.toAmino(e) : undefined);
-    } else {
-      obj.build_deps = message.buildDeps;
-    }
-    obj.cosmos_sdk_version = message.cosmosSdkVersion === "" ? undefined : message.cosmosSdkVersion;
+    obj.name = message.name ? message.name : undefined;
+    obj.app_name = message.appName ? message.appName : undefined;
+    obj.version = message.version ? message.version : undefined;
+    obj.git_commit = message.gitCommit ? message.gitCommit : undefined;
+    obj.build_tags = message.buildTags ? message.buildTags : undefined;
+    obj.go_version = message.goVersion ? message.goVersion : undefined;
+    obj.build_deps = message.buildDeps?.length ? message.buildDeps.map(e => e ? Module.toAmino(e) : undefined) : undefined;
+    obj.cosmos_sdk_version = message.cosmosSdkVersion ? message.cosmosSdkVersion : undefined;
     return obj;
   },
   fromAminoMsg(object: VersionInfoAminoMsg): VersionInfo {
@@ -2315,6 +2329,8 @@ export const VersionInfo = {
     Module.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(VersionInfo.typeUrl, VersionInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(VersionInfo.aminoType, VersionInfo.typeUrl);
 function createBaseModule(): Module {
   return {
     path: "",
@@ -2397,9 +2413,9 @@ export const Module = {
   },
   toAmino(message: Module): ModuleAmino {
     const obj: any = {};
-    obj.path = message.path === "" ? undefined : message.path;
-    obj.version = message.version === "" ? undefined : message.version;
-    obj.sum = message.sum === "" ? undefined : message.sum;
+    obj.path = message.path ? message.path : undefined;
+    obj.version = message.version ? message.version : undefined;
+    obj.sum = message.sum ? message.sum : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleAminoMsg): Module {
@@ -2425,6 +2441,8 @@ export const Module = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Module.typeUrl, Module);
+GlobalDecoderRegistry.registerAminoProtoMapping(Module.aminoType, Module.typeUrl);
 function createBaseABCIQueryRequest(): ABCIQueryRequest {
   return {
     data: new Uint8Array(),
@@ -2518,10 +2536,10 @@ export const ABCIQueryRequest = {
   },
   toAmino(message: ABCIQueryRequest): ABCIQueryRequestAmino {
     const obj: any = {};
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
-    obj.path = message.path === "" ? undefined : message.path;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.prove = message.prove === false ? undefined : message.prove;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
+    obj.path = message.path ? message.path : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.prove = message.prove ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ABCIQueryRequestAminoMsg): ABCIQueryRequest {
@@ -2547,6 +2565,8 @@ export const ABCIQueryRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ABCIQueryRequest.typeUrl, ABCIQueryRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(ABCIQueryRequest.aminoType, ABCIQueryRequest.typeUrl);
 function createBaseABCIQueryResponse(): ABCIQueryResponse {
   return {
     code: 0,
@@ -2698,15 +2718,15 @@ export const ABCIQueryResponse = {
   },
   toAmino(message: ABCIQueryResponse): ABCIQueryResponseAmino {
     const obj: any = {};
-    obj.code = message.code === 0 ? undefined : message.code;
-    obj.log = message.log === "" ? undefined : message.log;
-    obj.info = message.info === "" ? undefined : message.info;
-    obj.index = message.index !== BigInt(0) ? message.index?.toString() : undefined;
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.code = message.code ? message.code : undefined;
+    obj.log = message.log ? message.log : undefined;
+    obj.info = message.info ? message.info : undefined;
+    obj.index = message.index ? message.index.toString() : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     obj.proof_ops = message.proofOps ? ProofOps.toAmino(message.proofOps) : undefined;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.codespace = message.codespace === "" ? undefined : message.codespace;
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.codespace = message.codespace ? message.codespace : undefined;
     return obj;
   },
   fromAminoMsg(object: ABCIQueryResponseAminoMsg): ABCIQueryResponse {
@@ -2737,6 +2757,8 @@ export const ABCIQueryResponse = {
     ProofOps.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ABCIQueryResponse.typeUrl, ABCIQueryResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(ABCIQueryResponse.aminoType, ABCIQueryResponse.typeUrl);
 function createBaseProofOp(): ProofOp {
   return {
     type: "",
@@ -2823,9 +2845,9 @@ export const ProofOp = {
   },
   toAmino(message: ProofOp): ProofOpAmino {
     const obj: any = {};
-    obj.type = message.type === "" ? undefined : message.type;
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.type = message.type ? message.type : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: ProofOpAminoMsg): ProofOp {
@@ -2851,6 +2873,8 @@ export const ProofOp = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ProofOp.typeUrl, ProofOp);
+GlobalDecoderRegistry.registerAminoProtoMapping(ProofOp.aminoType, ProofOp.typeUrl);
 function createBaseProofOps(): ProofOps {
   return {
     ops: []
@@ -2911,11 +2935,7 @@ export const ProofOps = {
   },
   toAmino(message: ProofOps): ProofOpsAmino {
     const obj: any = {};
-    if (message.ops) {
-      obj.ops = message.ops.map(e => e ? ProofOp.toAmino(e) : undefined);
-    } else {
-      obj.ops = message.ops;
-    }
+    obj.ops = message.ops?.length ? message.ops.map(e => e ? ProofOp.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ProofOpsAminoMsg): ProofOps {
@@ -2946,3 +2966,5 @@ export const ProofOps = {
     ProofOp.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ProofOps.typeUrl, ProofOps);
+GlobalDecoderRegistry.registerAminoProtoMapping(ProofOps.aminoType, ProofOps.typeUrl);

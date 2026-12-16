@@ -12,6 +12,7 @@ import { isSet, toTimestamp, fromTimestamp, bytesFromBase64, base64FromBytes } f
 import { BinaryReader, BinaryWriter } from "../../../binary";
 import { Decimal } from "@interchainjs/math";
 import { GlobalDecoderRegistry } from "../../../registry";
+import { legacyDecToAmino } from "../../../helpers";
 /** VoteOption enumerates the valid vote options for a given governance proposal. */
 export enum VoteOption {
   /** VOTE_OPTION_UNSPECIFIED - VOTE_OPTION_UNSPECIFIED defines a no-op vote option. */
@@ -811,8 +812,8 @@ export const WeightedVoteOption = {
   },
   toAmino(message: WeightedVoteOption): WeightedVoteOptionAmino {
     const obj: any = {};
-    obj.option = message.option === 0 ? undefined : message.option;
-    obj.weight = Decimal.fromUserInput(message.weight, 18).atomics ?? "";
+    obj.option = message.option ? message.option : undefined;
+    obj.weight = legacyDecToAmino(message.weight);
     return obj;
   },
   fromAminoMsg(object: WeightedVoteOptionAminoMsg): WeightedVoteOption {
@@ -838,6 +839,8 @@ export const WeightedVoteOption = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(WeightedVoteOption.typeUrl, WeightedVoteOption);
+GlobalDecoderRegistry.registerAminoProtoMapping(WeightedVoteOption.aminoType, WeightedVoteOption.typeUrl);
 function createBaseTextProposal(): TextProposal {
   return {
     $typeUrl: "/cosmos.gov.v1beta1.TextProposal",
@@ -911,8 +914,8 @@ export const TextProposal = {
   },
   toAmino(message: TextProposal): TextProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
     return obj;
   },
   fromAminoMsg(object: TextProposalAminoMsg): TextProposal {
@@ -944,6 +947,8 @@ export const TextProposal = {
     GlobalDecoderRegistry.registerAminoProtoMapping(TextProposal.aminoType, TextProposal.typeUrl);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TextProposal.typeUrl, TextProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(TextProposal.aminoType, TextProposal.typeUrl);
 function createBaseDeposit(): Deposit {
   return {
     proposalId: BigInt(0),
@@ -1025,13 +1030,9 @@ export const Deposit = {
   },
   toAmino(message: Deposit): DepositAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
-    obj.depositor = message.depositor === "" ? undefined : message.depositor;
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
+    obj.depositor = message.depositor ? message.depositor : undefined;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: DepositAminoMsg): Deposit {
@@ -1062,6 +1063,8 @@ export const Deposit = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Deposit.typeUrl, Deposit);
+GlobalDecoderRegistry.registerAminoProtoMapping(Deposit.aminoType, Deposit.typeUrl);
 function createBaseProposal(): Proposal {
   return {
     proposalId: BigInt(0),
@@ -1208,19 +1211,15 @@ export const Proposal = {
   },
   toAmino(message: Proposal): ProposalAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     obj.content = message.content ? GlobalDecoderRegistry.toAminoMsg(message.content) : undefined;
-    obj.status = message.status === 0 ? undefined : message.status;
-    obj.final_tally_result = message.finalTallyResult ? TallyResult.toAmino(message.finalTallyResult) : TallyResult.toAmino(TallyResult.fromPartial({}));
-    obj.submit_time = message.submitTime ? Timestamp.toAmino(toTimestamp(message.submitTime)) : new Date();
-    obj.deposit_end_time = message.depositEndTime ? Timestamp.toAmino(toTimestamp(message.depositEndTime)) : new Date();
-    if (message.totalDeposit) {
-      obj.total_deposit = message.totalDeposit.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.total_deposit = message.totalDeposit;
-    }
-    obj.voting_start_time = message.votingStartTime ? Timestamp.toAmino(toTimestamp(message.votingStartTime)) : new Date();
-    obj.voting_end_time = message.votingEndTime ? Timestamp.toAmino(toTimestamp(message.votingEndTime)) : new Date();
+    obj.status = message.status ? message.status : undefined;
+    obj.final_tally_result = TallyResult.toAmino(message.finalTallyResult ?? TallyResult.fromPartial({}));
+    obj.submit_time = Timestamp.toAmino(toTimestamp(message.submitTime ?? new Date(-62135596800000)));
+    obj.deposit_end_time = Timestamp.toAmino(toTimestamp(message.depositEndTime ?? new Date(-62135596800000)));
+    obj.total_deposit = message.totalDeposit?.length ? message.totalDeposit.map(e => e ? Coin.toAmino(e) : undefined) : null;
+    obj.voting_start_time = Timestamp.toAmino(toTimestamp(message.votingStartTime ?? new Date(-62135596800000)));
+    obj.voting_end_time = Timestamp.toAmino(toTimestamp(message.votingEndTime ?? new Date(-62135596800000)));
     return obj;
   },
   fromAminoMsg(object: ProposalAminoMsg): Proposal {
@@ -1260,6 +1259,8 @@ export const Proposal = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Proposal.typeUrl, Proposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(Proposal.aminoType, Proposal.typeUrl);
 function createBaseTallyResult(): TallyResult {
   return {
     yes: "",
@@ -1353,10 +1354,10 @@ export const TallyResult = {
   },
   toAmino(message: TallyResult): TallyResultAmino {
     const obj: any = {};
-    obj.yes = message.yes === "" ? undefined : message.yes;
-    obj.abstain = message.abstain === "" ? undefined : message.abstain;
-    obj.no = message.no === "" ? undefined : message.no;
-    obj.no_with_veto = message.noWithVeto === "" ? undefined : message.noWithVeto;
+    obj.yes = message.yes ? message.yes : "0";
+    obj.abstain = message.abstain ? message.abstain : "0";
+    obj.no = message.no ? message.no : "0";
+    obj.no_with_veto = message.noWithVeto ? message.noWithVeto : "0";
     return obj;
   },
   fromAminoMsg(object: TallyResultAminoMsg): TallyResult {
@@ -1382,6 +1383,8 @@ export const TallyResult = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TallyResult.typeUrl, TallyResult);
+GlobalDecoderRegistry.registerAminoProtoMapping(TallyResult.aminoType, TallyResult.typeUrl);
 function createBaseVote(): Vote {
   return {
     proposalId: BigInt(0),
@@ -1474,14 +1477,10 @@ export const Vote = {
   },
   toAmino(message: Vote): VoteAmino {
     const obj: any = {};
-    obj.proposal_id = message.proposalId ? message.proposalId?.toString() : "0";
-    obj.voter = message.voter === "" ? undefined : message.voter;
-    obj.option = message.option === 0 ? undefined : message.option;
-    if (message.options) {
-      obj.options = message.options.map(e => e ? WeightedVoteOption.toAmino(e) : undefined);
-    } else {
-      obj.options = message.options;
-    }
+    obj.id = message.proposalId ? message.proposalId.toString() : "0";
+    obj.voter = message.voter ? message.voter : undefined;
+    obj.option = message.option ? message.option : undefined;
+    obj.options = message.options?.length ? message.options.map(e => e ? WeightedVoteOption.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: VoteAminoMsg): Vote {
@@ -1512,6 +1511,8 @@ export const Vote = {
     WeightedVoteOption.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Vote.typeUrl, Vote);
+GlobalDecoderRegistry.registerAminoProtoMapping(Vote.aminoType, Vote.typeUrl);
 function createBaseDepositParams(): DepositParams {
   return {
     minDeposit: [],
@@ -1581,12 +1582,8 @@ export const DepositParams = {
   },
   toAmino(message: DepositParams): DepositParamsAmino {
     const obj: any = {};
-    if (message.minDeposit) {
-      obj.min_deposit = message.minDeposit.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.min_deposit = message.minDeposit;
-    }
-    obj.max_deposit_period = message.maxDepositPeriod ? Duration.toAmino(message.maxDepositPeriod) : undefined;
+    obj.min_deposit = message.minDeposit?.length ? message.minDeposit.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
+    obj.max_deposit_period = Duration.toAmino(message.maxDepositPeriod ?? Duration.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: DepositParamsAminoMsg): DepositParams {
@@ -1617,6 +1614,8 @@ export const DepositParams = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DepositParams.typeUrl, DepositParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(DepositParams.aminoType, DepositParams.typeUrl);
 function createBaseVotingParams(): VotingParams {
   return {
     votingPeriod: Duration.fromPartial({})
@@ -1677,7 +1676,7 @@ export const VotingParams = {
   },
   toAmino(message: VotingParams): VotingParamsAmino {
     const obj: any = {};
-    obj.voting_period = message.votingPeriod ? Duration.toAmino(message.votingPeriod) : undefined;
+    obj.voting_period = Duration.toAmino(message.votingPeriod ?? Duration.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: VotingParamsAminoMsg): VotingParams {
@@ -1703,6 +1702,8 @@ export const VotingParams = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(VotingParams.typeUrl, VotingParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(VotingParams.aminoType, VotingParams.typeUrl);
 function createBaseTallyParams(): TallyParams {
   return {
     quorum: new Uint8Array(),
@@ -1785,9 +1786,9 @@ export const TallyParams = {
   },
   toAmino(message: TallyParams): TallyParamsAmino {
     const obj: any = {};
-    obj.quorum = message.quorum ? base64FromBytes(message.quorum) : undefined;
-    obj.threshold = message.threshold ? base64FromBytes(message.threshold) : undefined;
-    obj.veto_threshold = message.vetoThreshold ? base64FromBytes(message.vetoThreshold) : undefined;
+    obj.quorum = message.quorum?.length ? base64FromBytes(message.quorum) : undefined;
+    obj.threshold = message.threshold?.length ? base64FromBytes(message.threshold) : undefined;
+    obj.veto_threshold = message.vetoThreshold?.length ? base64FromBytes(message.vetoThreshold) : undefined;
     return obj;
   },
   fromAminoMsg(object: TallyParamsAminoMsg): TallyParams {
@@ -1813,3 +1814,5 @@ export const TallyParams = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TallyParams.typeUrl, TallyParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(TallyParams.aminoType, TallyParams.typeUrl);

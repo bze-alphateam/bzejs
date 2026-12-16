@@ -288,34 +288,14 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    obj.last_total_power = message.lastTotalPower ? base64FromBytes(message.lastTotalPower) : "";
-    if (message.lastValidatorPowers) {
-      obj.last_validator_powers = message.lastValidatorPowers.map(e => e ? LastValidatorPower.toAmino(e) : undefined);
-    } else {
-      obj.last_validator_powers = message.lastValidatorPowers;
-    }
-    if (message.validators) {
-      obj.validators = message.validators.map(e => e ? Validator.toAmino(e) : undefined);
-    } else {
-      obj.validators = message.validators;
-    }
-    if (message.delegations) {
-      obj.delegations = message.delegations.map(e => e ? Delegation.toAmino(e) : undefined);
-    } else {
-      obj.delegations = message.delegations;
-    }
-    if (message.unbondingDelegations) {
-      obj.unbonding_delegations = message.unbondingDelegations.map(e => e ? UnbondingDelegation.toAmino(e) : undefined);
-    } else {
-      obj.unbonding_delegations = message.unbondingDelegations;
-    }
-    if (message.redelegations) {
-      obj.redelegations = message.redelegations.map(e => e ? Redelegation.toAmino(e) : undefined);
-    } else {
-      obj.redelegations = message.redelegations;
-    }
-    obj.exported = message.exported === false ? undefined : message.exported;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.last_total_power = message.lastTotalPower?.length ? base64FromBytes(message.lastTotalPower) : "";
+    obj.last_validator_powers = message.lastValidatorPowers?.length ? message.lastValidatorPowers.map(e => e ? LastValidatorPower.toAmino(e) : undefined) : null;
+    obj.validators = message.validators?.length ? message.validators.map(e => e ? Validator.toAmino(e) : undefined) : null;
+    obj.delegations = message.delegations?.length ? message.delegations.map(e => e ? Delegation.toAmino(e) : undefined) : null;
+    obj.unbonding_delegations = message.unbondingDelegations?.length ? message.unbondingDelegations.map(e => e ? UnbondingDelegation.toAmino(e) : undefined) : null;
+    obj.redelegations = message.redelegations?.length ? message.redelegations.map(e => e ? Redelegation.toAmino(e) : undefined) : null;
+    obj.exported = message.exported ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -351,6 +331,8 @@ export const GenesisState = {
     Redelegation.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);
 function createBaseLastValidatorPower(): LastValidatorPower {
   return {
     address: "",
@@ -422,8 +404,8 @@ export const LastValidatorPower = {
   },
   toAmino(message: LastValidatorPower): LastValidatorPowerAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.power = message.power !== BigInt(0) ? message.power?.toString() : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.power = message.power ? message.power.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: LastValidatorPowerAminoMsg): LastValidatorPower {
@@ -449,3 +431,5 @@ export const LastValidatorPower = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(LastValidatorPower.typeUrl, LastValidatorPower);
+GlobalDecoderRegistry.registerAminoProtoMapping(LastValidatorPower.aminoType, LastValidatorPower.typeUrl);

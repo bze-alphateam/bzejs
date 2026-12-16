@@ -1096,14 +1096,10 @@ export const ExistenceProof = {
   },
   toAmino(message: ExistenceProof): ExistenceProofAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     obj.leaf = message.leaf ? LeafOp.toAmino(message.leaf) : undefined;
-    if (message.path) {
-      obj.path = message.path.map(e => e ? InnerOp.toAmino(e) : undefined);
-    } else {
-      obj.path = message.path;
-    }
+    obj.path = message.path?.length ? message.path.map(e => e ? InnerOp.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ExistenceProofAminoMsg): ExistenceProof {
@@ -1135,6 +1131,8 @@ export const ExistenceProof = {
     InnerOp.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ExistenceProof.typeUrl, ExistenceProof);
+GlobalDecoderRegistry.registerAminoProtoMapping(ExistenceProof.aminoType, ExistenceProof.typeUrl);
 function createBaseNonExistenceProof(): NonExistenceProof {
   return {
     key: new Uint8Array(),
@@ -1219,7 +1217,7 @@ export const NonExistenceProof = {
   },
   toAmino(message: NonExistenceProof): NonExistenceProofAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
     obj.left = message.left ? ExistenceProof.toAmino(message.left) : undefined;
     obj.right = message.right ? ExistenceProof.toAmino(message.right) : undefined;
     return obj;
@@ -1252,6 +1250,8 @@ export const NonExistenceProof = {
     ExistenceProof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(NonExistenceProof.typeUrl, NonExistenceProof);
+GlobalDecoderRegistry.registerAminoProtoMapping(NonExistenceProof.aminoType, NonExistenceProof.typeUrl);
 function createBaseCommitmentProof(): CommitmentProof {
   return {
     exist: undefined,
@@ -1382,6 +1382,8 @@ export const CommitmentProof = {
     CompressedBatchProof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CommitmentProof.typeUrl, CommitmentProof);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommitmentProof.aminoType, CommitmentProof.typeUrl);
 function createBaseLeafOp(): LeafOp {
   return {
     hash: 0,
@@ -1499,11 +1501,11 @@ export const LeafOp = {
   },
   toAmino(message: LeafOp): LeafOpAmino {
     const obj: any = {};
-    obj.hash = message.hash === 0 ? undefined : message.hash;
-    obj.prehash_key = message.prehashKey === 0 ? undefined : message.prehashKey;
-    obj.prehash_value = message.prehashValue === 0 ? undefined : message.prehashValue;
-    obj.length = message.length === 0 ? undefined : message.length;
-    obj.prefix = message.prefix ? base64FromBytes(message.prefix) : undefined;
+    obj.hash = message.hash ? message.hash : undefined;
+    obj.prehash_key = message.prehashKey ? message.prehashKey : undefined;
+    obj.prehash_value = message.prehashValue ? message.prehashValue : undefined;
+    obj.length = message.length ? message.length : undefined;
+    obj.prefix = message.prefix?.length ? base64FromBytes(message.prefix) : undefined;
     return obj;
   },
   fromAminoMsg(object: LeafOpAminoMsg): LeafOp {
@@ -1529,6 +1531,8 @@ export const LeafOp = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(LeafOp.typeUrl, LeafOp);
+GlobalDecoderRegistry.registerAminoProtoMapping(LeafOp.aminoType, LeafOp.typeUrl);
 function createBaseInnerOp(): InnerOp {
   return {
     hash: 0,
@@ -1625,9 +1629,9 @@ export const InnerOp = {
   },
   toAmino(message: InnerOp): InnerOpAmino {
     const obj: any = {};
-    obj.hash = message.hash === 0 ? undefined : message.hash;
-    obj.prefix = message.prefix ? base64FromBytes(message.prefix) : undefined;
-    obj.suffix = message.suffix ? base64FromBytes(message.suffix) : undefined;
+    obj.hash = message.hash ? message.hash : undefined;
+    obj.prefix = message.prefix?.length ? base64FromBytes(message.prefix) : undefined;
+    obj.suffix = message.suffix?.length ? base64FromBytes(message.suffix) : undefined;
     return obj;
   },
   fromAminoMsg(object: InnerOpAminoMsg): InnerOp {
@@ -1653,6 +1657,8 @@ export const InnerOp = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(InnerOp.typeUrl, InnerOp);
+GlobalDecoderRegistry.registerAminoProtoMapping(InnerOp.aminoType, InnerOp.typeUrl);
 function createBaseProofSpec(): ProofSpec {
   return {
     leafSpec: undefined,
@@ -1768,9 +1774,9 @@ export const ProofSpec = {
     const obj: any = {};
     obj.leaf_spec = message.leafSpec ? LeafOp.toAmino(message.leafSpec) : undefined;
     obj.inner_spec = message.innerSpec ? InnerSpec.toAmino(message.innerSpec) : undefined;
-    obj.max_depth = message.maxDepth === 0 ? undefined : message.maxDepth;
-    obj.min_depth = message.minDepth === 0 ? undefined : message.minDepth;
-    obj.prehash_key_before_comparison = message.prehashKeyBeforeComparison === false ? undefined : message.prehashKeyBeforeComparison;
+    obj.max_depth = message.maxDepth ? message.maxDepth : undefined;
+    obj.min_depth = message.minDepth ? message.minDepth : undefined;
+    obj.prehash_key_before_comparison = message.prehashKeyBeforeComparison ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ProofSpecAminoMsg): ProofSpec {
@@ -1802,6 +1808,8 @@ export const ProofSpec = {
     InnerSpec.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ProofSpec.typeUrl, ProofSpec);
+GlobalDecoderRegistry.registerAminoProtoMapping(ProofSpec.aminoType, ProofSpec.typeUrl);
 function createBaseInnerSpec(): InnerSpec {
   return {
     childOrder: [],
@@ -1931,16 +1939,12 @@ export const InnerSpec = {
   },
   toAmino(message: InnerSpec): InnerSpecAmino {
     const obj: any = {};
-    if (message.childOrder) {
-      obj.child_order = message.childOrder.map(e => e);
-    } else {
-      obj.child_order = message.childOrder;
-    }
-    obj.child_size = message.childSize === 0 ? undefined : message.childSize;
-    obj.min_prefix_length = message.minPrefixLength === 0 ? undefined : message.minPrefixLength;
-    obj.max_prefix_length = message.maxPrefixLength === 0 ? undefined : message.maxPrefixLength;
-    obj.empty_child = message.emptyChild ? base64FromBytes(message.emptyChild) : undefined;
-    obj.hash = message.hash === 0 ? undefined : message.hash;
+    obj.child_order = message.childOrder?.length ? message.childOrder.map(e => e) : undefined;
+    obj.child_size = message.childSize ? message.childSize : undefined;
+    obj.min_prefix_length = message.minPrefixLength ? message.minPrefixLength : undefined;
+    obj.max_prefix_length = message.maxPrefixLength ? message.maxPrefixLength : undefined;
+    obj.empty_child = message.emptyChild?.length ? base64FromBytes(message.emptyChild) : undefined;
+    obj.hash = message.hash ? message.hash : undefined;
     return obj;
   },
   fromAminoMsg(object: InnerSpecAminoMsg): InnerSpec {
@@ -1966,6 +1970,8 @@ export const InnerSpec = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(InnerSpec.typeUrl, InnerSpec);
+GlobalDecoderRegistry.registerAminoProtoMapping(InnerSpec.aminoType, InnerSpec.typeUrl);
 function createBaseBatchProof(): BatchProof {
   return {
     entries: []
@@ -2024,11 +2030,7 @@ export const BatchProof = {
   },
   toAmino(message: BatchProof): BatchProofAmino {
     const obj: any = {};
-    if (message.entries) {
-      obj.entries = message.entries.map(e => e ? BatchEntry.toAmino(e) : undefined);
-    } else {
-      obj.entries = message.entries;
-    }
+    obj.entries = message.entries?.length ? message.entries.map(e => e ? BatchEntry.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: BatchProofAminoMsg): BatchProof {
@@ -2059,6 +2061,8 @@ export const BatchProof = {
     BatchEntry.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BatchProof.typeUrl, BatchProof);
+GlobalDecoderRegistry.registerAminoProtoMapping(BatchProof.aminoType, BatchProof.typeUrl);
 function createBaseBatchEntry(): BatchEntry {
   return {
     exist: undefined,
@@ -2163,6 +2167,8 @@ export const BatchEntry = {
     NonExistenceProof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BatchEntry.typeUrl, BatchEntry);
+GlobalDecoderRegistry.registerAminoProtoMapping(BatchEntry.aminoType, BatchEntry.typeUrl);
 function createBaseCompressedBatchProof(): CompressedBatchProof {
   return {
     entries: [],
@@ -2229,16 +2235,8 @@ export const CompressedBatchProof = {
   },
   toAmino(message: CompressedBatchProof): CompressedBatchProofAmino {
     const obj: any = {};
-    if (message.entries) {
-      obj.entries = message.entries.map(e => e ? CompressedBatchEntry.toAmino(e) : undefined);
-    } else {
-      obj.entries = message.entries;
-    }
-    if (message.lookupInners) {
-      obj.lookup_inners = message.lookupInners.map(e => e ? InnerOp.toAmino(e) : undefined);
-    } else {
-      obj.lookup_inners = message.lookupInners;
-    }
+    obj.entries = message.entries?.length ? message.entries.map(e => e ? CompressedBatchEntry.toAmino(e) : undefined) : undefined;
+    obj.lookup_inners = message.lookupInners?.length ? message.lookupInners.map(e => e ? InnerOp.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: CompressedBatchProofAminoMsg): CompressedBatchProof {
@@ -2270,6 +2268,8 @@ export const CompressedBatchProof = {
     InnerOp.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CompressedBatchProof.typeUrl, CompressedBatchProof);
+GlobalDecoderRegistry.registerAminoProtoMapping(CompressedBatchProof.aminoType, CompressedBatchProof.typeUrl);
 function createBaseCompressedBatchEntry(): CompressedBatchEntry {
   return {
     exist: undefined,
@@ -2374,6 +2374,8 @@ export const CompressedBatchEntry = {
     CompressedNonExistenceProof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CompressedBatchEntry.typeUrl, CompressedBatchEntry);
+GlobalDecoderRegistry.registerAminoProtoMapping(CompressedBatchEntry.aminoType, CompressedBatchEntry.typeUrl);
 function createBaseCompressedExistenceProof(): CompressedExistenceProof {
   return {
     key: new Uint8Array(),
@@ -2473,14 +2475,10 @@ export const CompressedExistenceProof = {
   },
   toAmino(message: CompressedExistenceProof): CompressedExistenceProofAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     obj.leaf = message.leaf ? LeafOp.toAmino(message.leaf) : undefined;
-    if (message.path) {
-      obj.path = message.path.map(e => e);
-    } else {
-      obj.path = message.path;
-    }
+    obj.path = message.path?.length ? message.path.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: CompressedExistenceProofAminoMsg): CompressedExistenceProof {
@@ -2511,6 +2509,8 @@ export const CompressedExistenceProof = {
     LeafOp.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CompressedExistenceProof.typeUrl, CompressedExistenceProof);
+GlobalDecoderRegistry.registerAminoProtoMapping(CompressedExistenceProof.aminoType, CompressedExistenceProof.typeUrl);
 function createBaseCompressedNonExistenceProof(): CompressedNonExistenceProof {
   return {
     key: new Uint8Array(),
@@ -2592,7 +2592,7 @@ export const CompressedNonExistenceProof = {
   },
   toAmino(message: CompressedNonExistenceProof): CompressedNonExistenceProofAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
     obj.left = message.left ? CompressedExistenceProof.toAmino(message.left) : undefined;
     obj.right = message.right ? CompressedExistenceProof.toAmino(message.right) : undefined;
     return obj;
@@ -2625,3 +2625,5 @@ export const CompressedNonExistenceProof = {
     CompressedExistenceProof.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CompressedNonExistenceProof.typeUrl, CompressedNonExistenceProof);
+GlobalDecoderRegistry.registerAminoProtoMapping(CompressedNonExistenceProof.aminoType, CompressedNonExistenceProof.typeUrl);

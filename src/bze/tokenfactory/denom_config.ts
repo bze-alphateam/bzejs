@@ -1,6 +1,8 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
 import { Decimal } from "@interchainjs/math";
+import { GlobalDecoderRegistry } from "../../registry";
+import { legacyDecToAmino } from "../../helpers";
 /**
  * DenomConfig is the admin-set configuration of a factory denom. Tokenfactory
  * only stores it; other modules act on it. A missing entry means the defaults:
@@ -151,9 +153,9 @@ export const DenomConfig = {
   },
   toAmino(message: DenomConfig): DenomConfigAmino {
     const obj: any = {};
-    obj.community_pool = message.communityPool ?? "";
-    obj.transfer_fee = Decimal.fromUserInput(message.transferFee, 18).atomics ?? "";
-    obj.gas_surcharge = Decimal.fromUserInput(message.gasSurcharge, 18).atomics ?? "";
+    obj.community_pool = message.communityPool ? message.communityPool : "";
+    obj.transfer_fee = legacyDecToAmino(message.transferFee);
+    obj.gas_surcharge = legacyDecToAmino(message.gasSurcharge);
     return obj;
   },
   fromAminoMsg(object: DenomConfigAminoMsg): DenomConfig {
@@ -173,3 +175,4 @@ export const DenomConfig = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomConfig.typeUrl, DenomConfig);

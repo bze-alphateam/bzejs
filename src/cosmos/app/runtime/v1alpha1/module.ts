@@ -373,57 +373,17 @@ export const Module = {
   },
   toAmino(message: Module): ModuleAmino {
     const obj: any = {};
-    obj.app_name = message.appName === "" ? undefined : message.appName;
-    if (message.beginBlockers) {
-      obj.begin_blockers = message.beginBlockers.map(e => e);
-    } else {
-      obj.begin_blockers = message.beginBlockers;
-    }
-    if (message.endBlockers) {
-      obj.end_blockers = message.endBlockers.map(e => e);
-    } else {
-      obj.end_blockers = message.endBlockers;
-    }
-    if (message.initGenesis) {
-      obj.init_genesis = message.initGenesis.map(e => e);
-    } else {
-      obj.init_genesis = message.initGenesis;
-    }
-    if (message.exportGenesis) {
-      obj.export_genesis = message.exportGenesis.map(e => e);
-    } else {
-      obj.export_genesis = message.exportGenesis;
-    }
-    if (message.overrideStoreKeys) {
-      obj.override_store_keys = message.overrideStoreKeys.map(e => e ? StoreKeyConfig.toAmino(e) : undefined);
-    } else {
-      obj.override_store_keys = message.overrideStoreKeys;
-    }
-    if (message.skipStoreKeys) {
-      obj.skip_store_keys = message.skipStoreKeys.map(e => e);
-    } else {
-      obj.skip_store_keys = message.skipStoreKeys;
-    }
-    if (message.orderMigrations) {
-      obj.order_migrations = message.orderMigrations.map(e => e);
-    } else {
-      obj.order_migrations = message.orderMigrations;
-    }
-    if (message.precommiters) {
-      obj.precommiters = message.precommiters.map(e => e);
-    } else {
-      obj.precommiters = message.precommiters;
-    }
-    if (message.prepareCheckStaters) {
-      obj.prepare_check_staters = message.prepareCheckStaters.map(e => e);
-    } else {
-      obj.prepare_check_staters = message.prepareCheckStaters;
-    }
-    if (message.preBlockers) {
-      obj.pre_blockers = message.preBlockers.map(e => e);
-    } else {
-      obj.pre_blockers = message.preBlockers;
-    }
+    obj.app_name = message.appName ? message.appName : undefined;
+    obj.begin_blockers = message.beginBlockers?.length ? message.beginBlockers.map(e => e) : undefined;
+    obj.end_blockers = message.endBlockers?.length ? message.endBlockers.map(e => e) : undefined;
+    obj.init_genesis = message.initGenesis?.length ? message.initGenesis.map(e => e) : undefined;
+    obj.export_genesis = message.exportGenesis?.length ? message.exportGenesis.map(e => e) : undefined;
+    obj.override_store_keys = message.overrideStoreKeys?.length ? message.overrideStoreKeys.map(e => e ? StoreKeyConfig.toAmino(e) : undefined) : undefined;
+    obj.skip_store_keys = message.skipStoreKeys?.length ? message.skipStoreKeys.map(e => e) : undefined;
+    obj.order_migrations = message.orderMigrations?.length ? message.orderMigrations.map(e => e) : undefined;
+    obj.precommiters = message.precommiters?.length ? message.precommiters.map(e => e) : undefined;
+    obj.prepare_check_staters = message.prepareCheckStaters?.length ? message.prepareCheckStaters.map(e => e) : undefined;
+    obj.pre_blockers = message.preBlockers?.length ? message.preBlockers.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleAminoMsg): Module {
@@ -454,6 +414,8 @@ export const Module = {
     StoreKeyConfig.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Module.typeUrl, Module);
+GlobalDecoderRegistry.registerAminoProtoMapping(Module.aminoType, Module.typeUrl);
 function createBaseStoreKeyConfig(): StoreKeyConfig {
   return {
     moduleName: "",
@@ -526,8 +488,8 @@ export const StoreKeyConfig = {
   },
   toAmino(message: StoreKeyConfig): StoreKeyConfigAmino {
     const obj: any = {};
-    obj.module_name = message.moduleName === "" ? undefined : message.moduleName;
-    obj.kv_store_key = message.kvStoreKey === "" ? undefined : message.kvStoreKey;
+    obj.module_name = message.moduleName ? message.moduleName : undefined;
+    obj.kv_store_key = message.kvStoreKey ? message.kvStoreKey : undefined;
     return obj;
   },
   fromAminoMsg(object: StoreKeyConfigAminoMsg): StoreKeyConfig {
@@ -553,3 +515,5 @@ export const StoreKeyConfig = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StoreKeyConfig.typeUrl, StoreKeyConfig);
+GlobalDecoderRegistry.registerAminoProtoMapping(StoreKeyConfig.aminoType, StoreKeyConfig.typeUrl);

@@ -231,42 +231,14 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.channels) {
-      obj.channels = message.channels.map(e => e ? IdentifiedChannel.toAmino(e) : undefined);
-    } else {
-      obj.channels = message.channels;
-    }
-    if (message.acknowledgements) {
-      obj.acknowledgements = message.acknowledgements.map(e => e ? PacketState.toAmino(e) : undefined);
-    } else {
-      obj.acknowledgements = message.acknowledgements;
-    }
-    if (message.commitments) {
-      obj.commitments = message.commitments.map(e => e ? PacketState.toAmino(e) : undefined);
-    } else {
-      obj.commitments = message.commitments;
-    }
-    if (message.receipts) {
-      obj.receipts = message.receipts.map(e => e ? PacketState.toAmino(e) : undefined);
-    } else {
-      obj.receipts = message.receipts;
-    }
-    if (message.sendSequences) {
-      obj.send_sequences = message.sendSequences.map(e => e ? PacketSequence.toAmino(e) : undefined);
-    } else {
-      obj.send_sequences = message.sendSequences;
-    }
-    if (message.recvSequences) {
-      obj.recv_sequences = message.recvSequences.map(e => e ? PacketSequence.toAmino(e) : undefined);
-    } else {
-      obj.recv_sequences = message.recvSequences;
-    }
-    if (message.ackSequences) {
-      obj.ack_sequences = message.ackSequences.map(e => e ? PacketSequence.toAmino(e) : undefined);
-    } else {
-      obj.ack_sequences = message.ackSequences;
-    }
-    obj.next_channel_sequence = message.nextChannelSequence !== BigInt(0) ? message.nextChannelSequence?.toString() : undefined;
+    obj.channels = message.channels?.length ? message.channels.map(e => e ? IdentifiedChannel.toAmino(e) : undefined) : undefined;
+    obj.acknowledgements = message.acknowledgements?.length ? message.acknowledgements.map(e => e ? PacketState.toAmino(e) : undefined) : undefined;
+    obj.commitments = message.commitments?.length ? message.commitments.map(e => e ? PacketState.toAmino(e) : undefined) : undefined;
+    obj.receipts = message.receipts?.length ? message.receipts.map(e => e ? PacketState.toAmino(e) : undefined) : undefined;
+    obj.send_sequences = message.sendSequences?.length ? message.sendSequences.map(e => e ? PacketSequence.toAmino(e) : undefined) : undefined;
+    obj.recv_sequences = message.recvSequences?.length ? message.recvSequences.map(e => e ? PacketSequence.toAmino(e) : undefined) : undefined;
+    obj.ack_sequences = message.ackSequences?.length ? message.ackSequences.map(e => e ? PacketSequence.toAmino(e) : undefined) : undefined;
+    obj.next_channel_sequence = message.nextChannelSequence ? message.nextChannelSequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -299,6 +271,8 @@ export const GenesisState = {
     PacketSequence.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);
 function createBasePacketSequence(): PacketSequence {
   return {
     portId: "",
@@ -382,9 +356,9 @@ export const PacketSequence = {
   },
   toAmino(message: PacketSequence): PacketSequenceAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: PacketSequenceAminoMsg): PacketSequence {
@@ -410,3 +384,5 @@ export const PacketSequence = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PacketSequence.typeUrl, PacketSequence);
+GlobalDecoderRegistry.registerAminoProtoMapping(PacketSequence.aminoType, PacketSequence.typeUrl);

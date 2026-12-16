@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Metadata defines a set of protocol specific data encoded into the ICS27 channel version bytestring
  * See ICS004: https://github.com/cosmos/ibc/tree/master/spec/core/ics-004-channel-and-packet-semantics#Versioning
@@ -207,12 +208,12 @@ export const Metadata = {
   },
   toAmino(message: Metadata): MetadataAmino {
     const obj: any = {};
-    obj.version = message.version === "" ? undefined : message.version;
-    obj.controller_connection_id = message.controllerConnectionId === "" ? undefined : message.controllerConnectionId;
-    obj.host_connection_id = message.hostConnectionId === "" ? undefined : message.hostConnectionId;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.encoding = message.encoding === "" ? undefined : message.encoding;
-    obj.tx_type = message.txType === "" ? undefined : message.txType;
+    obj.version = message.version ? message.version : undefined;
+    obj.controller_connection_id = message.controllerConnectionId ? message.controllerConnectionId : undefined;
+    obj.host_connection_id = message.hostConnectionId ? message.hostConnectionId : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.encoding = message.encoding ? message.encoding : undefined;
+    obj.tx_type = message.txType ? message.txType : undefined;
     return obj;
   },
   fromAminoMsg(object: MetadataAminoMsg): Metadata {
@@ -238,3 +239,5 @@ export const Metadata = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Metadata.typeUrl, Metadata);
+GlobalDecoderRegistry.registerAminoProtoMapping(Metadata.aminoType, Metadata.typeUrl);

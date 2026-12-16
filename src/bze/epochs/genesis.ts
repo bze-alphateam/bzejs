@@ -94,11 +94,7 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.epochs) {
-      obj.epochs = message.epochs.map(e => e ? EpochInfo.toAmino(e) : undefined);
-    } else {
-      obj.epochs = message.epochs;
-    }
+    obj.epochs = message.epochs?.length ? message.epochs.map(e => e ? EpochInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -123,3 +119,4 @@ export const GenesisState = {
     EpochInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);

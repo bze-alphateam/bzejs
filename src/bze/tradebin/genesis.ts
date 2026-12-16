@@ -207,43 +207,15 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    if (message.marketList) {
-      obj.market_list = message.marketList.map(e => e ? Market.toAmino(e) : undefined);
-    } else {
-      obj.market_list = message.marketList;
-    }
-    if (message.orderList) {
-      obj.order_list = message.orderList.map(e => e ? Order.toAmino(e) : undefined);
-    } else {
-      obj.order_list = message.orderList;
-    }
-    if (message.aggregatedOrderList) {
-      obj.aggregated_order_list = message.aggregatedOrderList.map(e => e ? AggregatedOrder.toAmino(e) : undefined);
-    } else {
-      obj.aggregated_order_list = message.aggregatedOrderList;
-    }
-    if (message.historyOrderList) {
-      obj.history_order_list = message.historyOrderList.map(e => e ? HistoryOrder.toAmino(e) : undefined);
-    } else {
-      obj.history_order_list = message.historyOrderList;
-    }
-    obj.order_counter = message.orderCounter ? message.orderCounter?.toString() : "0";
-    if (message.allUsersDust) {
-      obj.all_users_dust = message.allUsersDust.map(e => e ? UserDust.toAmino(e) : undefined);
-    } else {
-      obj.all_users_dust = message.allUsersDust;
-    }
-    if (message.liquidityPools) {
-      obj.liquidity_pools = message.liquidityPools.map(e => e ? LiquidityPool.toAmino(e) : undefined);
-    } else {
-      obj.liquidity_pools = message.liquidityPools;
-    }
-    if (message.haltedDenoms) {
-      obj.halted_denoms = message.haltedDenoms.map(e => e);
-    } else {
-      obj.halted_denoms = message.haltedDenoms;
-    }
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.market_list = message.marketList?.length ? message.marketList.map(e => e ? Market.toAmino(e) : undefined) : undefined;
+    obj.order_list = message.orderList?.length ? message.orderList.map(e => e ? Order.toAmino(e) : undefined) : undefined;
+    obj.aggregated_order_list = message.aggregatedOrderList?.length ? message.aggregatedOrderList.map(e => e ? AggregatedOrder.toAmino(e) : undefined) : undefined;
+    obj.history_order_list = message.historyOrderList?.length ? message.historyOrderList.map(e => e ? HistoryOrder.toAmino(e) : undefined) : undefined;
+    obj.order_counter = message.orderCounter ? message.orderCounter.toString() : undefined;
+    obj.all_users_dust = message.allUsersDust?.length ? message.allUsersDust.map(e => e ? UserDust.toAmino(e) : undefined) : undefined;
+    obj.liquidity_pools = message.liquidityPools?.length ? message.liquidityPools.map(e => e ? LiquidityPool.toAmino(e) : undefined) : undefined;
+    obj.halted_denoms = message.haltedDenoms?.length ? message.haltedDenoms.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -274,3 +246,4 @@ export const GenesisState = {
     LiquidityPool.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);

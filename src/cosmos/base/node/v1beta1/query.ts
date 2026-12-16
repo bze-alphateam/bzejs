@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { Timestamp } from "../../../../google/protobuf/timestamp";
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 import { toTimestamp, fromTimestamp, bytesFromBase64, base64FromBytes } from "../../../../helpers";
 /**
  * ConfigRequest defines the request structure for the Config gRPC query.
@@ -254,6 +255,8 @@ export const ConfigRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConfigRequest.typeUrl, ConfigRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConfigRequest.aminoType, ConfigRequest.typeUrl);
 function createBaseConfigResponse(): ConfigResponse {
   return {
     minimumGasPrice: "",
@@ -347,10 +350,10 @@ export const ConfigResponse = {
   },
   toAmino(message: ConfigResponse): ConfigResponseAmino {
     const obj: any = {};
-    obj.minimum_gas_price = message.minimumGasPrice === "" ? undefined : message.minimumGasPrice;
-    obj.pruning_keep_recent = message.pruningKeepRecent === "" ? undefined : message.pruningKeepRecent;
-    obj.pruning_interval = message.pruningInterval === "" ? undefined : message.pruningInterval;
-    obj.halt_height = message.haltHeight !== BigInt(0) ? message.haltHeight?.toString() : undefined;
+    obj.minimum_gas_price = message.minimumGasPrice ? message.minimumGasPrice : undefined;
+    obj.pruning_keep_recent = message.pruningKeepRecent ? message.pruningKeepRecent : undefined;
+    obj.pruning_interval = message.pruningInterval ? message.pruningInterval : undefined;
+    obj.halt_height = message.haltHeight ? message.haltHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ConfigResponseAminoMsg): ConfigResponse {
@@ -376,6 +379,8 @@ export const ConfigResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConfigResponse.typeUrl, ConfigResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConfigResponse.aminoType, ConfigResponse.typeUrl);
 function createBaseStatusRequest(): StatusRequest {
   return {};
 }
@@ -449,6 +454,8 @@ export const StatusRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StatusRequest.typeUrl, StatusRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(StatusRequest.aminoType, StatusRequest.typeUrl);
 function createBaseStatusResponse(): StatusResponse {
   return {
     earliestStoreHeight: BigInt(0),
@@ -553,11 +560,11 @@ export const StatusResponse = {
   },
   toAmino(message: StatusResponse): StatusResponseAmino {
     const obj: any = {};
-    obj.earliest_store_height = message.earliestStoreHeight !== BigInt(0) ? message.earliestStoreHeight?.toString() : undefined;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
+    obj.earliest_store_height = message.earliestStoreHeight ? message.earliestStoreHeight.toString() : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
     obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.app_hash = message.appHash ? base64FromBytes(message.appHash) : undefined;
-    obj.validator_hash = message.validatorHash ? base64FromBytes(message.validatorHash) : undefined;
+    obj.app_hash = message.appHash?.length ? base64FromBytes(message.appHash) : undefined;
+    obj.validator_hash = message.validatorHash?.length ? base64FromBytes(message.validatorHash) : undefined;
     return obj;
   },
   fromAminoMsg(object: StatusResponseAminoMsg): StatusResponse {
@@ -583,3 +590,5 @@ export const StatusResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StatusResponse.typeUrl, StatusResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(StatusResponse.aminoType, StatusResponse.typeUrl);

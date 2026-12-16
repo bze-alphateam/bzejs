@@ -423,11 +423,7 @@ export const SignatureDescriptors = {
   },
   toAmino(message: SignatureDescriptors): SignatureDescriptorsAmino {
     const obj: any = {};
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => e ? SignatureDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => e ? SignatureDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureDescriptorsAminoMsg): SignatureDescriptors {
@@ -458,6 +454,8 @@ export const SignatureDescriptors = {
     SignatureDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptors.typeUrl, SignatureDescriptors);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptors.aminoType, SignatureDescriptors.typeUrl);
 function createBaseSignatureDescriptor(): SignatureDescriptor {
   return {
     publicKey: undefined,
@@ -531,7 +529,7 @@ export const SignatureDescriptor = {
   fromAmino(object: SignatureDescriptorAmino): SignatureDescriptor {
     const message = createBaseSignatureDescriptor();
     if (object.public_key !== undefined && object.public_key !== null) {
-      message.publicKey = Any.fromAmino(object.public_key);
+      message.publicKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.public_key));
     }
     if (object.data !== undefined && object.data !== null) {
       message.data = SignatureDescriptor_Data.fromAmino(object.data);
@@ -545,7 +543,7 @@ export const SignatureDescriptor = {
     const obj: any = {};
     obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
     obj.data = message.data ? SignatureDescriptor_Data.toAmino(message.data) : undefined;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureDescriptorAminoMsg): SignatureDescriptor {
@@ -576,6 +574,8 @@ export const SignatureDescriptor = {
     SignatureDescriptor_Data.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptor.typeUrl, SignatureDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptor.aminoType, SignatureDescriptor.typeUrl);
 function createBaseSignatureDescriptor_Data(): SignatureDescriptor_Data {
   return {
     single: undefined,
@@ -680,6 +680,8 @@ export const SignatureDescriptor_Data = {
     SignatureDescriptor_Data_Multi.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptor_Data.typeUrl, SignatureDescriptor_Data);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptor_Data.aminoType, SignatureDescriptor_Data.typeUrl);
 function createBaseSignatureDescriptor_Data_Single(): SignatureDescriptor_Data_Single {
   return {
     mode: 0,
@@ -751,8 +753,8 @@ export const SignatureDescriptor_Data_Single = {
   },
   toAmino(message: SignatureDescriptor_Data_Single): SignatureDescriptor_Data_SingleAmino {
     const obj: any = {};
-    obj.mode = message.mode === 0 ? undefined : message.mode;
-    obj.signature = message.signature ? base64FromBytes(message.signature) : undefined;
+    obj.mode = message.mode ? message.mode : undefined;
+    obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureDescriptor_Data_SingleAminoMsg): SignatureDescriptor_Data_Single {
@@ -778,6 +780,8 @@ export const SignatureDescriptor_Data_Single = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptor_Data_Single.typeUrl, SignatureDescriptor_Data_Single);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptor_Data_Single.aminoType, SignatureDescriptor_Data_Single.typeUrl);
 function createBaseSignatureDescriptor_Data_Multi(): SignatureDescriptor_Data_Multi {
   return {
     bitarray: undefined,
@@ -848,11 +852,7 @@ export const SignatureDescriptor_Data_Multi = {
   toAmino(message: SignatureDescriptor_Data_Multi): SignatureDescriptor_Data_MultiAmino {
     const obj: any = {};
     obj.bitarray = message.bitarray ? CompactBitArray.toAmino(message.bitarray) : undefined;
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => e ? SignatureDescriptor_Data.toAmino(e) : undefined);
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => e ? SignatureDescriptor_Data.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureDescriptor_Data_MultiAminoMsg): SignatureDescriptor_Data_Multi {
@@ -884,3 +884,5 @@ export const SignatureDescriptor_Data_Multi = {
     SignatureDescriptor_Data.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureDescriptor_Data_Multi.typeUrl, SignatureDescriptor_Data_Multi);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureDescriptor_Data_Multi.aminoType, SignatureDescriptor_Data_Multi.typeUrl);

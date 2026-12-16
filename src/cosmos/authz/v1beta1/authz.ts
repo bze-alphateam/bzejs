@@ -260,7 +260,7 @@ export const GenericAuthorization = {
   },
   toAmino(message: GenericAuthorization): GenericAuthorizationAmino {
     const obj: any = {};
-    obj.msg = message.msg === "" ? undefined : message.msg;
+    obj.msg = message.msg ? message.msg : undefined;
     return obj;
   },
   fromAminoMsg(object: GenericAuthorizationAminoMsg): GenericAuthorization {
@@ -292,6 +292,8 @@ export const GenericAuthorization = {
     GlobalDecoderRegistry.registerAminoProtoMapping(GenericAuthorization.aminoType, GenericAuthorization.typeUrl);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenericAuthorization.typeUrl, GenericAuthorization);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenericAuthorization.aminoType, GenericAuthorization.typeUrl);
 function createBaseGrant(): Grant {
   return {
     authorization: undefined,
@@ -399,6 +401,8 @@ export const Grant = {
     TransferAuthorization.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Grant.typeUrl, Grant);
+GlobalDecoderRegistry.registerAminoProtoMapping(Grant.aminoType, Grant.typeUrl);
 function createBaseGrantAuthorization(): GrantAuthorization {
   return {
     granter: "",
@@ -493,8 +497,8 @@ export const GrantAuthorization = {
   },
   toAmino(message: GrantAuthorization): GrantAuthorizationAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     obj.authorization = message.authorization ? GlobalDecoderRegistry.toAminoMsg(message.authorization) : undefined;
     obj.expiration = message.expiration ? Timestamp.toAmino(toTimestamp(message.expiration)) : undefined;
     return obj;
@@ -530,6 +534,8 @@ export const GrantAuthorization = {
     TransferAuthorization.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GrantAuthorization.typeUrl, GrantAuthorization);
+GlobalDecoderRegistry.registerAminoProtoMapping(GrantAuthorization.aminoType, GrantAuthorization.typeUrl);
 function createBaseGrantQueueItem(): GrantQueueItem {
   return {
     msgTypeUrls: []
@@ -588,11 +594,7 @@ export const GrantQueueItem = {
   },
   toAmino(message: GrantQueueItem): GrantQueueItemAmino {
     const obj: any = {};
-    if (message.msgTypeUrls) {
-      obj.msg_type_urls = message.msgTypeUrls.map(e => e);
-    } else {
-      obj.msg_type_urls = message.msgTypeUrls;
-    }
+    obj.msg_type_urls = message.msgTypeUrls?.length ? message.msgTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: GrantQueueItemAminoMsg): GrantQueueItem {
@@ -618,3 +620,5 @@ export const GrantQueueItem = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GrantQueueItem.typeUrl, GrantQueueItem);
+GlobalDecoderRegistry.registerAminoProtoMapping(GrantQueueItem.aminoType, GrantQueueItem.typeUrl);

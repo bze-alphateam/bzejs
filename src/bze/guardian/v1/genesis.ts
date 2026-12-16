@@ -142,13 +142,9 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    obj.automation_paused = message.automationPaused === false ? undefined : message.automationPaused;
-    if (message.closedChannels) {
-      obj.closed_channels = message.closedChannels.map(e => e);
-    } else {
-      obj.closed_channels = message.closedChannels;
-    }
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.automation_paused = message.automationPaused ? true : undefined;
+    obj.closed_channels = message.closedChannels?.length ? message.closedChannels.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -173,3 +169,4 @@ export const GenesisState = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);

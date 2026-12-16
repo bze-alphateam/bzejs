@@ -1750,8 +1750,8 @@ export const QueryChannelRequest = {
   },
   toAmino(message: QueryChannelRequest): QueryChannelRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryChannelRequestAminoMsg): QueryChannelRequest {
@@ -1777,6 +1777,8 @@ export const QueryChannelRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryChannelRequest.typeUrl, QueryChannelRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryChannelRequest.aminoType, QueryChannelRequest.typeUrl);
 function createBaseQueryChannelResponse(): QueryChannelResponse {
   return {
     channel: undefined,
@@ -1862,8 +1864,8 @@ export const QueryChannelResponse = {
   toAmino(message: QueryChannelResponse): QueryChannelResponseAmino {
     const obj: any = {};
     obj.channel = message.channel ? Channel.toAmino(message.channel) : undefined;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryChannelResponseAminoMsg): QueryChannelResponse {
@@ -1895,6 +1897,8 @@ export const QueryChannelResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryChannelResponse.typeUrl, QueryChannelResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryChannelResponse.aminoType, QueryChannelResponse.typeUrl);
 function createBaseQueryChannelsRequest(): QueryChannelsRequest {
   return {
     pagination: undefined
@@ -1986,6 +1990,8 @@ export const QueryChannelsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryChannelsRequest.typeUrl, QueryChannelsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryChannelsRequest.aminoType, QueryChannelsRequest.typeUrl);
 function createBaseQueryChannelsResponse(): QueryChannelsResponse {
   return {
     channels: [],
@@ -2066,13 +2072,9 @@ export const QueryChannelsResponse = {
   },
   toAmino(message: QueryChannelsResponse): QueryChannelsResponseAmino {
     const obj: any = {};
-    if (message.channels) {
-      obj.channels = message.channels.map(e => e ? IdentifiedChannel.toAmino(e) : undefined);
-    } else {
-      obj.channels = message.channels;
-    }
+    obj.channels = message.channels?.length ? message.channels.map(e => e ? IdentifiedChannel.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
-    obj.height = message.height ? Height.toAmino(message.height) : {};
+    obj.height = Height.toAmino(message.height ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryChannelsResponseAminoMsg): QueryChannelsResponse {
@@ -2105,6 +2107,8 @@ export const QueryChannelsResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryChannelsResponse.typeUrl, QueryChannelsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryChannelsResponse.aminoType, QueryChannelsResponse.typeUrl);
 function createBaseQueryConnectionChannelsRequest(): QueryConnectionChannelsRequest {
   return {
     connection: "",
@@ -2177,7 +2181,7 @@ export const QueryConnectionChannelsRequest = {
   },
   toAmino(message: QueryConnectionChannelsRequest): QueryConnectionChannelsRequestAmino {
     const obj: any = {};
-    obj.connection = message.connection === "" ? undefined : message.connection;
+    obj.connection = message.connection ? message.connection : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2209,6 +2213,8 @@ export const QueryConnectionChannelsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConnectionChannelsRequest.typeUrl, QueryConnectionChannelsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConnectionChannelsRequest.aminoType, QueryConnectionChannelsRequest.typeUrl);
 function createBaseQueryConnectionChannelsResponse(): QueryConnectionChannelsResponse {
   return {
     channels: [],
@@ -2290,13 +2296,9 @@ export const QueryConnectionChannelsResponse = {
   },
   toAmino(message: QueryConnectionChannelsResponse): QueryConnectionChannelsResponseAmino {
     const obj: any = {};
-    if (message.channels) {
-      obj.channels = message.channels.map(e => e ? IdentifiedChannel.toAmino(e) : undefined);
-    } else {
-      obj.channels = message.channels;
-    }
+    obj.channels = message.channels?.length ? message.channels.map(e => e ? IdentifiedChannel.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
-    obj.height = message.height ? Height.toAmino(message.height) : {};
+    obj.height = Height.toAmino(message.height ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryConnectionChannelsResponseAminoMsg): QueryConnectionChannelsResponse {
@@ -2329,6 +2331,8 @@ export const QueryConnectionChannelsResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConnectionChannelsResponse.typeUrl, QueryConnectionChannelsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConnectionChannelsResponse.aminoType, QueryConnectionChannelsResponse.typeUrl);
 function createBaseQueryChannelClientStateRequest(): QueryChannelClientStateRequest {
   return {
     portId: "",
@@ -2401,8 +2405,8 @@ export const QueryChannelClientStateRequest = {
   },
   toAmino(message: QueryChannelClientStateRequest): QueryChannelClientStateRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryChannelClientStateRequestAminoMsg): QueryChannelClientStateRequest {
@@ -2428,6 +2432,8 @@ export const QueryChannelClientStateRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryChannelClientStateRequest.typeUrl, QueryChannelClientStateRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryChannelClientStateRequest.aminoType, QueryChannelClientStateRequest.typeUrl);
 function createBaseQueryChannelClientStateResponse(): QueryChannelClientStateResponse {
   return {
     identifiedClientState: undefined,
@@ -2512,8 +2518,8 @@ export const QueryChannelClientStateResponse = {
   toAmino(message: QueryChannelClientStateResponse): QueryChannelClientStateResponseAmino {
     const obj: any = {};
     obj.identified_client_state = message.identifiedClientState ? IdentifiedClientState.toAmino(message.identifiedClientState) : undefined;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryChannelClientStateResponseAminoMsg): QueryChannelClientStateResponse {
@@ -2545,6 +2551,8 @@ export const QueryChannelClientStateResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryChannelClientStateResponse.typeUrl, QueryChannelClientStateResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryChannelClientStateResponse.aminoType, QueryChannelClientStateResponse.typeUrl);
 function createBaseQueryChannelConsensusStateRequest(): QueryChannelConsensusStateRequest {
   return {
     portId: "",
@@ -2639,10 +2647,10 @@ export const QueryChannelConsensusStateRequest = {
   },
   toAmino(message: QueryChannelConsensusStateRequest): QueryChannelConsensusStateRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.revision_number = message.revisionNumber !== BigInt(0) ? message.revisionNumber?.toString() : undefined;
-    obj.revision_height = message.revisionHeight !== BigInt(0) ? message.revisionHeight?.toString() : undefined;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.revision_number = message.revisionNumber ? message.revisionNumber.toString() : undefined;
+    obj.revision_height = message.revisionHeight ? message.revisionHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryChannelConsensusStateRequestAminoMsg): QueryChannelConsensusStateRequest {
@@ -2668,6 +2676,8 @@ export const QueryChannelConsensusStateRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryChannelConsensusStateRequest.typeUrl, QueryChannelConsensusStateRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryChannelConsensusStateRequest.aminoType, QueryChannelConsensusStateRequest.typeUrl);
 function createBaseQueryChannelConsensusStateResponse(): QueryChannelConsensusStateResponse {
   return {
     consensusState: undefined,
@@ -2747,7 +2757,7 @@ export const QueryChannelConsensusStateResponse = {
   fromAmino(object: QueryChannelConsensusStateResponseAmino): QueryChannelConsensusStateResponse {
     const message = createBaseQueryChannelConsensusStateResponse();
     if (object.consensus_state !== undefined && object.consensus_state !== null) {
-      message.consensusState = Any.fromAmino(object.consensus_state);
+      message.consensusState = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.consensus_state));
     }
     if (object.client_id !== undefined && object.client_id !== null) {
       message.clientId = object.client_id;
@@ -2763,9 +2773,9 @@ export const QueryChannelConsensusStateResponse = {
   toAmino(message: QueryChannelConsensusStateResponse): QueryChannelConsensusStateResponseAmino {
     const obj: any = {};
     obj.consensus_state = message.consensusState ? Any.toAmino(message.consensusState) : undefined;
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryChannelConsensusStateResponseAminoMsg): QueryChannelConsensusStateResponse {
@@ -2796,6 +2806,8 @@ export const QueryChannelConsensusStateResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryChannelConsensusStateResponse.typeUrl, QueryChannelConsensusStateResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryChannelConsensusStateResponse.aminoType, QueryChannelConsensusStateResponse.typeUrl);
 function createBaseQueryPacketCommitmentRequest(): QueryPacketCommitmentRequest {
   return {
     portId: "",
@@ -2879,9 +2891,9 @@ export const QueryPacketCommitmentRequest = {
   },
   toAmino(message: QueryPacketCommitmentRequest): QueryPacketCommitmentRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryPacketCommitmentRequestAminoMsg): QueryPacketCommitmentRequest {
@@ -2907,6 +2919,8 @@ export const QueryPacketCommitmentRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketCommitmentRequest.typeUrl, QueryPacketCommitmentRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketCommitmentRequest.aminoType, QueryPacketCommitmentRequest.typeUrl);
 function createBaseQueryPacketCommitmentResponse(): QueryPacketCommitmentResponse {
   return {
     commitment: new Uint8Array(),
@@ -2991,9 +3005,9 @@ export const QueryPacketCommitmentResponse = {
   },
   toAmino(message: QueryPacketCommitmentResponse): QueryPacketCommitmentResponseAmino {
     const obj: any = {};
-    obj.commitment = message.commitment ? base64FromBytes(message.commitment) : undefined;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.commitment = message.commitment?.length ? base64FromBytes(message.commitment) : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryPacketCommitmentResponseAminoMsg): QueryPacketCommitmentResponse {
@@ -3024,6 +3038,8 @@ export const QueryPacketCommitmentResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketCommitmentResponse.typeUrl, QueryPacketCommitmentResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketCommitmentResponse.aminoType, QueryPacketCommitmentResponse.typeUrl);
 function createBaseQueryPacketCommitmentsRequest(): QueryPacketCommitmentsRequest {
   return {
     portId: "",
@@ -3107,8 +3123,8 @@ export const QueryPacketCommitmentsRequest = {
   },
   toAmino(message: QueryPacketCommitmentsRequest): QueryPacketCommitmentsRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -3140,6 +3156,8 @@ export const QueryPacketCommitmentsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketCommitmentsRequest.typeUrl, QueryPacketCommitmentsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketCommitmentsRequest.aminoType, QueryPacketCommitmentsRequest.typeUrl);
 function createBaseQueryPacketCommitmentsResponse(): QueryPacketCommitmentsResponse {
   return {
     commitments: [],
@@ -3221,13 +3239,9 @@ export const QueryPacketCommitmentsResponse = {
   },
   toAmino(message: QueryPacketCommitmentsResponse): QueryPacketCommitmentsResponseAmino {
     const obj: any = {};
-    if (message.commitments) {
-      obj.commitments = message.commitments.map(e => e ? PacketState.toAmino(e) : undefined);
-    } else {
-      obj.commitments = message.commitments;
-    }
+    obj.commitments = message.commitments?.length ? message.commitments.map(e => e ? PacketState.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
-    obj.height = message.height ? Height.toAmino(message.height) : {};
+    obj.height = Height.toAmino(message.height ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryPacketCommitmentsResponseAminoMsg): QueryPacketCommitmentsResponse {
@@ -3260,6 +3274,8 @@ export const QueryPacketCommitmentsResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketCommitmentsResponse.typeUrl, QueryPacketCommitmentsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketCommitmentsResponse.aminoType, QueryPacketCommitmentsResponse.typeUrl);
 function createBaseQueryPacketReceiptRequest(): QueryPacketReceiptRequest {
   return {
     portId: "",
@@ -3343,9 +3359,9 @@ export const QueryPacketReceiptRequest = {
   },
   toAmino(message: QueryPacketReceiptRequest): QueryPacketReceiptRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryPacketReceiptRequestAminoMsg): QueryPacketReceiptRequest {
@@ -3371,6 +3387,8 @@ export const QueryPacketReceiptRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketReceiptRequest.typeUrl, QueryPacketReceiptRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketReceiptRequest.aminoType, QueryPacketReceiptRequest.typeUrl);
 function createBaseQueryPacketReceiptResponse(): QueryPacketReceiptResponse {
   return {
     received: false,
@@ -3455,9 +3473,9 @@ export const QueryPacketReceiptResponse = {
   },
   toAmino(message: QueryPacketReceiptResponse): QueryPacketReceiptResponseAmino {
     const obj: any = {};
-    obj.received = message.received === false ? undefined : message.received;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.received = message.received ? true : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryPacketReceiptResponseAminoMsg): QueryPacketReceiptResponse {
@@ -3488,6 +3506,8 @@ export const QueryPacketReceiptResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketReceiptResponse.typeUrl, QueryPacketReceiptResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketReceiptResponse.aminoType, QueryPacketReceiptResponse.typeUrl);
 function createBaseQueryPacketAcknowledgementRequest(): QueryPacketAcknowledgementRequest {
   return {
     portId: "",
@@ -3571,9 +3591,9 @@ export const QueryPacketAcknowledgementRequest = {
   },
   toAmino(message: QueryPacketAcknowledgementRequest): QueryPacketAcknowledgementRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryPacketAcknowledgementRequestAminoMsg): QueryPacketAcknowledgementRequest {
@@ -3599,6 +3619,8 @@ export const QueryPacketAcknowledgementRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketAcknowledgementRequest.typeUrl, QueryPacketAcknowledgementRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketAcknowledgementRequest.aminoType, QueryPacketAcknowledgementRequest.typeUrl);
 function createBaseQueryPacketAcknowledgementResponse(): QueryPacketAcknowledgementResponse {
   return {
     acknowledgement: new Uint8Array(),
@@ -3683,9 +3705,9 @@ export const QueryPacketAcknowledgementResponse = {
   },
   toAmino(message: QueryPacketAcknowledgementResponse): QueryPacketAcknowledgementResponseAmino {
     const obj: any = {};
-    obj.acknowledgement = message.acknowledgement ? base64FromBytes(message.acknowledgement) : undefined;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.acknowledgement = message.acknowledgement?.length ? base64FromBytes(message.acknowledgement) : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryPacketAcknowledgementResponseAminoMsg): QueryPacketAcknowledgementResponse {
@@ -3716,6 +3738,8 @@ export const QueryPacketAcknowledgementResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketAcknowledgementResponse.typeUrl, QueryPacketAcknowledgementResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketAcknowledgementResponse.aminoType, QueryPacketAcknowledgementResponse.typeUrl);
 function createBaseQueryPacketAcknowledgementsRequest(): QueryPacketAcknowledgementsRequest {
   return {
     portId: "",
@@ -3817,14 +3841,10 @@ export const QueryPacketAcknowledgementsRequest = {
   },
   toAmino(message: QueryPacketAcknowledgementsRequest): QueryPacketAcknowledgementsRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
-    if (message.packetCommitmentSequences) {
-      obj.packet_commitment_sequences = message.packetCommitmentSequences.map(e => e.toString());
-    } else {
-      obj.packet_commitment_sequences = message.packetCommitmentSequences;
-    }
+    obj.packet_commitment_sequences = message.packetCommitmentSequences?.length ? message.packetCommitmentSequences.map(e => e.toString()) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryPacketAcknowledgementsRequestAminoMsg): QueryPacketAcknowledgementsRequest {
@@ -3855,6 +3875,8 @@ export const QueryPacketAcknowledgementsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketAcknowledgementsRequest.typeUrl, QueryPacketAcknowledgementsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketAcknowledgementsRequest.aminoType, QueryPacketAcknowledgementsRequest.typeUrl);
 function createBaseQueryPacketAcknowledgementsResponse(): QueryPacketAcknowledgementsResponse {
   return {
     acknowledgements: [],
@@ -3936,13 +3958,9 @@ export const QueryPacketAcknowledgementsResponse = {
   },
   toAmino(message: QueryPacketAcknowledgementsResponse): QueryPacketAcknowledgementsResponseAmino {
     const obj: any = {};
-    if (message.acknowledgements) {
-      obj.acknowledgements = message.acknowledgements.map(e => e ? PacketState.toAmino(e) : undefined);
-    } else {
-      obj.acknowledgements = message.acknowledgements;
-    }
+    obj.acknowledgements = message.acknowledgements?.length ? message.acknowledgements.map(e => e ? PacketState.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
-    obj.height = message.height ? Height.toAmino(message.height) : {};
+    obj.height = Height.toAmino(message.height ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryPacketAcknowledgementsResponseAminoMsg): QueryPacketAcknowledgementsResponse {
@@ -3975,6 +3993,8 @@ export const QueryPacketAcknowledgementsResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryPacketAcknowledgementsResponse.typeUrl, QueryPacketAcknowledgementsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryPacketAcknowledgementsResponse.aminoType, QueryPacketAcknowledgementsResponse.typeUrl);
 function createBaseQueryUnreceivedPacketsRequest(): QueryUnreceivedPacketsRequest {
   return {
     portId: "",
@@ -4065,13 +4085,9 @@ export const QueryUnreceivedPacketsRequest = {
   },
   toAmino(message: QueryUnreceivedPacketsRequest): QueryUnreceivedPacketsRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    if (message.packetCommitmentSequences) {
-      obj.packet_commitment_sequences = message.packetCommitmentSequences.map(e => e.toString());
-    } else {
-      obj.packet_commitment_sequences = message.packetCommitmentSequences;
-    }
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.packet_commitment_sequences = message.packetCommitmentSequences?.length ? message.packetCommitmentSequences.map(e => e.toString()) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryUnreceivedPacketsRequestAminoMsg): QueryUnreceivedPacketsRequest {
@@ -4097,6 +4113,8 @@ export const QueryUnreceivedPacketsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryUnreceivedPacketsRequest.typeUrl, QueryUnreceivedPacketsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryUnreceivedPacketsRequest.aminoType, QueryUnreceivedPacketsRequest.typeUrl);
 function createBaseQueryUnreceivedPacketsResponse(): QueryUnreceivedPacketsResponse {
   return {
     sequences: [],
@@ -4176,12 +4194,8 @@ export const QueryUnreceivedPacketsResponse = {
   },
   toAmino(message: QueryUnreceivedPacketsResponse): QueryUnreceivedPacketsResponseAmino {
     const obj: any = {};
-    if (message.sequences) {
-      obj.sequences = message.sequences.map(e => e.toString());
-    } else {
-      obj.sequences = message.sequences;
-    }
-    obj.height = message.height ? Height.toAmino(message.height) : {};
+    obj.sequences = message.sequences?.length ? message.sequences.map(e => e.toString()) : undefined;
+    obj.height = Height.toAmino(message.height ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryUnreceivedPacketsResponseAminoMsg): QueryUnreceivedPacketsResponse {
@@ -4212,6 +4226,8 @@ export const QueryUnreceivedPacketsResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryUnreceivedPacketsResponse.typeUrl, QueryUnreceivedPacketsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryUnreceivedPacketsResponse.aminoType, QueryUnreceivedPacketsResponse.typeUrl);
 function createBaseQueryUnreceivedAcksRequest(): QueryUnreceivedAcksRequest {
   return {
     portId: "",
@@ -4302,13 +4318,9 @@ export const QueryUnreceivedAcksRequest = {
   },
   toAmino(message: QueryUnreceivedAcksRequest): QueryUnreceivedAcksRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    if (message.packetAckSequences) {
-      obj.packet_ack_sequences = message.packetAckSequences.map(e => e.toString());
-    } else {
-      obj.packet_ack_sequences = message.packetAckSequences;
-    }
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.packet_ack_sequences = message.packetAckSequences?.length ? message.packetAckSequences.map(e => e.toString()) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryUnreceivedAcksRequestAminoMsg): QueryUnreceivedAcksRequest {
@@ -4334,6 +4346,8 @@ export const QueryUnreceivedAcksRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryUnreceivedAcksRequest.typeUrl, QueryUnreceivedAcksRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryUnreceivedAcksRequest.aminoType, QueryUnreceivedAcksRequest.typeUrl);
 function createBaseQueryUnreceivedAcksResponse(): QueryUnreceivedAcksResponse {
   return {
     sequences: [],
@@ -4413,12 +4427,8 @@ export const QueryUnreceivedAcksResponse = {
   },
   toAmino(message: QueryUnreceivedAcksResponse): QueryUnreceivedAcksResponseAmino {
     const obj: any = {};
-    if (message.sequences) {
-      obj.sequences = message.sequences.map(e => e.toString());
-    } else {
-      obj.sequences = message.sequences;
-    }
-    obj.height = message.height ? Height.toAmino(message.height) : {};
+    obj.sequences = message.sequences?.length ? message.sequences.map(e => e.toString()) : undefined;
+    obj.height = Height.toAmino(message.height ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryUnreceivedAcksResponseAminoMsg): QueryUnreceivedAcksResponse {
@@ -4449,6 +4459,8 @@ export const QueryUnreceivedAcksResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryUnreceivedAcksResponse.typeUrl, QueryUnreceivedAcksResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryUnreceivedAcksResponse.aminoType, QueryUnreceivedAcksResponse.typeUrl);
 function createBaseQueryNextSequenceReceiveRequest(): QueryNextSequenceReceiveRequest {
   return {
     portId: "",
@@ -4521,8 +4533,8 @@ export const QueryNextSequenceReceiveRequest = {
   },
   toAmino(message: QueryNextSequenceReceiveRequest): QueryNextSequenceReceiveRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryNextSequenceReceiveRequestAminoMsg): QueryNextSequenceReceiveRequest {
@@ -4548,6 +4560,8 @@ export const QueryNextSequenceReceiveRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryNextSequenceReceiveRequest.typeUrl, QueryNextSequenceReceiveRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryNextSequenceReceiveRequest.aminoType, QueryNextSequenceReceiveRequest.typeUrl);
 function createBaseQueryNextSequenceReceiveResponse(): QueryNextSequenceReceiveResponse {
   return {
     nextSequenceReceive: BigInt(0),
@@ -4631,9 +4645,9 @@ export const QueryNextSequenceReceiveResponse = {
   },
   toAmino(message: QueryNextSequenceReceiveResponse): QueryNextSequenceReceiveResponseAmino {
     const obj: any = {};
-    obj.next_sequence_receive = message.nextSequenceReceive !== BigInt(0) ? message.nextSequenceReceive?.toString() : undefined;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.next_sequence_receive = message.nextSequenceReceive ? message.nextSequenceReceive.toString() : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryNextSequenceReceiveResponseAminoMsg): QueryNextSequenceReceiveResponse {
@@ -4664,6 +4678,8 @@ export const QueryNextSequenceReceiveResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryNextSequenceReceiveResponse.typeUrl, QueryNextSequenceReceiveResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryNextSequenceReceiveResponse.aminoType, QueryNextSequenceReceiveResponse.typeUrl);
 function createBaseQueryNextSequenceSendRequest(): QueryNextSequenceSendRequest {
   return {
     portId: "",
@@ -4736,8 +4752,8 @@ export const QueryNextSequenceSendRequest = {
   },
   toAmino(message: QueryNextSequenceSendRequest): QueryNextSequenceSendRequestAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryNextSequenceSendRequestAminoMsg): QueryNextSequenceSendRequest {
@@ -4763,6 +4779,8 @@ export const QueryNextSequenceSendRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryNextSequenceSendRequest.typeUrl, QueryNextSequenceSendRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryNextSequenceSendRequest.aminoType, QueryNextSequenceSendRequest.typeUrl);
 function createBaseQueryNextSequenceSendResponse(): QueryNextSequenceSendResponse {
   return {
     nextSequenceSend: BigInt(0),
@@ -4846,9 +4864,9 @@ export const QueryNextSequenceSendResponse = {
   },
   toAmino(message: QueryNextSequenceSendResponse): QueryNextSequenceSendResponseAmino {
     const obj: any = {};
-    obj.next_sequence_send = message.nextSequenceSend !== BigInt(0) ? message.nextSequenceSend?.toString() : undefined;
-    obj.proof = message.proof ? base64FromBytes(message.proof) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
+    obj.next_sequence_send = message.nextSequenceSend ? message.nextSequenceSend.toString() : undefined;
+    obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryNextSequenceSendResponseAminoMsg): QueryNextSequenceSendResponse {
@@ -4879,3 +4897,5 @@ export const QueryNextSequenceSendResponse = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryNextSequenceSendResponse.typeUrl, QueryNextSequenceSendResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryNextSequenceSendResponse.aminoType, QueryNextSequenceSendResponse.typeUrl);

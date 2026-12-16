@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * @name BurnCoinsProposal
  * @package bze.burner.v1
@@ -104,8 +105,8 @@ export const BurnCoinsProposal = {
   },
   toAmino(message: BurnCoinsProposal): BurnCoinsProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
     return obj;
   },
   fromAminoMsg(object: BurnCoinsProposalAminoMsg): BurnCoinsProposal {
@@ -125,3 +126,4 @@ export const BurnCoinsProposal = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(BurnCoinsProposal.typeUrl, BurnCoinsProposal);

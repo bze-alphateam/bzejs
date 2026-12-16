@@ -468,12 +468,8 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    if (message.sendEnabled) {
-      obj.send_enabled = message.sendEnabled.map(e => e ? SendEnabled.toAmino(e) : undefined);
-    } else {
-      obj.send_enabled = message.sendEnabled;
-    }
-    obj.default_send_enabled = message.defaultSendEnabled === false ? undefined : message.defaultSendEnabled;
+    obj.send_enabled = message.sendEnabled?.length ? message.sendEnabled.map(e => e ? SendEnabled.toAmino(e) : undefined) : undefined;
+    obj.default_send_enabled = message.defaultSendEnabled ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -504,6 +500,8 @@ export const Params = {
     SendEnabled.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);
 function createBaseSendEnabled(): SendEnabled {
   return {
     denom: "",
@@ -576,8 +574,8 @@ export const SendEnabled = {
   },
   toAmino(message: SendEnabled): SendEnabledAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.enabled = message.enabled === false ? undefined : message.enabled;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.enabled = message.enabled ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: SendEnabledAminoMsg): SendEnabled {
@@ -603,6 +601,8 @@ export const SendEnabled = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SendEnabled.typeUrl, SendEnabled);
+GlobalDecoderRegistry.registerAminoProtoMapping(SendEnabled.aminoType, SendEnabled.typeUrl);
 function createBaseInput(): Input {
   return {
     address: "",
@@ -617,7 +617,7 @@ function createBaseInput(): Input {
  */
 export const Input = {
   typeUrl: "/cosmos.bank.v1beta1.Input",
-  aminoType: "cosmos-sdk/Input",
+  aminoType: "/cosmos.bank.v1beta1.Input",
   is(o: any): o is Input {
     return o && (o.$typeUrl === Input.typeUrl || typeof o.address === "string" && Array.isArray(o.coins) && (!o.coins.length || Coin.is(o.coins[0])));
   },
@@ -672,12 +672,8 @@ export const Input = {
   },
   toAmino(message: Input): InputAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    if (message.coins) {
-      obj.coins = message.coins.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.coins = message.coins;
-    }
+    obj.address = message.address ? message.address : undefined;
+    obj.coins = message.coins?.length ? message.coins.map(e => e ? Coin.toAmino(e) : undefined) : [];
     return obj;
   },
   fromAminoMsg(object: InputAminoMsg): Input {
@@ -685,7 +681,7 @@ export const Input = {
   },
   toAminoMsg(message: Input): InputAminoMsg {
     return {
-      type: "cosmos-sdk/Input",
+      type: "/cosmos.bank.v1beta1.Input",
       value: Input.toAmino(message)
     };
   },
@@ -708,6 +704,8 @@ export const Input = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Input.typeUrl, Input);
+GlobalDecoderRegistry.registerAminoProtoMapping(Input.aminoType, Input.typeUrl);
 function createBaseOutput(): Output {
   return {
     address: "",
@@ -777,12 +775,8 @@ export const Output = {
   },
   toAmino(message: Output): OutputAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    if (message.coins) {
-      obj.coins = message.coins.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.coins = message.coins;
-    }
+    obj.address = message.address ? message.address : undefined;
+    obj.coins = message.coins?.length ? message.coins.map(e => e ? Coin.toAmino(e) : undefined) : [];
     return obj;
   },
   fromAminoMsg(object: OutputAminoMsg): Output {
@@ -813,6 +807,8 @@ export const Output = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Output.typeUrl, Output);
+GlobalDecoderRegistry.registerAminoProtoMapping(Output.aminoType, Output.typeUrl);
 function createBaseSupply(): Supply {
   return {
     $typeUrl: "/cosmos.bank.v1beta1.Supply",
@@ -875,11 +871,7 @@ export const Supply = {
   },
   toAmino(message: Supply): SupplyAmino {
     const obj: any = {};
-    if (message.total) {
-      obj.total = message.total.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.total = message.total;
-    }
+    obj.total = message.total?.length ? message.total.map(e => e ? Coin.toAmino(e) : undefined) : [];
     return obj;
   },
   fromAminoMsg(object: SupplyAminoMsg): Supply {
@@ -912,6 +904,8 @@ export const Supply = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Supply.typeUrl, Supply);
+GlobalDecoderRegistry.registerAminoProtoMapping(Supply.aminoType, Supply.typeUrl);
 function createBaseDenomUnit(): DenomUnit {
   return {
     denom: "",
@@ -993,8 +987,8 @@ export const DenomUnit = {
   },
   toAmino(message: DenomUnit): DenomUnitAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.exponent = message.exponent === 0 ? undefined : message.exponent;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.exponent = message.exponent ? message.exponent : undefined;
     obj.aliases = message.aliases?.length ? message.aliases.map(e => e) : undefined;
     return obj;
   },
@@ -1021,6 +1015,8 @@ export const DenomUnit = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomUnit.typeUrl, DenomUnit);
+GlobalDecoderRegistry.registerAminoProtoMapping(DenomUnit.aminoType, DenomUnit.typeUrl);
 function createBaseMetadata(): Metadata {
   return {
     description: "",
@@ -1157,18 +1153,14 @@ export const Metadata = {
   },
   toAmino(message: Metadata): MetadataAmino {
     const obj: any = {};
-    obj.description = message.description === "" ? undefined : message.description;
-    if (message.denomUnits) {
-      obj.denom_units = message.denomUnits.map(e => e ? DenomUnit.toAmino(e) : undefined);
-    } else {
-      obj.denom_units = message.denomUnits;
-    }
-    obj.base = message.base === "" ? undefined : message.base;
-    obj.display = message.display === "" ? undefined : message.display;
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.symbol = message.symbol === "" ? undefined : message.symbol;
-    obj.uri = message.uri === "" ? undefined : message.uri;
-    obj.uri_hash = message.uriHash === "" ? undefined : message.uriHash;
+    obj.description = message.description ? message.description : undefined;
+    obj.denom_units = message.denomUnits?.length ? message.denomUnits.map(e => e ? DenomUnit.toAmino(e) : undefined) : undefined;
+    obj.base = message.base ? message.base : undefined;
+    obj.display = message.display ? message.display : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.symbol = message.symbol ? message.symbol : undefined;
+    obj.uri = message.uri ? message.uri : undefined;
+    obj.uri_hash = message.uriHash ? message.uriHash : undefined;
     return obj;
   },
   fromAminoMsg(object: MetadataAminoMsg): Metadata {
@@ -1199,3 +1191,5 @@ export const Metadata = {
     DenomUnit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Metadata.typeUrl, Metadata);
+GlobalDecoderRegistry.registerAminoProtoMapping(Metadata.aminoType, Metadata.typeUrl);

@@ -141,18 +141,10 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.connections) {
-      obj.connections = message.connections.map(e => e ? IdentifiedConnection.toAmino(e) : undefined);
-    } else {
-      obj.connections = message.connections;
-    }
-    if (message.clientConnectionPaths) {
-      obj.client_connection_paths = message.clientConnectionPaths.map(e => e ? ConnectionPaths.toAmino(e) : undefined);
-    } else {
-      obj.client_connection_paths = message.clientConnectionPaths;
-    }
-    obj.next_connection_sequence = message.nextConnectionSequence !== BigInt(0) ? message.nextConnectionSequence?.toString() : undefined;
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
+    obj.connections = message.connections?.length ? message.connections.map(e => e ? IdentifiedConnection.toAmino(e) : undefined) : undefined;
+    obj.client_connection_paths = message.clientConnectionPaths?.length ? message.clientConnectionPaths.map(e => e ? ConnectionPaths.toAmino(e) : undefined) : undefined;
+    obj.next_connection_sequence = message.nextConnectionSequence ? message.nextConnectionSequence.toString() : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -185,3 +177,5 @@ export const GenesisState = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

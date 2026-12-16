@@ -200,7 +200,7 @@ function createBaseMsgUpdateParams(): MsgUpdateParams {
  */
 export const MsgUpdateParams = {
   typeUrl: "/ibc.applications.interchain_accounts.host.v1.MsgUpdateParams",
-  aminoType: "cosmos-sdk/MsgUpdateParams",
+  aminoType: "/ibc.applications.interchain_accounts.host.v1.MsgUpdateParams",
   is(o: any): o is MsgUpdateParams {
     return o && (o.$typeUrl === MsgUpdateParams.typeUrl || typeof o.signer === "string" && Params.is(o.params));
   },
@@ -257,8 +257,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -266,7 +266,7 @@ export const MsgUpdateParams = {
   },
   toAminoMsg(message: MsgUpdateParams): MsgUpdateParamsAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParams",
+      type: "/ibc.applications.interchain_accounts.host.v1.MsgUpdateParams",
       value: MsgUpdateParams.toAmino(message)
     };
   },
@@ -289,6 +289,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -362,6 +364,8 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParamsResponse.aminoType, MsgUpdateParamsResponse.typeUrl);
 function createBaseMsgModuleQuerySafe(): MsgModuleQuerySafe {
   return {
     signer: "",
@@ -376,7 +380,7 @@ function createBaseMsgModuleQuerySafe(): MsgModuleQuerySafe {
  */
 export const MsgModuleQuerySafe = {
   typeUrl: "/ibc.applications.interchain_accounts.host.v1.MsgModuleQuerySafe",
-  aminoType: "cosmos-sdk/MsgModuleQuerySafe",
+  aminoType: "/ibc.applications.interchain_accounts.host.v1.MsgModuleQuerySafe",
   is(o: any): o is MsgModuleQuerySafe {
     return o && (o.$typeUrl === MsgModuleQuerySafe.typeUrl || typeof o.signer === "string" && Array.isArray(o.requests) && (!o.requests.length || QueryRequest.is(o.requests[0])));
   },
@@ -431,12 +435,8 @@ export const MsgModuleQuerySafe = {
   },
   toAmino(message: MsgModuleQuerySafe): MsgModuleQuerySafeAmino {
     const obj: any = {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
-    if (message.requests) {
-      obj.requests = message.requests.map(e => e ? QueryRequest.toAmino(e) : undefined);
-    } else {
-      obj.requests = message.requests;
-    }
+    obj.signer = message.signer ? message.signer : undefined;
+    obj.requests = message.requests?.length ? message.requests.map(e => e ? QueryRequest.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgModuleQuerySafeAminoMsg): MsgModuleQuerySafe {
@@ -444,7 +444,7 @@ export const MsgModuleQuerySafe = {
   },
   toAminoMsg(message: MsgModuleQuerySafe): MsgModuleQuerySafeAminoMsg {
     return {
-      type: "cosmos-sdk/MsgModuleQuerySafe",
+      type: "/ibc.applications.interchain_accounts.host.v1.MsgModuleQuerySafe",
       value: MsgModuleQuerySafe.toAmino(message)
     };
   },
@@ -467,6 +467,8 @@ export const MsgModuleQuerySafe = {
     QueryRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgModuleQuerySafe.typeUrl, MsgModuleQuerySafe);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgModuleQuerySafe.aminoType, MsgModuleQuerySafe.typeUrl);
 function createBaseMsgModuleQuerySafeResponse(): MsgModuleQuerySafeResponse {
   return {
     height: BigInt(0),
@@ -536,12 +538,8 @@ export const MsgModuleQuerySafeResponse = {
   },
   toAmino(message: MsgModuleQuerySafeResponse): MsgModuleQuerySafeResponseAmino {
     const obj: any = {};
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    if (message.responses) {
-      obj.responses = message.responses.map(e => base64FromBytes(e));
-    } else {
-      obj.responses = message.responses;
-    }
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.responses = message.responses?.length ? message.responses.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgModuleQuerySafeResponseAminoMsg): MsgModuleQuerySafeResponse {
@@ -567,3 +565,5 @@ export const MsgModuleQuerySafeResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgModuleQuerySafeResponse.typeUrl, MsgModuleQuerySafeResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgModuleQuerySafeResponse.aminoType, MsgModuleQuerySafeResponse.typeUrl);

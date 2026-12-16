@@ -229,10 +229,10 @@ export const BrandingColors = {
   },
   toAmino(message: BrandingColors): BrandingColorsAmino {
     const obj: any = {};
-    obj.background = message.background === "" ? undefined : message.background;
-    obj.text = message.text === "" ? undefined : message.text;
-    obj.primary = message.primary === "" ? undefined : message.primary;
-    obj.secondary = message.secondary === "" ? undefined : message.secondary;
+    obj.background = message.background ? message.background : undefined;
+    obj.text = message.text ? message.text : undefined;
+    obj.primary = message.primary ? message.primary : undefined;
+    obj.secondary = message.secondary ? message.secondary : undefined;
     return obj;
   },
   fromAminoMsg(object: BrandingColorsAminoMsg): BrandingColors {
@@ -252,6 +252,7 @@ export const BrandingColors = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(BrandingColors.typeUrl, BrandingColors);
 function createBaseDenomBranding(): DenomBranding {
   return {
     font: "",
@@ -335,7 +336,7 @@ export const DenomBranding = {
   },
   toAmino(message: DenomBranding): DenomBrandingAmino {
     const obj: any = {};
-    obj.font = message.font === "" ? undefined : message.font;
+    obj.font = message.font ? message.font : undefined;
     obj.light = message.light ? BrandingColors.toAmino(message.light) : undefined;
     obj.dark = message.dark ? BrandingColors.toAmino(message.dark) : undefined;
     return obj;
@@ -362,6 +363,7 @@ export const DenomBranding = {
     BrandingColors.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomBranding.typeUrl, DenomBranding);
 function createBaseDenomBrandingRecord(): DenomBrandingRecord {
   return {
     denom: "",
@@ -433,7 +435,7 @@ export const DenomBrandingRecord = {
   },
   toAmino(message: DenomBrandingRecord): DenomBrandingRecordAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     obj.branding = message.branding ? DenomBranding.toAmino(message.branding) : undefined;
     return obj;
   },
@@ -459,3 +461,4 @@ export const DenomBrandingRecord = {
     DenomBranding.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomBrandingRecord.typeUrl, DenomBrandingRecord);

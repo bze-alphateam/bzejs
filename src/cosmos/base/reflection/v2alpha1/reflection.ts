@@ -1331,6 +1331,8 @@ export const AppDescriptor = {
     TxDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AppDescriptor.typeUrl, AppDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(AppDescriptor.aminoType, AppDescriptor.typeUrl);
 function createBaseTxDescriptor(): TxDescriptor {
   return {
     fullname: "",
@@ -1400,12 +1402,8 @@ export const TxDescriptor = {
   },
   toAmino(message: TxDescriptor): TxDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    if (message.msgs) {
-      obj.msgs = message.msgs.map(e => e ? MsgDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.msgs = message.msgs;
-    }
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.msgs = message.msgs?.length ? message.msgs.map(e => e ? MsgDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxDescriptorAminoMsg): TxDescriptor {
@@ -1436,6 +1434,8 @@ export const TxDescriptor = {
     MsgDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TxDescriptor.typeUrl, TxDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxDescriptor.aminoType, TxDescriptor.typeUrl);
 function createBaseAuthnDescriptor(): AuthnDescriptor {
   return {
     signModes: []
@@ -1495,11 +1495,7 @@ export const AuthnDescriptor = {
   },
   toAmino(message: AuthnDescriptor): AuthnDescriptorAmino {
     const obj: any = {};
-    if (message.signModes) {
-      obj.sign_modes = message.signModes.map(e => e ? SigningModeDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.sign_modes = message.signModes;
-    }
+    obj.sign_modes = message.signModes?.length ? message.signModes.map(e => e ? SigningModeDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: AuthnDescriptorAminoMsg): AuthnDescriptor {
@@ -1530,6 +1526,8 @@ export const AuthnDescriptor = {
     SigningModeDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AuthnDescriptor.typeUrl, AuthnDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(AuthnDescriptor.aminoType, AuthnDescriptor.typeUrl);
 function createBaseSigningModeDescriptor(): SigningModeDescriptor {
   return {
     name: "",
@@ -1615,9 +1613,9 @@ export const SigningModeDescriptor = {
   },
   toAmino(message: SigningModeDescriptor): SigningModeDescriptorAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.number = message.number === 0 ? undefined : message.number;
-    obj.authn_info_provider_method_fullname = message.authnInfoProviderMethodFullname === "" ? undefined : message.authnInfoProviderMethodFullname;
+    obj.name = message.name ? message.name : undefined;
+    obj.number = message.number ? message.number : undefined;
+    obj.authn_info_provider_method_fullname = message.authnInfoProviderMethodFullname ? message.authnInfoProviderMethodFullname : undefined;
     return obj;
   },
   fromAminoMsg(object: SigningModeDescriptorAminoMsg): SigningModeDescriptor {
@@ -1643,6 +1641,8 @@ export const SigningModeDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SigningModeDescriptor.typeUrl, SigningModeDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(SigningModeDescriptor.aminoType, SigningModeDescriptor.typeUrl);
 function createBaseChainDescriptor(): ChainDescriptor {
   return {
     id: ""
@@ -1703,7 +1703,7 @@ export const ChainDescriptor = {
   },
   toAmino(message: ChainDescriptor): ChainDescriptorAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
+    obj.id = message.id ? message.id : undefined;
     return obj;
   },
   fromAminoMsg(object: ChainDescriptorAminoMsg): ChainDescriptor {
@@ -1729,6 +1729,8 @@ export const ChainDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ChainDescriptor.typeUrl, ChainDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(ChainDescriptor.aminoType, ChainDescriptor.typeUrl);
 function createBaseCodecDescriptor(): CodecDescriptor {
   return {
     interfaces: []
@@ -1787,11 +1789,7 @@ export const CodecDescriptor = {
   },
   toAmino(message: CodecDescriptor): CodecDescriptorAmino {
     const obj: any = {};
-    if (message.interfaces) {
-      obj.interfaces = message.interfaces.map(e => e ? InterfaceDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.interfaces = message.interfaces;
-    }
+    obj.interfaces = message.interfaces?.length ? message.interfaces.map(e => e ? InterfaceDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: CodecDescriptorAminoMsg): CodecDescriptor {
@@ -1822,6 +1820,8 @@ export const CodecDescriptor = {
     InterfaceDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CodecDescriptor.typeUrl, CodecDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(CodecDescriptor.aminoType, CodecDescriptor.typeUrl);
 function createBaseInterfaceDescriptor(): InterfaceDescriptor {
   return {
     fullname: "",
@@ -1900,17 +1900,9 @@ export const InterfaceDescriptor = {
   },
   toAmino(message: InterfaceDescriptor): InterfaceDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    if (message.interfaceAcceptingMessages) {
-      obj.interface_accepting_messages = message.interfaceAcceptingMessages.map(e => e ? InterfaceAcceptingMessageDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.interface_accepting_messages = message.interfaceAcceptingMessages;
-    }
-    if (message.interfaceImplementers) {
-      obj.interface_implementers = message.interfaceImplementers.map(e => e ? InterfaceImplementerDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.interface_implementers = message.interfaceImplementers;
-    }
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.interface_accepting_messages = message.interfaceAcceptingMessages?.length ? message.interfaceAcceptingMessages.map(e => e ? InterfaceAcceptingMessageDescriptor.toAmino(e) : undefined) : undefined;
+    obj.interface_implementers = message.interfaceImplementers?.length ? message.interfaceImplementers.map(e => e ? InterfaceImplementerDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: InterfaceDescriptorAminoMsg): InterfaceDescriptor {
@@ -1942,6 +1934,8 @@ export const InterfaceDescriptor = {
     InterfaceImplementerDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(InterfaceDescriptor.typeUrl, InterfaceDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(InterfaceDescriptor.aminoType, InterfaceDescriptor.typeUrl);
 function createBaseInterfaceImplementerDescriptor(): InterfaceImplementerDescriptor {
   return {
     fullname: "",
@@ -2013,8 +2007,8 @@ export const InterfaceImplementerDescriptor = {
   },
   toAmino(message: InterfaceImplementerDescriptor): InterfaceImplementerDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    obj.type_url = message.typeUrl === "" ? undefined : message.typeUrl;
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.type_url = message.typeUrl ? message.typeUrl : undefined;
     return obj;
   },
   fromAminoMsg(object: InterfaceImplementerDescriptorAminoMsg): InterfaceImplementerDescriptor {
@@ -2040,6 +2034,8 @@ export const InterfaceImplementerDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(InterfaceImplementerDescriptor.typeUrl, InterfaceImplementerDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(InterfaceImplementerDescriptor.aminoType, InterfaceImplementerDescriptor.typeUrl);
 function createBaseInterfaceAcceptingMessageDescriptor(): InterfaceAcceptingMessageDescriptor {
   return {
     fullname: "",
@@ -2110,12 +2106,8 @@ export const InterfaceAcceptingMessageDescriptor = {
   },
   toAmino(message: InterfaceAcceptingMessageDescriptor): InterfaceAcceptingMessageDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    if (message.fieldDescriptorNames) {
-      obj.field_descriptor_names = message.fieldDescriptorNames.map(e => e);
-    } else {
-      obj.field_descriptor_names = message.fieldDescriptorNames;
-    }
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.field_descriptor_names = message.fieldDescriptorNames?.length ? message.fieldDescriptorNames.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: InterfaceAcceptingMessageDescriptorAminoMsg): InterfaceAcceptingMessageDescriptor {
@@ -2141,6 +2133,8 @@ export const InterfaceAcceptingMessageDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(InterfaceAcceptingMessageDescriptor.typeUrl, InterfaceAcceptingMessageDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(InterfaceAcceptingMessageDescriptor.aminoType, InterfaceAcceptingMessageDescriptor.typeUrl);
 function createBaseConfigurationDescriptor(): ConfigurationDescriptor {
   return {
     bech32AccountAddressPrefix: ""
@@ -2201,7 +2195,7 @@ export const ConfigurationDescriptor = {
   },
   toAmino(message: ConfigurationDescriptor): ConfigurationDescriptorAmino {
     const obj: any = {};
-    obj.bech32_account_address_prefix = message.bech32AccountAddressPrefix === "" ? undefined : message.bech32AccountAddressPrefix;
+    obj.bech32_account_address_prefix = message.bech32AccountAddressPrefix ? message.bech32AccountAddressPrefix : undefined;
     return obj;
   },
   fromAminoMsg(object: ConfigurationDescriptorAminoMsg): ConfigurationDescriptor {
@@ -2227,6 +2221,8 @@ export const ConfigurationDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConfigurationDescriptor.typeUrl, ConfigurationDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConfigurationDescriptor.aminoType, ConfigurationDescriptor.typeUrl);
 function createBaseMsgDescriptor(): MsgDescriptor {
   return {
     msgTypeUrl: ""
@@ -2287,7 +2283,7 @@ export const MsgDescriptor = {
   },
   toAmino(message: MsgDescriptor): MsgDescriptorAmino {
     const obj: any = {};
-    obj.msg_type_url = message.msgTypeUrl === "" ? undefined : message.msgTypeUrl;
+    obj.msg_type_url = message.msgTypeUrl ? message.msgTypeUrl : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgDescriptorAminoMsg): MsgDescriptor {
@@ -2313,6 +2309,8 @@ export const MsgDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgDescriptor.typeUrl, MsgDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgDescriptor.aminoType, MsgDescriptor.typeUrl);
 function createBaseGetAuthnDescriptorRequest(): GetAuthnDescriptorRequest {
   return {};
 }
@@ -2386,6 +2384,8 @@ export const GetAuthnDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetAuthnDescriptorRequest.typeUrl, GetAuthnDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetAuthnDescriptorRequest.aminoType, GetAuthnDescriptorRequest.typeUrl);
 function createBaseGetAuthnDescriptorResponse(): GetAuthnDescriptorResponse {
   return {
     authn: undefined
@@ -2477,6 +2477,8 @@ export const GetAuthnDescriptorResponse = {
     AuthnDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetAuthnDescriptorResponse.typeUrl, GetAuthnDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetAuthnDescriptorResponse.aminoType, GetAuthnDescriptorResponse.typeUrl);
 function createBaseGetChainDescriptorRequest(): GetChainDescriptorRequest {
   return {};
 }
@@ -2550,6 +2552,8 @@ export const GetChainDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetChainDescriptorRequest.typeUrl, GetChainDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetChainDescriptorRequest.aminoType, GetChainDescriptorRequest.typeUrl);
 function createBaseGetChainDescriptorResponse(): GetChainDescriptorResponse {
   return {
     chain: undefined
@@ -2641,6 +2645,8 @@ export const GetChainDescriptorResponse = {
     ChainDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetChainDescriptorResponse.typeUrl, GetChainDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetChainDescriptorResponse.aminoType, GetChainDescriptorResponse.typeUrl);
 function createBaseGetCodecDescriptorRequest(): GetCodecDescriptorRequest {
   return {};
 }
@@ -2714,6 +2720,8 @@ export const GetCodecDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetCodecDescriptorRequest.typeUrl, GetCodecDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetCodecDescriptorRequest.aminoType, GetCodecDescriptorRequest.typeUrl);
 function createBaseGetCodecDescriptorResponse(): GetCodecDescriptorResponse {
   return {
     codec: undefined
@@ -2805,6 +2813,8 @@ export const GetCodecDescriptorResponse = {
     CodecDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetCodecDescriptorResponse.typeUrl, GetCodecDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetCodecDescriptorResponse.aminoType, GetCodecDescriptorResponse.typeUrl);
 function createBaseGetConfigurationDescriptorRequest(): GetConfigurationDescriptorRequest {
   return {};
 }
@@ -2878,6 +2888,8 @@ export const GetConfigurationDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetConfigurationDescriptorRequest.typeUrl, GetConfigurationDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetConfigurationDescriptorRequest.aminoType, GetConfigurationDescriptorRequest.typeUrl);
 function createBaseGetConfigurationDescriptorResponse(): GetConfigurationDescriptorResponse {
   return {
     config: undefined
@@ -2969,6 +2981,8 @@ export const GetConfigurationDescriptorResponse = {
     ConfigurationDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetConfigurationDescriptorResponse.typeUrl, GetConfigurationDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetConfigurationDescriptorResponse.aminoType, GetConfigurationDescriptorResponse.typeUrl);
 function createBaseGetQueryServicesDescriptorRequest(): GetQueryServicesDescriptorRequest {
   return {};
 }
@@ -3042,6 +3056,8 @@ export const GetQueryServicesDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetQueryServicesDescriptorRequest.typeUrl, GetQueryServicesDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetQueryServicesDescriptorRequest.aminoType, GetQueryServicesDescriptorRequest.typeUrl);
 function createBaseGetQueryServicesDescriptorResponse(): GetQueryServicesDescriptorResponse {
   return {
     queries: undefined
@@ -3133,6 +3149,8 @@ export const GetQueryServicesDescriptorResponse = {
     QueryServicesDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetQueryServicesDescriptorResponse.typeUrl, GetQueryServicesDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetQueryServicesDescriptorResponse.aminoType, GetQueryServicesDescriptorResponse.typeUrl);
 function createBaseGetTxDescriptorRequest(): GetTxDescriptorRequest {
   return {};
 }
@@ -3206,6 +3224,8 @@ export const GetTxDescriptorRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetTxDescriptorRequest.typeUrl, GetTxDescriptorRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetTxDescriptorRequest.aminoType, GetTxDescriptorRequest.typeUrl);
 function createBaseGetTxDescriptorResponse(): GetTxDescriptorResponse {
   return {
     tx: undefined
@@ -3297,6 +3317,8 @@ export const GetTxDescriptorResponse = {
     TxDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetTxDescriptorResponse.typeUrl, GetTxDescriptorResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetTxDescriptorResponse.aminoType, GetTxDescriptorResponse.typeUrl);
 function createBaseQueryServicesDescriptor(): QueryServicesDescriptor {
   return {
     queryServices: []
@@ -3355,11 +3377,7 @@ export const QueryServicesDescriptor = {
   },
   toAmino(message: QueryServicesDescriptor): QueryServicesDescriptorAmino {
     const obj: any = {};
-    if (message.queryServices) {
-      obj.query_services = message.queryServices.map(e => e ? QueryServiceDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.query_services = message.queryServices;
-    }
+    obj.query_services = message.queryServices?.length ? message.queryServices.map(e => e ? QueryServiceDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryServicesDescriptorAminoMsg): QueryServicesDescriptor {
@@ -3390,6 +3408,8 @@ export const QueryServicesDescriptor = {
     QueryServiceDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryServicesDescriptor.typeUrl, QueryServicesDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryServicesDescriptor.aminoType, QueryServicesDescriptor.typeUrl);
 function createBaseQueryServiceDescriptor(): QueryServiceDescriptor {
   return {
     fullname: "",
@@ -3470,13 +3490,9 @@ export const QueryServiceDescriptor = {
   },
   toAmino(message: QueryServiceDescriptor): QueryServiceDescriptorAmino {
     const obj: any = {};
-    obj.fullname = message.fullname === "" ? undefined : message.fullname;
-    obj.is_module = message.isModule === false ? undefined : message.isModule;
-    if (message.methods) {
-      obj.methods = message.methods.map(e => e ? QueryMethodDescriptor.toAmino(e) : undefined);
-    } else {
-      obj.methods = message.methods;
-    }
+    obj.fullname = message.fullname ? message.fullname : undefined;
+    obj.is_module = message.isModule ? true : undefined;
+    obj.methods = message.methods?.length ? message.methods.map(e => e ? QueryMethodDescriptor.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryServiceDescriptorAminoMsg): QueryServiceDescriptor {
@@ -3507,6 +3523,8 @@ export const QueryServiceDescriptor = {
     QueryMethodDescriptor.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryServiceDescriptor.typeUrl, QueryServiceDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryServiceDescriptor.aminoType, QueryServiceDescriptor.typeUrl);
 function createBaseQueryMethodDescriptor(): QueryMethodDescriptor {
   return {
     name: "",
@@ -3580,8 +3598,8 @@ export const QueryMethodDescriptor = {
   },
   toAmino(message: QueryMethodDescriptor): QueryMethodDescriptorAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.full_query_path = message.fullQueryPath === "" ? undefined : message.fullQueryPath;
+    obj.name = message.name ? message.name : undefined;
+    obj.full_query_path = message.fullQueryPath ? message.fullQueryPath : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryMethodDescriptorAminoMsg): QueryMethodDescriptor {
@@ -3607,3 +3625,5 @@ export const QueryMethodDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryMethodDescriptor.typeUrl, QueryMethodDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryMethodDescriptor.aminoType, QueryMethodDescriptor.typeUrl);

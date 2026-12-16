@@ -10,6 +10,7 @@ import { GlobalDecoderRegistry } from "../../../registry";
 import { Decimal } from "@interchainjs/math";
 import { toTimestamp, fromTimestamp, isSet } from "../../../helpers";
 import { encodePubkey, decodePubkey } from "@interchainjs/pubkey";
+import { legacyDecToAmino } from "../../../helpers";
 /** BondStatus is the status of a validator. */
 export enum BondStatus {
   /** BOND_STATUS_UNSPECIFIED - UNSPECIFIED defines an invalid validator status. */
@@ -1448,12 +1449,8 @@ export const HistoricalInfo = {
   },
   toAmino(message: HistoricalInfo): HistoricalInfoAmino {
     const obj: any = {};
-    obj.header = message.header ? Header.toAmino(message.header) : Header.toAmino(Header.fromPartial({}));
-    if (message.valset) {
-      obj.valset = message.valset.map(e => e ? Validator.toAmino(e) : undefined);
-    } else {
-      obj.valset = message.valset;
-    }
+    obj.header = Header.toAmino(message.header ?? Header.fromPartial({}));
+    obj.valset = message.valset?.length ? message.valset.map(e => e ? Validator.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: HistoricalInfoAminoMsg): HistoricalInfo {
@@ -1485,6 +1482,8 @@ export const HistoricalInfo = {
     Validator.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(HistoricalInfo.typeUrl, HistoricalInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(HistoricalInfo.aminoType, HistoricalInfo.typeUrl);
 function createBaseCommissionRates(): CommissionRates {
   return {
     rate: "",
@@ -1568,9 +1567,9 @@ export const CommissionRates = {
   },
   toAmino(message: CommissionRates): CommissionRatesAmino {
     const obj: any = {};
-    obj.rate = Decimal.fromUserInput(message.rate, 18).atomics ?? "";
-    obj.max_rate = Decimal.fromUserInput(message.maxRate, 18).atomics ?? "";
-    obj.max_change_rate = Decimal.fromUserInput(message.maxChangeRate, 18).atomics ?? "";
+    obj.rate = legacyDecToAmino(message.rate);
+    obj.max_rate = legacyDecToAmino(message.maxRate);
+    obj.max_change_rate = legacyDecToAmino(message.maxChangeRate);
     return obj;
   },
   fromAminoMsg(object: CommissionRatesAminoMsg): CommissionRates {
@@ -1596,6 +1595,8 @@ export const CommissionRates = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CommissionRates.typeUrl, CommissionRates);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommissionRates.aminoType, CommissionRates.typeUrl);
 function createBaseCommission(): Commission {
   return {
     commissionRates: CommissionRates.fromPartial({}),
@@ -1667,8 +1668,8 @@ export const Commission = {
   },
   toAmino(message: Commission): CommissionAmino {
     const obj: any = {};
-    obj.commission_rates = message.commissionRates ? CommissionRates.toAmino(message.commissionRates) : CommissionRates.toAmino(CommissionRates.fromPartial({}));
-    obj.update_time = message.updateTime ? Timestamp.toAmino(toTimestamp(message.updateTime)) : new Date();
+    obj.commission_rates = CommissionRates.toAmino(message.commissionRates ?? CommissionRates.fromPartial({}));
+    obj.update_time = Timestamp.toAmino(toTimestamp(message.updateTime ?? new Date(-62135596800000)));
     return obj;
   },
   fromAminoMsg(object: CommissionAminoMsg): Commission {
@@ -1699,6 +1700,8 @@ export const Commission = {
     CommissionRates.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Commission.typeUrl, Commission);
+GlobalDecoderRegistry.registerAminoProtoMapping(Commission.aminoType, Commission.typeUrl);
 function createBaseDescription(): Description {
   return {
     moniker: "",
@@ -1803,11 +1806,11 @@ export const Description = {
   },
   toAmino(message: Description): DescriptionAmino {
     const obj: any = {};
-    obj.moniker = message.moniker === "" ? undefined : message.moniker;
-    obj.identity = message.identity === "" ? undefined : message.identity;
-    obj.website = message.website === "" ? undefined : message.website;
-    obj.security_contact = message.securityContact === "" ? undefined : message.securityContact;
-    obj.details = message.details === "" ? undefined : message.details;
+    obj.moniker = message.moniker ? message.moniker : undefined;
+    obj.identity = message.identity ? message.identity : undefined;
+    obj.website = message.website ? message.website : undefined;
+    obj.security_contact = message.securityContact ? message.securityContact : undefined;
+    obj.details = message.details ? message.details : undefined;
     return obj;
   },
   fromAminoMsg(object: DescriptionAminoMsg): Description {
@@ -1833,6 +1836,8 @@ export const Description = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Description.typeUrl, Description);
+GlobalDecoderRegistry.registerAminoProtoMapping(Description.aminoType, Description.typeUrl);
 function createBaseValidator(): Validator {
   return {
     operatorAddress: "",
@@ -2039,23 +2044,19 @@ export const Validator = {
   },
   toAmino(message: Validator): ValidatorAmino {
     const obj: any = {};
-    obj.operator_address = message.operatorAddress === "" ? undefined : message.operatorAddress;
+    obj.operator_address = message.operatorAddress ? message.operatorAddress : undefined;
     obj.consensus_pubkey = message.consensusPubkey ? decodePubkey(message.consensusPubkey) : undefined;
-    obj.jailed = message.jailed === false ? undefined : message.jailed;
-    obj.status = message.status === 0 ? undefined : message.status;
-    obj.tokens = message.tokens === "" ? undefined : message.tokens;
-    obj.delegator_shares = message.delegatorShares === "" ? undefined : Decimal.fromUserInput(message.delegatorShares, 18).atomics;
-    obj.description = message.description ? Description.toAmino(message.description) : Description.toAmino(Description.fromPartial({}));
-    obj.unbonding_height = message.unbondingHeight !== BigInt(0) ? message.unbondingHeight?.toString() : undefined;
-    obj.unbonding_time = message.unbondingTime ? Timestamp.toAmino(toTimestamp(message.unbondingTime)) : new Date();
-    obj.commission = message.commission ? Commission.toAmino(message.commission) : Commission.toAmino(Commission.fromPartial({}));
-    obj.min_self_delegation = message.minSelfDelegation === "" ? undefined : message.minSelfDelegation;
-    obj.unbonding_on_hold_ref_count = message.unbondingOnHoldRefCount !== BigInt(0) ? message.unbondingOnHoldRefCount?.toString() : undefined;
-    if (message.unbondingIds) {
-      obj.unbonding_ids = message.unbondingIds.map(e => e.toString());
-    } else {
-      obj.unbonding_ids = message.unbondingIds;
-    }
+    obj.jailed = message.jailed ? true : undefined;
+    obj.status = message.status ? message.status : undefined;
+    obj.tokens = message.tokens ? message.tokens : "0";
+    obj.delegator_shares = legacyDecToAmino(message.delegatorShares);
+    obj.description = Description.toAmino(message.description ?? Description.fromPartial({}));
+    obj.unbonding_height = message.unbondingHeight ? message.unbondingHeight.toString() : undefined;
+    obj.unbonding_time = Timestamp.toAmino(toTimestamp(message.unbondingTime ?? new Date(-62135596800000)));
+    obj.commission = Commission.toAmino(message.commission ?? Commission.fromPartial({}));
+    obj.min_self_delegation = message.minSelfDelegation ? message.minSelfDelegation : "0";
+    obj.unbonding_on_hold_ref_count = message.unbondingOnHoldRefCount ? message.unbondingOnHoldRefCount.toString() : undefined;
+    obj.unbonding_ids = message.unbondingIds?.length ? message.unbondingIds.map(e => e.toString()) : undefined;
     return obj;
   },
   fromAminoMsg(object: ValidatorAminoMsg): Validator {
@@ -2087,6 +2088,8 @@ export const Validator = {
     Commission.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Validator.typeUrl, Validator);
+GlobalDecoderRegistry.registerAminoProtoMapping(Validator.aminoType, Validator.typeUrl);
 function createBaseValAddresses(): ValAddresses {
   return {
     addresses: []
@@ -2145,11 +2148,7 @@ export const ValAddresses = {
   },
   toAmino(message: ValAddresses): ValAddressesAmino {
     const obj: any = {};
-    if (message.addresses) {
-      obj.addresses = message.addresses.map(e => e);
-    } else {
-      obj.addresses = message.addresses;
-    }
+    obj.addresses = message.addresses?.length ? message.addresses.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ValAddressesAminoMsg): ValAddresses {
@@ -2175,6 +2174,8 @@ export const ValAddresses = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ValAddresses.typeUrl, ValAddresses);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValAddresses.aminoType, ValAddresses.typeUrl);
 function createBaseDVPair(): DVPair {
   return {
     delegatorAddress: "",
@@ -2248,8 +2249,8 @@ export const DVPair = {
   },
   toAmino(message: DVPair): DVPairAmino {
     const obj: any = {};
-    obj.delegator_address = message.delegatorAddress === "" ? undefined : message.delegatorAddress;
-    obj.validator_address = message.validatorAddress === "" ? undefined : message.validatorAddress;
+    obj.delegator_address = message.delegatorAddress ? message.delegatorAddress : undefined;
+    obj.validator_address = message.validatorAddress ? message.validatorAddress : undefined;
     return obj;
   },
   fromAminoMsg(object: DVPairAminoMsg): DVPair {
@@ -2275,6 +2276,8 @@ export const DVPair = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DVPair.typeUrl, DVPair);
+GlobalDecoderRegistry.registerAminoProtoMapping(DVPair.aminoType, DVPair.typeUrl);
 function createBaseDVPairs(): DVPairs {
   return {
     pairs: []
@@ -2333,11 +2336,7 @@ export const DVPairs = {
   },
   toAmino(message: DVPairs): DVPairsAmino {
     const obj: any = {};
-    if (message.pairs) {
-      obj.pairs = message.pairs.map(e => e ? DVPair.toAmino(e) : undefined);
-    } else {
-      obj.pairs = message.pairs;
-    }
+    obj.pairs = message.pairs?.length ? message.pairs.map(e => e ? DVPair.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: DVPairsAminoMsg): DVPairs {
@@ -2368,6 +2367,8 @@ export const DVPairs = {
     DVPair.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DVPairs.typeUrl, DVPairs);
+GlobalDecoderRegistry.registerAminoProtoMapping(DVPairs.aminoType, DVPairs.typeUrl);
 function createBaseDVVTriplet(): DVVTriplet {
   return {
     delegatorAddress: "",
@@ -2453,9 +2454,9 @@ export const DVVTriplet = {
   },
   toAmino(message: DVVTriplet): DVVTripletAmino {
     const obj: any = {};
-    obj.delegator_address = message.delegatorAddress === "" ? undefined : message.delegatorAddress;
-    obj.validator_src_address = message.validatorSrcAddress === "" ? undefined : message.validatorSrcAddress;
-    obj.validator_dst_address = message.validatorDstAddress === "" ? undefined : message.validatorDstAddress;
+    obj.delegator_address = message.delegatorAddress ? message.delegatorAddress : undefined;
+    obj.validator_src_address = message.validatorSrcAddress ? message.validatorSrcAddress : undefined;
+    obj.validator_dst_address = message.validatorDstAddress ? message.validatorDstAddress : undefined;
     return obj;
   },
   fromAminoMsg(object: DVVTripletAminoMsg): DVVTriplet {
@@ -2481,6 +2482,8 @@ export const DVVTriplet = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DVVTriplet.typeUrl, DVVTriplet);
+GlobalDecoderRegistry.registerAminoProtoMapping(DVVTriplet.aminoType, DVVTriplet.typeUrl);
 function createBaseDVVTriplets(): DVVTriplets {
   return {
     triplets: []
@@ -2539,11 +2542,7 @@ export const DVVTriplets = {
   },
   toAmino(message: DVVTriplets): DVVTripletsAmino {
     const obj: any = {};
-    if (message.triplets) {
-      obj.triplets = message.triplets.map(e => e ? DVVTriplet.toAmino(e) : undefined);
-    } else {
-      obj.triplets = message.triplets;
-    }
+    obj.triplets = message.triplets?.length ? message.triplets.map(e => e ? DVVTriplet.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: DVVTripletsAminoMsg): DVVTriplets {
@@ -2574,6 +2573,8 @@ export const DVVTriplets = {
     DVVTriplet.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DVVTriplets.typeUrl, DVVTriplets);
+GlobalDecoderRegistry.registerAminoProtoMapping(DVVTriplets.aminoType, DVVTriplets.typeUrl);
 function createBaseDelegation(): Delegation {
   return {
     delegatorAddress: "",
@@ -2658,9 +2659,9 @@ export const Delegation = {
   },
   toAmino(message: Delegation): DelegationAmino {
     const obj: any = {};
-    obj.delegator_address = message.delegatorAddress === "" ? undefined : message.delegatorAddress;
-    obj.validator_address = message.validatorAddress === "" ? undefined : message.validatorAddress;
-    obj.shares = message.shares === "" ? undefined : Decimal.fromUserInput(message.shares, 18).atomics;
+    obj.delegator_address = message.delegatorAddress ? message.delegatorAddress : undefined;
+    obj.validator_address = message.validatorAddress ? message.validatorAddress : undefined;
+    obj.shares = legacyDecToAmino(message.shares);
     return obj;
   },
   fromAminoMsg(object: DelegationAminoMsg): Delegation {
@@ -2686,6 +2687,8 @@ export const Delegation = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Delegation.typeUrl, Delegation);
+GlobalDecoderRegistry.registerAminoProtoMapping(Delegation.aminoType, Delegation.typeUrl);
 function createBaseUnbondingDelegation(): UnbondingDelegation {
   return {
     delegatorAddress: "",
@@ -2767,13 +2770,9 @@ export const UnbondingDelegation = {
   },
   toAmino(message: UnbondingDelegation): UnbondingDelegationAmino {
     const obj: any = {};
-    obj.delegator_address = message.delegatorAddress === "" ? undefined : message.delegatorAddress;
-    obj.validator_address = message.validatorAddress === "" ? undefined : message.validatorAddress;
-    if (message.entries) {
-      obj.entries = message.entries.map(e => e ? UnbondingDelegationEntry.toAmino(e) : undefined);
-    } else {
-      obj.entries = message.entries;
-    }
+    obj.delegator_address = message.delegatorAddress ? message.delegatorAddress : undefined;
+    obj.validator_address = message.validatorAddress ? message.validatorAddress : undefined;
+    obj.entries = message.entries?.length ? message.entries.map(e => e ? UnbondingDelegationEntry.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: UnbondingDelegationAminoMsg): UnbondingDelegation {
@@ -2804,6 +2803,8 @@ export const UnbondingDelegation = {
     UnbondingDelegationEntry.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(UnbondingDelegation.typeUrl, UnbondingDelegation);
+GlobalDecoderRegistry.registerAminoProtoMapping(UnbondingDelegation.aminoType, UnbondingDelegation.typeUrl);
 function createBaseUnbondingDelegationEntry(): UnbondingDelegationEntry {
   return {
     creationHeight: BigInt(0),
@@ -2919,12 +2920,12 @@ export const UnbondingDelegationEntry = {
   },
   toAmino(message: UnbondingDelegationEntry): UnbondingDelegationEntryAmino {
     const obj: any = {};
-    obj.creation_height = message.creationHeight !== BigInt(0) ? message.creationHeight?.toString() : undefined;
-    obj.completion_time = message.completionTime ? Timestamp.toAmino(toTimestamp(message.completionTime)) : new Date();
-    obj.initial_balance = message.initialBalance === "" ? undefined : message.initialBalance;
-    obj.balance = message.balance === "" ? undefined : message.balance;
-    obj.unbonding_id = message.unbondingId !== BigInt(0) ? message.unbondingId?.toString() : undefined;
-    obj.unbonding_on_hold_ref_count = message.unbondingOnHoldRefCount !== BigInt(0) ? message.unbondingOnHoldRefCount?.toString() : undefined;
+    obj.creation_height = message.creationHeight ? message.creationHeight.toString() : undefined;
+    obj.completion_time = Timestamp.toAmino(toTimestamp(message.completionTime ?? new Date(-62135596800000)));
+    obj.initial_balance = message.initialBalance ? message.initialBalance : "0";
+    obj.balance = message.balance ? message.balance : "0";
+    obj.unbonding_id = message.unbondingId ? message.unbondingId.toString() : undefined;
+    obj.unbonding_on_hold_ref_count = message.unbondingOnHoldRefCount ? message.unbondingOnHoldRefCount.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: UnbondingDelegationEntryAminoMsg): UnbondingDelegationEntry {
@@ -2950,6 +2951,8 @@ export const UnbondingDelegationEntry = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(UnbondingDelegationEntry.typeUrl, UnbondingDelegationEntry);
+GlobalDecoderRegistry.registerAminoProtoMapping(UnbondingDelegationEntry.aminoType, UnbondingDelegationEntry.typeUrl);
 function createBaseRedelegationEntry(): RedelegationEntry {
   return {
     creationHeight: BigInt(0),
@@ -3065,12 +3068,12 @@ export const RedelegationEntry = {
   },
   toAmino(message: RedelegationEntry): RedelegationEntryAmino {
     const obj: any = {};
-    obj.creation_height = message.creationHeight !== BigInt(0) ? message.creationHeight?.toString() : undefined;
-    obj.completion_time = message.completionTime ? Timestamp.toAmino(toTimestamp(message.completionTime)) : new Date();
-    obj.initial_balance = message.initialBalance === "" ? undefined : message.initialBalance;
-    obj.shares_dst = message.sharesDst === "" ? undefined : Decimal.fromUserInput(message.sharesDst, 18).atomics;
-    obj.unbonding_id = message.unbondingId !== BigInt(0) ? message.unbondingId?.toString() : undefined;
-    obj.unbonding_on_hold_ref_count = message.unbondingOnHoldRefCount !== BigInt(0) ? message.unbondingOnHoldRefCount?.toString() : undefined;
+    obj.creation_height = message.creationHeight ? message.creationHeight.toString() : undefined;
+    obj.completion_time = Timestamp.toAmino(toTimestamp(message.completionTime ?? new Date(-62135596800000)));
+    obj.initial_balance = message.initialBalance ? message.initialBalance : "0";
+    obj.shares_dst = legacyDecToAmino(message.sharesDst);
+    obj.unbonding_id = message.unbondingId ? message.unbondingId.toString() : undefined;
+    obj.unbonding_on_hold_ref_count = message.unbondingOnHoldRefCount ? message.unbondingOnHoldRefCount.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: RedelegationEntryAminoMsg): RedelegationEntry {
@@ -3096,6 +3099,8 @@ export const RedelegationEntry = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RedelegationEntry.typeUrl, RedelegationEntry);
+GlobalDecoderRegistry.registerAminoProtoMapping(RedelegationEntry.aminoType, RedelegationEntry.typeUrl);
 function createBaseRedelegation(): Redelegation {
   return {
     delegatorAddress: "",
@@ -3188,14 +3193,10 @@ export const Redelegation = {
   },
   toAmino(message: Redelegation): RedelegationAmino {
     const obj: any = {};
-    obj.delegator_address = message.delegatorAddress === "" ? undefined : message.delegatorAddress;
-    obj.validator_src_address = message.validatorSrcAddress === "" ? undefined : message.validatorSrcAddress;
-    obj.validator_dst_address = message.validatorDstAddress === "" ? undefined : message.validatorDstAddress;
-    if (message.entries) {
-      obj.entries = message.entries.map(e => e ? RedelegationEntry.toAmino(e) : undefined);
-    } else {
-      obj.entries = message.entries;
-    }
+    obj.delegator_address = message.delegatorAddress ? message.delegatorAddress : undefined;
+    obj.validator_src_address = message.validatorSrcAddress ? message.validatorSrcAddress : undefined;
+    obj.validator_dst_address = message.validatorDstAddress ? message.validatorDstAddress : undefined;
+    obj.entries = message.entries?.length ? message.entries.map(e => e ? RedelegationEntry.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: RedelegationAminoMsg): Redelegation {
@@ -3226,6 +3227,8 @@ export const Redelegation = {
     RedelegationEntry.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Redelegation.typeUrl, Redelegation);
+GlobalDecoderRegistry.registerAminoProtoMapping(Redelegation.aminoType, Redelegation.typeUrl);
 function createBaseParams(): Params {
   return {
     unbondingTime: Duration.fromPartial({}),
@@ -3341,12 +3344,12 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.unbonding_time = message.unbondingTime ? Duration.toAmino(message.unbondingTime) : Duration.toAmino(Duration.fromPartial({}));
-    obj.max_validators = message.maxValidators === 0 ? undefined : message.maxValidators;
-    obj.max_entries = message.maxEntries === 0 ? undefined : message.maxEntries;
-    obj.historical_entries = message.historicalEntries === 0 ? undefined : message.historicalEntries;
-    obj.bond_denom = message.bondDenom === "" ? undefined : message.bondDenom;
-    obj.min_commission_rate = Decimal.fromUserInput(message.minCommissionRate, 18).atomics ?? "";
+    obj.unbonding_time = Duration.toAmino(message.unbondingTime ?? Duration.fromPartial({}));
+    obj.max_validators = message.maxValidators ? message.maxValidators : undefined;
+    obj.max_entries = message.maxEntries ? message.maxEntries : undefined;
+    obj.historical_entries = message.historicalEntries ? message.historicalEntries : undefined;
+    obj.bond_denom = message.bondDenom ? message.bondDenom : undefined;
+    obj.min_commission_rate = legacyDecToAmino(message.minCommissionRate);
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -3372,6 +3375,8 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);
 function createBaseDelegationResponse(): DelegationResponse {
   return {
     delegation: Delegation.fromPartial({}),
@@ -3444,8 +3449,8 @@ export const DelegationResponse = {
   },
   toAmino(message: DelegationResponse): DelegationResponseAmino {
     const obj: any = {};
-    obj.delegation = message.delegation ? Delegation.toAmino(message.delegation) : Delegation.toAmino(Delegation.fromPartial({}));
-    obj.balance = message.balance ? Coin.toAmino(message.balance) : Coin.toAmino(Coin.fromPartial({}));
+    obj.delegation = Delegation.toAmino(message.delegation ?? Delegation.fromPartial({}));
+    obj.balance = Coin.toAmino(message.balance ?? Coin.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: DelegationResponseAminoMsg): DelegationResponse {
@@ -3477,6 +3482,8 @@ export const DelegationResponse = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DelegationResponse.typeUrl, DelegationResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(DelegationResponse.aminoType, DelegationResponse.typeUrl);
 function createBaseRedelegationEntryResponse(): RedelegationEntryResponse {
   return {
     redelegationEntry: RedelegationEntry.fromPartial({}),
@@ -3550,8 +3557,8 @@ export const RedelegationEntryResponse = {
   },
   toAmino(message: RedelegationEntryResponse): RedelegationEntryResponseAmino {
     const obj: any = {};
-    obj.redelegation_entry = message.redelegationEntry ? RedelegationEntry.toAmino(message.redelegationEntry) : RedelegationEntry.toAmino(RedelegationEntry.fromPartial({}));
-    obj.balance = message.balance === "" ? undefined : message.balance;
+    obj.redelegation_entry = RedelegationEntry.toAmino(message.redelegationEntry ?? RedelegationEntry.fromPartial({}));
+    obj.balance = message.balance ? message.balance : "0";
     return obj;
   },
   fromAminoMsg(object: RedelegationEntryResponseAminoMsg): RedelegationEntryResponse {
@@ -3582,6 +3589,8 @@ export const RedelegationEntryResponse = {
     RedelegationEntry.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(RedelegationEntryResponse.typeUrl, RedelegationEntryResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(RedelegationEntryResponse.aminoType, RedelegationEntryResponse.typeUrl);
 function createBaseRedelegationResponse(): RedelegationResponse {
   return {
     redelegation: Redelegation.fromPartial({}),
@@ -3653,12 +3662,8 @@ export const RedelegationResponse = {
   },
   toAmino(message: RedelegationResponse): RedelegationResponseAmino {
     const obj: any = {};
-    obj.redelegation = message.redelegation ? Redelegation.toAmino(message.redelegation) : Redelegation.toAmino(Redelegation.fromPartial({}));
-    if (message.entries) {
-      obj.entries = message.entries.map(e => e ? RedelegationEntryResponse.toAmino(e) : undefined);
-    } else {
-      obj.entries = message.entries;
-    }
+    obj.redelegation = Redelegation.toAmino(message.redelegation ?? Redelegation.fromPartial({}));
+    obj.entries = message.entries?.length ? message.entries.map(e => e ? RedelegationEntryResponse.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: RedelegationResponseAminoMsg): RedelegationResponse {
@@ -3690,6 +3695,8 @@ export const RedelegationResponse = {
     RedelegationEntryResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(RedelegationResponse.typeUrl, RedelegationResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(RedelegationResponse.aminoType, RedelegationResponse.typeUrl);
 function createBasePool(): Pool {
   return {
     notBondedTokens: "",
@@ -3762,8 +3769,8 @@ export const Pool = {
   },
   toAmino(message: Pool): PoolAmino {
     const obj: any = {};
-    obj.not_bonded_tokens = message.notBondedTokens ?? "";
-    obj.bonded_tokens = message.bondedTokens ?? "";
+    obj.not_bonded_tokens = message.notBondedTokens ? message.notBondedTokens : "0";
+    obj.bonded_tokens = message.bondedTokens ? message.bondedTokens : "0";
     return obj;
   },
   fromAminoMsg(object: PoolAminoMsg): Pool {
@@ -3789,6 +3796,8 @@ export const Pool = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Pool.typeUrl, Pool);
+GlobalDecoderRegistry.registerAminoProtoMapping(Pool.aminoType, Pool.typeUrl);
 function createBaseValidatorUpdates(): ValidatorUpdates {
   return {
     updates: []
@@ -3848,11 +3857,7 @@ export const ValidatorUpdates = {
   },
   toAmino(message: ValidatorUpdates): ValidatorUpdatesAmino {
     const obj: any = {};
-    if (message.updates) {
-      obj.updates = message.updates.map(e => e ? ValidatorUpdate.toAmino(e) : undefined);
-    } else {
-      obj.updates = message.updates;
-    }
+    obj.updates = message.updates?.length ? message.updates.map(e => e ? ValidatorUpdate.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ValidatorUpdatesAminoMsg): ValidatorUpdates {
@@ -3883,3 +3888,5 @@ export const ValidatorUpdates = {
     ValidatorUpdate.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorUpdates.typeUrl, ValidatorUpdates);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorUpdates.aminoType, ValidatorUpdates.typeUrl);

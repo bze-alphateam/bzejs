@@ -225,23 +225,11 @@ export const Allocation = {
   },
   toAmino(message: Allocation): AllocationAmino {
     const obj: any = {};
-    obj.source_port = message.sourcePort === "" ? undefined : message.sourcePort;
-    obj.source_channel = message.sourceChannel === "" ? undefined : message.sourceChannel;
-    if (message.spendLimit) {
-      obj.spend_limit = message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.spend_limit = message.spendLimit;
-    }
-    if (message.allowList) {
-      obj.allow_list = message.allowList.map(e => e);
-    } else {
-      obj.allow_list = message.allowList;
-    }
-    if (message.allowedPacketData) {
-      obj.allowed_packet_data = message.allowedPacketData.map(e => e);
-    } else {
-      obj.allowed_packet_data = message.allowedPacketData;
-    }
+    obj.source_port = message.sourcePort ? message.sourcePort : undefined;
+    obj.source_channel = message.sourceChannel ? message.sourceChannel : undefined;
+    obj.spend_limit = message.spendLimit?.length ? message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
+    obj.allow_list = message.allowList?.length ? message.allowList.map(e => e) : undefined;
+    obj.allowed_packet_data = message.allowedPacketData?.length ? message.allowedPacketData.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: AllocationAminoMsg): Allocation {
@@ -272,6 +260,8 @@ export const Allocation = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Allocation.typeUrl, Allocation);
+GlobalDecoderRegistry.registerAminoProtoMapping(Allocation.aminoType, Allocation.typeUrl);
 function createBaseTransferAuthorization(): TransferAuthorization {
   return {
     $typeUrl: "/ibc.applications.transfer.v1.TransferAuthorization",
@@ -332,11 +322,7 @@ export const TransferAuthorization = {
   },
   toAmino(message: TransferAuthorization): TransferAuthorizationAmino {
     const obj: any = {};
-    if (message.allocations) {
-      obj.allocations = message.allocations.map(e => e ? Allocation.toAmino(e) : undefined);
-    } else {
-      obj.allocations = message.allocations;
-    }
+    obj.allocations = message.allocations?.length ? message.allocations.map(e => e ? Allocation.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: TransferAuthorizationAminoMsg): TransferAuthorization {
@@ -369,3 +355,5 @@ export const TransferAuthorization = {
     Allocation.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TransferAuthorization.typeUrl, TransferAuthorization);
+GlobalDecoderRegistry.registerAminoProtoMapping(TransferAuthorization.aminoType, TransferAuthorization.typeUrl);

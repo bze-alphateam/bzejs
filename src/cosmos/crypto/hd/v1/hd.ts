@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * BIP44Params is used as path field in ledger item in Record.
  * @name BIP44Params
@@ -183,11 +184,11 @@ export const BIP44Params = {
   },
   toAmino(message: BIP44Params): BIP44ParamsAmino {
     const obj: any = {};
-    obj.purpose = message.purpose === 0 ? undefined : message.purpose;
-    obj.coin_type = message.coinType === 0 ? undefined : message.coinType;
-    obj.account = message.account === 0 ? undefined : message.account;
-    obj.change = message.change === false ? undefined : message.change;
-    obj.address_index = message.addressIndex === 0 ? undefined : message.addressIndex;
+    obj.purpose = message.purpose ? message.purpose : undefined;
+    obj.coin_type = message.coinType ? message.coinType : undefined;
+    obj.account = message.account ? message.account : undefined;
+    obj.change = message.change ? true : undefined;
+    obj.address_index = message.addressIndex ? message.addressIndex : undefined;
     return obj;
   },
   fromAminoMsg(object: BIP44ParamsAminoMsg): BIP44Params {
@@ -213,3 +214,5 @@ export const BIP44Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(BIP44Params.typeUrl, BIP44Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(BIP44Params.aminoType, BIP44Params.typeUrl);

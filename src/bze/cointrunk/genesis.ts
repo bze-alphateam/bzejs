@@ -153,23 +153,11 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    if (message.publisherList) {
-      obj.publisher_list = message.publisherList.map(e => e ? Publisher.toAmino(e) : undefined);
-    } else {
-      obj.publisher_list = message.publisherList;
-    }
-    if (message.acceptedDomainList) {
-      obj.accepted_domain_list = message.acceptedDomainList.map(e => e ? AcceptedDomain.toAmino(e) : undefined);
-    } else {
-      obj.accepted_domain_list = message.acceptedDomainList;
-    }
-    if (message.articleList) {
-      obj.article_list = message.articleList.map(e => e ? Article.toAmino(e) : undefined);
-    } else {
-      obj.article_list = message.articleList;
-    }
-    obj.articles_counter = message.articlesCounter !== BigInt(0) ? message.articlesCounter?.toString() : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.publisher_list = message.publisherList?.length ? message.publisherList.map(e => e ? Publisher.toAmino(e) : undefined) : undefined;
+    obj.accepted_domain_list = message.acceptedDomainList?.length ? message.acceptedDomainList.map(e => e ? AcceptedDomain.toAmino(e) : undefined) : undefined;
+    obj.article_list = message.articleList?.length ? message.articleList.map(e => e ? Article.toAmino(e) : undefined) : undefined;
+    obj.articles_counter = message.articlesCounter ? message.articlesCounter.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -197,3 +185,4 @@ export const GenesisState = {
     Article.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);

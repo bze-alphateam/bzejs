@@ -417,50 +417,18 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    if (message.daos) {
-      obj.daos = message.daos.map(e => e ? Dao.toAmino(e) : undefined);
-    } else {
-      obj.daos = message.daos;
-    }
-    obj.dao_count = message.daoCount !== BigInt(0) ? message.daoCount?.toString() : undefined;
-    obj.proposal_count = message.proposalCount !== BigInt(0) ? message.proposalCount?.toString() : undefined;
-    if (message.proposals) {
-      obj.proposals = message.proposals.map(e => e ? Proposal.toAmino(e) : undefined);
-    } else {
-      obj.proposals = message.proposals;
-    }
-    if (message.ballots) {
-      obj.ballots = message.ballots.map(e => e ? Ballot.toAmino(e) : undefined);
-    } else {
-      obj.ballots = message.ballots;
-    }
-    if (message.voteIndex) {
-      obj.vote_index = message.voteIndex.map(e => e ? VoteIndexEntry.toAmino(e) : undefined);
-    } else {
-      obj.vote_index = message.voteIndex;
-    }
-    if (message.joinRecords) {
-      obj.join_records = message.joinRecords.map(e => e ? JoinRecord.toAmino(e) : undefined);
-    } else {
-      obj.join_records = message.joinRecords;
-    }
-    if (message.pins) {
-      obj.pins = message.pins.map(e => e ? PinCount.toAmino(e) : undefined);
-    } else {
-      obj.pins = message.pins;
-    }
-    if (message.memberRecords) {
-      obj.member_records = message.memberRecords.map(e => e ? MemberRecord.toAmino(e) : undefined);
-    } else {
-      obj.member_records = message.memberRecords;
-    }
-    obj.admin_change_count = message.adminChangeCount !== BigInt(0) ? message.adminChangeCount?.toString() : undefined;
-    if (message.topUpRecords) {
-      obj.top_up_records = message.topUpRecords.map(e => e ? TopUpRecord.toAmino(e) : undefined);
-    } else {
-      obj.top_up_records = message.topUpRecords;
-    }
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.daos = message.daos?.length ? message.daos.map(e => e ? Dao.toAmino(e) : undefined) : undefined;
+    obj.dao_count = message.daoCount ? message.daoCount.toString() : undefined;
+    obj.proposal_count = message.proposalCount ? message.proposalCount.toString() : undefined;
+    obj.proposals = message.proposals?.length ? message.proposals.map(e => e ? Proposal.toAmino(e) : undefined) : undefined;
+    obj.ballots = message.ballots?.length ? message.ballots.map(e => e ? Ballot.toAmino(e) : undefined) : undefined;
+    obj.vote_index = message.voteIndex?.length ? message.voteIndex.map(e => e ? VoteIndexEntry.toAmino(e) : undefined) : undefined;
+    obj.join_records = message.joinRecords?.length ? message.joinRecords.map(e => e ? JoinRecord.toAmino(e) : undefined) : undefined;
+    obj.pins = message.pins?.length ? message.pins.map(e => e ? PinCount.toAmino(e) : undefined) : undefined;
+    obj.member_records = message.memberRecords?.length ? message.memberRecords.map(e => e ? MemberRecord.toAmino(e) : undefined) : undefined;
+    obj.admin_change_count = message.adminChangeCount ? message.adminChangeCount.toString() : undefined;
+    obj.top_up_records = message.topUpRecords?.length ? message.topUpRecords.map(e => e ? TopUpRecord.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -493,6 +461,7 @@ export const GenesisState = {
     TopUpRecord.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
 function createBaseVoteIndexEntry(): VoteIndexEntry {
   return {
     source: "",
@@ -575,9 +544,9 @@ export const VoteIndexEntry = {
   },
   toAmino(message: VoteIndexEntry): VoteIndexEntryAmino {
     const obj: any = {};
-    obj.source = message.source === "" ? undefined : message.source;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.proposal_id = message.proposalId !== BigInt(0) ? message.proposalId?.toString() : undefined;
+    obj.source = message.source ? message.source : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.proposal_id = message.proposalId ? message.proposalId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: VoteIndexEntryAminoMsg): VoteIndexEntry {
@@ -597,6 +566,7 @@ export const VoteIndexEntry = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(VoteIndexEntry.typeUrl, VoteIndexEntry);
 function createBasePinCount(): PinCount {
   return {
     source: "",
@@ -667,8 +637,8 @@ export const PinCount = {
   },
   toAmino(message: PinCount): PinCountAmino {
     const obj: any = {};
-    obj.source = message.source === "" ? undefined : message.source;
-    obj.count = message.count !== BigInt(0) ? message.count?.toString() : undefined;
+    obj.source = message.source ? message.source : undefined;
+    obj.count = message.count ? message.count.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: PinCountAminoMsg): PinCount {
@@ -688,3 +658,4 @@ export const PinCount = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PinCount.typeUrl, PinCount);

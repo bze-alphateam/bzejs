@@ -217,25 +217,13 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.starting_proposal_id = message.startingProposalId !== BigInt(0) ? message.startingProposalId?.toString() : undefined;
-    if (message.deposits) {
-      obj.deposits = message.deposits.map(e => e ? Deposit.toAmino(e) : undefined);
-    } else {
-      obj.deposits = message.deposits;
-    }
-    if (message.votes) {
-      obj.votes = message.votes.map(e => e ? Vote.toAmino(e) : undefined);
-    } else {
-      obj.votes = message.votes;
-    }
-    if (message.proposals) {
-      obj.proposals = message.proposals.map(e => e ? Proposal.toAmino(e) : undefined);
-    } else {
-      obj.proposals = message.proposals;
-    }
-    obj.deposit_params = message.depositParams ? DepositParams.toAmino(message.depositParams) : DepositParams.toAmino(DepositParams.fromPartial({}));
-    obj.voting_params = message.votingParams ? VotingParams.toAmino(message.votingParams) : VotingParams.toAmino(VotingParams.fromPartial({}));
-    obj.tally_params = message.tallyParams ? TallyParams.toAmino(message.tallyParams) : TallyParams.toAmino(TallyParams.fromPartial({}));
+    obj.starting_proposal_id = message.startingProposalId ? message.startingProposalId.toString() : undefined;
+    obj.deposits = message.deposits?.length ? message.deposits.map(e => e ? Deposit.toAmino(e) : undefined) : null;
+    obj.votes = message.votes?.length ? message.votes.map(e => e ? Vote.toAmino(e) : undefined) : null;
+    obj.proposals = message.proposals?.length ? message.proposals.map(e => e ? Proposal.toAmino(e) : undefined) : null;
+    obj.deposit_params = DepositParams.toAmino(message.depositParams ?? DepositParams.fromPartial({}));
+    obj.voting_params = VotingParams.toAmino(message.votingParams ?? VotingParams.fromPartial({}));
+    obj.tally_params = TallyParams.toAmino(message.tallyParams ?? TallyParams.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -271,3 +259,5 @@ export const GenesisState = {
     TallyParams.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

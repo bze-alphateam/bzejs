@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * @name Raffle
  * @package bze.burner
@@ -319,15 +320,15 @@ export const Raffle = {
   },
   toAmino(message: Raffle): RaffleAmino {
     const obj: any = {};
-    obj.pot = message.pot === "" ? undefined : message.pot;
-    obj.duration = message.duration !== BigInt(0) ? message.duration?.toString() : undefined;
-    obj.chances = message.chances !== BigInt(0) ? message.chances?.toString() : undefined;
-    obj.ratio = message.ratio === "" ? undefined : message.ratio;
-    obj.end_at = message.endAt !== BigInt(0) ? message.endAt?.toString() : undefined;
-    obj.winners = message.winners !== BigInt(0) ? message.winners?.toString() : undefined;
-    obj.ticket_price = message.ticketPrice === "" ? undefined : message.ticketPrice;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.total_won = message.totalWon === "" ? undefined : message.totalWon;
+    obj.pot = message.pot ? message.pot : undefined;
+    obj.duration = message.duration ? message.duration.toString() : undefined;
+    obj.chances = message.chances ? message.chances.toString() : undefined;
+    obj.ratio = message.ratio ? message.ratio : undefined;
+    obj.end_at = message.endAt ? message.endAt.toString() : undefined;
+    obj.winners = message.winners ? message.winners.toString() : undefined;
+    obj.ticket_price = message.ticketPrice ? message.ticketPrice : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.total_won = message.totalWon ? message.totalWon : undefined;
     return obj;
   },
   fromAminoMsg(object: RaffleAminoMsg): Raffle {
@@ -347,6 +348,7 @@ export const Raffle = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Raffle.typeUrl, Raffle);
 function createBaseRaffleDeleteHook(): RaffleDeleteHook {
   return {
     denom: "",
@@ -416,8 +418,8 @@ export const RaffleDeleteHook = {
   },
   toAmino(message: RaffleDeleteHook): RaffleDeleteHookAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.end_at = message.endAt !== BigInt(0) ? message.endAt?.toString() : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.end_at = message.endAt ? message.endAt.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: RaffleDeleteHookAminoMsg): RaffleDeleteHook {
@@ -437,6 +439,7 @@ export const RaffleDeleteHook = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RaffleDeleteHook.typeUrl, RaffleDeleteHook);
 function createBaseRaffleWinner(): RaffleWinner {
   return {
     index: "",
@@ -528,10 +531,10 @@ export const RaffleWinner = {
   },
   toAmino(message: RaffleWinner): RaffleWinnerAmino {
     const obj: any = {};
-    obj.index = message.index === "" ? undefined : message.index;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.winner = message.winner === "" ? undefined : message.winner;
+    obj.index = message.index ? message.index : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.winner = message.winner ? message.winner : undefined;
     return obj;
   },
   fromAminoMsg(object: RaffleWinnerAminoMsg): RaffleWinner {
@@ -551,6 +554,7 @@ export const RaffleWinner = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RaffleWinner.typeUrl, RaffleWinner);
 function createBaseRaffleParticipant(): RaffleParticipant {
   return {
     index: BigInt(0),
@@ -642,10 +646,10 @@ export const RaffleParticipant = {
   },
   toAmino(message: RaffleParticipant): RaffleParticipantAmino {
     const obj: any = {};
-    obj.index = message.index !== BigInt(0) ? message.index?.toString() : undefined;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.participant = message.participant === "" ? undefined : message.participant;
-    obj.execute_at = message.executeAt !== BigInt(0) ? message.executeAt?.toString() : undefined;
+    obj.index = message.index ? message.index.toString() : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.participant = message.participant ? message.participant : undefined;
+    obj.execute_at = message.executeAt ? message.executeAt.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: RaffleParticipantAminoMsg): RaffleParticipant {
@@ -665,3 +669,4 @@ export const RaffleParticipant = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RaffleParticipant.typeUrl, RaffleParticipant);

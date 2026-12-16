@@ -210,10 +210,10 @@ export const StoreKVPair = {
   },
   toAmino(message: StoreKVPair): StoreKVPairAmino {
     const obj: any = {};
-    obj.store_key = message.storeKey === "" ? undefined : message.storeKey;
-    obj.delete = message.delete === false ? undefined : message.delete;
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.store_key = message.storeKey ? message.storeKey : undefined;
+    obj.delete = message.delete ? true : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     return obj;
   },
   fromAminoMsg(object: StoreKVPairAminoMsg): StoreKVPair {
@@ -239,6 +239,8 @@ export const StoreKVPair = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StoreKVPair.typeUrl, StoreKVPair);
+GlobalDecoderRegistry.registerAminoProtoMapping(StoreKVPair.aminoType, StoreKVPair.typeUrl);
 function createBaseBlockMetadata(): BlockMetadata {
   return {
     responseCommit: undefined,
@@ -357,3 +359,5 @@ export const BlockMetadata = {
     ResponseFinalizeBlock.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BlockMetadata.typeUrl, BlockMetadata);
+GlobalDecoderRegistry.registerAminoProtoMapping(BlockMetadata.aminoType, BlockMetadata.typeUrl);

@@ -353,8 +353,8 @@ export const QueryAllowanceRequest = {
   },
   toAmino(message: QueryAllowanceRequest): QueryAllowanceRequestAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAllowanceRequestAminoMsg): QueryAllowanceRequest {
@@ -380,6 +380,8 @@ export const QueryAllowanceRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowanceRequest.typeUrl, QueryAllowanceRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowanceRequest.aminoType, QueryAllowanceRequest.typeUrl);
 function createBaseQueryAllowanceResponse(): QueryAllowanceResponse {
   return {
     allowance: undefined
@@ -471,6 +473,8 @@ export const QueryAllowanceResponse = {
     Grant.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowanceResponse.typeUrl, QueryAllowanceResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowanceResponse.aminoType, QueryAllowanceResponse.typeUrl);
 function createBaseQueryAllowancesRequest(): QueryAllowancesRequest {
   return {
     grantee: "",
@@ -542,7 +546,7 @@ export const QueryAllowancesRequest = {
   },
   toAmino(message: QueryAllowancesRequest): QueryAllowancesRequestAmino {
     const obj: any = {};
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -574,6 +578,8 @@ export const QueryAllowancesRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowancesRequest.typeUrl, QueryAllowancesRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowancesRequest.aminoType, QueryAllowancesRequest.typeUrl);
 function createBaseQueryAllowancesResponse(): QueryAllowancesResponse {
   return {
     allowances: [],
@@ -643,11 +649,7 @@ export const QueryAllowancesResponse = {
   },
   toAmino(message: QueryAllowancesResponse): QueryAllowancesResponseAmino {
     const obj: any = {};
-    if (message.allowances) {
-      obj.allowances = message.allowances.map(e => e ? Grant.toAmino(e) : undefined);
-    } else {
-      obj.allowances = message.allowances;
-    }
+    obj.allowances = message.allowances?.length ? message.allowances.map(e => e ? Grant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -680,6 +682,8 @@ export const QueryAllowancesResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowancesResponse.typeUrl, QueryAllowancesResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowancesResponse.aminoType, QueryAllowancesResponse.typeUrl);
 function createBaseQueryAllowancesByGranterRequest(): QueryAllowancesByGranterRequest {
   return {
     granter: "",
@@ -751,7 +755,7 @@ export const QueryAllowancesByGranterRequest = {
   },
   toAmino(message: QueryAllowancesByGranterRequest): QueryAllowancesByGranterRequestAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
+    obj.granter = message.granter ? message.granter : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -783,6 +787,8 @@ export const QueryAllowancesByGranterRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowancesByGranterRequest.typeUrl, QueryAllowancesByGranterRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowancesByGranterRequest.aminoType, QueryAllowancesByGranterRequest.typeUrl);
 function createBaseQueryAllowancesByGranterResponse(): QueryAllowancesByGranterResponse {
   return {
     allowances: [],
@@ -852,11 +858,7 @@ export const QueryAllowancesByGranterResponse = {
   },
   toAmino(message: QueryAllowancesByGranterResponse): QueryAllowancesByGranterResponseAmino {
     const obj: any = {};
-    if (message.allowances) {
-      obj.allowances = message.allowances.map(e => e ? Grant.toAmino(e) : undefined);
-    } else {
-      obj.allowances = message.allowances;
-    }
+    obj.allowances = message.allowances?.length ? message.allowances.map(e => e ? Grant.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -889,3 +891,5 @@ export const QueryAllowancesByGranterResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllowancesByGranterResponse.typeUrl, QueryAllowancesByGranterResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAllowancesByGranterResponse.aminoType, QueryAllowancesByGranterResponse.typeUrl);

@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * EventGrant is emitted on Msg/Grant
  * @name EventGrant
@@ -200,9 +201,9 @@ export const EventGrant = {
   },
   toAmino(message: EventGrant): EventGrantAmino {
     const obj: any = {};
-    obj.msg_type_url = message.msgTypeUrl === "" ? undefined : message.msgTypeUrl;
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.msg_type_url = message.msgTypeUrl ? message.msgTypeUrl : undefined;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     return obj;
   },
   fromAminoMsg(object: EventGrantAminoMsg): EventGrant {
@@ -228,6 +229,8 @@ export const EventGrant = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EventGrant.typeUrl, EventGrant);
+GlobalDecoderRegistry.registerAminoProtoMapping(EventGrant.aminoType, EventGrant.typeUrl);
 function createBaseEventRevoke(): EventRevoke {
   return {
     msgTypeUrl: "",
@@ -310,9 +313,9 @@ export const EventRevoke = {
   },
   toAmino(message: EventRevoke): EventRevokeAmino {
     const obj: any = {};
-    obj.msg_type_url = message.msgTypeUrl === "" ? undefined : message.msgTypeUrl;
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.msg_type_url = message.msgTypeUrl ? message.msgTypeUrl : undefined;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     return obj;
   },
   fromAminoMsg(object: EventRevokeAminoMsg): EventRevoke {
@@ -338,3 +341,5 @@ export const EventRevoke = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EventRevoke.typeUrl, EventRevoke);
+GlobalDecoderRegistry.registerAminoProtoMapping(EventRevoke.aminoType, EventRevoke.typeUrl);

@@ -345,6 +345,7 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: Params.fromPartial({})
@@ -404,7 +405,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -429,6 +430,7 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
 function createBaseQueryAllBurnedCoinsRequest(): QueryAllBurnedCoinsRequest {
   return {
     pagination: undefined
@@ -512,6 +514,7 @@ export const QueryAllBurnedCoinsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllBurnedCoinsRequest.typeUrl, QueryAllBurnedCoinsRequest);
 function createBaseQueryAllBurnedCoinsResponse(): QueryAllBurnedCoinsResponse {
   return {
     burnedCoins: [],
@@ -579,11 +582,7 @@ export const QueryAllBurnedCoinsResponse = {
   },
   toAmino(message: QueryAllBurnedCoinsResponse): QueryAllBurnedCoinsResponseAmino {
     const obj: any = {};
-    if (message.burnedCoins) {
-      obj.burnedCoins = message.burnedCoins.map(e => e ? BurnedCoins.toAmino(e) : undefined);
-    } else {
-      obj.burnedCoins = message.burnedCoins;
-    }
+    obj.burnedCoins = message.burnedCoins?.length ? message.burnedCoins.map(e => e ? BurnedCoins.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -610,6 +609,7 @@ export const QueryAllBurnedCoinsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllBurnedCoinsResponse.typeUrl, QueryAllBurnedCoinsResponse);
 function createBaseQueryRafflesRequest(): QueryRafflesRequest {
   return {
     pagination: undefined
@@ -693,6 +693,7 @@ export const QueryRafflesRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRafflesRequest.typeUrl, QueryRafflesRequest);
 function createBaseQueryRafflesResponse(): QueryRafflesResponse {
   return {
     list: [],
@@ -760,11 +761,7 @@ export const QueryRafflesResponse = {
   },
   toAmino(message: QueryRafflesResponse): QueryRafflesResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? Raffle.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? Raffle.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -791,6 +788,7 @@ export const QueryRafflesResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRafflesResponse.typeUrl, QueryRafflesResponse);
 function createBaseQueryRaffleWinnersRequest(): QueryRaffleWinnersRequest {
   return {
     denom: "",
@@ -860,7 +858,7 @@ export const QueryRaffleWinnersRequest = {
   },
   toAmino(message: QueryRaffleWinnersRequest): QueryRaffleWinnersRequestAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -886,6 +884,7 @@ export const QueryRaffleWinnersRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRaffleWinnersRequest.typeUrl, QueryRaffleWinnersRequest);
 function createBaseQueryRaffleWinnersResponse(): QueryRaffleWinnersResponse {
   return {
     list: [],
@@ -953,11 +952,7 @@ export const QueryRaffleWinnersResponse = {
   },
   toAmino(message: QueryRaffleWinnersResponse): QueryRaffleWinnersResponseAmino {
     const obj: any = {};
-    if (message.list) {
-      obj.list = message.list.map(e => e ? RaffleWinner.toAmino(e) : undefined);
-    } else {
-      obj.list = message.list;
-    }
+    obj.list = message.list?.length ? message.list.map(e => e ? RaffleWinner.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -984,3 +979,4 @@ export const QueryRaffleWinnersResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRaffleWinnersResponse.typeUrl, QueryRaffleWinnersResponse);

@@ -508,8 +508,8 @@ export const ClientState = {
   },
   toAmino(message: ClientState): ClientStateAmino {
     const obj: any = {};
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
-    obj.is_frozen = message.isFrozen === false ? undefined : message.isFrozen;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
+    obj.is_frozen = message.isFrozen ? true : undefined;
     obj.consensus_state = message.consensusState ? ConsensusState.toAmino(message.consensusState) : undefined;
     return obj;
   },
@@ -541,6 +541,8 @@ export const ClientState = {
     ConsensusState.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientState.typeUrl, ClientState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientState.aminoType, ClientState.typeUrl);
 function createBaseConsensusState(): ConsensusState {
   return {
     publicKey: undefined,
@@ -613,7 +615,7 @@ export const ConsensusState = {
   fromAmino(object: ConsensusStateAmino): ConsensusState {
     const message = createBaseConsensusState();
     if (object.public_key !== undefined && object.public_key !== null) {
-      message.publicKey = Any.fromAmino(object.public_key);
+      message.publicKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.public_key));
     }
     if (object.diversifier !== undefined && object.diversifier !== null) {
       message.diversifier = object.diversifier;
@@ -626,8 +628,8 @@ export const ConsensusState = {
   toAmino(message: ConsensusState): ConsensusStateAmino {
     const obj: any = {};
     obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
-    obj.diversifier = message.diversifier === "" ? undefined : message.diversifier;
-    obj.timestamp = message.timestamp !== BigInt(0) ? message.timestamp?.toString() : undefined;
+    obj.diversifier = message.diversifier ? message.diversifier : undefined;
+    obj.timestamp = message.timestamp ? message.timestamp.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ConsensusStateAminoMsg): ConsensusState {
@@ -653,6 +655,8 @@ export const ConsensusState = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConsensusState.typeUrl, ConsensusState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConsensusState.aminoType, ConsensusState.typeUrl);
 function createBaseHeader(): Header {
   return {
     timestamp: BigInt(0),
@@ -737,7 +741,7 @@ export const Header = {
       message.signature = bytesFromBase64(object.signature);
     }
     if (object.new_public_key !== undefined && object.new_public_key !== null) {
-      message.newPublicKey = Any.fromAmino(object.new_public_key);
+      message.newPublicKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.new_public_key));
     }
     if (object.new_diversifier !== undefined && object.new_diversifier !== null) {
       message.newDiversifier = object.new_diversifier;
@@ -746,10 +750,10 @@ export const Header = {
   },
   toAmino(message: Header): HeaderAmino {
     const obj: any = {};
-    obj.timestamp = message.timestamp !== BigInt(0) ? message.timestamp?.toString() : undefined;
-    obj.signature = message.signature ? base64FromBytes(message.signature) : undefined;
+    obj.timestamp = message.timestamp ? message.timestamp.toString() : undefined;
+    obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
     obj.new_public_key = message.newPublicKey ? Any.toAmino(message.newPublicKey) : undefined;
-    obj.new_diversifier = message.newDiversifier === "" ? undefined : message.newDiversifier;
+    obj.new_diversifier = message.newDiversifier ? message.newDiversifier : undefined;
     return obj;
   },
   fromAminoMsg(object: HeaderAminoMsg): Header {
@@ -775,6 +779,8 @@ export const Header = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Header.typeUrl, Header);
+GlobalDecoderRegistry.registerAminoProtoMapping(Header.aminoType, Header.typeUrl);
 function createBaseMisbehaviour(): Misbehaviour {
   return {
     sequence: BigInt(0),
@@ -858,7 +864,7 @@ export const Misbehaviour = {
   },
   toAmino(message: Misbehaviour): MisbehaviourAmino {
     const obj: any = {};
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     obj.signature_one = message.signatureOne ? SignatureAndData.toAmino(message.signatureOne) : undefined;
     obj.signature_two = message.signatureTwo ? SignatureAndData.toAmino(message.signatureTwo) : undefined;
     return obj;
@@ -891,6 +897,8 @@ export const Misbehaviour = {
     SignatureAndData.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Misbehaviour.typeUrl, Misbehaviour);
+GlobalDecoderRegistry.registerAminoProtoMapping(Misbehaviour.aminoType, Misbehaviour.typeUrl);
 function createBaseSignatureAndData(): SignatureAndData {
   return {
     signature: new Uint8Array(),
@@ -985,10 +993,10 @@ export const SignatureAndData = {
   },
   toAmino(message: SignatureAndData): SignatureAndDataAmino {
     const obj: any = {};
-    obj.signature = message.signature ? base64FromBytes(message.signature) : undefined;
-    obj.path = message.path ? base64FromBytes(message.path) : undefined;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
-    obj.timestamp = message.timestamp !== BigInt(0) ? message.timestamp?.toString() : undefined;
+    obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
+    obj.path = message.path?.length ? base64FromBytes(message.path) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
+    obj.timestamp = message.timestamp ? message.timestamp.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: SignatureAndDataAminoMsg): SignatureAndData {
@@ -1014,6 +1022,8 @@ export const SignatureAndData = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SignatureAndData.typeUrl, SignatureAndData);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignatureAndData.aminoType, SignatureAndData.typeUrl);
 function createBaseTimestampedSignatureData(): TimestampedSignatureData {
   return {
     signatureData: new Uint8Array(),
@@ -1086,8 +1096,8 @@ export const TimestampedSignatureData = {
   },
   toAmino(message: TimestampedSignatureData): TimestampedSignatureDataAmino {
     const obj: any = {};
-    obj.signature_data = message.signatureData ? base64FromBytes(message.signatureData) : undefined;
-    obj.timestamp = message.timestamp !== BigInt(0) ? message.timestamp?.toString() : undefined;
+    obj.signature_data = message.signatureData?.length ? base64FromBytes(message.signatureData) : undefined;
+    obj.timestamp = message.timestamp ? message.timestamp.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: TimestampedSignatureDataAminoMsg): TimestampedSignatureData {
@@ -1113,6 +1123,8 @@ export const TimestampedSignatureData = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TimestampedSignatureData.typeUrl, TimestampedSignatureData);
+GlobalDecoderRegistry.registerAminoProtoMapping(TimestampedSignatureData.aminoType, TimestampedSignatureData.typeUrl);
 function createBaseSignBytes(): SignBytes {
   return {
     sequence: BigInt(0),
@@ -1217,11 +1229,11 @@ export const SignBytes = {
   },
   toAmino(message: SignBytes): SignBytesAmino {
     const obj: any = {};
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
-    obj.timestamp = message.timestamp !== BigInt(0) ? message.timestamp?.toString() : undefined;
-    obj.diversifier = message.diversifier === "" ? undefined : message.diversifier;
-    obj.path = message.path ? base64FromBytes(message.path) : undefined;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
+    obj.timestamp = message.timestamp ? message.timestamp.toString() : undefined;
+    obj.diversifier = message.diversifier ? message.diversifier : undefined;
+    obj.path = message.path?.length ? base64FromBytes(message.path) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: SignBytesAminoMsg): SignBytes {
@@ -1247,6 +1259,8 @@ export const SignBytes = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(SignBytes.typeUrl, SignBytes);
+GlobalDecoderRegistry.registerAminoProtoMapping(SignBytes.aminoType, SignBytes.typeUrl);
 function createBaseHeaderData(): HeaderData {
   return {
     newPubKey: undefined,
@@ -1309,7 +1323,7 @@ export const HeaderData = {
   fromAmino(object: HeaderDataAmino): HeaderData {
     const message = createBaseHeaderData();
     if (object.new_pub_key !== undefined && object.new_pub_key !== null) {
-      message.newPubKey = Any.fromAmino(object.new_pub_key);
+      message.newPubKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.new_pub_key));
     }
     if (object.new_diversifier !== undefined && object.new_diversifier !== null) {
       message.newDiversifier = object.new_diversifier;
@@ -1319,7 +1333,7 @@ export const HeaderData = {
   toAmino(message: HeaderData): HeaderDataAmino {
     const obj: any = {};
     obj.new_pub_key = message.newPubKey ? Any.toAmino(message.newPubKey) : undefined;
-    obj.new_diversifier = message.newDiversifier === "" ? undefined : message.newDiversifier;
+    obj.new_diversifier = message.newDiversifier ? message.newDiversifier : undefined;
     return obj;
   },
   fromAminoMsg(object: HeaderDataAminoMsg): HeaderData {
@@ -1345,3 +1359,5 @@ export const HeaderData = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(HeaderData.typeUrl, HeaderData);
+GlobalDecoderRegistry.registerAminoProtoMapping(HeaderData.aminoType, HeaderData.typeUrl);

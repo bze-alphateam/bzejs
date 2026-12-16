@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * BlockedIbcInboundEvent is emitted when an inbound ICS-20 packet is answered with an
  * error acknowledgement because the (channel, base denom) pair it carries is listed in
@@ -330,11 +331,11 @@ export const BlockedIbcInboundEvent = {
   },
   toAmino(message: BlockedIbcInboundEvent): BlockedIbcInboundEventAmino {
     const obj: any = {};
-    obj.channel = message.channel === "" ? undefined : message.channel;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.sender = message.sender === "" ? undefined : message.sender;
-    obj.receiver = message.receiver === "" ? undefined : message.receiver;
+    obj.channel = message.channel ? message.channel : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.sender = message.sender ? message.sender : undefined;
+    obj.receiver = message.receiver ? message.receiver : undefined;
     return obj;
   },
   fromAminoMsg(object: BlockedIbcInboundEventAminoMsg): BlockedIbcInboundEvent {
@@ -354,6 +355,7 @@ export const BlockedIbcInboundEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(BlockedIbcInboundEvent.typeUrl, BlockedIbcInboundEvent);
 function createBaseCommunityPoolFeePaidEvent(): CommunityPoolFeePaidEvent {
   return {
     denom: "",
@@ -437,9 +439,9 @@ export const CommunityPoolFeePaidEvent = {
   },
   toAmino(message: CommunityPoolFeePaidEvent): CommunityPoolFeePaidEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: CommunityPoolFeePaidEventAminoMsg): CommunityPoolFeePaidEvent {
@@ -459,6 +461,7 @@ export const CommunityPoolFeePaidEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CommunityPoolFeePaidEvent.typeUrl, CommunityPoolFeePaidEvent);
 function createBaseGasSurchargePaidEvent(): GasSurchargePaidEvent {
   return {
     payer: "",
@@ -552,10 +555,10 @@ export const GasSurchargePaidEvent = {
   },
   toAmino(message: GasSurchargePaidEvent): GasSurchargePaidEventAmino {
     const obj: any = {};
-    obj.payer = message.payer === "" ? undefined : message.payer;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.destination = message.destination === "" ? undefined : message.destination;
+    obj.payer = message.payer ? message.payer : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.destination = message.destination ? message.destination : undefined;
     return obj;
   },
   fromAminoMsg(object: GasSurchargePaidEventAminoMsg): GasSurchargePaidEvent {
@@ -575,3 +578,4 @@ export const GasSurchargePaidEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GasSurchargePaidEvent.typeUrl, GasSurchargePaidEvent);

@@ -268,12 +268,8 @@ export const Permissions = {
   },
   toAmino(message: Permissions): PermissionsAmino {
     const obj: any = {};
-    obj.level = message.level === 0 ? undefined : message.level;
-    if (message.limitTypeUrls) {
-      obj.limit_type_urls = message.limitTypeUrls.map(e => e);
-    } else {
-      obj.limit_type_urls = message.limitTypeUrls;
-    }
+    obj.level = message.level ? message.level : undefined;
+    obj.limit_type_urls = message.limitTypeUrls?.length ? message.limitTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: PermissionsAminoMsg): Permissions {
@@ -299,6 +295,8 @@ export const Permissions = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Permissions.typeUrl, Permissions);
+GlobalDecoderRegistry.registerAminoProtoMapping(Permissions.aminoType, Permissions.typeUrl);
 function createBaseGenesisAccountPermissions(): GenesisAccountPermissions {
   return {
     address: "",
@@ -370,7 +368,7 @@ export const GenesisAccountPermissions = {
   },
   toAmino(message: GenesisAccountPermissions): GenesisAccountPermissionsAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     obj.permissions = message.permissions ? Permissions.toAmino(message.permissions) : undefined;
     return obj;
   },
@@ -402,6 +400,8 @@ export const GenesisAccountPermissions = {
     Permissions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisAccountPermissions.typeUrl, GenesisAccountPermissions);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisAccountPermissions.aminoType, GenesisAccountPermissions.typeUrl);
 function createBaseGenesisState(): GenesisState {
   return {
     accountPermissions: [],
@@ -469,16 +469,8 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.accountPermissions) {
-      obj.account_permissions = message.accountPermissions.map(e => e ? GenesisAccountPermissions.toAmino(e) : undefined);
-    } else {
-      obj.account_permissions = message.accountPermissions;
-    }
-    if (message.disabledTypeUrls) {
-      obj.disabled_type_urls = message.disabledTypeUrls.map(e => e);
-    } else {
-      obj.disabled_type_urls = message.disabledTypeUrls;
-    }
+    obj.account_permissions = message.accountPermissions?.length ? message.accountPermissions.map(e => e ? GenesisAccountPermissions.toAmino(e) : undefined) : undefined;
+    obj.disabled_type_urls = message.disabledTypeUrls?.length ? message.disabledTypeUrls.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -509,3 +501,5 @@ export const GenesisState = {
     GenesisAccountPermissions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

@@ -598,15 +598,11 @@ export const ConnectionEnd = {
   },
   toAmino(message: ConnectionEnd): ConnectionEndAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.versions) {
-      obj.versions = message.versions.map(e => e ? Version.toAmino(e) : undefined);
-    } else {
-      obj.versions = message.versions;
-    }
-    obj.state = message.state === 0 ? undefined : message.state;
-    obj.counterparty = message.counterparty ? Counterparty.toAmino(message.counterparty) : undefined;
-    obj.delay_period = message.delayPeriod !== BigInt(0) ? message.delayPeriod?.toString() : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.versions = message.versions?.length ? message.versions.map(e => e ? Version.toAmino(e) : undefined) : undefined;
+    obj.state = message.state ? message.state : undefined;
+    obj.counterparty = Counterparty.toAmino(message.counterparty ?? Counterparty.fromPartial({}));
+    obj.delay_period = message.delayPeriod ? message.delayPeriod.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ConnectionEndAminoMsg): ConnectionEnd {
@@ -638,6 +634,8 @@ export const ConnectionEnd = {
     Counterparty.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ConnectionEnd.typeUrl, ConnectionEnd);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConnectionEnd.aminoType, ConnectionEnd.typeUrl);
 function createBaseIdentifiedConnection(): IdentifiedConnection {
   return {
     id: "",
@@ -752,16 +750,12 @@ export const IdentifiedConnection = {
   },
   toAmino(message: IdentifiedConnection): IdentifiedConnectionAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.versions) {
-      obj.versions = message.versions.map(e => e ? Version.toAmino(e) : undefined);
-    } else {
-      obj.versions = message.versions;
-    }
-    obj.state = message.state === 0 ? undefined : message.state;
-    obj.counterparty = message.counterparty ? Counterparty.toAmino(message.counterparty) : undefined;
-    obj.delay_period = message.delayPeriod !== BigInt(0) ? message.delayPeriod?.toString() : undefined;
+    obj.id = message.id ? message.id : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.versions = message.versions?.length ? message.versions.map(e => e ? Version.toAmino(e) : undefined) : undefined;
+    obj.state = message.state ? message.state : undefined;
+    obj.counterparty = Counterparty.toAmino(message.counterparty ?? Counterparty.fromPartial({}));
+    obj.delay_period = message.delayPeriod ? message.delayPeriod.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: IdentifiedConnectionAminoMsg): IdentifiedConnection {
@@ -793,6 +787,8 @@ export const IdentifiedConnection = {
     Counterparty.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(IdentifiedConnection.typeUrl, IdentifiedConnection);
+GlobalDecoderRegistry.registerAminoProtoMapping(IdentifiedConnection.aminoType, IdentifiedConnection.typeUrl);
 function createBaseCounterparty(): Counterparty {
   return {
     clientId: "",
@@ -875,9 +871,9 @@ export const Counterparty = {
   },
   toAmino(message: Counterparty): CounterpartyAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.connection_id = message.connectionId === "" ? undefined : message.connectionId;
-    obj.prefix = message.prefix ? MerklePrefix.toAmino(message.prefix) : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.connection_id = message.connectionId ? message.connectionId : undefined;
+    obj.prefix = MerklePrefix.toAmino(message.prefix ?? MerklePrefix.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: CounterpartyAminoMsg): Counterparty {
@@ -908,6 +904,8 @@ export const Counterparty = {
     MerklePrefix.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Counterparty.typeUrl, Counterparty);
+GlobalDecoderRegistry.registerAminoProtoMapping(Counterparty.aminoType, Counterparty.typeUrl);
 function createBaseClientPaths(): ClientPaths {
   return {
     paths: []
@@ -966,11 +964,7 @@ export const ClientPaths = {
   },
   toAmino(message: ClientPaths): ClientPathsAmino {
     const obj: any = {};
-    if (message.paths) {
-      obj.paths = message.paths.map(e => e);
-    } else {
-      obj.paths = message.paths;
-    }
+    obj.paths = message.paths?.length ? message.paths.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ClientPathsAminoMsg): ClientPaths {
@@ -996,6 +990,8 @@ export const ClientPaths = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientPaths.typeUrl, ClientPaths);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientPaths.aminoType, ClientPaths.typeUrl);
 function createBaseConnectionPaths(): ConnectionPaths {
   return {
     clientId: "",
@@ -1065,12 +1061,8 @@ export const ConnectionPaths = {
   },
   toAmino(message: ConnectionPaths): ConnectionPathsAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.paths) {
-      obj.paths = message.paths.map(e => e);
-    } else {
-      obj.paths = message.paths;
-    }
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.paths = message.paths?.length ? message.paths.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConnectionPathsAminoMsg): ConnectionPaths {
@@ -1096,6 +1088,8 @@ export const ConnectionPaths = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConnectionPaths.typeUrl, ConnectionPaths);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConnectionPaths.aminoType, ConnectionPaths.typeUrl);
 function createBaseVersion(): Version {
   return {
     identifier: "",
@@ -1166,12 +1160,8 @@ export const Version = {
   },
   toAmino(message: Version): VersionAmino {
     const obj: any = {};
-    obj.identifier = message.identifier === "" ? undefined : message.identifier;
-    if (message.features) {
-      obj.features = message.features.map(e => e);
-    } else {
-      obj.features = message.features;
-    }
+    obj.identifier = message.identifier ? message.identifier : undefined;
+    obj.features = message.features?.length ? message.features.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: VersionAminoMsg): Version {
@@ -1197,6 +1187,8 @@ export const Version = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Version.typeUrl, Version);
+GlobalDecoderRegistry.registerAminoProtoMapping(Version.aminoType, Version.typeUrl);
 function createBaseParams(): Params {
   return {
     maxExpectedTimePerBlock: BigInt(0)
@@ -1257,7 +1249,7 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.max_expected_time_per_block = message.maxExpectedTimePerBlock !== BigInt(0) ? message.maxExpectedTimePerBlock?.toString() : undefined;
+    obj.max_expected_time_per_block = message.maxExpectedTimePerBlock ? message.maxExpectedTimePerBlock.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -1283,3 +1275,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

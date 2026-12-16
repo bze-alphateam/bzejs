@@ -411,15 +411,11 @@ export const Packet = {
   },
   toAmino(message: Packet): PacketAmino {
     const obj: any = {};
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
-    obj.source_client = message.sourceClient === "" ? undefined : message.sourceClient;
-    obj.destination_client = message.destinationClient === "" ? undefined : message.destinationClient;
-    obj.timeout_timestamp = message.timeoutTimestamp !== BigInt(0) ? message.timeoutTimestamp?.toString() : undefined;
-    if (message.payloads) {
-      obj.payloads = message.payloads.map(e => e ? Payload.toAmino(e) : undefined);
-    } else {
-      obj.payloads = message.payloads;
-    }
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
+    obj.source_client = message.sourceClient ? message.sourceClient : undefined;
+    obj.destination_client = message.destinationClient ? message.destinationClient : undefined;
+    obj.timeout_timestamp = message.timeoutTimestamp ? message.timeoutTimestamp.toString() : undefined;
+    obj.payloads = message.payloads?.length ? message.payloads.map(e => e ? Payload.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: PacketAminoMsg): Packet {
@@ -450,6 +446,8 @@ export const Packet = {
     Payload.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Packet.typeUrl, Packet);
+GlobalDecoderRegistry.registerAminoProtoMapping(Packet.aminoType, Packet.typeUrl);
 function createBasePayload(): Payload {
   return {
     sourcePort: "",
@@ -554,11 +552,11 @@ export const Payload = {
   },
   toAmino(message: Payload): PayloadAmino {
     const obj: any = {};
-    obj.source_port = message.sourcePort === "" ? undefined : message.sourcePort;
-    obj.destination_port = message.destinationPort === "" ? undefined : message.destinationPort;
-    obj.version = message.version === "" ? undefined : message.version;
-    obj.encoding = message.encoding === "" ? undefined : message.encoding;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.source_port = message.sourcePort ? message.sourcePort : undefined;
+    obj.destination_port = message.destinationPort ? message.destinationPort : undefined;
+    obj.version = message.version ? message.version : undefined;
+    obj.encoding = message.encoding ? message.encoding : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     return obj;
   },
   fromAminoMsg(object: PayloadAminoMsg): Payload {
@@ -584,6 +582,8 @@ export const Payload = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Payload.typeUrl, Payload);
+GlobalDecoderRegistry.registerAminoProtoMapping(Payload.aminoType, Payload.typeUrl);
 function createBaseAcknowledgement(): Acknowledgement {
   return {
     appAcknowledgements: []
@@ -647,11 +647,7 @@ export const Acknowledgement = {
   },
   toAmino(message: Acknowledgement): AcknowledgementAmino {
     const obj: any = {};
-    if (message.appAcknowledgements) {
-      obj.app_acknowledgements = message.appAcknowledgements.map(e => base64FromBytes(e));
-    } else {
-      obj.app_acknowledgements = message.appAcknowledgements;
-    }
+    obj.app_acknowledgements = message.appAcknowledgements?.length ? message.appAcknowledgements.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: AcknowledgementAminoMsg): Acknowledgement {
@@ -677,6 +673,8 @@ export const Acknowledgement = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Acknowledgement.typeUrl, Acknowledgement);
+GlobalDecoderRegistry.registerAminoProtoMapping(Acknowledgement.aminoType, Acknowledgement.typeUrl);
 function createBaseRecvPacketResult(): RecvPacketResult {
   return {
     status: 0,
@@ -748,8 +746,8 @@ export const RecvPacketResult = {
   },
   toAmino(message: RecvPacketResult): RecvPacketResultAmino {
     const obj: any = {};
-    obj.status = message.status === 0 ? undefined : message.status;
-    obj.acknowledgement = message.acknowledgement ? base64FromBytes(message.acknowledgement) : undefined;
+    obj.status = message.status ? message.status : undefined;
+    obj.acknowledgement = message.acknowledgement?.length ? base64FromBytes(message.acknowledgement) : undefined;
     return obj;
   },
   fromAminoMsg(object: RecvPacketResultAminoMsg): RecvPacketResult {
@@ -775,3 +773,5 @@ export const RecvPacketResult = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RecvPacketResult.typeUrl, RecvPacketResult);
+GlobalDecoderRegistry.registerAminoProtoMapping(RecvPacketResult.aminoType, RecvPacketResult.typeUrl);

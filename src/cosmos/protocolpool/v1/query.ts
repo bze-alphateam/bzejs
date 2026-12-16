@@ -381,6 +381,8 @@ export const QueryCommunityPoolRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCommunityPoolRequest.typeUrl, QueryCommunityPoolRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryCommunityPoolRequest.aminoType, QueryCommunityPoolRequest.typeUrl);
 function createBaseQueryCommunityPoolResponse(): QueryCommunityPoolResponse {
   return {
     pool: []
@@ -440,11 +442,7 @@ export const QueryCommunityPoolResponse = {
   },
   toAmino(message: QueryCommunityPoolResponse): QueryCommunityPoolResponseAmino {
     const obj: any = {};
-    if (message.pool) {
-      obj.pool = message.pool.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.pool = message.pool;
-    }
+    obj.pool = message.pool?.length ? message.pool.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryCommunityPoolResponseAminoMsg): QueryCommunityPoolResponse {
@@ -475,6 +473,8 @@ export const QueryCommunityPoolResponse = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCommunityPoolResponse.typeUrl, QueryCommunityPoolResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryCommunityPoolResponse.aminoType, QueryCommunityPoolResponse.typeUrl);
 function createBaseQueryContinuousFundRequest(): QueryContinuousFundRequest {
   return {
     recipient: ""
@@ -536,7 +536,7 @@ export const QueryContinuousFundRequest = {
   },
   toAmino(message: QueryContinuousFundRequest): QueryContinuousFundRequestAmino {
     const obj: any = {};
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
+    obj.recipient = message.recipient ? message.recipient : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryContinuousFundRequestAminoMsg): QueryContinuousFundRequest {
@@ -562,6 +562,8 @@ export const QueryContinuousFundRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryContinuousFundRequest.typeUrl, QueryContinuousFundRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryContinuousFundRequest.aminoType, QueryContinuousFundRequest.typeUrl);
 function createBaseQueryContinuousFundResponse(): QueryContinuousFundResponse {
   return {
     continuousFund: ContinuousFund.fromPartial({})
@@ -623,7 +625,7 @@ export const QueryContinuousFundResponse = {
   },
   toAmino(message: QueryContinuousFundResponse): QueryContinuousFundResponseAmino {
     const obj: any = {};
-    obj.continuous_fund = message.continuousFund ? ContinuousFund.toAmino(message.continuousFund) : undefined;
+    obj.continuous_fund = ContinuousFund.toAmino(message.continuousFund ?? ContinuousFund.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryContinuousFundResponseAminoMsg): QueryContinuousFundResponse {
@@ -654,6 +656,8 @@ export const QueryContinuousFundResponse = {
     ContinuousFund.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryContinuousFundResponse.typeUrl, QueryContinuousFundResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryContinuousFundResponse.aminoType, QueryContinuousFundResponse.typeUrl);
 function createBaseQueryContinuousFundsRequest(): QueryContinuousFundsRequest {
   return {};
 }
@@ -728,6 +732,8 @@ export const QueryContinuousFundsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryContinuousFundsRequest.typeUrl, QueryContinuousFundsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryContinuousFundsRequest.aminoType, QueryContinuousFundsRequest.typeUrl);
 function createBaseQueryContinuousFundsResponse(): QueryContinuousFundsResponse {
   return {
     continuousFunds: []
@@ -787,11 +793,7 @@ export const QueryContinuousFundsResponse = {
   },
   toAmino(message: QueryContinuousFundsResponse): QueryContinuousFundsResponseAmino {
     const obj: any = {};
-    if (message.continuousFunds) {
-      obj.continuous_funds = message.continuousFunds.map(e => e ? ContinuousFund.toAmino(e) : undefined);
-    } else {
-      obj.continuous_funds = message.continuousFunds;
-    }
+    obj.continuous_funds = message.continuousFunds?.length ? message.continuousFunds.map(e => e ? ContinuousFund.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryContinuousFundsResponseAminoMsg): QueryContinuousFundsResponse {
@@ -822,6 +824,8 @@ export const QueryContinuousFundsResponse = {
     ContinuousFund.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryContinuousFundsResponse.typeUrl, QueryContinuousFundsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryContinuousFundsResponse.aminoType, QueryContinuousFundsResponse.typeUrl);
 function createBaseQueryParamsRequest(): QueryParamsRequest {
   return {};
 }
@@ -895,6 +899,8 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsRequest.aminoType, QueryParamsRequest.typeUrl);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: Params.fromPartial({})
@@ -955,7 +961,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -986,3 +992,5 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryParamsResponse.aminoType, QueryParamsResponse.typeUrl);

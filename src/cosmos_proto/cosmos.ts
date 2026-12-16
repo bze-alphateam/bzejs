@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../binary";
+import { GlobalDecoderRegistry } from "../registry";
 export enum ScalarType {
   SCALAR_TYPE_UNSPECIFIED = 0,
   SCALAR_TYPE_STRING = 1,
@@ -263,8 +264,8 @@ export const InterfaceDescriptor = {
   },
   toAmino(message: InterfaceDescriptor): InterfaceDescriptorAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.description = message.description === "" ? undefined : message.description;
+    obj.name = message.name ? message.name : undefined;
+    obj.description = message.description ? message.description : undefined;
     return obj;
   },
   fromAminoMsg(object: InterfaceDescriptorAminoMsg): InterfaceDescriptor {
@@ -284,6 +285,7 @@ export const InterfaceDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(InterfaceDescriptor.typeUrl, InterfaceDescriptor);
 function createBaseScalarDescriptor(): ScalarDescriptor {
   return {
     name: "",
@@ -378,13 +380,9 @@ export const ScalarDescriptor = {
   },
   toAmino(message: ScalarDescriptor): ScalarDescriptorAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.description = message.description === "" ? undefined : message.description;
-    if (message.fieldType) {
-      obj.field_type = message.fieldType.map(e => e);
-    } else {
-      obj.field_type = message.fieldType;
-    }
+    obj.name = message.name ? message.name : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.field_type = message.fieldType?.length ? message.fieldType.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ScalarDescriptorAminoMsg): ScalarDescriptor {
@@ -404,3 +402,4 @@ export const ScalarDescriptor = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ScalarDescriptor.typeUrl, ScalarDescriptor);

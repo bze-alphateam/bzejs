@@ -143,7 +143,7 @@ export const PublisherRespectParams = {
   fromAmino(object: PublisherRespectParamsAmino): PublisherRespectParams {
     const message = createBasePublisherRespectParams();
     if (object.tax !== undefined && object.tax !== null) {
-      message.tax = object.tax;
+      message.tax = Decimal.fromAtomics(object.tax, 18).toString();
     }
     if (object.denom !== undefined && object.denom !== null) {
       message.denom = object.denom;
@@ -152,8 +152,8 @@ export const PublisherRespectParams = {
   },
   toAmino(message: PublisherRespectParams): PublisherRespectParamsAmino {
     const obj: any = {};
-    obj.tax = message.tax === "" ? undefined : Decimal.fromUserInput(message.tax, 18).atomics;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.tax = Decimal.fromUserInput(message.tax || "0", 18).atomics;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: PublisherRespectParamsAminoMsg): PublisherRespectParams {
@@ -173,6 +173,7 @@ export const PublisherRespectParams = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PublisherRespectParams.typeUrl, PublisherRespectParams);
 function createBaseParams(): Params {
   return {
     anonArticleLimit: BigInt(0),
@@ -255,9 +256,9 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.anon_article_limit = message.anonArticleLimit !== BigInt(0) ? message.anonArticleLimit?.toString() : undefined;
-    obj.anon_article_cost = message.anonArticleCost ? Coin.toAmino(message.anonArticleCost) : undefined;
-    obj.publisher_respect_params = message.publisherRespectParams ? PublisherRespectParams.toAmino(message.publisherRespectParams) : undefined;
+    obj.anon_article_limit = message.anonArticleLimit ? message.anonArticleLimit.toString() : undefined;
+    obj.anon_article_cost = Coin.toAmino(message.anonArticleCost ?? Coin.fromPartial({}));
+    obj.publisher_respect_params = PublisherRespectParams.toAmino(message.publisherRespectParams ?? PublisherRespectParams.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -289,3 +290,5 @@ export const Params = {
     PublisherRespectParams.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

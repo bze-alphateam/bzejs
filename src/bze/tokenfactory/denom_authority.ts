@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * @name DenomAuthority
  * @package bze.tokenfactory
@@ -120,8 +121,8 @@ export const DenomAuthority = {
   },
   toAmino(message: DenomAuthority): DenomAuthorityAmino {
     const obj: any = {};
-    obj.admin = message.admin === "" ? undefined : message.admin;
-    obj.mintable = message.mintable ?? false;
+    obj.admin = message.admin ? message.admin : undefined;
+    obj.mintable = message.mintable ? true : false;
     return obj;
   },
   fromAminoMsg(object: DenomAuthorityAminoMsg): DenomAuthority {
@@ -141,3 +142,4 @@ export const DenomAuthority = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomAuthority.typeUrl, DenomAuthority);

@@ -250,6 +250,8 @@ export const ListenFinalizeBlockRequest = {
     ResponseFinalizeBlock.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ListenFinalizeBlockRequest.typeUrl, ListenFinalizeBlockRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(ListenFinalizeBlockRequest.aminoType, ListenFinalizeBlockRequest.typeUrl);
 function createBaseListenFinalizeBlockResponse(): ListenFinalizeBlockResponse {
   return {};
 }
@@ -323,6 +325,8 @@ export const ListenFinalizeBlockResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ListenFinalizeBlockResponse.typeUrl, ListenFinalizeBlockResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(ListenFinalizeBlockResponse.aminoType, ListenFinalizeBlockResponse.typeUrl);
 function createBaseListenCommitRequest(): ListenCommitRequest {
   return {
     blockHeight: BigInt(0),
@@ -403,13 +407,9 @@ export const ListenCommitRequest = {
   },
   toAmino(message: ListenCommitRequest): ListenCommitRequestAmino {
     const obj: any = {};
-    obj.block_height = message.blockHeight !== BigInt(0) ? message.blockHeight?.toString() : undefined;
+    obj.block_height = message.blockHeight ? message.blockHeight.toString() : undefined;
     obj.res = message.res ? ResponseCommit.toAmino(message.res) : undefined;
-    if (message.changeSet) {
-      obj.change_set = message.changeSet.map(e => e ? StoreKVPair.toAmino(e) : undefined);
-    } else {
-      obj.change_set = message.changeSet;
-    }
+    obj.change_set = message.changeSet?.length ? message.changeSet.map(e => e ? StoreKVPair.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ListenCommitRequestAminoMsg): ListenCommitRequest {
@@ -441,6 +441,8 @@ export const ListenCommitRequest = {
     StoreKVPair.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ListenCommitRequest.typeUrl, ListenCommitRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(ListenCommitRequest.aminoType, ListenCommitRequest.typeUrl);
 function createBaseListenCommitResponse(): ListenCommitResponse {
   return {};
 }
@@ -514,3 +516,5 @@ export const ListenCommitResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ListenCommitResponse.typeUrl, ListenCommitResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(ListenCommitResponse.aminoType, ListenCommitResponse.typeUrl);

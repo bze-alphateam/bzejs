@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../../registry";
 import { bytesFromBase64, base64FromBytes } from "../../../../../helpers";
 /**
  * Params defines the set of on-chain interchain accounts parameters.
@@ -181,12 +182,8 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.host_enabled = message.hostEnabled === false ? undefined : message.hostEnabled;
-    if (message.allowMessages) {
-      obj.allow_messages = message.allowMessages.map(e => e);
-    } else {
-      obj.allow_messages = message.allowMessages;
-    }
+    obj.host_enabled = message.hostEnabled ? true : undefined;
+    obj.allow_messages = message.allowMessages?.length ? message.allowMessages.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -212,6 +209,8 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);
 function createBaseQueryRequest(): QueryRequest {
   return {
     path: "",
@@ -284,8 +283,8 @@ export const QueryRequest = {
   },
   toAmino(message: QueryRequest): QueryRequestAmino {
     const obj: any = {};
-    obj.path = message.path === "" ? undefined : message.path;
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.path = message.path ? message.path : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryRequestAminoMsg): QueryRequest {
@@ -311,3 +310,5 @@ export const QueryRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRequest.typeUrl, QueryRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryRequest.aminoType, QueryRequest.typeUrl);

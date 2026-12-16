@@ -222,7 +222,7 @@ export const QueryCounterpartyInfoRequest = {
   },
   toAmino(message: QueryCounterpartyInfoRequest): QueryCounterpartyInfoRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryCounterpartyInfoRequestAminoMsg): QueryCounterpartyInfoRequest {
@@ -248,6 +248,8 @@ export const QueryCounterpartyInfoRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCounterpartyInfoRequest.typeUrl, QueryCounterpartyInfoRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryCounterpartyInfoRequest.aminoType, QueryCounterpartyInfoRequest.typeUrl);
 function createBaseQueryCounterpartyInfoResponse(): QueryCounterpartyInfoResponse {
   return {
     counterpartyInfo: undefined
@@ -340,6 +342,8 @@ export const QueryCounterpartyInfoResponse = {
     CounterpartyInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryCounterpartyInfoResponse.typeUrl, QueryCounterpartyInfoResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryCounterpartyInfoResponse.aminoType, QueryCounterpartyInfoResponse.typeUrl);
 function createBaseQueryConfigRequest(): QueryConfigRequest {
   return {
     clientId: ""
@@ -400,7 +404,7 @@ export const QueryConfigRequest = {
   },
   toAmino(message: QueryConfigRequest): QueryConfigRequestAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryConfigRequestAminoMsg): QueryConfigRequest {
@@ -426,6 +430,8 @@ export const QueryConfigRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConfigRequest.typeUrl, QueryConfigRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConfigRequest.aminoType, QueryConfigRequest.typeUrl);
 function createBaseQueryConfigResponse(): QueryConfigResponse {
   return {
     config: undefined
@@ -517,3 +523,5 @@ export const QueryConfigResponse = {
     Config.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryConfigResponse.typeUrl, QueryConfigResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryConfigResponse.aminoType, QueryConfigResponse.typeUrl);

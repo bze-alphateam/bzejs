@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * @name AcceptedDomain
  * @package bze.cointrunk
@@ -236,8 +237,8 @@ export const AcceptedDomain = {
   },
   toAmino(message: AcceptedDomain): AcceptedDomainAmino {
     const obj: any = {};
-    obj.domain = message.domain === "" ? undefined : message.domain;
-    obj.active = message.active === false ? undefined : message.active;
+    obj.domain = message.domain ? message.domain : undefined;
+    obj.active = message.active ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: AcceptedDomainAminoMsg): AcceptedDomain {
@@ -257,6 +258,7 @@ export const AcceptedDomain = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(AcceptedDomain.typeUrl, AcceptedDomain);
 function createBaseAnonArticlesCounter(): AnonArticlesCounter {
   return {
     key: "",
@@ -326,8 +328,8 @@ export const AnonArticlesCounter = {
   },
   toAmino(message: AnonArticlesCounter): AnonArticlesCounterAmino {
     const obj: any = {};
-    obj.key = message.key === "" ? undefined : message.key;
-    obj.counter = message.counter !== BigInt(0) ? message.counter?.toString() : undefined;
+    obj.key = message.key ? message.key : undefined;
+    obj.counter = message.counter ? message.counter.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: AnonArticlesCounterAminoMsg): AnonArticlesCounter {
@@ -347,6 +349,7 @@ export const AnonArticlesCounter = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(AnonArticlesCounter.typeUrl, AnonArticlesCounter);
 function createBaseArticle(): Article {
   return {
     id: BigInt(0),
@@ -471,13 +474,13 @@ export const Article = {
   },
   toAmino(message: Article): ArticleAmino {
     const obj: any = {};
-    obj.id = message.id !== BigInt(0) ? message.id?.toString() : undefined;
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.url = message.url === "" ? undefined : message.url;
-    obj.picture = message.picture === "" ? undefined : message.picture;
-    obj.publisher = message.publisher === "" ? undefined : message.publisher;
-    obj.paid = message.paid === false ? undefined : message.paid;
-    obj.created_at = message.createdAt !== BigInt(0) ? message.createdAt?.toString() : undefined;
+    obj.id = message.id ? message.id.toString() : undefined;
+    obj.title = message.title ? message.title : undefined;
+    obj.url = message.url ? message.url : undefined;
+    obj.picture = message.picture ? message.picture : undefined;
+    obj.publisher = message.publisher ? message.publisher : undefined;
+    obj.paid = message.paid ? true : undefined;
+    obj.created_at = message.createdAt ? message.createdAt.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ArticleAminoMsg): Article {
@@ -497,6 +500,7 @@ export const Article = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Article.typeUrl, Article);
 function createBasePublisher(): Publisher {
   return {
     name: "",
@@ -610,12 +614,12 @@ export const Publisher = {
   },
   toAmino(message: Publisher): PublisherAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.active = message.active === false ? undefined : message.active;
-    obj.articles_count = message.articlesCount === 0 ? undefined : message.articlesCount;
-    obj.created_at = message.createdAt !== BigInt(0) ? message.createdAt?.toString() : undefined;
-    obj.respect = message.respect === "" ? undefined : message.respect;
+    obj.name = message.name ? message.name : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.active = message.active ? true : undefined;
+    obj.articles_count = message.articlesCount ? message.articlesCount : undefined;
+    obj.created_at = message.createdAt ? message.createdAt.toString() : undefined;
+    obj.respect = message.respect ? message.respect : undefined;
     return obj;
   },
   fromAminoMsg(object: PublisherAminoMsg): Publisher {
@@ -635,3 +639,4 @@ export const Publisher = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Publisher.typeUrl, Publisher);

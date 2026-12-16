@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * @name StakingRewardCreateEvent
  * @package bze.rewards
@@ -952,13 +953,13 @@ export const StakingRewardCreateEvent = {
   },
   toAmino(message: StakingRewardCreateEvent): StakingRewardCreateEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.prize_amount = message.prizeAmount === "" ? undefined : message.prizeAmount;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.staking_denom = message.stakingDenom === "" ? undefined : message.stakingDenom;
-    obj.duration = message.duration === 0 ? undefined : message.duration;
-    obj.min_stake = message.minStake !== BigInt(0) ? message.minStake?.toString() : undefined;
-    obj.lock = message.lock === 0 ? undefined : message.lock;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.prize_amount = message.prizeAmount ? message.prizeAmount : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.staking_denom = message.stakingDenom ? message.stakingDenom : undefined;
+    obj.duration = message.duration ? message.duration : undefined;
+    obj.min_stake = message.minStake ? message.minStake.toString() : undefined;
+    obj.lock = message.lock ? message.lock : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardCreateEventAminoMsg): StakingRewardCreateEvent {
@@ -978,6 +979,7 @@ export const StakingRewardCreateEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardCreateEvent.typeUrl, StakingRewardCreateEvent);
 function createBaseStakingRewardUpdateEvent(): StakingRewardUpdateEvent {
   return {
     rewardId: "",
@@ -1047,8 +1049,8 @@ export const StakingRewardUpdateEvent = {
   },
   toAmino(message: StakingRewardUpdateEvent): StakingRewardUpdateEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.duration = message.duration === 0 ? undefined : message.duration;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.duration = message.duration ? message.duration : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardUpdateEventAminoMsg): StakingRewardUpdateEvent {
@@ -1068,6 +1070,7 @@ export const StakingRewardUpdateEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardUpdateEvent.typeUrl, StakingRewardUpdateEvent);
 function createBaseStakingRewardClaimEvent(): StakingRewardClaimEvent {
   return {
     rewardId: "",
@@ -1148,9 +1151,9 @@ export const StakingRewardClaimEvent = {
   },
   toAmino(message: StakingRewardClaimEvent): StakingRewardClaimEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardClaimEventAminoMsg): StakingRewardClaimEvent {
@@ -1170,6 +1173,7 @@ export const StakingRewardClaimEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardClaimEvent.typeUrl, StakingRewardClaimEvent);
 function createBaseStakingRewardJoinEvent(): StakingRewardJoinEvent {
   return {
     rewardId: "",
@@ -1250,9 +1254,9 @@ export const StakingRewardJoinEvent = {
   },
   toAmino(message: StakingRewardJoinEvent): StakingRewardJoinEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardJoinEventAminoMsg): StakingRewardJoinEvent {
@@ -1272,6 +1276,7 @@ export const StakingRewardJoinEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardJoinEvent.typeUrl, StakingRewardJoinEvent);
 function createBaseStakingRewardExitEvent(): StakingRewardExitEvent {
   return {
     rewardId: "",
@@ -1341,8 +1346,8 @@ export const StakingRewardExitEvent = {
   },
   toAmino(message: StakingRewardExitEvent): StakingRewardExitEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardExitEventAminoMsg): StakingRewardExitEvent {
@@ -1362,6 +1367,7 @@ export const StakingRewardExitEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardExitEvent.typeUrl, StakingRewardExitEvent);
 function createBaseStakingRewardFinishEvent(): StakingRewardFinishEvent {
   return {
     rewardId: ""
@@ -1420,7 +1426,7 @@ export const StakingRewardFinishEvent = {
   },
   toAmino(message: StakingRewardFinishEvent): StakingRewardFinishEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardFinishEventAminoMsg): StakingRewardFinishEvent {
@@ -1440,6 +1446,7 @@ export const StakingRewardFinishEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardFinishEvent.typeUrl, StakingRewardFinishEvent);
 function createBaseStakingRewardDistributionEvent(): StakingRewardDistributionEvent {
   return {
     rewardId: "",
@@ -1509,8 +1516,8 @@ export const StakingRewardDistributionEvent = {
   },
   toAmino(message: StakingRewardDistributionEvent): StakingRewardDistributionEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: StakingRewardDistributionEventAminoMsg): StakingRewardDistributionEvent {
@@ -1530,6 +1537,7 @@ export const StakingRewardDistributionEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(StakingRewardDistributionEvent.typeUrl, StakingRewardDistributionEvent);
 function createBaseTradingRewardCreateEvent(): TradingRewardCreateEvent {
   return {
     rewardId: "",
@@ -1654,13 +1662,13 @@ export const TradingRewardCreateEvent = {
   },
   toAmino(message: TradingRewardCreateEvent): TradingRewardCreateEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.prize_amount = message.prizeAmount === "" ? undefined : message.prizeAmount;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.duration = message.duration === 0 ? undefined : message.duration;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.slots = message.slots === 0 ? undefined : message.slots;
-    obj.creator = message.creator === "" ? undefined : message.creator;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.prize_amount = message.prizeAmount ? message.prizeAmount : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.duration = message.duration ? message.duration : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.slots = message.slots ? message.slots : undefined;
+    obj.creator = message.creator ? message.creator : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardCreateEventAminoMsg): TradingRewardCreateEvent {
@@ -1680,6 +1688,7 @@ export const TradingRewardCreateEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardCreateEvent.typeUrl, TradingRewardCreateEvent);
 function createBaseTradingRewardExpireEvent(): TradingRewardExpireEvent {
   return {
     rewardId: ""
@@ -1738,7 +1747,7 @@ export const TradingRewardExpireEvent = {
   },
   toAmino(message: TradingRewardExpireEvent): TradingRewardExpireEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardExpireEventAminoMsg): TradingRewardExpireEvent {
@@ -1758,6 +1767,7 @@ export const TradingRewardExpireEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardExpireEvent.typeUrl, TradingRewardExpireEvent);
 function createBaseTradingRewardActivationEvent(): TradingRewardActivationEvent {
   return {
     rewardId: ""
@@ -1816,7 +1826,7 @@ export const TradingRewardActivationEvent = {
   },
   toAmino(message: TradingRewardActivationEvent): TradingRewardActivationEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardActivationEventAminoMsg): TradingRewardActivationEvent {
@@ -1836,6 +1846,7 @@ export const TradingRewardActivationEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardActivationEvent.typeUrl, TradingRewardActivationEvent);
 function createBaseTradingRewardDistributionEvent(): TradingRewardDistributionEvent {
   return {
     rewardId: "",
@@ -1936,15 +1947,11 @@ export const TradingRewardDistributionEvent = {
   },
   toAmino(message: TradingRewardDistributionEvent): TradingRewardDistributionEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.prize_amount = message.prizeAmount === "" ? undefined : message.prizeAmount;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    if (message.winners) {
-      obj.winners = message.winners.map(e => e);
-    } else {
-      obj.winners = message.winners;
-    }
-    obj.unpaid_burnt = message.unpaidBurnt === "" ? undefined : message.unpaidBurnt;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.prize_amount = message.prizeAmount ? message.prizeAmount : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.winners = message.winners?.length ? message.winners.map(e => e) : undefined;
+    obj.unpaid_burnt = message.unpaidBurnt ? message.unpaidBurnt : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardDistributionEventAminoMsg): TradingRewardDistributionEvent {
@@ -1964,6 +1971,7 @@ export const TradingRewardDistributionEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardDistributionEvent.typeUrl, TradingRewardDistributionEvent);
 function createBaseTradingRewardStartEvent(): TradingRewardStartEvent {
   return {
     rewardId: "",
@@ -2035,8 +2043,8 @@ export const TradingRewardStartEvent = {
   },
   toAmino(message: TradingRewardStartEvent): TradingRewardStartEventAmino {
     const obj: any = {};
-    obj.reward_id = message.rewardId === "" ? undefined : message.rewardId;
-    obj.expire_at = message.expireAt === 0 ? undefined : message.expireAt;
+    obj.reward_id = message.rewardId ? message.rewardId : undefined;
+    obj.expire_at = message.expireAt ? message.expireAt : undefined;
     return obj;
   },
   fromAminoMsg(object: TradingRewardStartEventAminoMsg): TradingRewardStartEvent {
@@ -2056,6 +2064,7 @@ export const TradingRewardStartEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TradingRewardStartEvent.typeUrl, TradingRewardStartEvent);
 function createBaseDenomRewardCreateEvent(): DenomRewardCreateEvent {
   return {
     denom: ""
@@ -2114,7 +2123,7 @@ export const DenomRewardCreateEvent = {
   },
   toAmino(message: DenomRewardCreateEvent): DenomRewardCreateEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardCreateEventAminoMsg): DenomRewardCreateEvent {
@@ -2134,6 +2143,7 @@ export const DenomRewardCreateEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardCreateEvent.typeUrl, DenomRewardCreateEvent);
 function createBaseDenomRewardJoinEvent(): DenomRewardJoinEvent {
   return {
     denom: "",
@@ -2214,9 +2224,9 @@ export const DenomRewardJoinEvent = {
   },
   toAmino(message: DenomRewardJoinEvent): DenomRewardJoinEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardJoinEventAminoMsg): DenomRewardJoinEvent {
@@ -2236,6 +2246,7 @@ export const DenomRewardJoinEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardJoinEvent.typeUrl, DenomRewardJoinEvent);
 function createBaseDenomRewardExitEvent(): DenomRewardExitEvent {
   return {
     denom: "",
@@ -2316,9 +2327,9 @@ export const DenomRewardExitEvent = {
   },
   toAmino(message: DenomRewardExitEvent): DenomRewardExitEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardExitEventAminoMsg): DenomRewardExitEvent {
@@ -2338,6 +2349,7 @@ export const DenomRewardExitEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardExitEvent.typeUrl, DenomRewardExitEvent);
 function createBaseDenomRewardClaimEvent(): DenomRewardClaimEvent {
   return {
     denom: "",
@@ -2418,9 +2430,9 @@ export const DenomRewardClaimEvent = {
   },
   toAmino(message: DenomRewardClaimEvent): DenomRewardClaimEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.amounts = message.amounts === "" ? undefined : message.amounts;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.amounts = message.amounts ? message.amounts : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardClaimEventAminoMsg): DenomRewardClaimEvent {
@@ -2440,6 +2452,7 @@ export const DenomRewardClaimEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardClaimEvent.typeUrl, DenomRewardClaimEvent);
 function createBaseDenomRewardPrizeCreateEvent(): DenomRewardPrizeCreateEvent {
   return {
     denom: "",
@@ -2509,8 +2522,8 @@ export const DenomRewardPrizeCreateEvent = {
   },
   toAmino(message: DenomRewardPrizeCreateEvent): DenomRewardPrizeCreateEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardPrizeCreateEventAminoMsg): DenomRewardPrizeCreateEvent {
@@ -2530,6 +2543,7 @@ export const DenomRewardPrizeCreateEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardPrizeCreateEvent.typeUrl, DenomRewardPrizeCreateEvent);
 function createBaseDenomRewardScheduleCreateEvent(): DenomRewardScheduleCreateEvent {
   return {
     scheduleId: "",
@@ -2632,11 +2646,11 @@ export const DenomRewardScheduleCreateEvent = {
   },
   toAmino(message: DenomRewardScheduleCreateEvent): DenomRewardScheduleCreateEventAmino {
     const obj: any = {};
-    obj.schedule_id = message.scheduleId === "" ? undefined : message.scheduleId;
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.daily_amount = message.dailyAmount === "" ? undefined : message.dailyAmount;
-    obj.duration = message.duration === 0 ? undefined : message.duration;
+    obj.schedule_id = message.scheduleId ? message.scheduleId : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.daily_amount = message.dailyAmount ? message.dailyAmount : undefined;
+    obj.duration = message.duration ? message.duration : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardScheduleCreateEventAminoMsg): DenomRewardScheduleCreateEvent {
@@ -2656,6 +2670,7 @@ export const DenomRewardScheduleCreateEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardScheduleCreateEvent.typeUrl, DenomRewardScheduleCreateEvent);
 function createBaseDenomRewardScheduleUpdateEvent(): DenomRewardScheduleUpdateEvent {
   return {
     scheduleId: "",
@@ -2725,8 +2740,8 @@ export const DenomRewardScheduleUpdateEvent = {
   },
   toAmino(message: DenomRewardScheduleUpdateEvent): DenomRewardScheduleUpdateEventAmino {
     const obj: any = {};
-    obj.schedule_id = message.scheduleId === "" ? undefined : message.scheduleId;
-    obj.duration = message.duration === 0 ? undefined : message.duration;
+    obj.schedule_id = message.scheduleId ? message.scheduleId : undefined;
+    obj.duration = message.duration ? message.duration : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardScheduleUpdateEventAminoMsg): DenomRewardScheduleUpdateEvent {
@@ -2746,6 +2761,7 @@ export const DenomRewardScheduleUpdateEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardScheduleUpdateEvent.typeUrl, DenomRewardScheduleUpdateEvent);
 function createBaseDenomRewardScheduleFinishEvent(): DenomRewardScheduleFinishEvent {
   return {
     scheduleId: ""
@@ -2804,7 +2820,7 @@ export const DenomRewardScheduleFinishEvent = {
   },
   toAmino(message: DenomRewardScheduleFinishEvent): DenomRewardScheduleFinishEventAmino {
     const obj: any = {};
-    obj.schedule_id = message.scheduleId === "" ? undefined : message.scheduleId;
+    obj.schedule_id = message.scheduleId ? message.scheduleId : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardScheduleFinishEventAminoMsg): DenomRewardScheduleFinishEvent {
@@ -2824,6 +2840,7 @@ export const DenomRewardScheduleFinishEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardScheduleFinishEvent.typeUrl, DenomRewardScheduleFinishEvent);
 function createBaseDenomRewardDistributionEvent(): DenomRewardDistributionEvent {
   return {
     denom: "",
@@ -2904,9 +2921,9 @@ export const DenomRewardDistributionEvent = {
   },
   toAmino(message: DenomRewardDistributionEvent): DenomRewardDistributionEventAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.prize_denom = message.prizeDenom === "" ? undefined : message.prizeDenom;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.prize_denom = message.prizeDenom ? message.prizeDenom : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomRewardDistributionEventAminoMsg): DenomRewardDistributionEvent {
@@ -2926,3 +2943,4 @@ export const DenomRewardDistributionEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DenomRewardDistributionEvent.typeUrl, DenomRewardDistributionEvent);

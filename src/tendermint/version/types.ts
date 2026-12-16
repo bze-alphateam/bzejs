@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * App includes the protocol and software version for the application.
  * This information is included in ResponseInfo. The App.Protocol can be
@@ -160,8 +161,8 @@ export const App = {
   },
   toAmino(message: App): AppAmino {
     const obj: any = {};
-    obj.protocol = message.protocol !== BigInt(0) ? message.protocol?.toString() : undefined;
-    obj.software = message.software === "" ? undefined : message.software;
+    obj.protocol = message.protocol ? message.protocol.toString() : undefined;
+    obj.software = message.software ? message.software : undefined;
     return obj;
   },
   fromAminoMsg(object: AppAminoMsg): App {
@@ -181,6 +182,7 @@ export const App = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(App.typeUrl, App);
 function createBaseConsensus(): Consensus {
   return {
     block: BigInt(0),
@@ -253,8 +255,8 @@ export const Consensus = {
   },
   toAmino(message: Consensus): ConsensusAmino {
     const obj: any = {};
-    obj.block = message.block !== BigInt(0) ? message.block?.toString() : undefined;
-    obj.app = message.app !== BigInt(0) ? message.app?.toString() : undefined;
+    obj.block = message.block ? message.block.toString() : undefined;
+    obj.app = message.app ? message.app.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ConsensusAminoMsg): Consensus {
@@ -274,3 +276,4 @@ export const Consensus = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Consensus.typeUrl, Consensus);

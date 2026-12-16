@@ -3,6 +3,8 @@ import { Timestamp } from "../../../google/protobuf/timestamp";
 import { BinaryReader, BinaryWriter } from "../../../binary";
 import { Decimal } from "@interchainjs/math";
 import { toTimestamp, fromTimestamp } from "../../../helpers";
+import { GlobalDecoderRegistry } from "../../../registry";
+import { legacyDecToAmino } from "../../../helpers";
 /**
  * ContinuousFund defines the fields of continuous fund proposal.
  * @name ContinuousFund
@@ -198,8 +200,8 @@ export const ContinuousFund = {
   },
   toAmino(message: ContinuousFund): ContinuousFundAmino {
     const obj: any = {};
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
-    obj.percentage = message.percentage === "" ? undefined : Decimal.fromUserInput(message.percentage, 18).atomics;
+    obj.recipient = message.recipient ? message.recipient : undefined;
+    obj.percentage = legacyDecToAmino(message.percentage);
     obj.expiry = message.expiry ? Timestamp.toAmino(toTimestamp(message.expiry)) : undefined;
     return obj;
   },
@@ -226,6 +228,8 @@ export const ContinuousFund = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ContinuousFund.typeUrl, ContinuousFund);
+GlobalDecoderRegistry.registerAminoProtoMapping(ContinuousFund.aminoType, ContinuousFund.typeUrl);
 function createBaseParams(): Params {
   return {
     enabledDistributionDenoms: [],
@@ -295,12 +299,8 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    if (message.enabledDistributionDenoms) {
-      obj.enabled_distribution_denoms = message.enabledDistributionDenoms.map(e => e);
-    } else {
-      obj.enabled_distribution_denoms = message.enabledDistributionDenoms;
-    }
-    obj.distribution_frequency = message.distributionFrequency !== BigInt(0) ? message.distributionFrequency?.toString() : undefined;
+    obj.enabled_distribution_denoms = message.enabledDistributionDenoms?.length ? message.enabledDistributionDenoms.map(e => e) : undefined;
+    obj.distribution_frequency = message.distributionFrequency ? message.distributionFrequency.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -326,3 +326,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

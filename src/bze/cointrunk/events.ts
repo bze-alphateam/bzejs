@@ -289,9 +289,9 @@ export const ArticleAddedEvent = {
   },
   toAmino(message: ArticleAddedEvent): ArticleAddedEventAmino {
     const obj: any = {};
-    obj.publisher = message.publisher === "" ? undefined : message.publisher;
-    obj.article_id = message.articleId !== BigInt(0) ? message.articleId?.toString() : undefined;
-    obj.paid = message.paid === false ? undefined : message.paid;
+    obj.publisher = message.publisher ? message.publisher : undefined;
+    obj.article_id = message.articleId ? message.articleId.toString() : undefined;
+    obj.paid = message.paid ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ArticleAddedEventAminoMsg): ArticleAddedEvent {
@@ -311,6 +311,7 @@ export const ArticleAddedEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ArticleAddedEvent.typeUrl, ArticleAddedEvent);
 function createBasePublisherAddedEvent(): PublisherAddedEvent {
   return {
     publisher: undefined
@@ -394,6 +395,7 @@ export const PublisherAddedEvent = {
     Publisher.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(PublisherAddedEvent.typeUrl, PublisherAddedEvent);
 function createBasePublisherUpdatedEvent(): PublisherUpdatedEvent {
   return {
     publisher: undefined
@@ -477,6 +479,7 @@ export const PublisherUpdatedEvent = {
     Publisher.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(PublisherUpdatedEvent.typeUrl, PublisherUpdatedEvent);
 function createBaseAcceptedDomainAddedEvent(): AcceptedDomainAddedEvent {
   return {
     acceptedDomain: undefined
@@ -560,6 +563,7 @@ export const AcceptedDomainAddedEvent = {
     AcceptedDomain.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AcceptedDomainAddedEvent.typeUrl, AcceptedDomainAddedEvent);
 function createBaseAcceptedDomainUpdatedEvent(): AcceptedDomainUpdatedEvent {
   return {
     acceptedDomain: undefined
@@ -643,6 +647,7 @@ export const AcceptedDomainUpdatedEvent = {
     AcceptedDomain.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AcceptedDomainUpdatedEvent.typeUrl, AcceptedDomainUpdatedEvent);
 function createBasePublisherRespectPaidEvent(): PublisherRespectPaidEvent {
   return {
     respectPaid: BigInt(0),
@@ -734,10 +739,10 @@ export const PublisherRespectPaidEvent = {
   },
   toAmino(message: PublisherRespectPaidEvent): PublisherRespectPaidEventAmino {
     const obj: any = {};
-    obj.respect_paid = message.respectPaid !== BigInt(0) ? message.respectPaid?.toString() : undefined;
-    obj.publisher_reward = message.publisherReward !== BigInt(0) ? message.publisherReward?.toString() : undefined;
-    obj.community_pool_funds = message.communityPoolFunds !== BigInt(0) ? message.communityPoolFunds?.toString() : undefined;
-    obj.publisher = message.publisher === "" ? undefined : message.publisher;
+    obj.respect_paid = message.respectPaid ? message.respectPaid.toString() : undefined;
+    obj.publisher_reward = message.publisherReward ? message.publisherReward.toString() : undefined;
+    obj.community_pool_funds = message.communityPoolFunds ? message.communityPoolFunds.toString() : undefined;
+    obj.publisher = message.publisher ? message.publisher : undefined;
     return obj;
   },
   fromAminoMsg(object: PublisherRespectPaidEventAminoMsg): PublisherRespectPaidEvent {
@@ -757,3 +762,4 @@ export const PublisherRespectPaidEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PublisherRespectPaidEvent.typeUrl, PublisherRespectPaidEvent);

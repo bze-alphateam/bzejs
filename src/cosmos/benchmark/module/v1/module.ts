@@ -258,6 +258,8 @@ export const Module = {
     GeneratorParams.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Module.typeUrl, Module);
+GlobalDecoderRegistry.registerAminoProtoMapping(Module.aminoType, Module.typeUrl);
 function createBaseGeneratorParams(): GeneratorParams {
   return {
     seed: BigInt(0),
@@ -428,17 +430,17 @@ export const GeneratorParams = {
   },
   toAmino(message: GeneratorParams): GeneratorParamsAmino {
     const obj: any = {};
-    obj.seed = message.seed !== BigInt(0) ? message.seed?.toString() : undefined;
-    obj.bucket_count = message.bucketCount !== BigInt(0) ? message.bucketCount?.toString() : undefined;
-    obj.key_mean = message.keyMean !== BigInt(0) ? message.keyMean?.toString() : undefined;
-    obj.key_std_dev = message.keyStdDev !== BigInt(0) ? message.keyStdDev?.toString() : undefined;
-    obj.value_mean = message.valueMean !== BigInt(0) ? message.valueMean?.toString() : undefined;
-    obj.value_std_dev = message.valueStdDev !== BigInt(0) ? message.valueStdDev?.toString() : undefined;
-    obj.genesis_count = message.genesisCount !== BigInt(0) ? message.genesisCount?.toString() : undefined;
-    obj.insert_weight = message.insertWeight === 0 ? undefined : message.insertWeight;
-    obj.update_weight = message.updateWeight === 0 ? undefined : message.updateWeight;
-    obj.get_weight = message.getWeight === 0 ? undefined : message.getWeight;
-    obj.delete_weight = message.deleteWeight === 0 ? undefined : message.deleteWeight;
+    obj.seed = message.seed ? message.seed.toString() : undefined;
+    obj.bucket_count = message.bucketCount ? message.bucketCount.toString() : undefined;
+    obj.key_mean = message.keyMean ? message.keyMean.toString() : undefined;
+    obj.key_std_dev = message.keyStdDev ? message.keyStdDev.toString() : undefined;
+    obj.value_mean = message.valueMean ? message.valueMean.toString() : undefined;
+    obj.value_std_dev = message.valueStdDev ? message.valueStdDev.toString() : undefined;
+    obj.genesis_count = message.genesisCount ? message.genesisCount.toString() : undefined;
+    obj.insert_weight = message.insertWeight ? message.insertWeight : undefined;
+    obj.update_weight = message.updateWeight ? message.updateWeight : undefined;
+    obj.get_weight = message.getWeight ? message.getWeight : undefined;
+    obj.delete_weight = message.deleteWeight ? message.deleteWeight : undefined;
     return obj;
   },
   fromAminoMsg(object: GeneratorParamsAminoMsg): GeneratorParams {
@@ -464,3 +466,5 @@ export const GeneratorParams = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GeneratorParams.typeUrl, GeneratorParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(GeneratorParams.aminoType, GeneratorParams.typeUrl);

@@ -142,11 +142,7 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.contracts) {
-      obj.contracts = message.contracts.map(e => e ? Contract.toAmino(e) : undefined);
-    } else {
-      obj.contracts = message.contracts;
-    }
+    obj.contracts = message.contracts?.length ? message.contracts.map(e => e ? Contract.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -177,6 +173,8 @@ export const GenesisState = {
     Contract.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);
 function createBaseContract(): Contract {
   return {
     codeBytes: new Uint8Array()
@@ -237,7 +235,7 @@ export const Contract = {
   },
   toAmino(message: Contract): ContractAmino {
     const obj: any = {};
-    obj.code_bytes = message.codeBytes ? base64FromBytes(message.codeBytes) : undefined;
+    obj.code_bytes = message.codeBytes?.length ? base64FromBytes(message.codeBytes) : undefined;
     return obj;
   },
   fromAminoMsg(object: ContractAminoMsg): Contract {
@@ -263,3 +261,5 @@ export const Contract = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Contract.typeUrl, Contract);
+GlobalDecoderRegistry.registerAminoProtoMapping(Contract.aminoType, Contract.typeUrl);

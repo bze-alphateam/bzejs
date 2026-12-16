@@ -210,13 +210,9 @@ export const CommitInfo = {
   },
   toAmino(message: CommitInfo): CommitInfoAmino {
     const obj: any = {};
-    obj.version = message.version !== BigInt(0) ? message.version?.toString() : undefined;
-    if (message.storeInfos) {
-      obj.store_infos = message.storeInfos.map(e => e ? StoreInfo.toAmino(e) : undefined);
-    } else {
-      obj.store_infos = message.storeInfos;
-    }
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
+    obj.version = message.version ? message.version.toString() : undefined;
+    obj.store_infos = message.storeInfos?.length ? message.storeInfos.map(e => e ? StoreInfo.toAmino(e) : undefined) : undefined;
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
     return obj;
   },
   fromAminoMsg(object: CommitInfoAminoMsg): CommitInfo {
@@ -247,6 +243,8 @@ export const CommitInfo = {
     StoreInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CommitInfo.typeUrl, CommitInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommitInfo.aminoType, CommitInfo.typeUrl);
 function createBaseStoreInfo(): StoreInfo {
   return {
     name: "",
@@ -319,8 +317,8 @@ export const StoreInfo = {
   },
   toAmino(message: StoreInfo): StoreInfoAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.commit_id = message.commitId ? CommitID.toAmino(message.commitId) : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.commit_id = CommitID.toAmino(message.commitId ?? CommitID.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: StoreInfoAminoMsg): StoreInfo {
@@ -351,6 +349,8 @@ export const StoreInfo = {
     CommitID.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(StoreInfo.typeUrl, StoreInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(StoreInfo.aminoType, StoreInfo.typeUrl);
 function createBaseCommitID(): CommitID {
   return {
     version: BigInt(0),
@@ -423,8 +423,8 @@ export const CommitID = {
   },
   toAmino(message: CommitID): CommitIDAmino {
     const obj: any = {};
-    obj.version = message.version !== BigInt(0) ? message.version?.toString() : undefined;
-    obj.hash = message.hash ? base64FromBytes(message.hash) : undefined;
+    obj.version = message.version ? message.version.toString() : undefined;
+    obj.hash = message.hash?.length ? base64FromBytes(message.hash) : undefined;
     return obj;
   },
   fromAminoMsg(object: CommitIDAminoMsg): CommitID {
@@ -450,3 +450,5 @@ export const CommitID = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CommitID.typeUrl, CommitID);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommitID.aminoType, CommitID.typeUrl);

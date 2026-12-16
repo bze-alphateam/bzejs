@@ -231,27 +231,11 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    if (message.balances) {
-      obj.balances = message.balances.map(e => e ? Balance.toAmino(e) : undefined);
-    } else {
-      obj.balances = message.balances;
-    }
-    if (message.supply) {
-      obj.supply = message.supply.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.supply = message.supply;
-    }
-    if (message.denomMetadata) {
-      obj.denom_metadata = message.denomMetadata.map(e => e ? Metadata.toAmino(e) : undefined);
-    } else {
-      obj.denom_metadata = message.denomMetadata;
-    }
-    if (message.sendEnabled) {
-      obj.send_enabled = message.sendEnabled.map(e => e ? SendEnabled.toAmino(e) : undefined);
-    } else {
-      obj.send_enabled = message.sendEnabled;
-    }
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.balances = message.balances?.length ? message.balances.map(e => e ? Balance.toAmino(e) : undefined) : null;
+    obj.supply = message.supply?.length ? message.supply.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.denom_metadata = message.denomMetadata?.length ? message.denomMetadata.map(e => e ? Metadata.toAmino(e) : undefined) : null;
+    obj.send_enabled = message.sendEnabled?.length ? message.sendEnabled.map(e => e ? SendEnabled.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -286,6 +270,8 @@ export const GenesisState = {
     SendEnabled.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);
 function createBaseBalance(): Balance {
   return {
     address: "",
@@ -356,12 +342,8 @@ export const Balance = {
   },
   toAmino(message: Balance): BalanceAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
-    if (message.coins) {
-      obj.coins = message.coins.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.coins = message.coins;
-    }
+    obj.address = message.address ? message.address : undefined;
+    obj.coins = message.coins?.length ? message.coins.map(e => e ? Coin.toAmino(e) : undefined) : [];
     return obj;
   },
   fromAminoMsg(object: BalanceAminoMsg): Balance {
@@ -392,3 +374,5 @@ export const Balance = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Balance.typeUrl, Balance);
+GlobalDecoderRegistry.registerAminoProtoMapping(Balance.aminoType, Balance.typeUrl);

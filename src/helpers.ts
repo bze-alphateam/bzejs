@@ -222,3 +222,25 @@ export function fromJsonTimestamp(o: any): Timestamp {
 function numberToLong(number: number) {
   return BigInt(Math.trunc(number));
 }
+
+/**
+ * The amino JSON of a cosmos.Dec (LegacyDec) value: the decimal with exactly 18 decimals,
+ * as the chain's LegacyDec.String() writes it ("0.01" -> "0.010000000000000000", "" -> "0.000000000000000000").
+ */
+export function legacyDecToAmino(value: string | null | undefined): string {
+  let s = (value ?? "").trim();
+  const negative = s.startsWith("-");
+  if (negative) s = s.slice(1);
+  if (s === "") s = "0";
+  if (!/^\d*(\.\d*)?$/.test(s) || s === ".") {
+    throw new Error(`Invalid decimal: ${value}`);
+  }
+  const [whole, fraction = ""] = s.split(".");
+  if (fraction.length > 18) {
+    throw new Error(`Decimal has more than 18 fractional digits: ${value}`);
+  }
+  const int = whole.replace(/^0+(?=\d)/, "") || "0";
+  const frac = fraction.padEnd(18, "0");
+  const isZero = /^0*$/.test(int + frac);
+  return `${negative && !isZero ? "-" : ""}${int}.${frac}`;
+}

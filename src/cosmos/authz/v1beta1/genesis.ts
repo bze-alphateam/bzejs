@@ -95,11 +95,7 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.authorization) {
-      obj.authorization = message.authorization.map(e => e ? GrantAuthorization.toAmino(e) : undefined);
-    } else {
-      obj.authorization = message.authorization;
-    }
+    obj.authorization = message.authorization?.length ? message.authorization.map(e => e ? GrantAuthorization.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -130,3 +126,5 @@ export const GenesisState = {
     GrantAuthorization.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

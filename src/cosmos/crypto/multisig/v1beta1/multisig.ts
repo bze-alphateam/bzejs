@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../../../helpers";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * MultiSignature wraps the signatures from a multisig.LegacyAminoPubKey.
  * See cosmos.tx.v1betata1.ModeInfo.Multi for how to specify which signers
@@ -149,11 +150,7 @@ export const MultiSignature = {
   },
   toAmino(message: MultiSignature): MultiSignatureAmino {
     const obj: any = {};
-    if (message.signatures) {
-      obj.signatures = message.signatures.map(e => base64FromBytes(e));
-    } else {
-      obj.signatures = message.signatures;
-    }
+    obj.signatures = message.signatures?.length ? message.signatures.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: MultiSignatureAminoMsg): MultiSignature {
@@ -179,6 +176,8 @@ export const MultiSignature = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MultiSignature.typeUrl, MultiSignature);
+GlobalDecoderRegistry.registerAminoProtoMapping(MultiSignature.aminoType, MultiSignature.typeUrl);
 function createBaseCompactBitArray(): CompactBitArray {
   return {
     extraBitsStored: 0,
@@ -253,8 +252,8 @@ export const CompactBitArray = {
   },
   toAmino(message: CompactBitArray): CompactBitArrayAmino {
     const obj: any = {};
-    obj.extra_bits_stored = message.extraBitsStored === 0 ? undefined : message.extraBitsStored;
-    obj.elems = message.elems ? base64FromBytes(message.elems) : undefined;
+    obj.extra_bits_stored = message.extraBitsStored ? message.extraBitsStored : undefined;
+    obj.elems = message.elems?.length ? base64FromBytes(message.elems) : undefined;
     return obj;
   },
   fromAminoMsg(object: CompactBitArrayAminoMsg): CompactBitArray {
@@ -280,3 +279,5 @@ export const CompactBitArray = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CompactBitArray.typeUrl, CompactBitArray);
+GlobalDecoderRegistry.registerAminoProtoMapping(CompactBitArray.aminoType, CompactBitArray.typeUrl);

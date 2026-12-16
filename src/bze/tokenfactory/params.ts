@@ -97,7 +97,7 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.create_denom_fee = message.createDenomFee ? Coin.toAmino(message.createDenomFee) : undefined;
+    obj.create_denom_fee = Coin.toAmino(message.createDenomFee ?? Coin.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -128,3 +128,5 @@ export const Params = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

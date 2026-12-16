@@ -282,7 +282,7 @@ export const QueryAccountRequest = {
   },
   toAmino(message: QueryAccountRequest): QueryAccountRequestAmino {
     const obj: any = {};
-    obj.address = message.address === "" ? undefined : message.address;
+    obj.address = message.address ? message.address : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAccountRequestAminoMsg): QueryAccountRequest {
@@ -308,6 +308,8 @@ export const QueryAccountRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountRequest.typeUrl, QueryAccountRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountRequest.aminoType, QueryAccountRequest.typeUrl);
 function createBaseAccountResponse(): AccountResponse {
   return {
     permission: undefined
@@ -399,6 +401,8 @@ export const AccountResponse = {
     Permissions.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AccountResponse.typeUrl, AccountResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(AccountResponse.aminoType, AccountResponse.typeUrl);
 function createBaseQueryAccountsRequest(): QueryAccountsRequest {
   return {
     pagination: undefined
@@ -490,6 +494,8 @@ export const QueryAccountsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAccountsRequest.typeUrl, QueryAccountsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryAccountsRequest.aminoType, QueryAccountsRequest.typeUrl);
 function createBaseAccountsResponse(): AccountsResponse {
   return {
     accounts: [],
@@ -559,11 +565,7 @@ export const AccountsResponse = {
   },
   toAmino(message: AccountsResponse): AccountsResponseAmino {
     const obj: any = {};
-    if (message.accounts) {
-      obj.accounts = message.accounts.map(e => e ? GenesisAccountPermissions.toAmino(e) : undefined);
-    } else {
-      obj.accounts = message.accounts;
-    }
+    obj.accounts = message.accounts?.length ? message.accounts.map(e => e ? GenesisAccountPermissions.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -596,6 +598,8 @@ export const AccountsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AccountsResponse.typeUrl, AccountsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(AccountsResponse.aminoType, AccountsResponse.typeUrl);
 function createBaseQueryDisabledListRequest(): QueryDisabledListRequest {
   return {};
 }
@@ -669,6 +673,8 @@ export const QueryDisabledListRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDisabledListRequest.typeUrl, QueryDisabledListRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryDisabledListRequest.aminoType, QueryDisabledListRequest.typeUrl);
 function createBaseDisabledListResponse(): DisabledListResponse {
   return {
     disabledList: []
@@ -727,11 +733,7 @@ export const DisabledListResponse = {
   },
   toAmino(message: DisabledListResponse): DisabledListResponseAmino {
     const obj: any = {};
-    if (message.disabledList) {
-      obj.disabled_list = message.disabledList.map(e => e);
-    } else {
-      obj.disabled_list = message.disabledList;
-    }
+    obj.disabled_list = message.disabledList?.length ? message.disabledList.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: DisabledListResponseAminoMsg): DisabledListResponse {
@@ -757,3 +759,5 @@ export const DisabledListResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DisabledListResponse.typeUrl, DisabledListResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(DisabledListResponse.aminoType, DisabledListResponse.typeUrl);

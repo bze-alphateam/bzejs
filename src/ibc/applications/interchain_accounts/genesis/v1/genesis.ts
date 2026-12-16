@@ -292,8 +292,8 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.controller_genesis_state = message.controllerGenesisState ? ControllerGenesisState.toAmino(message.controllerGenesisState) : undefined;
-    obj.host_genesis_state = message.hostGenesisState ? HostGenesisState.toAmino(message.hostGenesisState) : undefined;
+    obj.controller_genesis_state = ControllerGenesisState.toAmino(message.controllerGenesisState ?? ControllerGenesisState.fromPartial({}));
+    obj.host_genesis_state = HostGenesisState.toAmino(message.hostGenesisState ?? HostGenesisState.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -325,6 +325,8 @@ export const GenesisState = {
     HostGenesisState.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);
 function createBaseControllerGenesisState(): ControllerGenesisState {
   return {
     activeChannels: [],
@@ -412,22 +414,10 @@ export const ControllerGenesisState = {
   },
   toAmino(message: ControllerGenesisState): ControllerGenesisStateAmino {
     const obj: any = {};
-    if (message.activeChannels) {
-      obj.active_channels = message.activeChannels.map(e => e ? ActiveChannel.toAmino(e) : undefined);
-    } else {
-      obj.active_channels = message.activeChannels;
-    }
-    if (message.interchainAccounts) {
-      obj.interchain_accounts = message.interchainAccounts.map(e => e ? RegisteredInterchainAccount.toAmino(e) : undefined);
-    } else {
-      obj.interchain_accounts = message.interchainAccounts;
-    }
-    if (message.ports) {
-      obj.ports = message.ports.map(e => e);
-    } else {
-      obj.ports = message.ports;
-    }
-    obj.params = message.params ? Params1.toAmino(message.params) : undefined;
+    obj.active_channels = message.activeChannels?.length ? message.activeChannels.map(e => e ? ActiveChannel.toAmino(e) : undefined) : undefined;
+    obj.interchain_accounts = message.interchainAccounts?.length ? message.interchainAccounts.map(e => e ? RegisteredInterchainAccount.toAmino(e) : undefined) : undefined;
+    obj.ports = message.ports?.length ? message.ports.map(e => e) : undefined;
+    obj.params = Params1.toAmino(message.params ?? Params1.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: ControllerGenesisStateAminoMsg): ControllerGenesisState {
@@ -460,6 +450,8 @@ export const ControllerGenesisState = {
     Params1.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ControllerGenesisState.typeUrl, ControllerGenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ControllerGenesisState.aminoType, ControllerGenesisState.typeUrl);
 function createBaseHostGenesisState(): HostGenesisState {
   return {
     activeChannels: [],
@@ -549,18 +541,10 @@ export const HostGenesisState = {
   },
   toAmino(message: HostGenesisState): HostGenesisStateAmino {
     const obj: any = {};
-    if (message.activeChannels) {
-      obj.active_channels = message.activeChannels.map(e => e ? ActiveChannel.toAmino(e) : undefined);
-    } else {
-      obj.active_channels = message.activeChannels;
-    }
-    if (message.interchainAccounts) {
-      obj.interchain_accounts = message.interchainAccounts.map(e => e ? RegisteredInterchainAccount.toAmino(e) : undefined);
-    } else {
-      obj.interchain_accounts = message.interchainAccounts;
-    }
-    obj.port = message.port === "" ? undefined : message.port;
-    obj.params = message.params ? Params2.toAmino(message.params) : undefined;
+    obj.active_channels = message.activeChannels?.length ? message.activeChannels.map(e => e ? ActiveChannel.toAmino(e) : undefined) : undefined;
+    obj.interchain_accounts = message.interchainAccounts?.length ? message.interchainAccounts.map(e => e ? RegisteredInterchainAccount.toAmino(e) : undefined) : undefined;
+    obj.port = message.port ? message.port : undefined;
+    obj.params = Params2.toAmino(message.params ?? Params2.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: HostGenesisStateAminoMsg): HostGenesisState {
@@ -593,6 +577,8 @@ export const HostGenesisState = {
     Params2.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(HostGenesisState.typeUrl, HostGenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(HostGenesisState.aminoType, HostGenesisState.typeUrl);
 function createBaseActiveChannel(): ActiveChannel {
   return {
     connectionId: "",
@@ -687,10 +673,10 @@ export const ActiveChannel = {
   },
   toAmino(message: ActiveChannel): ActiveChannelAmino {
     const obj: any = {};
-    obj.connection_id = message.connectionId === "" ? undefined : message.connectionId;
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
-    obj.is_middleware_enabled = message.isMiddlewareEnabled === false ? undefined : message.isMiddlewareEnabled;
+    obj.connection_id = message.connectionId ? message.connectionId : undefined;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
+    obj.is_middleware_enabled = message.isMiddlewareEnabled ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ActiveChannelAminoMsg): ActiveChannel {
@@ -716,6 +702,8 @@ export const ActiveChannel = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ActiveChannel.typeUrl, ActiveChannel);
+GlobalDecoderRegistry.registerAminoProtoMapping(ActiveChannel.aminoType, ActiveChannel.typeUrl);
 function createBaseRegisteredInterchainAccount(): RegisteredInterchainAccount {
   return {
     connectionId: "",
@@ -798,9 +786,9 @@ export const RegisteredInterchainAccount = {
   },
   toAmino(message: RegisteredInterchainAccount): RegisteredInterchainAccountAmino {
     const obj: any = {};
-    obj.connection_id = message.connectionId === "" ? undefined : message.connectionId;
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.account_address = message.accountAddress === "" ? undefined : message.accountAddress;
+    obj.connection_id = message.connectionId ? message.connectionId : undefined;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.account_address = message.accountAddress ? message.accountAddress : undefined;
     return obj;
   },
   fromAminoMsg(object: RegisteredInterchainAccountAminoMsg): RegisteredInterchainAccount {
@@ -826,3 +814,5 @@ export const RegisteredInterchainAccount = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(RegisteredInterchainAccount.typeUrl, RegisteredInterchainAccount);
+GlobalDecoderRegistry.registerAminoProtoMapping(RegisteredInterchainAccount.aminoType, RegisteredInterchainAccount.typeUrl);

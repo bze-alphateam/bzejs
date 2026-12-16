@@ -317,7 +317,7 @@ export const Record = {
       message.name = object.name;
     }
     if (object.pub_key !== undefined && object.pub_key !== null) {
-      message.pubKey = Any.fromAmino(object.pub_key);
+      message.pubKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.pub_key));
     }
     if (object.local !== undefined && object.local !== null) {
       message.local = Record_Local.fromAmino(object.local);
@@ -335,7 +335,7 @@ export const Record = {
   },
   toAmino(message: Record): RecordAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
+    obj.name = message.name ? message.name : undefined;
     obj.pub_key = message.pubKey ? Any.toAmino(message.pubKey) : undefined;
     obj.local = message.local ? Record_Local.toAmino(message.local) : undefined;
     obj.ledger = message.ledger ? Record_Ledger.toAmino(message.ledger) : undefined;
@@ -374,6 +374,8 @@ export const Record = {
     Record_Offline.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Record.typeUrl, Record);
+GlobalDecoderRegistry.registerAminoProtoMapping(Record.aminoType, Record.typeUrl);
 function createBaseRecord_Local(): Record_Local {
   return {
     privKey: undefined
@@ -429,7 +431,7 @@ export const Record_Local = {
   fromAmino(object: Record_LocalAmino): Record_Local {
     const message = createBaseRecord_Local();
     if (object.priv_key !== undefined && object.priv_key !== null) {
-      message.privKey = Any.fromAmino(object.priv_key);
+      message.privKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.priv_key));
     }
     return message;
   },
@@ -461,6 +463,8 @@ export const Record_Local = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Record_Local.typeUrl, Record_Local);
+GlobalDecoderRegistry.registerAminoProtoMapping(Record_Local.aminoType, Record_Local.typeUrl);
 function createBaseRecord_Ledger(): Record_Ledger {
   return {
     path: undefined
@@ -552,6 +556,8 @@ export const Record_Ledger = {
     BIP44Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Record_Ledger.typeUrl, Record_Ledger);
+GlobalDecoderRegistry.registerAminoProtoMapping(Record_Ledger.aminoType, Record_Ledger.typeUrl);
 function createBaseRecord_Multi(): Record_Multi {
   return {};
 }
@@ -625,6 +631,8 @@ export const Record_Multi = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Record_Multi.typeUrl, Record_Multi);
+GlobalDecoderRegistry.registerAminoProtoMapping(Record_Multi.aminoType, Record_Multi.typeUrl);
 function createBaseRecord_Offline(): Record_Offline {
   return {};
 }
@@ -698,3 +706,5 @@ export const Record_Offline = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Record_Offline.typeUrl, Record_Offline);
+GlobalDecoderRegistry.registerAminoProtoMapping(Record_Offline.aminoType, Record_Offline.typeUrl);

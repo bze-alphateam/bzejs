@@ -145,6 +145,8 @@ export const FileDescriptorsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FileDescriptorsRequest.typeUrl, FileDescriptorsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(FileDescriptorsRequest.aminoType, FileDescriptorsRequest.typeUrl);
 function createBaseFileDescriptorsResponse(): FileDescriptorsResponse {
   return {
     files: []
@@ -203,11 +205,7 @@ export const FileDescriptorsResponse = {
   },
   toAmino(message: FileDescriptorsResponse): FileDescriptorsResponseAmino {
     const obj: any = {};
-    if (message.files) {
-      obj.files = message.files.map(e => e ? FileDescriptorProto.toAmino(e) : undefined);
-    } else {
-      obj.files = message.files;
-    }
+    obj.files = message.files?.length ? message.files.map(e => e ? FileDescriptorProto.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: FileDescriptorsResponseAminoMsg): FileDescriptorsResponse {
@@ -238,3 +236,5 @@ export const FileDescriptorsResponse = {
     FileDescriptorProto.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FileDescriptorsResponse.typeUrl, FileDescriptorsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(FileDescriptorsResponse.aminoType, FileDescriptorsResponse.typeUrl);

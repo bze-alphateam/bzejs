@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Config is a **per-client** configuration struct that sets which relayers are allowed to relay v2 IBC messages
  * for a given client.
@@ -111,11 +112,7 @@ export const Config = {
   },
   toAmino(message: Config): ConfigAmino {
     const obj: any = {};
-    if (message.allowedRelayers) {
-      obj.allowed_relayers = message.allowedRelayers.map(e => e);
-    } else {
-      obj.allowed_relayers = message.allowedRelayers;
-    }
+    obj.allowed_relayers = message.allowedRelayers?.length ? message.allowedRelayers.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConfigAminoMsg): Config {
@@ -141,3 +138,5 @@ export const Config = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Config.typeUrl, Config);
+GlobalDecoderRegistry.registerAminoProtoMapping(Config.aminoType, Config.typeUrl);

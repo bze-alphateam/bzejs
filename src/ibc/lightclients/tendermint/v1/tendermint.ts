@@ -550,25 +550,17 @@ export const ClientState = {
   },
   toAmino(message: ClientState): ClientStateAmino {
     const obj: any = {};
-    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
-    obj.trust_level = message.trustLevel ? Fraction.toAmino(message.trustLevel) : undefined;
-    obj.trusting_period = message.trustingPeriod ? Duration.toAmino(message.trustingPeriod) : undefined;
-    obj.unbonding_period = message.unbondingPeriod ? Duration.toAmino(message.unbondingPeriod) : undefined;
-    obj.max_clock_drift = message.maxClockDrift ? Duration.toAmino(message.maxClockDrift) : undefined;
-    obj.frozen_height = message.frozenHeight ? Height.toAmino(message.frozenHeight) : {};
-    obj.latest_height = message.latestHeight ? Height.toAmino(message.latestHeight) : {};
-    if (message.proofSpecs) {
-      obj.proof_specs = message.proofSpecs.map(e => e ? ProofSpec.toAmino(e) : undefined);
-    } else {
-      obj.proof_specs = message.proofSpecs;
-    }
-    if (message.upgradePath) {
-      obj.upgrade_path = message.upgradePath.map(e => e);
-    } else {
-      obj.upgrade_path = message.upgradePath;
-    }
-    obj.allow_update_after_expiry = message.allowUpdateAfterExpiry === false ? undefined : message.allowUpdateAfterExpiry;
-    obj.allow_update_after_misbehaviour = message.allowUpdateAfterMisbehaviour === false ? undefined : message.allowUpdateAfterMisbehaviour;
+    obj.chain_id = message.chainId ? message.chainId : undefined;
+    obj.trust_level = Fraction.toAmino(message.trustLevel ?? Fraction.fromPartial({}));
+    obj.trusting_period = Duration.toAmino(message.trustingPeriod ?? Duration.fromPartial({}));
+    obj.unbonding_period = Duration.toAmino(message.unbondingPeriod ?? Duration.fromPartial({}));
+    obj.max_clock_drift = Duration.toAmino(message.maxClockDrift ?? Duration.fromPartial({}));
+    obj.frozen_height = Height.toAmino(message.frozenHeight ?? Height.fromPartial({}));
+    obj.latest_height = Height.toAmino(message.latestHeight ?? Height.fromPartial({}));
+    obj.proof_specs = message.proofSpecs?.length ? message.proofSpecs.map(e => e ? ProofSpec.toAmino(e) : undefined) : undefined;
+    obj.upgrade_path = message.upgradePath?.length ? message.upgradePath.map(e => e) : undefined;
+    obj.allow_update_after_expiry = message.allowUpdateAfterExpiry ? true : undefined;
+    obj.allow_update_after_misbehaviour = message.allowUpdateAfterMisbehaviour ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ClientStateAminoMsg): ClientState {
@@ -601,6 +593,8 @@ export const ClientState = {
     ProofSpec.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientState.typeUrl, ClientState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientState.aminoType, ClientState.typeUrl);
 function createBaseConsensusState(): ConsensusState {
   return {
     timestamp: new Date(),
@@ -683,9 +677,9 @@ export const ConsensusState = {
   },
   toAmino(message: ConsensusState): ConsensusStateAmino {
     const obj: any = {};
-    obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.root = message.root ? MerkleRoot.toAmino(message.root) : undefined;
-    obj.next_validators_hash = message.nextValidatorsHash ? base64FromBytes(message.nextValidatorsHash) : undefined;
+    obj.timestamp = Timestamp.toAmino(toTimestamp(message.timestamp ?? new Date(-62135596800000)));
+    obj.root = MerkleRoot.toAmino(message.root ?? MerkleRoot.fromPartial({}));
+    obj.next_validators_hash = message.nextValidatorsHash?.length ? base64FromBytes(message.nextValidatorsHash) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConsensusStateAminoMsg): ConsensusState {
@@ -716,6 +710,8 @@ export const ConsensusState = {
     MerkleRoot.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ConsensusState.typeUrl, ConsensusState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConsensusState.aminoType, ConsensusState.typeUrl);
 function createBaseMisbehaviour(): Misbehaviour {
   return {
     clientId: "",
@@ -799,7 +795,7 @@ export const Misbehaviour = {
   },
   toAmino(message: Misbehaviour): MisbehaviourAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     obj.header_1 = message.header1 ? Header.toAmino(message.header1) : undefined;
     obj.header_2 = message.header2 ? Header.toAmino(message.header2) : undefined;
     return obj;
@@ -832,6 +828,8 @@ export const Misbehaviour = {
     Header.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Misbehaviour.typeUrl, Misbehaviour);
+GlobalDecoderRegistry.registerAminoProtoMapping(Misbehaviour.aminoType, Misbehaviour.typeUrl);
 function createBaseHeader(): Header {
   return {
     signedHeader: undefined,
@@ -938,7 +936,7 @@ export const Header = {
     const obj: any = {};
     obj.signed_header = message.signedHeader ? SignedHeader.toAmino(message.signedHeader) : undefined;
     obj.validator_set = message.validatorSet ? ValidatorSet.toAmino(message.validatorSet) : undefined;
-    obj.trusted_height = message.trustedHeight ? Height.toAmino(message.trustedHeight) : {};
+    obj.trusted_height = Height.toAmino(message.trustedHeight ?? Height.fromPartial({}));
     obj.trusted_validators = message.trustedValidators ? ValidatorSet.toAmino(message.trustedValidators) : undefined;
     return obj;
   },
@@ -972,6 +970,8 @@ export const Header = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Header.typeUrl, Header);
+GlobalDecoderRegistry.registerAminoProtoMapping(Header.aminoType, Header.typeUrl);
 function createBaseFraction(): Fraction {
   return {
     numerator: BigInt(0),
@@ -1044,8 +1044,8 @@ export const Fraction = {
   },
   toAmino(message: Fraction): FractionAmino {
     const obj: any = {};
-    obj.numerator = message.numerator !== BigInt(0) ? message.numerator?.toString() : undefined;
-    obj.denominator = message.denominator !== BigInt(0) ? message.denominator?.toString() : undefined;
+    obj.numerator = message.numerator ? message.numerator.toString() : undefined;
+    obj.denominator = message.denominator ? message.denominator.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: FractionAminoMsg): Fraction {
@@ -1071,3 +1071,5 @@ export const Fraction = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Fraction.typeUrl, Fraction);
+GlobalDecoderRegistry.registerAminoProtoMapping(Fraction.aminoType, Fraction.typeUrl);

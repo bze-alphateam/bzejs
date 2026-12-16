@@ -400,21 +400,21 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.max_sr_per_dao = message.maxSrPerDao !== BigInt(0) ? message.maxSrPerDao?.toString() : undefined;
-    obj.max_static_members = message.maxStaticMembers !== BigInt(0) ? message.maxStaticMembers?.toString() : undefined;
-    obj.max_open_proposals = message.maxOpenProposals !== BigInt(0) ? message.maxOpenProposals?.toString() : undefined;
-    obj.max_msgs_per_proposal = message.maxMsgsPerProposal !== BigInt(0) ? message.maxMsgsPerProposal?.toString() : undefined;
-    obj.max_proposal_bytes = message.maxProposalBytes !== BigInt(0) ? message.maxProposalBytes?.toString() : undefined;
-    obj.max_title_len = message.maxTitleLen !== BigInt(0) ? message.maxTitleLen?.toString() : undefined;
-    obj.max_summary_len = message.maxSummaryLen !== BigInt(0) ? message.maxSummaryLen?.toString() : undefined;
-    obj.min_voting_period = message.minVotingPeriod ? Duration.toAmino(message.minVotingPeriod) : Duration.toAmino(Duration.fromPartial({}));
-    obj.max_voting_period = message.maxVotingPeriod ? Duration.toAmino(message.maxVotingPeriod) : Duration.toAmino(Duration.fromPartial({}));
-    obj.execution_window = message.executionWindow ? Duration.toAmino(message.executionWindow) : Duration.toAmino(Duration.fromPartial({}));
-    obj.cleanup_batch_size = message.cleanupBatchSize !== BigInt(0) ? message.cleanupBatchSize?.toString() : undefined;
-    obj.dao_creation_fee = message.daoCreationFee ? Coin.toAmino(message.daoCreationFee) : Coin.toAmino(Coin.fromPartial({}));
-    obj.dao_creation_fee_destination = message.daoCreationFeeDestination === "" ? undefined : message.daoCreationFeeDestination;
-    obj.min_electorate_lock_days = message.minElectorateLockDays === 0 ? undefined : message.minElectorateLockDays;
-    obj.min_expedite_delay = message.minExpediteDelay ? Duration.toAmino(message.minExpediteDelay) : Duration.toAmino(Duration.fromPartial({}));
+    obj.max_sr_per_dao = message.maxSrPerDao ? message.maxSrPerDao.toString() : undefined;
+    obj.max_static_members = message.maxStaticMembers ? message.maxStaticMembers.toString() : undefined;
+    obj.max_open_proposals = message.maxOpenProposals ? message.maxOpenProposals.toString() : undefined;
+    obj.max_msgs_per_proposal = message.maxMsgsPerProposal ? message.maxMsgsPerProposal.toString() : undefined;
+    obj.max_proposal_bytes = message.maxProposalBytes ? message.maxProposalBytes.toString() : undefined;
+    obj.max_title_len = message.maxTitleLen ? message.maxTitleLen.toString() : undefined;
+    obj.max_summary_len = message.maxSummaryLen ? message.maxSummaryLen.toString() : undefined;
+    obj.min_voting_period = Duration.toAmino(message.minVotingPeriod ?? Duration.fromPartial({}));
+    obj.max_voting_period = Duration.toAmino(message.maxVotingPeriod ?? Duration.fromPartial({}));
+    obj.execution_window = Duration.toAmino(message.executionWindow ?? Duration.fromPartial({}));
+    obj.cleanup_batch_size = message.cleanupBatchSize ? message.cleanupBatchSize.toString() : undefined;
+    obj.dao_creation_fee = Coin.toAmino(message.daoCreationFee ?? Coin.fromPartial({}));
+    obj.dao_creation_fee_destination = message.daoCreationFeeDestination ? message.daoCreationFeeDestination : undefined;
+    obj.min_electorate_lock_days = message.minElectorateLockDays ? message.minElectorateLockDays : undefined;
+    obj.min_expedite_delay = Duration.toAmino(message.minExpediteDelay ?? Duration.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -445,3 +445,5 @@ export const Params = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

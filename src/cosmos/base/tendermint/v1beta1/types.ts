@@ -291,9 +291,9 @@ export const Block = {
   },
   toAmino(message: Block): BlockAmino {
     const obj: any = {};
-    obj.header = message.header ? Header.toAmino(message.header) : Header.toAmino(Header.fromPartial({}));
-    obj.data = message.data ? Data.toAmino(message.data) : Data.toAmino(Data.fromPartial({}));
-    obj.evidence = message.evidence ? EvidenceList.toAmino(message.evidence) : EvidenceList.toAmino(EvidenceList.fromPartial({}));
+    obj.header = Header.toAmino(message.header ?? Header.fromPartial({}));
+    obj.data = Data.toAmino(message.data ?? Data.fromPartial({}));
+    obj.evidence = EvidenceList.toAmino(message.evidence ?? EvidenceList.fromPartial({}));
     obj.last_commit = message.lastCommit ? Commit.toAmino(message.lastCommit) : undefined;
     return obj;
   },
@@ -328,6 +328,8 @@ export const Block = {
     Commit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Block.typeUrl, Block);
+GlobalDecoderRegistry.registerAminoProtoMapping(Block.aminoType, Block.typeUrl);
 function createBaseHeader(): Header {
   return {
     version: Consensus.fromPartial({}),
@@ -531,20 +533,20 @@ export const Header = {
   },
   toAmino(message: Header): HeaderAmino {
     const obj: any = {};
-    obj.version = message.version ? Consensus.toAmino(message.version) : Consensus.toAmino(Consensus.fromPartial({}));
-    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
-    obj.time = message.time ? Timestamp.toAmino(toTimestamp(message.time)) : new Date();
-    obj.last_block_id = message.lastBlockId ? BlockID.toAmino(message.lastBlockId) : BlockID.toAmino(BlockID.fromPartial({}));
-    obj.last_commit_hash = message.lastCommitHash ? base64FromBytes(message.lastCommitHash) : undefined;
-    obj.data_hash = message.dataHash ? base64FromBytes(message.dataHash) : undefined;
-    obj.validators_hash = message.validatorsHash ? base64FromBytes(message.validatorsHash) : undefined;
-    obj.next_validators_hash = message.nextValidatorsHash ? base64FromBytes(message.nextValidatorsHash) : undefined;
-    obj.consensus_hash = message.consensusHash ? base64FromBytes(message.consensusHash) : undefined;
-    obj.app_hash = message.appHash ? base64FromBytes(message.appHash) : undefined;
-    obj.last_results_hash = message.lastResultsHash ? base64FromBytes(message.lastResultsHash) : undefined;
-    obj.evidence_hash = message.evidenceHash ? base64FromBytes(message.evidenceHash) : undefined;
-    obj.proposer_address = message.proposerAddress === "" ? undefined : message.proposerAddress;
+    obj.version = Consensus.toAmino(message.version ?? Consensus.fromPartial({}));
+    obj.chain_id = message.chainId ? message.chainId : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
+    obj.time = Timestamp.toAmino(toTimestamp(message.time ?? new Date(-62135596800000)));
+    obj.last_block_id = BlockID.toAmino(message.lastBlockId ?? BlockID.fromPartial({}));
+    obj.last_commit_hash = message.lastCommitHash?.length ? base64FromBytes(message.lastCommitHash) : undefined;
+    obj.data_hash = message.dataHash?.length ? base64FromBytes(message.dataHash) : undefined;
+    obj.validators_hash = message.validatorsHash?.length ? base64FromBytes(message.validatorsHash) : undefined;
+    obj.next_validators_hash = message.nextValidatorsHash?.length ? base64FromBytes(message.nextValidatorsHash) : undefined;
+    obj.consensus_hash = message.consensusHash?.length ? base64FromBytes(message.consensusHash) : undefined;
+    obj.app_hash = message.appHash?.length ? base64FromBytes(message.appHash) : undefined;
+    obj.last_results_hash = message.lastResultsHash?.length ? base64FromBytes(message.lastResultsHash) : undefined;
+    obj.evidence_hash = message.evidenceHash?.length ? base64FromBytes(message.evidenceHash) : undefined;
+    obj.proposer_address = message.proposerAddress ? message.proposerAddress : undefined;
     return obj;
   },
   fromAminoMsg(object: HeaderAminoMsg): Header {
@@ -576,3 +578,5 @@ export const Header = {
     BlockID.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Header.typeUrl, Header);
+GlobalDecoderRegistry.registerAminoProtoMapping(Header.aminoType, Header.typeUrl);

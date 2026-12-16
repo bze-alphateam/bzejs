@@ -455,6 +455,7 @@ export const QueryAllRateLimitsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllRateLimitsRequest.typeUrl, QueryAllRateLimitsRequest);
 function createBaseQueryAllRateLimitsResponse(): QueryAllRateLimitsResponse {
   return {
     rateLimits: []
@@ -511,11 +512,7 @@ export const QueryAllRateLimitsResponse = {
   },
   toAmino(message: QueryAllRateLimitsResponse): QueryAllRateLimitsResponseAmino {
     const obj: any = {};
-    if (message.rateLimits) {
-      obj.rate_limits = message.rateLimits.map(e => e ? RateLimit.toAmino(e) : undefined);
-    } else {
-      obj.rate_limits = message.rateLimits;
-    }
+    obj.rate_limits = message.rateLimits?.length ? message.rateLimits.map(e => e ? RateLimit.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAllRateLimitsResponseAminoMsg): QueryAllRateLimitsResponse {
@@ -540,6 +537,7 @@ export const QueryAllRateLimitsResponse = {
     RateLimit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllRateLimitsResponse.typeUrl, QueryAllRateLimitsResponse);
 function createBaseQueryRateLimitRequest(): QueryRateLimitRequest {
   return {
     denom: "",
@@ -610,8 +608,8 @@ export const QueryRateLimitRequest = {
   },
   toAmino(message: QueryRateLimitRequest): QueryRateLimitRequestAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
-    obj.channel_or_client_id = message.channelOrClientId === "" ? undefined : message.channelOrClientId;
+    obj.denom = message.denom ? message.denom : undefined;
+    obj.channel_or_client_id = message.channelOrClientId ? message.channelOrClientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryRateLimitRequestAminoMsg): QueryRateLimitRequest {
@@ -631,6 +629,7 @@ export const QueryRateLimitRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRateLimitRequest.typeUrl, QueryRateLimitRequest);
 function createBaseQueryRateLimitResponse(): QueryRateLimitResponse {
   return {
     rateLimit: undefined
@@ -714,6 +713,7 @@ export const QueryRateLimitResponse = {
     RateLimit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRateLimitResponse.typeUrl, QueryRateLimitResponse);
 function createBaseQueryRateLimitsByChainIdRequest(): QueryRateLimitsByChainIdRequest {
   return {
     chainId: ""
@@ -773,7 +773,7 @@ export const QueryRateLimitsByChainIdRequest = {
   },
   toAmino(message: QueryRateLimitsByChainIdRequest): QueryRateLimitsByChainIdRequestAmino {
     const obj: any = {};
-    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
+    obj.chain_id = message.chainId ? message.chainId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryRateLimitsByChainIdRequestAminoMsg): QueryRateLimitsByChainIdRequest {
@@ -793,6 +793,7 @@ export const QueryRateLimitsByChainIdRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRateLimitsByChainIdRequest.typeUrl, QueryRateLimitsByChainIdRequest);
 function createBaseQueryRateLimitsByChainIdResponse(): QueryRateLimitsByChainIdResponse {
   return {
     rateLimits: []
@@ -849,11 +850,7 @@ export const QueryRateLimitsByChainIdResponse = {
   },
   toAmino(message: QueryRateLimitsByChainIdResponse): QueryRateLimitsByChainIdResponseAmino {
     const obj: any = {};
-    if (message.rateLimits) {
-      obj.rate_limits = message.rateLimits.map(e => e ? RateLimit.toAmino(e) : undefined);
-    } else {
-      obj.rate_limits = message.rateLimits;
-    }
+    obj.rate_limits = message.rateLimits?.length ? message.rateLimits.map(e => e ? RateLimit.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryRateLimitsByChainIdResponseAminoMsg): QueryRateLimitsByChainIdResponse {
@@ -878,6 +875,7 @@ export const QueryRateLimitsByChainIdResponse = {
     RateLimit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRateLimitsByChainIdResponse.typeUrl, QueryRateLimitsByChainIdResponse);
 function createBaseQueryRateLimitsByChannelOrClientIdRequest(): QueryRateLimitsByChannelOrClientIdRequest {
   return {
     channelOrClientId: ""
@@ -937,7 +935,7 @@ export const QueryRateLimitsByChannelOrClientIdRequest = {
   },
   toAmino(message: QueryRateLimitsByChannelOrClientIdRequest): QueryRateLimitsByChannelOrClientIdRequestAmino {
     const obj: any = {};
-    obj.channel_or_client_id = message.channelOrClientId === "" ? undefined : message.channelOrClientId;
+    obj.channel_or_client_id = message.channelOrClientId ? message.channelOrClientId : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryRateLimitsByChannelOrClientIdRequestAminoMsg): QueryRateLimitsByChannelOrClientIdRequest {
@@ -957,6 +955,7 @@ export const QueryRateLimitsByChannelOrClientIdRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRateLimitsByChannelOrClientIdRequest.typeUrl, QueryRateLimitsByChannelOrClientIdRequest);
 function createBaseQueryRateLimitsByChannelOrClientIdResponse(): QueryRateLimitsByChannelOrClientIdResponse {
   return {
     rateLimits: []
@@ -1013,11 +1012,7 @@ export const QueryRateLimitsByChannelOrClientIdResponse = {
   },
   toAmino(message: QueryRateLimitsByChannelOrClientIdResponse): QueryRateLimitsByChannelOrClientIdResponseAmino {
     const obj: any = {};
-    if (message.rateLimits) {
-      obj.rate_limits = message.rateLimits.map(e => e ? RateLimit.toAmino(e) : undefined);
-    } else {
-      obj.rate_limits = message.rateLimits;
-    }
+    obj.rate_limits = message.rateLimits?.length ? message.rateLimits.map(e => e ? RateLimit.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryRateLimitsByChannelOrClientIdResponseAminoMsg): QueryRateLimitsByChannelOrClientIdResponse {
@@ -1042,6 +1037,7 @@ export const QueryRateLimitsByChannelOrClientIdResponse = {
     RateLimit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryRateLimitsByChannelOrClientIdResponse.typeUrl, QueryRateLimitsByChannelOrClientIdResponse);
 function createBaseQueryAllBlacklistedDenomsRequest(): QueryAllBlacklistedDenomsRequest {
   return {};
 }
@@ -1108,6 +1104,7 @@ export const QueryAllBlacklistedDenomsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllBlacklistedDenomsRequest.typeUrl, QueryAllBlacklistedDenomsRequest);
 function createBaseQueryAllBlacklistedDenomsResponse(): QueryAllBlacklistedDenomsResponse {
   return {
     denoms: []
@@ -1164,11 +1161,7 @@ export const QueryAllBlacklistedDenomsResponse = {
   },
   toAmino(message: QueryAllBlacklistedDenomsResponse): QueryAllBlacklistedDenomsResponseAmino {
     const obj: any = {};
-    if (message.denoms) {
-      obj.denoms = message.denoms.map(e => e);
-    } else {
-      obj.denoms = message.denoms;
-    }
+    obj.denoms = message.denoms?.length ? message.denoms.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAllBlacklistedDenomsResponseAminoMsg): QueryAllBlacklistedDenomsResponse {
@@ -1188,6 +1181,7 @@ export const QueryAllBlacklistedDenomsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllBlacklistedDenomsResponse.typeUrl, QueryAllBlacklistedDenomsResponse);
 function createBaseQueryAllWhitelistedAddressesRequest(): QueryAllWhitelistedAddressesRequest {
   return {};
 }
@@ -1254,6 +1248,7 @@ export const QueryAllWhitelistedAddressesRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllWhitelistedAddressesRequest.typeUrl, QueryAllWhitelistedAddressesRequest);
 function createBaseQueryAllWhitelistedAddressesResponse(): QueryAllWhitelistedAddressesResponse {
   return {
     addressPairs: []
@@ -1310,11 +1305,7 @@ export const QueryAllWhitelistedAddressesResponse = {
   },
   toAmino(message: QueryAllWhitelistedAddressesResponse): QueryAllWhitelistedAddressesResponseAmino {
     const obj: any = {};
-    if (message.addressPairs) {
-      obj.address_pairs = message.addressPairs.map(e => e ? WhitelistedAddressPair.toAmino(e) : undefined);
-    } else {
-      obj.address_pairs = message.addressPairs;
-    }
+    obj.address_pairs = message.addressPairs?.length ? message.addressPairs.map(e => e ? WhitelistedAddressPair.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAllWhitelistedAddressesResponseAminoMsg): QueryAllWhitelistedAddressesResponse {
@@ -1339,3 +1330,4 @@ export const QueryAllWhitelistedAddressesResponse = {
     WhitelistedAddressPair.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllWhitelistedAddressesResponse.typeUrl, QueryAllWhitelistedAddressesResponse);

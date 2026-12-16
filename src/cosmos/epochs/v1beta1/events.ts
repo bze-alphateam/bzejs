@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * EventEpochEnd is an event emitted when an epoch end.
  * @name EventEpochEnd
@@ -133,7 +134,7 @@ export const EventEpochEnd = {
   },
   toAmino(message: EventEpochEnd): EventEpochEndAmino {
     const obj: any = {};
-    obj.epoch_number = message.epochNumber !== BigInt(0) ? message.epochNumber?.toString() : undefined;
+    obj.epoch_number = message.epochNumber ? message.epochNumber.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EventEpochEndAminoMsg): EventEpochEnd {
@@ -159,6 +160,8 @@ export const EventEpochEnd = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EventEpochEnd.typeUrl, EventEpochEnd);
+GlobalDecoderRegistry.registerAminoProtoMapping(EventEpochEnd.aminoType, EventEpochEnd.typeUrl);
 function createBaseEventEpochStart(): EventEpochStart {
   return {
     epochNumber: BigInt(0),
@@ -230,8 +233,8 @@ export const EventEpochStart = {
   },
   toAmino(message: EventEpochStart): EventEpochStartAmino {
     const obj: any = {};
-    obj.epoch_number = message.epochNumber !== BigInt(0) ? message.epochNumber?.toString() : undefined;
-    obj.epoch_start_time = message.epochStartTime !== BigInt(0) ? message.epochStartTime?.toString() : undefined;
+    obj.epoch_number = message.epochNumber ? message.epochNumber.toString() : undefined;
+    obj.epoch_start_time = message.epochStartTime ? message.epochStartTime.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EventEpochStartAminoMsg): EventEpochStart {
@@ -257,3 +260,5 @@ export const EventEpochStart = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EventEpochStart.typeUrl, EventEpochStart);
+GlobalDecoderRegistry.registerAminoProtoMapping(EventEpochStart.aminoType, EventEpochStart.typeUrl);

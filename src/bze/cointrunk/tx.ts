@@ -429,8 +429,8 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: MsgUpdateParamsAminoMsg): MsgUpdateParams {
@@ -461,6 +461,8 @@ export const MsgUpdateParams = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParams.typeUrl, MsgUpdateParams);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateParams.aminoType, MsgUpdateParams.typeUrl);
 function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
   return {};
 }
@@ -528,6 +530,7 @@ export const MsgUpdateParamsResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateParamsResponse.typeUrl, MsgUpdateParamsResponse);
 function createBaseMsgAddArticle(): MsgAddArticle {
   return {
     publisher: "",
@@ -620,10 +623,10 @@ export const MsgAddArticle = {
   },
   toAmino(message: MsgAddArticle): MsgAddArticleAmino {
     const obj: any = {};
-    obj.publisher = message.publisher === "" ? undefined : message.publisher;
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.url = message.url === "" ? undefined : message.url;
-    obj.picture = message.picture === "" ? undefined : message.picture;
+    obj.publisher = message.publisher ? message.publisher : undefined;
+    obj.title = message.title ? message.title : undefined;
+    obj.url = message.url ? message.url : undefined;
+    obj.picture = message.picture ? message.picture : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgAddArticleAminoMsg): MsgAddArticle {
@@ -649,6 +652,8 @@ export const MsgAddArticle = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAddArticle.typeUrl, MsgAddArticle);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAddArticle.aminoType, MsgAddArticle.typeUrl);
 function createBaseMsgAddArticleResponse(): MsgAddArticleResponse {
   return {};
 }
@@ -714,6 +719,7 @@ export const MsgAddArticleResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAddArticleResponse.typeUrl, MsgAddArticleResponse);
 function createBaseMsgPayPublisherRespect(): MsgPayPublisherRespect {
   return {
     creator: "",
@@ -795,9 +801,9 @@ export const MsgPayPublisherRespect = {
   },
   toAmino(message: MsgPayPublisherRespect): MsgPayPublisherRespectAmino {
     const obj: any = {};
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgPayPublisherRespectAminoMsg): MsgPayPublisherRespect {
@@ -823,6 +829,8 @@ export const MsgPayPublisherRespect = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgPayPublisherRespect.typeUrl, MsgPayPublisherRespect);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgPayPublisherRespect.aminoType, MsgPayPublisherRespect.typeUrl);
 function createBaseMsgPayPublisherRespectResponse(): MsgPayPublisherRespectResponse {
   return {
     respectPaid: BigInt(0),
@@ -903,9 +911,9 @@ export const MsgPayPublisherRespectResponse = {
   },
   toAmino(message: MsgPayPublisherRespectResponse): MsgPayPublisherRespectResponseAmino {
     const obj: any = {};
-    obj.respect_paid = message.respectPaid !== BigInt(0) ? message.respectPaid?.toString() : undefined;
-    obj.publisher_reward = message.publisherReward !== BigInt(0) ? message.publisherReward?.toString() : undefined;
-    obj.community_pool_funds = message.communityPoolFunds !== BigInt(0) ? message.communityPoolFunds?.toString() : undefined;
+    obj.respect_paid = message.respectPaid ? message.respectPaid.toString() : undefined;
+    obj.publisher_reward = message.publisherReward ? message.publisherReward.toString() : undefined;
+    obj.community_pool_funds = message.communityPoolFunds ? message.communityPoolFunds.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgPayPublisherRespectResponseAminoMsg): MsgPayPublisherRespectResponse {
@@ -925,6 +933,7 @@ export const MsgPayPublisherRespectResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgPayPublisherRespectResponse.typeUrl, MsgPayPublisherRespectResponse);
 function createBaseMsgAcceptDomain(): MsgAcceptDomain {
   return {
     authority: "",
@@ -1006,9 +1015,9 @@ export const MsgAcceptDomain = {
   },
   toAmino(message: MsgAcceptDomain): MsgAcceptDomainAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.domain = message.domain === "" ? undefined : message.domain;
-    obj.active = message.active === false ? undefined : message.active;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.domain = message.domain ? message.domain : undefined;
+    obj.active = message.active ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgAcceptDomainAminoMsg): MsgAcceptDomain {
@@ -1034,6 +1043,8 @@ export const MsgAcceptDomain = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAcceptDomain.typeUrl, MsgAcceptDomain);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAcceptDomain.aminoType, MsgAcceptDomain.typeUrl);
 function createBaseMsgAcceptDomainResponse(): MsgAcceptDomainResponse {
   return {};
 }
@@ -1099,6 +1110,7 @@ export const MsgAcceptDomainResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAcceptDomainResponse.typeUrl, MsgAcceptDomainResponse);
 function createBaseMsgSavePublisher(): MsgSavePublisher {
   return {
     authority: "",
@@ -1191,10 +1203,10 @@ export const MsgSavePublisher = {
   },
   toAmino(message: MsgSavePublisher): MsgSavePublisherAmino {
     const obj: any = {};
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.address = message.address === "" ? undefined : message.address;
-    obj.active = message.active === false ? undefined : message.active;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.name = message.name ? message.name : undefined;
+    obj.address = message.address ? message.address : undefined;
+    obj.active = message.active ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSavePublisherAminoMsg): MsgSavePublisher {
@@ -1220,6 +1232,8 @@ export const MsgSavePublisher = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSavePublisher.typeUrl, MsgSavePublisher);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSavePublisher.aminoType, MsgSavePublisher.typeUrl);
 function createBaseMsgSavePublisherResponse(): MsgSavePublisherResponse {
   return {};
 }
@@ -1285,3 +1299,4 @@ export const MsgSavePublisherResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSavePublisherResponse.typeUrl, MsgSavePublisherResponse);

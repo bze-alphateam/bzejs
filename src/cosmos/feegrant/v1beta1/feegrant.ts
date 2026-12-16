@@ -349,11 +349,7 @@ export const BasicAllowance = {
   },
   toAmino(message: BasicAllowance): BasicAllowanceAmino {
     const obj: any = {};
-    if (message.spendLimit) {
-      obj.spend_limit = message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.spend_limit = message.spendLimit;
-    }
+    obj.spend_limit = message.spendLimit?.length ? message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined) : [];
     obj.expiration = message.expiration ? Timestamp.toAmino(toTimestamp(message.expiration)) : undefined;
     return obj;
   },
@@ -387,6 +383,8 @@ export const BasicAllowance = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BasicAllowance.typeUrl, BasicAllowance);
+GlobalDecoderRegistry.registerAminoProtoMapping(BasicAllowance.aminoType, BasicAllowance.typeUrl);
 function createBasePeriodicAllowance(): PeriodicAllowance {
   return {
     $typeUrl: "/cosmos.feegrant.v1beta1.PeriodicAllowance",
@@ -489,19 +487,11 @@ export const PeriodicAllowance = {
   },
   toAmino(message: PeriodicAllowance): PeriodicAllowanceAmino {
     const obj: any = {};
-    obj.basic = message.basic ? BasicAllowance.toAmino(message.basic) : BasicAllowance.toAmino(BasicAllowance.fromPartial({}));
-    obj.period = message.period ? Duration.toAmino(message.period) : Duration.toAmino(Duration.fromPartial({}));
-    if (message.periodSpendLimit) {
-      obj.period_spend_limit = message.periodSpendLimit.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.period_spend_limit = message.periodSpendLimit;
-    }
-    if (message.periodCanSpend) {
-      obj.period_can_spend = message.periodCanSpend.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.period_can_spend = message.periodCanSpend;
-    }
-    obj.period_reset = message.periodReset ? Timestamp.toAmino(toTimestamp(message.periodReset)) : new Date();
+    obj.basic = BasicAllowance.toAmino(message.basic ?? BasicAllowance.fromPartial({}));
+    obj.period = Duration.toAmino(message.period ?? Duration.fromPartial({}));
+    obj.period_spend_limit = message.periodSpendLimit?.length ? message.periodSpendLimit.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.period_can_spend = message.periodCanSpend?.length ? message.periodCanSpend.map(e => e ? Coin.toAmino(e) : undefined) : [];
+    obj.period_reset = Timestamp.toAmino(toTimestamp(message.periodReset ?? new Date(-62135596800000)));
     return obj;
   },
   fromAminoMsg(object: PeriodicAllowanceAminoMsg): PeriodicAllowance {
@@ -535,6 +525,8 @@ export const PeriodicAllowance = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(PeriodicAllowance.typeUrl, PeriodicAllowance);
+GlobalDecoderRegistry.registerAminoProtoMapping(PeriodicAllowance.aminoType, PeriodicAllowance.typeUrl);
 function createBaseAllowedMsgAllowance(): AllowedMsgAllowance {
   return {
     $typeUrl: "/cosmos.feegrant.v1beta1.AllowedMsgAllowance",
@@ -606,11 +598,7 @@ export const AllowedMsgAllowance = {
   toAmino(message: AllowedMsgAllowance): AllowedMsgAllowanceAmino {
     const obj: any = {};
     obj.allowance = message.allowance ? GlobalDecoderRegistry.toAminoMsg(message.allowance) : undefined;
-    if (message.allowedMessages) {
-      obj.allowed_messages = message.allowedMessages.map(e => e);
-    } else {
-      obj.allowed_messages = message.allowedMessages;
-    }
+    obj.allowed_messages = message.allowedMessages?.length ? message.allowedMessages.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: AllowedMsgAllowanceAminoMsg): AllowedMsgAllowance {
@@ -645,6 +633,8 @@ export const AllowedMsgAllowance = {
     AllowedMsgAllowance.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(AllowedMsgAllowance.typeUrl, AllowedMsgAllowance);
+GlobalDecoderRegistry.registerAminoProtoMapping(AllowedMsgAllowance.aminoType, AllowedMsgAllowance.typeUrl);
 function createBaseGrant(): Grant {
   return {
     granter: "",
@@ -727,8 +717,8 @@ export const Grant = {
   },
   toAmino(message: Grant): GrantAmino {
     const obj: any = {};
-    obj.granter = message.granter === "" ? undefined : message.granter;
-    obj.grantee = message.grantee === "" ? undefined : message.grantee;
+    obj.granter = message.granter ? message.granter : undefined;
+    obj.grantee = message.grantee ? message.grantee : undefined;
     obj.allowance = message.allowance ? GlobalDecoderRegistry.toAminoMsg(message.allowance) : undefined;
     return obj;
   },
@@ -762,3 +752,5 @@ export const Grant = {
     AllowedMsgAllowance.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Grant.typeUrl, Grant);
+GlobalDecoderRegistry.registerAminoProtoMapping(Grant.aminoType, Grant.typeUrl);

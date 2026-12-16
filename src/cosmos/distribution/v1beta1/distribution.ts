@@ -3,6 +3,7 @@ import { DecCoin, DecCoinAmino, DecCoinSDKType, Coin, CoinAmino, CoinSDKType } f
 import { BinaryReader, BinaryWriter } from "../../../binary";
 import { Decimal } from "@interchainjs/math";
 import { GlobalDecoderRegistry } from "../../../registry";
+import { legacyDecToAmino } from "../../../helpers";
 /**
  * Params defines the set of params for the distribution module.
  * @name Params
@@ -693,10 +694,10 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.community_tax = Decimal.fromUserInput(message.communityTax, 18).atomics ?? "";
-    obj.base_proposer_reward = Decimal.fromUserInput(message.baseProposerReward, 18).atomics ?? "";
-    obj.bonus_proposer_reward = Decimal.fromUserInput(message.bonusProposerReward, 18).atomics ?? "";
-    obj.withdraw_addr_enabled = message.withdrawAddrEnabled === false ? undefined : message.withdrawAddrEnabled;
+    obj.community_tax = legacyDecToAmino(message.communityTax);
+    obj.base_proposer_reward = legacyDecToAmino(message.baseProposerReward);
+    obj.bonus_proposer_reward = legacyDecToAmino(message.bonusProposerReward);
+    obj.withdraw_addr_enabled = message.withdrawAddrEnabled ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -722,6 +723,8 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);
 function createBaseValidatorHistoricalRewards(): ValidatorHistoricalRewards {
   return {
     cumulativeRewardRatio: [],
@@ -802,12 +805,8 @@ export const ValidatorHistoricalRewards = {
   },
   toAmino(message: ValidatorHistoricalRewards): ValidatorHistoricalRewardsAmino {
     const obj: any = {};
-    if (message.cumulativeRewardRatio) {
-      obj.cumulative_reward_ratio = message.cumulativeRewardRatio.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.cumulative_reward_ratio = message.cumulativeRewardRatio;
-    }
-    obj.reference_count = message.referenceCount === 0 ? undefined : message.referenceCount;
+    obj.cumulative_reward_ratio = message.cumulativeRewardRatio?.length ? message.cumulativeRewardRatio.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
+    obj.reference_count = message.referenceCount ? message.referenceCount : undefined;
     return obj;
   },
   fromAminoMsg(object: ValidatorHistoricalRewardsAminoMsg): ValidatorHistoricalRewards {
@@ -838,6 +837,8 @@ export const ValidatorHistoricalRewards = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorHistoricalRewards.typeUrl, ValidatorHistoricalRewards);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorHistoricalRewards.aminoType, ValidatorHistoricalRewards.typeUrl);
 function createBaseValidatorCurrentRewards(): ValidatorCurrentRewards {
   return {
     rewards: [],
@@ -909,12 +910,8 @@ export const ValidatorCurrentRewards = {
   },
   toAmino(message: ValidatorCurrentRewards): ValidatorCurrentRewardsAmino {
     const obj: any = {};
-    if (message.rewards) {
-      obj.rewards = message.rewards.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.rewards = message.rewards;
-    }
-    obj.period = message.period !== BigInt(0) ? message.period?.toString() : undefined;
+    obj.rewards = message.rewards?.length ? message.rewards.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
+    obj.period = message.period ? message.period.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ValidatorCurrentRewardsAminoMsg): ValidatorCurrentRewards {
@@ -945,6 +942,8 @@ export const ValidatorCurrentRewards = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorCurrentRewards.typeUrl, ValidatorCurrentRewards);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorCurrentRewards.aminoType, ValidatorCurrentRewards.typeUrl);
 function createBaseValidatorAccumulatedCommission(): ValidatorAccumulatedCommission {
   return {
     commission: []
@@ -1004,11 +1003,7 @@ export const ValidatorAccumulatedCommission = {
   },
   toAmino(message: ValidatorAccumulatedCommission): ValidatorAccumulatedCommissionAmino {
     const obj: any = {};
-    if (message.commission) {
-      obj.commission = message.commission.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.commission = message.commission;
-    }
+    obj.commission = message.commission?.length ? message.commission.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ValidatorAccumulatedCommissionAminoMsg): ValidatorAccumulatedCommission {
@@ -1039,6 +1034,8 @@ export const ValidatorAccumulatedCommission = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorAccumulatedCommission.typeUrl, ValidatorAccumulatedCommission);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorAccumulatedCommission.aminoType, ValidatorAccumulatedCommission.typeUrl);
 function createBaseValidatorOutstandingRewards(): ValidatorOutstandingRewards {
   return {
     rewards: []
@@ -1098,11 +1095,7 @@ export const ValidatorOutstandingRewards = {
   },
   toAmino(message: ValidatorOutstandingRewards): ValidatorOutstandingRewardsAmino {
     const obj: any = {};
-    if (message.rewards) {
-      obj.rewards = message.rewards.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.rewards = message.rewards;
-    }
+    obj.rewards = message.rewards?.length ? message.rewards.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ValidatorOutstandingRewardsAminoMsg): ValidatorOutstandingRewards {
@@ -1133,6 +1126,8 @@ export const ValidatorOutstandingRewards = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorOutstandingRewards.typeUrl, ValidatorOutstandingRewards);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorOutstandingRewards.aminoType, ValidatorOutstandingRewards.typeUrl);
 function createBaseValidatorSlashEvent(): ValidatorSlashEvent {
   return {
     validatorPeriod: BigInt(0),
@@ -1207,8 +1202,8 @@ export const ValidatorSlashEvent = {
   },
   toAmino(message: ValidatorSlashEvent): ValidatorSlashEventAmino {
     const obj: any = {};
-    obj.validator_period = message.validatorPeriod !== BigInt(0) ? message.validatorPeriod?.toString() : undefined;
-    obj.fraction = message.fraction === "" ? undefined : Decimal.fromUserInput(message.fraction, 18).atomics;
+    obj.validator_period = message.validatorPeriod ? message.validatorPeriod.toString() : undefined;
+    obj.fraction = legacyDecToAmino(message.fraction);
     return obj;
   },
   fromAminoMsg(object: ValidatorSlashEventAminoMsg): ValidatorSlashEvent {
@@ -1234,6 +1229,8 @@ export const ValidatorSlashEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorSlashEvent.typeUrl, ValidatorSlashEvent);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorSlashEvent.aminoType, ValidatorSlashEvent.typeUrl);
 function createBaseValidatorSlashEvents(): ValidatorSlashEvents {
   return {
     validatorSlashEvents: []
@@ -1292,11 +1289,7 @@ export const ValidatorSlashEvents = {
   },
   toAmino(message: ValidatorSlashEvents): ValidatorSlashEventsAmino {
     const obj: any = {};
-    if (message.validatorSlashEvents) {
-      obj.validator_slash_events = message.validatorSlashEvents.map(e => e ? ValidatorSlashEvent.toAmino(e) : undefined);
-    } else {
-      obj.validator_slash_events = message.validatorSlashEvents;
-    }
+    obj.validator_slash_events = message.validatorSlashEvents?.length ? message.validatorSlashEvents.map(e => e ? ValidatorSlashEvent.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: ValidatorSlashEventsAminoMsg): ValidatorSlashEvents {
@@ -1327,6 +1320,8 @@ export const ValidatorSlashEvents = {
     ValidatorSlashEvent.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ValidatorSlashEvents.typeUrl, ValidatorSlashEvents);
+GlobalDecoderRegistry.registerAminoProtoMapping(ValidatorSlashEvents.aminoType, ValidatorSlashEvents.typeUrl);
 function createBaseFeePool(): FeePool {
   return {
     communityPool: []
@@ -1385,11 +1380,7 @@ export const FeePool = {
   },
   toAmino(message: FeePool): FeePoolAmino {
     const obj: any = {};
-    if (message.communityPool) {
-      obj.community_pool = message.communityPool.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.community_pool = message.communityPool;
-    }
+    obj.community_pool = message.communityPool?.length ? message.communityPool.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: FeePoolAminoMsg): FeePool {
@@ -1420,6 +1411,8 @@ export const FeePool = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(FeePool.typeUrl, FeePool);
+GlobalDecoderRegistry.registerAminoProtoMapping(FeePool.aminoType, FeePool.typeUrl);
 function createBaseCommunityPoolSpendProposal(): CommunityPoolSpendProposal {
   return {
     $typeUrl: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposal",
@@ -1520,14 +1513,10 @@ export const CommunityPoolSpendProposal = {
   },
   toAmino(message: CommunityPoolSpendProposal): CommunityPoolSpendProposalAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
-    if (message.amount) {
-      obj.amount = message.amount.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.amount = message.amount;
-    }
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
+    obj.amount = message.amount?.length ? message.amount.map(e => e ? Coin.toAmino(e) : undefined) : [];
     return obj;
   },
   fromAminoMsg(object: CommunityPoolSpendProposalAminoMsg): CommunityPoolSpendProposal {
@@ -1560,6 +1549,8 @@ export const CommunityPoolSpendProposal = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CommunityPoolSpendProposal.typeUrl, CommunityPoolSpendProposal);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommunityPoolSpendProposal.aminoType, CommunityPoolSpendProposal.typeUrl);
 function createBaseDelegatorStartingInfo(): DelegatorStartingInfo {
   return {
     previousPeriod: BigInt(0),
@@ -1647,9 +1638,9 @@ export const DelegatorStartingInfo = {
   },
   toAmino(message: DelegatorStartingInfo): DelegatorStartingInfoAmino {
     const obj: any = {};
-    obj.previous_period = message.previousPeriod !== BigInt(0) ? message.previousPeriod?.toString() : undefined;
-    obj.stake = Decimal.fromUserInput(message.stake, 18).atomics ?? "";
-    obj.height = message.height ? message.height?.toString() : "0";
+    obj.previous_period = message.previousPeriod ? message.previousPeriod.toString() : undefined;
+    obj.stake = legacyDecToAmino(message.stake);
+    obj.creation_height = message.height ? message.height.toString() : "0";
     return obj;
   },
   fromAminoMsg(object: DelegatorStartingInfoAminoMsg): DelegatorStartingInfo {
@@ -1675,6 +1666,8 @@ export const DelegatorStartingInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(DelegatorStartingInfo.typeUrl, DelegatorStartingInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(DelegatorStartingInfo.aminoType, DelegatorStartingInfo.typeUrl);
 function createBaseDelegationDelegatorReward(): DelegationDelegatorReward {
   return {
     validatorAddress: "",
@@ -1745,12 +1738,8 @@ export const DelegationDelegatorReward = {
   },
   toAmino(message: DelegationDelegatorReward): DelegationDelegatorRewardAmino {
     const obj: any = {};
-    obj.validator_address = message.validatorAddress === "" ? undefined : message.validatorAddress;
-    if (message.reward) {
-      obj.reward = message.reward.map(e => e ? DecCoin.toAmino(e) : undefined);
-    } else {
-      obj.reward = message.reward;
-    }
+    obj.validator_address = message.validatorAddress ? message.validatorAddress : undefined;
+    obj.reward = message.reward?.length ? message.reward.map(e => e ? DecCoin.toAmino(e) : undefined) : null;
     return obj;
   },
   fromAminoMsg(object: DelegationDelegatorRewardAminoMsg): DelegationDelegatorReward {
@@ -1781,6 +1770,8 @@ export const DelegationDelegatorReward = {
     DecCoin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(DelegationDelegatorReward.typeUrl, DelegationDelegatorReward);
+GlobalDecoderRegistry.registerAminoProtoMapping(DelegationDelegatorReward.aminoType, DelegationDelegatorReward.typeUrl);
 function createBaseCommunityPoolSpendProposalWithDeposit(): CommunityPoolSpendProposalWithDeposit {
   return {
     $typeUrl: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposalWithDeposit",
@@ -1887,11 +1878,11 @@ export const CommunityPoolSpendProposalWithDeposit = {
   },
   toAmino(message: CommunityPoolSpendProposalWithDeposit): CommunityPoolSpendProposalWithDepositAmino {
     const obj: any = {};
-    obj.title = message.title === "" ? undefined : message.title;
-    obj.description = message.description === "" ? undefined : message.description;
-    obj.recipient = message.recipient === "" ? undefined : message.recipient;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.deposit = message.deposit === "" ? undefined : message.deposit;
+    obj.title = message.title ? message.title : undefined;
+    obj.description = message.description ? message.description : undefined;
+    obj.recipient = message.recipient ? message.recipient : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.deposit = message.deposit ? message.deposit : undefined;
     return obj;
   },
   fromAminoMsg(object: CommunityPoolSpendProposalWithDepositAminoMsg): CommunityPoolSpendProposalWithDeposit {
@@ -1923,3 +1914,5 @@ export const CommunityPoolSpendProposalWithDeposit = {
     GlobalDecoderRegistry.registerAminoProtoMapping(CommunityPoolSpendProposalWithDeposit.aminoType, CommunityPoolSpendProposalWithDeposit.typeUrl);
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(CommunityPoolSpendProposalWithDeposit.typeUrl, CommunityPoolSpendProposalWithDeposit);
+GlobalDecoderRegistry.registerAminoProtoMapping(CommunityPoolSpendProposalWithDeposit.aminoType, CommunityPoolSpendProposalWithDeposit.typeUrl);

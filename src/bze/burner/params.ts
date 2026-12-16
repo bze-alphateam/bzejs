@@ -1,6 +1,8 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
 import { Decimal } from "@interchainjs/math";
+import { GlobalDecoderRegistry } from "../../registry";
+import { legacyDecToAmino } from "../../helpers";
 /**
  * Params defines the parameters for the module.
  * @name Params
@@ -140,9 +142,9 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.periodic_burning_weeks = message.periodicBurningWeeks !== BigInt(0) ? message.periodicBurningWeeks?.toString() : undefined;
-    obj.ibc_move_max_reserve_ratio = Decimal.fromUserInput(message.ibcMoveMaxReserveRatio, 18).atomics ?? "";
-    obj.ibc_move_cooldown_blocks = message.ibcMoveCooldownBlocks ? message.ibcMoveCooldownBlocks?.toString() : "0";
+    obj.periodic_burning_weeks = message.periodicBurningWeeks ? message.periodicBurningWeeks.toString() : undefined;
+    obj.ibc_move_max_reserve_ratio = legacyDecToAmino(message.ibcMoveMaxReserveRatio);
+    obj.ibc_move_cooldown_blocks = message.ibcMoveCooldownBlocks ? message.ibcMoveCooldownBlocks.toString() : "0";
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {
@@ -168,3 +170,5 @@ export const Params = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Params.typeUrl, Params);
+GlobalDecoderRegistry.registerAminoProtoMapping(Params.aminoType, Params.typeUrl);

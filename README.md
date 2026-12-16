@@ -41,6 +41,30 @@ npm run build            # Compile CJS + ESM to dist/
 npm run download-protos  # Download the cosmos-sdk, ibc-go and rate-limiting protos at the tags pinned in scripts/download-protos.ts
 npm run codegen          # Regenerate TypeScript source
 npm run build            # Rebuild
+npm test                 # Amino conformance test against the chain's sign docs
+```
+
+`npm run codegen` runs telescope and then `scripts/patch-amino.ts`, which rewrites the generated
+amino converters from the proto annotations (`amino.dont_omitempty`, `amino.encoding`,
+`gogoproto.nullable`, `gogoproto.customtype`, `cosmos_proto.scalar`, `amino.name`) so they produce
+the JSON the chain signs in `SIGN_MODE_LEGACY_AMINO_JSON`. Never edit `src/` by hand:
+`npm run check:codegen` fails when `src/` differs from a fresh codegen.
+
+### Amino conformance fixtures
+
+`test/fixtures/amino/` holds the sign docs the chain itself builds for every message it can sign
+in amino JSON (`app/testdata/amino-json/` in [bze-alphateam/bze](https://github.com/bze-alphateam/bze));
+`source.json` records the commit they came from. `npm test` checks every case: `toAminoMsg` of the
+decoded message, the full sign doc byte for byte, the sign doc an offline amino signer (Keplr, Leap)
+receives from the interchainjs amino signer, and the `fromAmino` round trip.
+
+After a chain release (or any change to the chain's protos), refresh them from a local checkout
+of the chain repo and regenerate:
+
+```bash
+npm run fixtures:amino -- <chain-ref> [path to the chain checkout, default ../bze]
+npm run codegen
+npm test
 ```
 
 ## Publishing to npm
@@ -113,9 +137,13 @@ bzejs-v2/
 ├── tsconfig.esm.json     # ESM compilation
 ├── scripts/
 │   ├── codegen.ts        # Telescope v2 configuration
+│   ├── patch-amino.ts    # Post-codegen amino converter fixes (annotation driven)
+│   ├── proto-annotations.ts # Proto reader used by codegen and patch-amino
+│   ├── fixtures-amino.ts # Refreshes the amino fixtures from the chain repo
 │   ├── download-protos.ts
 │   └── aminos.ts         # Amino type mappings
 ├── protos/               # Protocol buffer definitions
+├── test/                 # Amino conformance test + chain fixtures
 ├── src/                  # Generated TypeScript (do not edit)
 └── dist/                 # Build output (published to npm)
 ```

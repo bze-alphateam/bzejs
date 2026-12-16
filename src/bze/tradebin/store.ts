@@ -1,7 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
-import { Decimal } from "@interchainjs/math";
 import { GlobalDecoderRegistry } from "../../registry";
+import { Decimal } from "@interchainjs/math";
 /**
  * @name Market
  * @package bze.tradebin
@@ -532,9 +532,9 @@ export const Market = {
   },
   toAmino(message: Market): MarketAmino {
     const obj: any = {};
-    obj.base = message.base === "" ? undefined : message.base;
-    obj.quote = message.quote === "" ? undefined : message.quote;
-    obj.creator = message.creator === "" ? undefined : message.creator;
+    obj.base = message.base ? message.base : undefined;
+    obj.quote = message.quote ? message.quote : undefined;
+    obj.creator = message.creator ? message.creator : undefined;
     return obj;
   },
   fromAminoMsg(object: MarketAminoMsg): Market {
@@ -554,6 +554,7 @@ export const Market = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Market.typeUrl, Market);
 function createBaseOrder(): Order {
   return {
     id: "",
@@ -678,13 +679,13 @@ export const Order = {
   },
   toAmino(message: Order): OrderAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.created_at = message.createdAt !== BigInt(0) ? message.createdAt?.toString() : undefined;
-    obj.owner = message.owner === "" ? undefined : message.owner;
+    obj.id = message.id ? message.id : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.price = message.price ? message.price : undefined;
+    obj.created_at = message.createdAt ? message.createdAt.toString() : undefined;
+    obj.owner = message.owner ? message.owner : undefined;
     return obj;
   },
   fromAminoMsg(object: OrderAminoMsg): Order {
@@ -704,6 +705,7 @@ export const Order = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Order.typeUrl, Order);
 function createBaseOrderReference(): OrderReference {
   return {
     id: "",
@@ -784,9 +786,9 @@ export const OrderReference = {
   },
   toAmino(message: OrderReference): OrderReferenceAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
+    obj.id = message.id ? message.id : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
     return obj;
   },
   fromAminoMsg(object: OrderReferenceAminoMsg): OrderReference {
@@ -806,6 +808,7 @@ export const OrderReference = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(OrderReference.typeUrl, OrderReference);
 function createBaseAggregatedOrder(): AggregatedOrder {
   return {
     marketId: "",
@@ -908,11 +911,11 @@ export const AggregatedOrder = {
   },
   toAmino(message: AggregatedOrder): AggregatedOrderAmino {
     const obj: any = {};
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.owners = message.owners !== BigInt(0) ? message.owners?.toString() : undefined;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.price = message.price ? message.price : undefined;
+    obj.owners = message.owners ? message.owners.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: AggregatedOrderAminoMsg): AggregatedOrder {
@@ -932,6 +935,7 @@ export const AggregatedOrder = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(AggregatedOrder.typeUrl, AggregatedOrder);
 function createBaseHistoryOrder(): HistoryOrder {
   return {
     marketId: "",
@@ -1056,13 +1060,13 @@ export const HistoryOrder = {
   },
   toAmino(message: HistoryOrder): HistoryOrderAmino {
     const obj: any = {};
-    obj.market_id = message.marketId === "" ? undefined : message.marketId;
-    obj.order_type = message.orderType === "" ? undefined : message.orderType;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.price = message.price === "" ? undefined : message.price;
-    obj.executed_at = message.executedAt !== BigInt(0) ? message.executedAt?.toString() : undefined;
-    obj.maker = message.maker === "" ? undefined : message.maker;
-    obj.taker = message.taker === "" ? undefined : message.taker;
+    obj.market_id = message.marketId ? message.marketId : undefined;
+    obj.order_type = message.orderType ? message.orderType : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.price = message.price ? message.price : undefined;
+    obj.executed_at = message.executedAt ? message.executedAt.toString() : undefined;
+    obj.maker = message.maker ? message.maker : undefined;
+    obj.taker = message.taker ? message.taker : undefined;
     return obj;
   },
   fromAminoMsg(object: HistoryOrderAminoMsg): HistoryOrder {
@@ -1082,6 +1086,7 @@ export const HistoryOrder = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(HistoryOrder.typeUrl, HistoryOrder);
 function createBaseUserDust(): UserDust {
   return {
     owner: "",
@@ -1162,9 +1167,9 @@ export const UserDust = {
   },
   toAmino(message: UserDust): UserDustAmino {
     const obj: any = {};
-    obj.owner = message.owner === "" ? undefined : message.owner;
-    obj.amount = message.amount === "" ? undefined : message.amount;
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.owner = message.owner ? message.owner : undefined;
+    obj.amount = message.amount ? message.amount : undefined;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: UserDustAminoMsg): UserDust {
@@ -1184,6 +1189,7 @@ export const UserDust = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(UserDust.typeUrl, UserDust);
 function createBaseLiquidityPool(): LiquidityPool {
   return {
     id: "",
@@ -1323,7 +1329,7 @@ export const LiquidityPool = {
       message.creator = object.creator;
     }
     if (object.fee !== undefined && object.fee !== null) {
-      message.fee = object.fee;
+      message.fee = Decimal.fromAtomics(object.fee, 18).toString();
     }
     if (object.fee_dest !== undefined && object.fee_dest !== null) {
       message.feeDest = FeeDestination.fromAmino(object.fee_dest);
@@ -1341,16 +1347,16 @@ export const LiquidityPool = {
   },
   toAmino(message: LiquidityPool): LiquidityPoolAmino {
     const obj: any = {};
-    obj.id = message.id === "" ? undefined : message.id;
-    obj.base = message.base === "" ? undefined : message.base;
-    obj.quote = message.quote === "" ? undefined : message.quote;
-    obj.lp_denom = message.lpDenom === "" ? undefined : message.lpDenom;
-    obj.creator = message.creator === "" ? undefined : message.creator;
-    obj.fee = message.fee === "" ? undefined : Decimal.fromUserInput(message.fee, 18).atomics;
+    obj.id = message.id ? message.id : undefined;
+    obj.base = message.base ? message.base : undefined;
+    obj.quote = message.quote ? message.quote : undefined;
+    obj.lp_denom = message.lpDenom ? message.lpDenom : undefined;
+    obj.creator = message.creator ? message.creator : undefined;
+    obj.fee = Decimal.fromUserInput(message.fee || "0", 18).atomics;
     obj.fee_dest = message.feeDest ? FeeDestination.toAmino(message.feeDest) : undefined;
-    obj.reserve_base = message.reserveBase === "" ? undefined : message.reserveBase;
-    obj.reserve_quote = message.reserveQuote === "" ? undefined : message.reserveQuote;
-    obj.stable = message.stable === false ? undefined : message.stable;
+    obj.reserve_base = message.reserveBase ? message.reserveBase : "0";
+    obj.reserve_quote = message.reserveQuote ? message.reserveQuote : "0";
+    obj.stable = message.stable ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: LiquidityPoolAminoMsg): LiquidityPool {
@@ -1375,6 +1381,7 @@ export const LiquidityPool = {
     FeeDestination.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(LiquidityPool.typeUrl, LiquidityPool);
 function createBaseFeeDestination(): FeeDestination {
   return {
     treasury: "",
@@ -1443,21 +1450,21 @@ export const FeeDestination = {
   fromAmino(object: FeeDestinationAmino): FeeDestination {
     const message = createBaseFeeDestination();
     if (object.treasury !== undefined && object.treasury !== null) {
-      message.treasury = object.treasury;
+      message.treasury = Decimal.fromAtomics(object.treasury, 18).toString();
     }
     if (object.burner !== undefined && object.burner !== null) {
-      message.burner = object.burner;
+      message.burner = Decimal.fromAtomics(object.burner, 18).toString();
     }
     if (object.providers !== undefined && object.providers !== null) {
-      message.providers = object.providers;
+      message.providers = Decimal.fromAtomics(object.providers, 18).toString();
     }
     return message;
   },
   toAmino(message: FeeDestination): FeeDestinationAmino {
     const obj: any = {};
-    obj.treasury = message.treasury === "" ? undefined : Decimal.fromUserInput(message.treasury, 18).atomics;
-    obj.burner = message.burner === "" ? undefined : Decimal.fromUserInput(message.burner, 18).atomics;
-    obj.providers = message.providers === "" ? undefined : Decimal.fromUserInput(message.providers, 18).atomics;
+    obj.treasury = Decimal.fromUserInput(message.treasury || "0", 18).atomics;
+    obj.burner = Decimal.fromUserInput(message.burner || "0", 18).atomics;
+    obj.providers = Decimal.fromUserInput(message.providers || "0", 18).atomics;
     return obj;
   },
   fromAminoMsg(object: FeeDestinationAminoMsg): FeeDestination {
@@ -1477,6 +1484,7 @@ export const FeeDestination = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(FeeDestination.typeUrl, FeeDestination);
 function createBasePoolPriceAverage(): PoolPriceAverage {
   return {
     poolId: "",
@@ -1549,7 +1557,7 @@ export const PoolPriceAverage = {
       message.poolId = object.pool_id;
     }
     if (object.avg_price !== undefined && object.avg_price !== null) {
-      message.avgPrice = object.avg_price;
+      message.avgPrice = Decimal.fromAtomics(object.avg_price, 18).toString();
     }
     if (object.last_height !== undefined && object.last_height !== null) {
       message.lastHeight = BigInt(object.last_height);
@@ -1558,9 +1566,9 @@ export const PoolPriceAverage = {
   },
   toAmino(message: PoolPriceAverage): PoolPriceAverageAmino {
     const obj: any = {};
-    obj.pool_id = message.poolId === "" ? undefined : message.poolId;
-    obj.avg_price = message.avgPrice === "" ? undefined : Decimal.fromUserInput(message.avgPrice, 18).atomics;
-    obj.last_height = message.lastHeight !== BigInt(0) ? message.lastHeight?.toString() : undefined;
+    obj.pool_id = message.poolId ? message.poolId : undefined;
+    obj.avg_price = Decimal.fromUserInput(message.avgPrice || "0", 18).atomics;
+    obj.last_height = message.lastHeight ? message.lastHeight.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: PoolPriceAverageAminoMsg): PoolPriceAverage {
@@ -1580,3 +1588,4 @@ export const PoolPriceAverage = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PoolPriceAverage.typeUrl, PoolPriceAverage);

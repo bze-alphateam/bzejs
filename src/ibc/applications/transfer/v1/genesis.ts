@@ -145,18 +145,10 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    if (message.denoms) {
-      obj.denoms = message.denoms.map(e => e ? Denom.toAmino(e) : undefined);
-    } else {
-      obj.denoms = message.denoms;
-    }
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
-    if (message.totalEscrowed) {
-      obj.total_escrowed = message.totalEscrowed.map(e => e ? Coin.toAmino(e) : undefined);
-    } else {
-      obj.total_escrowed = message.totalEscrowed;
-    }
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.denoms = message.denoms?.length ? message.denoms.map(e => e ? Denom.toAmino(e) : undefined) : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.total_escrowed = message.totalEscrowed?.length ? message.totalEscrowed.map(e => e ? Coin.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -189,3 +181,5 @@ export const GenesisState = {
     Coin.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

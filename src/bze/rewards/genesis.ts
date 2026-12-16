@@ -387,88 +387,28 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
-    if (message.stakingRewardList) {
-      obj.staking_reward_list = message.stakingRewardList.map(e => e ? StakingReward.toAmino(e) : undefined);
-    } else {
-      obj.staking_reward_list = message.stakingRewardList;
-    }
-    obj.staking_rewards_counter = message.stakingRewardsCounter !== BigInt(0) ? message.stakingRewardsCounter?.toString() : undefined;
-    obj.trading_rewards_counter = message.tradingRewardsCounter !== BigInt(0) ? message.tradingRewardsCounter?.toString() : undefined;
-    if (message.activeTradingRewardList) {
-      obj.active_trading_reward_list = message.activeTradingRewardList.map(e => e ? TradingReward.toAmino(e) : undefined);
-    } else {
-      obj.active_trading_reward_list = message.activeTradingRewardList;
-    }
-    if (message.pendingTradingRewardList) {
-      obj.pending_trading_reward_list = message.pendingTradingRewardList.map(e => e ? TradingReward.toAmino(e) : undefined);
-    } else {
-      obj.pending_trading_reward_list = message.pendingTradingRewardList;
-    }
-    if (message.stakingRewardParticipantList) {
-      obj.staking_reward_participant_list = message.stakingRewardParticipantList.map(e => e ? StakingRewardParticipant.toAmino(e) : undefined);
-    } else {
-      obj.staking_reward_participant_list = message.stakingRewardParticipantList;
-    }
-    if (message.pendingUnlockParticipantList) {
-      obj.pending_unlock_participant_list = message.pendingUnlockParticipantList.map(e => e ? PendingUnlockParticipant.toAmino(e) : undefined);
-    } else {
-      obj.pending_unlock_participant_list = message.pendingUnlockParticipantList;
-    }
-    if (message.tradingRewardLeaderboardList) {
-      obj.trading_reward_leaderboard_list = message.tradingRewardLeaderboardList.map(e => e ? TradingRewardLeaderboard.toAmino(e) : undefined);
-    } else {
-      obj.trading_reward_leaderboard_list = message.tradingRewardLeaderboardList;
-    }
-    if (message.tradingRewardCandidateList) {
-      obj.trading_reward_candidate_list = message.tradingRewardCandidateList.map(e => e ? TradingRewardCandidate.toAmino(e) : undefined);
-    } else {
-      obj.trading_reward_candidate_list = message.tradingRewardCandidateList;
-    }
-    if (message.marketIdTradingRewardIdList) {
-      obj.market_id_trading_reward_id_list = message.marketIdTradingRewardIdList.map(e => e ? MarketIdTradingRewardId.toAmino(e) : undefined);
-    } else {
-      obj.market_id_trading_reward_id_list = message.marketIdTradingRewardIdList;
-    }
-    if (message.pendingTradingRewardExpirationList) {
-      obj.pending_trading_reward_expiration_list = message.pendingTradingRewardExpirationList.map(e => e ? TradingRewardExpiration.toAmino(e) : undefined);
-    } else {
-      obj.pending_trading_reward_expiration_list = message.pendingTradingRewardExpirationList;
-    }
-    if (message.activeTradingRewardExpirationList) {
-      obj.active_trading_reward_expiration_list = message.activeTradingRewardExpirationList.map(e => e ? TradingRewardExpiration.toAmino(e) : undefined);
-    } else {
-      obj.active_trading_reward_expiration_list = message.activeTradingRewardExpirationList;
-    }
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.staking_reward_list = message.stakingRewardList?.length ? message.stakingRewardList.map(e => e ? StakingReward.toAmino(e) : undefined) : undefined;
+    obj.staking_rewards_counter = message.stakingRewardsCounter ? message.stakingRewardsCounter.toString() : undefined;
+    obj.trading_rewards_counter = message.tradingRewardsCounter ? message.tradingRewardsCounter.toString() : undefined;
+    obj.active_trading_reward_list = message.activeTradingRewardList?.length ? message.activeTradingRewardList.map(e => e ? TradingReward.toAmino(e) : undefined) : undefined;
+    obj.pending_trading_reward_list = message.pendingTradingRewardList?.length ? message.pendingTradingRewardList.map(e => e ? TradingReward.toAmino(e) : undefined) : undefined;
+    obj.staking_reward_participant_list = message.stakingRewardParticipantList?.length ? message.stakingRewardParticipantList.map(e => e ? StakingRewardParticipant.toAmino(e) : undefined) : undefined;
+    obj.pending_unlock_participant_list = message.pendingUnlockParticipantList?.length ? message.pendingUnlockParticipantList.map(e => e ? PendingUnlockParticipant.toAmino(e) : undefined) : undefined;
+    obj.trading_reward_leaderboard_list = message.tradingRewardLeaderboardList?.length ? message.tradingRewardLeaderboardList.map(e => e ? TradingRewardLeaderboard.toAmino(e) : undefined) : undefined;
+    obj.trading_reward_candidate_list = message.tradingRewardCandidateList?.length ? message.tradingRewardCandidateList.map(e => e ? TradingRewardCandidate.toAmino(e) : undefined) : undefined;
+    obj.market_id_trading_reward_id_list = message.marketIdTradingRewardIdList?.length ? message.marketIdTradingRewardIdList.map(e => e ? MarketIdTradingRewardId.toAmino(e) : undefined) : undefined;
+    obj.pending_trading_reward_expiration_list = message.pendingTradingRewardExpirationList?.length ? message.pendingTradingRewardExpirationList.map(e => e ? TradingRewardExpiration.toAmino(e) : undefined) : undefined;
+    obj.active_trading_reward_expiration_list = message.activeTradingRewardExpirationList?.length ? message.activeTradingRewardExpirationList.map(e => e ? TradingRewardExpiration.toAmino(e) : undefined) : undefined;
     obj.unlock_participants_queue = message.unlockParticipantsQueue ? UnlockParticipantsQueue.toAmino(message.unlockParticipantsQueue) : undefined;
     obj.staking_rewards_distribution_queue = message.stakingRewardsDistributionQueue ? StakingRewardsDistributionQueue.toAmino(message.stakingRewardsDistributionQueue) : undefined;
     obj.trading_reward_expiration_queue = message.tradingRewardExpirationQueue ? TradingRewardExpirationQueue.toAmino(message.tradingRewardExpirationQueue) : undefined;
-    if (message.denomRewardList) {
-      obj.denom_reward_list = message.denomRewardList.map(e => e ? DenomReward.toAmino(e) : undefined);
-    } else {
-      obj.denom_reward_list = message.denomRewardList;
-    }
-    if (message.denomRewardPrizeList) {
-      obj.denom_reward_prize_list = message.denomRewardPrizeList.map(e => e ? DenomRewardPrize.toAmino(e) : undefined);
-    } else {
-      obj.denom_reward_prize_list = message.denomRewardPrizeList;
-    }
-    if (message.denomRewardParticipantList) {
-      obj.denom_reward_participant_list = message.denomRewardParticipantList.map(e => e ? DenomRewardParticipant.toAmino(e) : undefined);
-    } else {
-      obj.denom_reward_participant_list = message.denomRewardParticipantList;
-    }
-    if (message.denomRewardParticipantIndexList) {
-      obj.denom_reward_participant_index_list = message.denomRewardParticipantIndexList.map(e => e ? DenomRewardParticipantIndex.toAmino(e) : undefined);
-    } else {
-      obj.denom_reward_participant_index_list = message.denomRewardParticipantIndexList;
-    }
-    if (message.denomRewardScheduleList) {
-      obj.denom_reward_schedule_list = message.denomRewardScheduleList.map(e => e ? DenomRewardSchedule.toAmino(e) : undefined);
-    } else {
-      obj.denom_reward_schedule_list = message.denomRewardScheduleList;
-    }
-    obj.denom_reward_schedule_counter = message.denomRewardScheduleCounter !== BigInt(0) ? message.denomRewardScheduleCounter?.toString() : undefined;
+    obj.denom_reward_list = message.denomRewardList?.length ? message.denomRewardList.map(e => e ? DenomReward.toAmino(e) : undefined) : undefined;
+    obj.denom_reward_prize_list = message.denomRewardPrizeList?.length ? message.denomRewardPrizeList.map(e => e ? DenomRewardPrize.toAmino(e) : undefined) : undefined;
+    obj.denom_reward_participant_list = message.denomRewardParticipantList?.length ? message.denomRewardParticipantList.map(e => e ? DenomRewardParticipant.toAmino(e) : undefined) : undefined;
+    obj.denom_reward_participant_index_list = message.denomRewardParticipantIndexList?.length ? message.denomRewardParticipantIndexList.map(e => e ? DenomRewardParticipantIndex.toAmino(e) : undefined) : undefined;
+    obj.denom_reward_schedule_list = message.denomRewardScheduleList?.length ? message.denomRewardScheduleList.map(e => e ? DenomRewardSchedule.toAmino(e) : undefined) : undefined;
+    obj.denom_reward_schedule_counter = message.denomRewardScheduleCounter ? message.denomRewardScheduleCounter.toString() : undefined;
     obj.denom_rewards_distribution_queue = message.denomRewardsDistributionQueue ? DenomRewardsDistributionQueue.toAmino(message.denomRewardsDistributionQueue) : undefined;
     return obj;
   },
@@ -511,3 +451,4 @@ export const GenesisState = {
     DenomRewardsDistributionQueue.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);

@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../../../helpers";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * CounterpartyInfo defines the key that the counterparty will use to message our client
  * @name CounterpartyInfo
@@ -120,12 +121,8 @@ export const CounterpartyInfo = {
   },
   toAmino(message: CounterpartyInfo): CounterpartyInfoAmino {
     const obj: any = {};
-    if (message.merklePrefix) {
-      obj.merkle_prefix = message.merklePrefix.map(e => base64FromBytes(e));
-    } else {
-      obj.merkle_prefix = message.merklePrefix;
-    }
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
+    obj.merkle_prefix = message.merklePrefix?.length ? message.merklePrefix.map(e => base64FromBytes(e)) : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
     return obj;
   },
   fromAminoMsg(object: CounterpartyInfoAminoMsg): CounterpartyInfo {
@@ -151,3 +148,5 @@ export const CounterpartyInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CounterpartyInfo.typeUrl, CounterpartyInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(CounterpartyInfo.aminoType, CounterpartyInfo.typeUrl);

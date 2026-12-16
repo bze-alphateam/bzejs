@@ -259,9 +259,9 @@ export const ClientState = {
   },
   toAmino(message: ClientState): ClientStateAmino {
     const obj: any = {};
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
-    obj.checksum = message.checksum ? base64FromBytes(message.checksum) : undefined;
-    obj.latest_height = message.latestHeight ? Height.toAmino(message.latestHeight) : {};
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
+    obj.checksum = message.checksum?.length ? base64FromBytes(message.checksum) : undefined;
+    obj.latest_height = Height.toAmino(message.latestHeight ?? Height.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: ClientStateAminoMsg): ClientState {
@@ -292,6 +292,8 @@ export const ClientState = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientState.typeUrl, ClientState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientState.aminoType, ClientState.typeUrl);
 function createBaseConsensusState(): ConsensusState {
   return {
     data: new Uint8Array()
@@ -352,7 +354,7 @@ export const ConsensusState = {
   },
   toAmino(message: ConsensusState): ConsensusStateAmino {
     const obj: any = {};
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConsensusStateAminoMsg): ConsensusState {
@@ -378,6 +380,8 @@ export const ConsensusState = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ConsensusState.typeUrl, ConsensusState);
+GlobalDecoderRegistry.registerAminoProtoMapping(ConsensusState.aminoType, ConsensusState.typeUrl);
 function createBaseClientMessage(): ClientMessage {
   return {
     data: new Uint8Array()
@@ -438,7 +442,7 @@ export const ClientMessage = {
   },
   toAmino(message: ClientMessage): ClientMessageAmino {
     const obj: any = {};
-    obj.data = message.data ? base64FromBytes(message.data) : undefined;
+    obj.data = message.data?.length ? base64FromBytes(message.data) : undefined;
     return obj;
   },
   fromAminoMsg(object: ClientMessageAminoMsg): ClientMessage {
@@ -464,6 +468,8 @@ export const ClientMessage = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(ClientMessage.typeUrl, ClientMessage);
+GlobalDecoderRegistry.registerAminoProtoMapping(ClientMessage.aminoType, ClientMessage.typeUrl);
 function createBaseChecksums(): Checksums {
   return {
     checksums: []
@@ -526,11 +532,7 @@ export const Checksums = {
   },
   toAmino(message: Checksums): ChecksumsAmino {
     const obj: any = {};
-    if (message.checksums) {
-      obj.checksums = message.checksums.map(e => base64FromBytes(e));
-    } else {
-      obj.checksums = message.checksums;
-    }
+    obj.checksums = message.checksums?.length ? message.checksums.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: ChecksumsAminoMsg): Checksums {
@@ -556,3 +558,5 @@ export const Checksums = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Checksums.typeUrl, Checksums);
+GlobalDecoderRegistry.registerAminoProtoMapping(Checksums.aminoType, Checksums.typeUrl);

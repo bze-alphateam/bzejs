@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * Module is the config object of the staking module.
  * @name Module
@@ -163,14 +164,10 @@ export const Module = {
   },
   toAmino(message: Module): ModuleAmino {
     const obj: any = {};
-    if (message.hooksOrder) {
-      obj.hooks_order = message.hooksOrder.map(e => e);
-    } else {
-      obj.hooks_order = message.hooksOrder;
-    }
-    obj.authority = message.authority === "" ? undefined : message.authority;
-    obj.bech32_prefix_validator = message.bech32PrefixValidator === "" ? undefined : message.bech32PrefixValidator;
-    obj.bech32_prefix_consensus = message.bech32PrefixConsensus === "" ? undefined : message.bech32PrefixConsensus;
+    obj.hooks_order = message.hooksOrder?.length ? message.hooksOrder.map(e => e) : undefined;
+    obj.authority = message.authority ? message.authority : undefined;
+    obj.bech32_prefix_validator = message.bech32PrefixValidator ? message.bech32PrefixValidator : undefined;
+    obj.bech32_prefix_consensus = message.bech32PrefixConsensus ? message.bech32PrefixConsensus : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleAminoMsg): Module {
@@ -196,3 +193,5 @@ export const Module = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Module.typeUrl, Module);
+GlobalDecoderRegistry.registerAminoProtoMapping(Module.aminoType, Module.typeUrl);

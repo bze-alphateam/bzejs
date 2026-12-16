@@ -388,7 +388,7 @@ function createBaseMsgSendPacket(): MsgSendPacket {
  */
 export const MsgSendPacket = {
   typeUrl: "/ibc.core.channel.v2.MsgSendPacket",
-  aminoType: "cosmos-sdk/MsgSendPacket",
+  aminoType: "/ibc.core.channel.v2.MsgSendPacket",
   is(o: any): o is MsgSendPacket {
     return o && (o.$typeUrl === MsgSendPacket.typeUrl || typeof o.sourceClient === "string" && typeof o.timeoutTimestamp === "bigint" && Array.isArray(o.payloads) && (!o.payloads.length || Payload.is(o.payloads[0])) && typeof o.signer === "string");
   },
@@ -463,14 +463,10 @@ export const MsgSendPacket = {
   },
   toAmino(message: MsgSendPacket): MsgSendPacketAmino {
     const obj: any = {};
-    obj.source_client = message.sourceClient === "" ? undefined : message.sourceClient;
-    obj.timeout_timestamp = message.timeoutTimestamp !== BigInt(0) ? message.timeoutTimestamp?.toString() : undefined;
-    if (message.payloads) {
-      obj.payloads = message.payloads.map(e => e ? Payload.toAmino(e) : undefined);
-    } else {
-      obj.payloads = message.payloads;
-    }
-    obj.signer = message.signer === "" ? undefined : message.signer;
+    obj.source_client = message.sourceClient ? message.sourceClient : undefined;
+    obj.timeout_timestamp = message.timeoutTimestamp ? message.timeoutTimestamp.toString() : undefined;
+    obj.payloads = message.payloads?.length ? message.payloads.map(e => e ? Payload.toAmino(e) : undefined) : undefined;
+    obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSendPacketAminoMsg): MsgSendPacket {
@@ -478,7 +474,7 @@ export const MsgSendPacket = {
   },
   toAminoMsg(message: MsgSendPacket): MsgSendPacketAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSendPacket",
+      type: "/ibc.core.channel.v2.MsgSendPacket",
       value: MsgSendPacket.toAmino(message)
     };
   },
@@ -501,6 +497,8 @@ export const MsgSendPacket = {
     Payload.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSendPacket.typeUrl, MsgSendPacket);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSendPacket.aminoType, MsgSendPacket.typeUrl);
 function createBaseMsgSendPacketResponse(): MsgSendPacketResponse {
   return {
     sequence: BigInt(0)
@@ -561,7 +559,7 @@ export const MsgSendPacketResponse = {
   },
   toAmino(message: MsgSendPacketResponse): MsgSendPacketResponseAmino {
     const obj: any = {};
-    obj.sequence = message.sequence !== BigInt(0) ? message.sequence?.toString() : undefined;
+    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgSendPacketResponseAminoMsg): MsgSendPacketResponse {
@@ -587,6 +585,8 @@ export const MsgSendPacketResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgSendPacketResponse.typeUrl, MsgSendPacketResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgSendPacketResponse.aminoType, MsgSendPacketResponse.typeUrl);
 function createBaseMsgRecvPacket(): MsgRecvPacket {
   return {
     packet: Packet.fromPartial({}),
@@ -603,7 +603,7 @@ function createBaseMsgRecvPacket(): MsgRecvPacket {
  */
 export const MsgRecvPacket = {
   typeUrl: "/ibc.core.channel.v2.MsgRecvPacket",
-  aminoType: "cosmos-sdk/MsgRecvPacket",
+  aminoType: "/ibc.core.channel.v2.MsgRecvPacket",
   is(o: any): o is MsgRecvPacket {
     return o && (o.$typeUrl === MsgRecvPacket.typeUrl || Packet.is(o.packet) && (o.proofCommitment instanceof Uint8Array || typeof o.proofCommitment === "string") && Height.is(o.proofHeight) && typeof o.signer === "string");
   },
@@ -680,10 +680,10 @@ export const MsgRecvPacket = {
   },
   toAmino(message: MsgRecvPacket): MsgRecvPacketAmino {
     const obj: any = {};
-    obj.packet = message.packet ? Packet.toAmino(message.packet) : undefined;
-    obj.proof_commitment = message.proofCommitment ? base64FromBytes(message.proofCommitment) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
+    obj.packet = Packet.toAmino(message.packet ?? Packet.fromPartial({}));
+    obj.proof_commitment = message.proofCommitment?.length ? base64FromBytes(message.proofCommitment) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
+    obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgRecvPacketAminoMsg): MsgRecvPacket {
@@ -691,7 +691,7 @@ export const MsgRecvPacket = {
   },
   toAminoMsg(message: MsgRecvPacket): MsgRecvPacketAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRecvPacket",
+      type: "/ibc.core.channel.v2.MsgRecvPacket",
       value: MsgRecvPacket.toAmino(message)
     };
   },
@@ -715,6 +715,8 @@ export const MsgRecvPacket = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRecvPacket.typeUrl, MsgRecvPacket);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRecvPacket.aminoType, MsgRecvPacket.typeUrl);
 function createBaseMsgRecvPacketResponse(): MsgRecvPacketResponse {
   return {
     result: 0
@@ -775,7 +777,7 @@ export const MsgRecvPacketResponse = {
   },
   toAmino(message: MsgRecvPacketResponse): MsgRecvPacketResponseAmino {
     const obj: any = {};
-    obj.result = message.result === 0 ? undefined : message.result;
+    obj.result = message.result ? message.result : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgRecvPacketResponseAminoMsg): MsgRecvPacketResponse {
@@ -801,6 +803,8 @@ export const MsgRecvPacketResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRecvPacketResponse.typeUrl, MsgRecvPacketResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRecvPacketResponse.aminoType, MsgRecvPacketResponse.typeUrl);
 function createBaseMsgTimeout(): MsgTimeout {
   return {
     packet: Packet.fromPartial({}),
@@ -817,7 +821,7 @@ function createBaseMsgTimeout(): MsgTimeout {
  */
 export const MsgTimeout = {
   typeUrl: "/ibc.core.channel.v2.MsgTimeout",
-  aminoType: "cosmos-sdk/MsgTimeout",
+  aminoType: "/ibc.core.channel.v2.MsgTimeout",
   is(o: any): o is MsgTimeout {
     return o && (o.$typeUrl === MsgTimeout.typeUrl || Packet.is(o.packet) && (o.proofUnreceived instanceof Uint8Array || typeof o.proofUnreceived === "string") && Height.is(o.proofHeight) && typeof o.signer === "string");
   },
@@ -894,10 +898,10 @@ export const MsgTimeout = {
   },
   toAmino(message: MsgTimeout): MsgTimeoutAmino {
     const obj: any = {};
-    obj.packet = message.packet ? Packet.toAmino(message.packet) : undefined;
-    obj.proof_unreceived = message.proofUnreceived ? base64FromBytes(message.proofUnreceived) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
+    obj.packet = Packet.toAmino(message.packet ?? Packet.fromPartial({}));
+    obj.proof_unreceived = message.proofUnreceived?.length ? base64FromBytes(message.proofUnreceived) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
+    obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgTimeoutAminoMsg): MsgTimeout {
@@ -905,7 +909,7 @@ export const MsgTimeout = {
   },
   toAminoMsg(message: MsgTimeout): MsgTimeoutAminoMsg {
     return {
-      type: "cosmos-sdk/MsgTimeout",
+      type: "/ibc.core.channel.v2.MsgTimeout",
       value: MsgTimeout.toAmino(message)
     };
   },
@@ -929,6 +933,8 @@ export const MsgTimeout = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgTimeout.typeUrl, MsgTimeout);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgTimeout.aminoType, MsgTimeout.typeUrl);
 function createBaseMsgTimeoutResponse(): MsgTimeoutResponse {
   return {
     result: 0
@@ -989,7 +995,7 @@ export const MsgTimeoutResponse = {
   },
   toAmino(message: MsgTimeoutResponse): MsgTimeoutResponseAmino {
     const obj: any = {};
-    obj.result = message.result === 0 ? undefined : message.result;
+    obj.result = message.result ? message.result : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgTimeoutResponseAminoMsg): MsgTimeoutResponse {
@@ -1015,6 +1021,8 @@ export const MsgTimeoutResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgTimeoutResponse.typeUrl, MsgTimeoutResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgTimeoutResponse.aminoType, MsgTimeoutResponse.typeUrl);
 function createBaseMsgAcknowledgement(): MsgAcknowledgement {
   return {
     packet: Packet.fromPartial({}),
@@ -1032,7 +1040,7 @@ function createBaseMsgAcknowledgement(): MsgAcknowledgement {
  */
 export const MsgAcknowledgement = {
   typeUrl: "/ibc.core.channel.v2.MsgAcknowledgement",
-  aminoType: "cosmos-sdk/MsgAcknowledgement",
+  aminoType: "/ibc.core.channel.v2.MsgAcknowledgement",
   is(o: any): o is MsgAcknowledgement {
     return o && (o.$typeUrl === MsgAcknowledgement.typeUrl || Packet.is(o.packet) && Acknowledgement.is(o.acknowledgement) && (o.proofAcked instanceof Uint8Array || typeof o.proofAcked === "string") && Height.is(o.proofHeight) && typeof o.signer === "string");
   },
@@ -1119,11 +1127,11 @@ export const MsgAcknowledgement = {
   },
   toAmino(message: MsgAcknowledgement): MsgAcknowledgementAmino {
     const obj: any = {};
-    obj.packet = message.packet ? Packet.toAmino(message.packet) : undefined;
-    obj.acknowledgement = message.acknowledgement ? Acknowledgement.toAmino(message.acknowledgement) : undefined;
-    obj.proof_acked = message.proofAcked ? base64FromBytes(message.proofAcked) : undefined;
-    obj.proof_height = message.proofHeight ? Height.toAmino(message.proofHeight) : {};
-    obj.signer = message.signer === "" ? undefined : message.signer;
+    obj.packet = Packet.toAmino(message.packet ?? Packet.fromPartial({}));
+    obj.acknowledgement = Acknowledgement.toAmino(message.acknowledgement ?? Acknowledgement.fromPartial({}));
+    obj.proof_acked = message.proofAcked?.length ? base64FromBytes(message.proofAcked) : undefined;
+    obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
+    obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgAcknowledgementAminoMsg): MsgAcknowledgement {
@@ -1131,7 +1139,7 @@ export const MsgAcknowledgement = {
   },
   toAminoMsg(message: MsgAcknowledgement): MsgAcknowledgementAminoMsg {
     return {
-      type: "cosmos-sdk/MsgAcknowledgement",
+      type: "/ibc.core.channel.v2.MsgAcknowledgement",
       value: MsgAcknowledgement.toAmino(message)
     };
   },
@@ -1156,6 +1164,8 @@ export const MsgAcknowledgement = {
     Height.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAcknowledgement.typeUrl, MsgAcknowledgement);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAcknowledgement.aminoType, MsgAcknowledgement.typeUrl);
 function createBaseMsgAcknowledgementResponse(): MsgAcknowledgementResponse {
   return {
     result: 0
@@ -1216,7 +1226,7 @@ export const MsgAcknowledgementResponse = {
   },
   toAmino(message: MsgAcknowledgementResponse): MsgAcknowledgementResponseAmino {
     const obj: any = {};
-    obj.result = message.result === 0 ? undefined : message.result;
+    obj.result = message.result ? message.result : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgAcknowledgementResponseAminoMsg): MsgAcknowledgementResponse {
@@ -1242,3 +1252,5 @@ export const MsgAcknowledgementResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgAcknowledgementResponse.typeUrl, MsgAcknowledgementResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgAcknowledgementResponse.aminoType, MsgAcknowledgementResponse.typeUrl);

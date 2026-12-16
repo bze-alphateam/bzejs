@@ -324,17 +324,9 @@ export const ModuleDescriptor = {
   },
   toAmino(message: ModuleDescriptor): ModuleDescriptorAmino {
     const obj: any = {};
-    obj.go_import = message.goImport === "" ? undefined : message.goImport;
-    if (message.usePackage) {
-      obj.use_package = message.usePackage.map(e => e ? PackageReference.toAmino(e) : undefined);
-    } else {
-      obj.use_package = message.usePackage;
-    }
-    if (message.canMigrateFrom) {
-      obj.can_migrate_from = message.canMigrateFrom.map(e => e ? MigrateFromInfo.toAmino(e) : undefined);
-    } else {
-      obj.can_migrate_from = message.canMigrateFrom;
-    }
+    obj.go_import = message.goImport ? message.goImport : undefined;
+    obj.use_package = message.usePackage?.length ? message.usePackage.map(e => e ? PackageReference.toAmino(e) : undefined) : undefined;
+    obj.can_migrate_from = message.canMigrateFrom?.length ? message.canMigrateFrom.map(e => e ? MigrateFromInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: ModuleDescriptorAminoMsg): ModuleDescriptor {
@@ -366,6 +358,8 @@ export const ModuleDescriptor = {
     MigrateFromInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(ModuleDescriptor.typeUrl, ModuleDescriptor);
+GlobalDecoderRegistry.registerAminoProtoMapping(ModuleDescriptor.aminoType, ModuleDescriptor.typeUrl);
 function createBasePackageReference(): PackageReference {
   return {
     name: "",
@@ -437,8 +431,8 @@ export const PackageReference = {
   },
   toAmino(message: PackageReference): PackageReferenceAmino {
     const obj: any = {};
-    obj.name = message.name === "" ? undefined : message.name;
-    obj.revision = message.revision === 0 ? undefined : message.revision;
+    obj.name = message.name ? message.name : undefined;
+    obj.revision = message.revision ? message.revision : undefined;
     return obj;
   },
   fromAminoMsg(object: PackageReferenceAminoMsg): PackageReference {
@@ -464,6 +458,8 @@ export const PackageReference = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(PackageReference.typeUrl, PackageReference);
+GlobalDecoderRegistry.registerAminoProtoMapping(PackageReference.aminoType, PackageReference.typeUrl);
 function createBaseMigrateFromInfo(): MigrateFromInfo {
   return {
     module: ""
@@ -525,7 +521,7 @@ export const MigrateFromInfo = {
   },
   toAmino(message: MigrateFromInfo): MigrateFromInfoAmino {
     const obj: any = {};
-    obj.module = message.module === "" ? undefined : message.module;
+    obj.module = message.module ? message.module : undefined;
     return obj;
   },
   fromAminoMsg(object: MigrateFromInfoAminoMsg): MigrateFromInfo {
@@ -551,3 +547,5 @@ export const MigrateFromInfo = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MigrateFromInfo.typeUrl, MigrateFromInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(MigrateFromInfo.aminoType, MigrateFromInfo.typeUrl);

@@ -164,8 +164,8 @@ export const GenesisCounterpartyInfo = {
   },
   toAmino(message: GenesisCounterpartyInfo): GenesisCounterpartyInfoAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.counterparty_info = message.counterpartyInfo ? CounterpartyInfo.toAmino(message.counterpartyInfo) : undefined;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.counterparty_info = CounterpartyInfo.toAmino(message.counterpartyInfo ?? CounterpartyInfo.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: GenesisCounterpartyInfoAminoMsg): GenesisCounterpartyInfo {
@@ -196,6 +196,8 @@ export const GenesisCounterpartyInfo = {
     CounterpartyInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisCounterpartyInfo.typeUrl, GenesisCounterpartyInfo);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisCounterpartyInfo.aminoType, GenesisCounterpartyInfo.typeUrl);
 function createBaseGenesisState(): GenesisState {
   return {
     counterpartyInfos: []
@@ -254,11 +256,7 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.counterpartyInfos) {
-      obj.counterparty_infos = message.counterpartyInfos.map(e => e ? GenesisCounterpartyInfo.toAmino(e) : undefined);
-    } else {
-      obj.counterparty_infos = message.counterpartyInfos;
-    }
+    obj.counterparty_infos = message.counterpartyInfos?.length ? message.counterpartyInfos.map(e => e ? GenesisCounterpartyInfo.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -289,3 +287,5 @@ export const GenesisState = {
     GenesisCounterpartyInfo.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

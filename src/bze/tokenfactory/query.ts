@@ -401,6 +401,7 @@ export const QueryParamsRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsRequest.typeUrl, QueryParamsRequest);
 function createBaseQueryParamsResponse(): QueryParamsResponse {
   return {
     params: Params.fromPartial({})
@@ -460,7 +461,7 @@ export const QueryParamsResponse = {
   },
   toAmino(message: QueryParamsResponse): QueryParamsResponseAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : Params.toAmino(Params.fromPartial({}));
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryParamsResponseAminoMsg): QueryParamsResponse {
@@ -485,6 +486,7 @@ export const QueryParamsResponse = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryParamsResponse.typeUrl, QueryParamsResponse);
 function createBaseQueryDenomAuthorityRequest(): QueryDenomAuthorityRequest {
   return {
     denom: ""
@@ -543,7 +545,7 @@ export const QueryDenomAuthorityRequest = {
   },
   toAmino(message: QueryDenomAuthorityRequest): QueryDenomAuthorityRequestAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDenomAuthorityRequestAminoMsg): QueryDenomAuthorityRequest {
@@ -563,6 +565,7 @@ export const QueryDenomAuthorityRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomAuthorityRequest.typeUrl, QueryDenomAuthorityRequest);
 function createBaseQueryDenomAuthorityResponse(): QueryDenomAuthorityResponse {
   return {
     denomAuthority: undefined
@@ -646,6 +649,7 @@ export const QueryDenomAuthorityResponse = {
     DenomAuthority.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomAuthorityResponse.typeUrl, QueryDenomAuthorityResponse);
 function createBaseQueryDenomBrandingRequest(): QueryDenomBrandingRequest {
   return {
     denom: ""
@@ -704,7 +708,7 @@ export const QueryDenomBrandingRequest = {
   },
   toAmino(message: QueryDenomBrandingRequest): QueryDenomBrandingRequestAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDenomBrandingRequestAminoMsg): QueryDenomBrandingRequest {
@@ -724,6 +728,7 @@ export const QueryDenomBrandingRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomBrandingRequest.typeUrl, QueryDenomBrandingRequest);
 function createBaseQueryDenomBrandingResponse(): QueryDenomBrandingResponse {
   return {
     branding: undefined
@@ -807,6 +812,7 @@ export const QueryDenomBrandingResponse = {
     DenomBranding.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomBrandingResponse.typeUrl, QueryDenomBrandingResponse);
 function createBaseQueryAllDenomBrandingRequest(): QueryAllDenomBrandingRequest {
   return {
     pagination: undefined
@@ -890,6 +896,7 @@ export const QueryAllDenomBrandingRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllDenomBrandingRequest.typeUrl, QueryAllDenomBrandingRequest);
 function createBaseQueryAllDenomBrandingResponse(): QueryAllDenomBrandingResponse {
   return {
     denomBrandings: [],
@@ -957,11 +964,7 @@ export const QueryAllDenomBrandingResponse = {
   },
   toAmino(message: QueryAllDenomBrandingResponse): QueryAllDenomBrandingResponseAmino {
     const obj: any = {};
-    if (message.denomBrandings) {
-      obj.denom_brandings = message.denomBrandings.map(e => e ? DenomBrandingRecord.toAmino(e) : undefined);
-    } else {
-      obj.denom_brandings = message.denomBrandings;
-    }
+    obj.denom_brandings = message.denomBrandings?.length ? message.denomBrandings.map(e => e ? DenomBrandingRecord.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -988,6 +991,7 @@ export const QueryAllDenomBrandingResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryAllDenomBrandingResponse.typeUrl, QueryAllDenomBrandingResponse);
 function createBaseQueryDenomConfigRequest(): QueryDenomConfigRequest {
   return {
     denom: ""
@@ -1046,7 +1050,7 @@ export const QueryDenomConfigRequest = {
   },
   toAmino(message: QueryDenomConfigRequest): QueryDenomConfigRequestAmino {
     const obj: any = {};
-    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.denom = message.denom ? message.denom : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryDenomConfigRequestAminoMsg): QueryDenomConfigRequest {
@@ -1066,6 +1070,7 @@ export const QueryDenomConfigRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomConfigRequest.typeUrl, QueryDenomConfigRequest);
 function createBaseQueryDenomConfigResponse(): QueryDenomConfigResponse {
   return {
     config: DenomConfig.fromPartial({})
@@ -1124,7 +1129,7 @@ export const QueryDenomConfigResponse = {
   },
   toAmino(message: QueryDenomConfigResponse): QueryDenomConfigResponseAmino {
     const obj: any = {};
-    obj.config = message.config ? DenomConfig.toAmino(message.config) : DenomConfig.toAmino(DenomConfig.fromPartial({}));
+    obj.config = DenomConfig.toAmino(message.config ?? DenomConfig.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: QueryDenomConfigResponseAminoMsg): QueryDenomConfigResponse {
@@ -1149,3 +1154,4 @@ export const QueryDenomConfigResponse = {
     DenomConfig.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryDenomConfigResponse.typeUrl, QueryDenomConfigResponse);

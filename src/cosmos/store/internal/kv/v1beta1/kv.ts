@@ -133,11 +133,7 @@ export const Pairs = {
   },
   toAmino(message: Pairs): PairsAmino {
     const obj: any = {};
-    if (message.pairs) {
-      obj.pairs = message.pairs.map(e => e ? Pair.toAmino(e) : undefined);
-    } else {
-      obj.pairs = message.pairs;
-    }
+    obj.pairs = message.pairs?.length ? message.pairs.map(e => e ? Pair.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: PairsAminoMsg): Pairs {
@@ -168,6 +164,8 @@ export const Pairs = {
     Pair.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Pairs.typeUrl, Pairs);
+GlobalDecoderRegistry.registerAminoProtoMapping(Pairs.aminoType, Pairs.typeUrl);
 function createBasePair(): Pair {
   return {
     key: new Uint8Array(),
@@ -239,8 +237,8 @@ export const Pair = {
   },
   toAmino(message: Pair): PairAmino {
     const obj: any = {};
-    obj.key = message.key ? base64FromBytes(message.key) : undefined;
-    obj.value = message.value ? base64FromBytes(message.value) : undefined;
+    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;
+    obj.value = message.value?.length ? base64FromBytes(message.value) : undefined;
     return obj;
   },
   fromAminoMsg(object: PairAminoMsg): Pair {
@@ -266,3 +264,5 @@ export const Pair = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Pair.typeUrl, Pair);
+GlobalDecoderRegistry.registerAminoProtoMapping(Pair.aminoType, Pair.typeUrl);

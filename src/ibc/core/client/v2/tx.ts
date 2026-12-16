@@ -208,7 +208,7 @@ function createBaseMsgRegisterCounterparty(): MsgRegisterCounterparty {
  */
 export const MsgRegisterCounterparty = {
   typeUrl: "/ibc.core.client.v2.MsgRegisterCounterparty",
-  aminoType: "cosmos-sdk/MsgRegisterCounterparty",
+  aminoType: "/ibc.core.client.v2.MsgRegisterCounterparty",
   is(o: any): o is MsgRegisterCounterparty {
     return o && (o.$typeUrl === MsgRegisterCounterparty.typeUrl || typeof o.clientId === "string" && Array.isArray(o.counterpartyMerklePrefix) && (!o.counterpartyMerklePrefix.length || o.counterpartyMerklePrefix[0] instanceof Uint8Array || typeof o.counterpartyMerklePrefix[0] === "string") && typeof o.counterpartyClientId === "string" && typeof o.signer === "string");
   },
@@ -283,14 +283,10 @@ export const MsgRegisterCounterparty = {
   },
   toAmino(message: MsgRegisterCounterparty): MsgRegisterCounterpartyAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    if (message.counterpartyMerklePrefix) {
-      obj.counterparty_merkle_prefix = message.counterpartyMerklePrefix.map(e => base64FromBytes(e));
-    } else {
-      obj.counterparty_merkle_prefix = message.counterpartyMerklePrefix;
-    }
-    obj.counterparty_client_id = message.counterpartyClientId === "" ? undefined : message.counterpartyClientId;
-    obj.signer = message.signer === "" ? undefined : message.signer;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.counterparty_merkle_prefix = message.counterpartyMerklePrefix?.length ? message.counterpartyMerklePrefix.map(e => base64FromBytes(e)) : undefined;
+    obj.counterparty_client_id = message.counterpartyClientId ? message.counterpartyClientId : undefined;
+    obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgRegisterCounterpartyAminoMsg): MsgRegisterCounterparty {
@@ -298,7 +294,7 @@ export const MsgRegisterCounterparty = {
   },
   toAminoMsg(message: MsgRegisterCounterparty): MsgRegisterCounterpartyAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRegisterCounterparty",
+      type: "/ibc.core.client.v2.MsgRegisterCounterparty",
       value: MsgRegisterCounterparty.toAmino(message)
     };
   },
@@ -316,6 +312,8 @@ export const MsgRegisterCounterparty = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRegisterCounterparty.typeUrl, MsgRegisterCounterparty);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRegisterCounterparty.aminoType, MsgRegisterCounterparty.typeUrl);
 function createBaseMsgRegisterCounterpartyResponse(): MsgRegisterCounterpartyResponse {
   return {};
 }
@@ -389,6 +387,8 @@ export const MsgRegisterCounterpartyResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgRegisterCounterpartyResponse.typeUrl, MsgRegisterCounterpartyResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgRegisterCounterpartyResponse.aminoType, MsgRegisterCounterpartyResponse.typeUrl);
 function createBaseMsgUpdateClientConfig(): MsgUpdateClientConfig {
   return {
     clientId: "",
@@ -404,7 +404,7 @@ function createBaseMsgUpdateClientConfig(): MsgUpdateClientConfig {
  */
 export const MsgUpdateClientConfig = {
   typeUrl: "/ibc.core.client.v2.MsgUpdateClientConfig",
-  aminoType: "cosmos-sdk/MsgUpdateClientConfig",
+  aminoType: "/ibc.core.client.v2.MsgUpdateClientConfig",
   is(o: any): o is MsgUpdateClientConfig {
     return o && (o.$typeUrl === MsgUpdateClientConfig.typeUrl || typeof o.clientId === "string" && Config.is(o.config) && typeof o.signer === "string");
   },
@@ -471,9 +471,9 @@ export const MsgUpdateClientConfig = {
   },
   toAmino(message: MsgUpdateClientConfig): MsgUpdateClientConfigAmino {
     const obj: any = {};
-    obj.client_id = message.clientId === "" ? undefined : message.clientId;
-    obj.config = message.config ? Config.toAmino(message.config) : undefined;
-    obj.signer = message.signer === "" ? undefined : message.signer;
+    obj.client_id = message.clientId ? message.clientId : undefined;
+    obj.config = Config.toAmino(message.config ?? Config.fromPartial({}));
+    obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgUpdateClientConfigAminoMsg): MsgUpdateClientConfig {
@@ -481,7 +481,7 @@ export const MsgUpdateClientConfig = {
   },
   toAminoMsg(message: MsgUpdateClientConfig): MsgUpdateClientConfigAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateClientConfig",
+      type: "/ibc.core.client.v2.MsgUpdateClientConfig",
       value: MsgUpdateClientConfig.toAmino(message)
     };
   },
@@ -504,6 +504,8 @@ export const MsgUpdateClientConfig = {
     Config.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateClientConfig.typeUrl, MsgUpdateClientConfig);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateClientConfig.aminoType, MsgUpdateClientConfig.typeUrl);
 function createBaseMsgUpdateClientConfigResponse(): MsgUpdateClientConfigResponse {
   return {};
 }
@@ -577,3 +579,5 @@ export const MsgUpdateClientConfigResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MsgUpdateClientConfigResponse.typeUrl, MsgUpdateClientConfigResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(MsgUpdateClientConfigResponse.aminoType, MsgUpdateClientConfigResponse.typeUrl);

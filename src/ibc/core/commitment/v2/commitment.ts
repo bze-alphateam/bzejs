@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../../binary";
 import { bytesFromBase64, base64FromBytes } from "../../../../helpers";
+import { GlobalDecoderRegistry } from "../../../../registry";
 /**
  * MerklePath is the path used to verify commitment proofs, which can be an
  * arbitrary structured object (defined by a commitment type).
@@ -214,11 +215,7 @@ export const MerklePath = {
   },
   toAmino(message: MerklePath): MerklePathAmino {
     const obj: any = {};
-    if (message.keyPath) {
-      obj.key_path = message.keyPath.map(e => base64FromBytes(e));
-    } else {
-      obj.key_path = message.keyPath;
-    }
+    obj.key_path = message.keyPath?.length ? message.keyPath.map(e => base64FromBytes(e)) : undefined;
     return obj;
   },
   fromAminoMsg(object: MerklePathAminoMsg): MerklePath {
@@ -244,3 +241,5 @@ export const MerklePath = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(MerklePath.typeUrl, MerklePath);
+GlobalDecoderRegistry.registerAminoProtoMapping(MerklePath.aminoType, MerklePath.typeUrl);

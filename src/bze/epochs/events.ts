@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../binary";
+import { GlobalDecoderRegistry } from "../../registry";
 /**
  * @name EpochStartEvent
  * @package bze.epochs
@@ -139,8 +140,8 @@ export const EpochStartEvent = {
   },
   toAmino(message: EpochStartEvent): EpochStartEventAmino {
     const obj: any = {};
-    obj.identifier = message.identifier === "" ? undefined : message.identifier;
-    obj.epoch = message.epoch === "" ? undefined : message.epoch;
+    obj.identifier = message.identifier ? message.identifier : undefined;
+    obj.epoch = message.epoch ? message.epoch : undefined;
     return obj;
   },
   fromAminoMsg(object: EpochStartEventAminoMsg): EpochStartEvent {
@@ -160,6 +161,7 @@ export const EpochStartEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EpochStartEvent.typeUrl, EpochStartEvent);
 function createBaseEpochEndEvent(): EpochEndEvent {
   return {
     identifier: "",
@@ -229,8 +231,8 @@ export const EpochEndEvent = {
   },
   toAmino(message: EpochEndEvent): EpochEndEventAmino {
     const obj: any = {};
-    obj.identifier = message.identifier === "" ? undefined : message.identifier;
-    obj.epoch = message.epoch === "" ? undefined : message.epoch;
+    obj.identifier = message.identifier ? message.identifier : undefined;
+    obj.epoch = message.epoch ? message.epoch : undefined;
     return obj;
   },
   fromAminoMsg(object: EpochEndEventAminoMsg): EpochEndEvent {
@@ -250,3 +252,4 @@ export const EpochEndEvent = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(EpochEndEvent.typeUrl, EpochEndEvent);

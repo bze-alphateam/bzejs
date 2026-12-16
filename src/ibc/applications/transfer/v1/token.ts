@@ -210,8 +210,8 @@ export const Token = {
   },
   toAmino(message: Token): TokenAmino {
     const obj: any = {};
-    obj.denom = message.denom ? Denom.toAmino(message.denom) : undefined;
-    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = Denom.toAmino(message.denom ?? Denom.fromPartial({}));
+    obj.amount = message.amount ? message.amount : undefined;
     return obj;
   },
   fromAminoMsg(object: TokenAminoMsg): Token {
@@ -242,6 +242,8 @@ export const Token = {
     Denom.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Token.typeUrl, Token);
+GlobalDecoderRegistry.registerAminoProtoMapping(Token.aminoType, Token.typeUrl);
 function createBaseDenom(): Denom {
   return {
     base: "",
@@ -311,12 +313,8 @@ export const Denom = {
   },
   toAmino(message: Denom): DenomAmino {
     const obj: any = {};
-    obj.base = message.base === "" ? undefined : message.base;
-    if (message.trace) {
-      obj.trace = message.trace.map(e => e ? Hop.toAmino(e) : undefined);
-    } else {
-      obj.trace = message.trace;
-    }
+    obj.base = message.base ? message.base : undefined;
+    obj.trace = message.trace?.length ? message.trace.map(e => e ? Hop.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: DenomAminoMsg): Denom {
@@ -347,6 +345,8 @@ export const Denom = {
     Hop.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Denom.typeUrl, Denom);
+GlobalDecoderRegistry.registerAminoProtoMapping(Denom.aminoType, Denom.typeUrl);
 function createBaseHop(): Hop {
   return {
     portId: "",
@@ -418,8 +418,8 @@ export const Hop = {
   },
   toAmino(message: Hop): HopAmino {
     const obj: any = {};
-    obj.port_id = message.portId === "" ? undefined : message.portId;
-    obj.channel_id = message.channelId === "" ? undefined : message.channelId;
+    obj.port_id = message.portId ? message.portId : undefined;
+    obj.channel_id = message.channelId ? message.channelId : undefined;
     return obj;
   },
   fromAminoMsg(object: HopAminoMsg): Hop {
@@ -445,3 +445,5 @@ export const Hop = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Hop.typeUrl, Hop);
+GlobalDecoderRegistry.registerAminoProtoMapping(Hop.aminoType, Hop.typeUrl);

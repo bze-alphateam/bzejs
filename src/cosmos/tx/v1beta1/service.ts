@@ -1148,16 +1148,12 @@ export const GetTxsEventRequest = {
   },
   toAmino(message: GetTxsEventRequest): GetTxsEventRequestAmino {
     const obj: any = {};
-    if (message.events) {
-      obj.events = message.events.map(e => e);
-    } else {
-      obj.events = message.events;
-    }
+    obj.events = message.events?.length ? message.events.map(e => e) : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
-    obj.order_by = message.orderBy === 0 ? undefined : message.orderBy;
-    obj.page = message.page !== BigInt(0) ? message.page?.toString() : undefined;
-    obj.limit = message.limit !== BigInt(0) ? message.limit?.toString() : undefined;
-    obj.query = message.query === "" ? undefined : message.query;
+    obj.order_by = message.orderBy ? message.orderBy : undefined;
+    obj.page = message.page ? message.page.toString() : undefined;
+    obj.limit = message.limit ? message.limit.toString() : undefined;
+    obj.query = message.query ? message.query : undefined;
     return obj;
   },
   fromAminoMsg(object: GetTxsEventRequestAminoMsg): GetTxsEventRequest {
@@ -1188,6 +1184,8 @@ export const GetTxsEventRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetTxsEventRequest.typeUrl, GetTxsEventRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetTxsEventRequest.aminoType, GetTxsEventRequest.typeUrl);
 function createBaseGetTxsEventResponse(): GetTxsEventResponse {
   return {
     txs: [],
@@ -1278,18 +1276,10 @@ export const GetTxsEventResponse = {
   },
   toAmino(message: GetTxsEventResponse): GetTxsEventResponseAmino {
     const obj: any = {};
-    if (message.txs) {
-      obj.txs = message.txs.map(e => e ? Tx.toAmino(e) : undefined);
-    } else {
-      obj.txs = message.txs;
-    }
-    if (message.txResponses) {
-      obj.tx_responses = message.txResponses.map(e => e ? TxResponse.toAmino(e) : undefined);
-    } else {
-      obj.tx_responses = message.txResponses;
-    }
+    obj.txs = message.txs?.length ? message.txs.map(e => e ? Tx.toAmino(e) : undefined) : undefined;
+    obj.tx_responses = message.txResponses?.length ? message.txResponses.map(e => e ? TxResponse.toAmino(e) : undefined) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
-    obj.total = message.total !== BigInt(0) ? message.total?.toString() : undefined;
+    obj.total = message.total ? message.total.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: GetTxsEventResponseAminoMsg): GetTxsEventResponse {
@@ -1322,6 +1312,8 @@ export const GetTxsEventResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetTxsEventResponse.typeUrl, GetTxsEventResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetTxsEventResponse.aminoType, GetTxsEventResponse.typeUrl);
 function createBaseBroadcastTxRequest(): BroadcastTxRequest {
   return {
     txBytes: new Uint8Array(),
@@ -1394,8 +1386,8 @@ export const BroadcastTxRequest = {
   },
   toAmino(message: BroadcastTxRequest): BroadcastTxRequestAmino {
     const obj: any = {};
-    obj.tx_bytes = message.txBytes ? base64FromBytes(message.txBytes) : undefined;
-    obj.mode = message.mode === 0 ? undefined : message.mode;
+    obj.tx_bytes = message.txBytes?.length ? base64FromBytes(message.txBytes) : undefined;
+    obj.mode = message.mode ? message.mode : undefined;
     return obj;
   },
   fromAminoMsg(object: BroadcastTxRequestAminoMsg): BroadcastTxRequest {
@@ -1421,6 +1413,8 @@ export const BroadcastTxRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(BroadcastTxRequest.typeUrl, BroadcastTxRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(BroadcastTxRequest.aminoType, BroadcastTxRequest.typeUrl);
 function createBaseBroadcastTxResponse(): BroadcastTxResponse {
   return {
     txResponse: undefined
@@ -1513,6 +1507,8 @@ export const BroadcastTxResponse = {
     TxResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(BroadcastTxResponse.typeUrl, BroadcastTxResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(BroadcastTxResponse.aminoType, BroadcastTxResponse.typeUrl);
 function createBaseSimulateRequest(): SimulateRequest {
   return {
     tx: undefined,
@@ -1586,7 +1582,7 @@ export const SimulateRequest = {
   toAmino(message: SimulateRequest): SimulateRequestAmino {
     const obj: any = {};
     obj.tx = message.tx ? Tx.toAmino(message.tx) : undefined;
-    obj.tx_bytes = message.txBytes ? base64FromBytes(message.txBytes) : undefined;
+    obj.tx_bytes = message.txBytes?.length ? base64FromBytes(message.txBytes) : undefined;
     return obj;
   },
   fromAminoMsg(object: SimulateRequestAminoMsg): SimulateRequest {
@@ -1617,6 +1613,8 @@ export const SimulateRequest = {
     Tx.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SimulateRequest.typeUrl, SimulateRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(SimulateRequest.aminoType, SimulateRequest.typeUrl);
 function createBaseSimulateResponse(): SimulateResponse {
   return {
     gasInfo: undefined,
@@ -1722,6 +1720,8 @@ export const SimulateResponse = {
     Result.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(SimulateResponse.typeUrl, SimulateResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(SimulateResponse.aminoType, SimulateResponse.typeUrl);
 function createBaseGetTxRequest(): GetTxRequest {
   return {
     hash: ""
@@ -1783,7 +1783,7 @@ export const GetTxRequest = {
   },
   toAmino(message: GetTxRequest): GetTxRequestAmino {
     const obj: any = {};
-    obj.hash = message.hash === "" ? undefined : message.hash;
+    obj.hash = message.hash ? message.hash : undefined;
     return obj;
   },
   fromAminoMsg(object: GetTxRequestAminoMsg): GetTxRequest {
@@ -1809,6 +1809,8 @@ export const GetTxRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(GetTxRequest.typeUrl, GetTxRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetTxRequest.aminoType, GetTxRequest.typeUrl);
 function createBaseGetTxResponse(): GetTxResponse {
   return {
     tx: undefined,
@@ -1913,6 +1915,8 @@ export const GetTxResponse = {
     TxResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetTxResponse.typeUrl, GetTxResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetTxResponse.aminoType, GetTxResponse.typeUrl);
 function createBaseGetBlockWithTxsRequest(): GetBlockWithTxsRequest {
   return {
     height: BigInt(0),
@@ -1985,7 +1989,7 @@ export const GetBlockWithTxsRequest = {
   },
   toAmino(message: GetBlockWithTxsRequest): GetBlockWithTxsRequestAmino {
     const obj: any = {};
-    obj.height = message.height !== BigInt(0) ? message.height?.toString() : undefined;
+    obj.height = message.height ? message.height.toString() : undefined;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -2017,6 +2021,8 @@ export const GetBlockWithTxsRequest = {
     PageRequest.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetBlockWithTxsRequest.typeUrl, GetBlockWithTxsRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetBlockWithTxsRequest.aminoType, GetBlockWithTxsRequest.typeUrl);
 function createBaseGetBlockWithTxsResponse(): GetBlockWithTxsResponse {
   return {
     txs: [],
@@ -2109,11 +2115,7 @@ export const GetBlockWithTxsResponse = {
   },
   toAmino(message: GetBlockWithTxsResponse): GetBlockWithTxsResponseAmino {
     const obj: any = {};
-    if (message.txs) {
-      obj.txs = message.txs.map(e => e ? Tx.toAmino(e) : undefined);
-    } else {
-      obj.txs = message.txs;
-    }
+    obj.txs = message.txs?.length ? message.txs.map(e => e ? Tx.toAmino(e) : undefined) : undefined;
     obj.block_id = message.blockId ? BlockID.toAmino(message.blockId) : undefined;
     obj.block = message.block ? Block.toAmino(message.block) : undefined;
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
@@ -2150,6 +2152,8 @@ export const GetBlockWithTxsResponse = {
     PageResponse.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GetBlockWithTxsResponse.typeUrl, GetBlockWithTxsResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(GetBlockWithTxsResponse.aminoType, GetBlockWithTxsResponse.typeUrl);
 function createBaseTxDecodeRequest(): TxDecodeRequest {
   return {
     txBytes: new Uint8Array()
@@ -2211,7 +2215,7 @@ export const TxDecodeRequest = {
   },
   toAmino(message: TxDecodeRequest): TxDecodeRequestAmino {
     const obj: any = {};
-    obj.tx_bytes = message.txBytes ? base64FromBytes(message.txBytes) : undefined;
+    obj.tx_bytes = message.txBytes?.length ? base64FromBytes(message.txBytes) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxDecodeRequestAminoMsg): TxDecodeRequest {
@@ -2237,6 +2241,8 @@ export const TxDecodeRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxDecodeRequest.typeUrl, TxDecodeRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxDecodeRequest.aminoType, TxDecodeRequest.typeUrl);
 function createBaseTxDecodeResponse(): TxDecodeResponse {
   return {
     tx: undefined
@@ -2329,6 +2335,8 @@ export const TxDecodeResponse = {
     Tx.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TxDecodeResponse.typeUrl, TxDecodeResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxDecodeResponse.aminoType, TxDecodeResponse.typeUrl);
 function createBaseTxEncodeRequest(): TxEncodeRequest {
   return {
     tx: undefined
@@ -2421,6 +2429,8 @@ export const TxEncodeRequest = {
     Tx.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(TxEncodeRequest.typeUrl, TxEncodeRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxEncodeRequest.aminoType, TxEncodeRequest.typeUrl);
 function createBaseTxEncodeResponse(): TxEncodeResponse {
   return {
     txBytes: new Uint8Array()
@@ -2482,7 +2492,7 @@ export const TxEncodeResponse = {
   },
   toAmino(message: TxEncodeResponse): TxEncodeResponseAmino {
     const obj: any = {};
-    obj.tx_bytes = message.txBytes ? base64FromBytes(message.txBytes) : undefined;
+    obj.tx_bytes = message.txBytes?.length ? base64FromBytes(message.txBytes) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxEncodeResponseAminoMsg): TxEncodeResponse {
@@ -2508,6 +2518,8 @@ export const TxEncodeResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxEncodeResponse.typeUrl, TxEncodeResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxEncodeResponse.aminoType, TxEncodeResponse.typeUrl);
 function createBaseTxEncodeAminoRequest(): TxEncodeAminoRequest {
   return {
     aminoJson: ""
@@ -2569,7 +2581,7 @@ export const TxEncodeAminoRequest = {
   },
   toAmino(message: TxEncodeAminoRequest): TxEncodeAminoRequestAmino {
     const obj: any = {};
-    obj.amino_json = message.aminoJson === "" ? undefined : message.aminoJson;
+    obj.amino_json = message.aminoJson ? message.aminoJson : undefined;
     return obj;
   },
   fromAminoMsg(object: TxEncodeAminoRequestAminoMsg): TxEncodeAminoRequest {
@@ -2595,6 +2607,8 @@ export const TxEncodeAminoRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxEncodeAminoRequest.typeUrl, TxEncodeAminoRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxEncodeAminoRequest.aminoType, TxEncodeAminoRequest.typeUrl);
 function createBaseTxEncodeAminoResponse(): TxEncodeAminoResponse {
   return {
     aminoBinary: new Uint8Array()
@@ -2656,7 +2670,7 @@ export const TxEncodeAminoResponse = {
   },
   toAmino(message: TxEncodeAminoResponse): TxEncodeAminoResponseAmino {
     const obj: any = {};
-    obj.amino_binary = message.aminoBinary ? base64FromBytes(message.aminoBinary) : undefined;
+    obj.amino_binary = message.aminoBinary?.length ? base64FromBytes(message.aminoBinary) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxEncodeAminoResponseAminoMsg): TxEncodeAminoResponse {
@@ -2682,6 +2696,8 @@ export const TxEncodeAminoResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxEncodeAminoResponse.typeUrl, TxEncodeAminoResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxEncodeAminoResponse.aminoType, TxEncodeAminoResponse.typeUrl);
 function createBaseTxDecodeAminoRequest(): TxDecodeAminoRequest {
   return {
     aminoBinary: new Uint8Array()
@@ -2743,7 +2759,7 @@ export const TxDecodeAminoRequest = {
   },
   toAmino(message: TxDecodeAminoRequest): TxDecodeAminoRequestAmino {
     const obj: any = {};
-    obj.amino_binary = message.aminoBinary ? base64FromBytes(message.aminoBinary) : undefined;
+    obj.amino_binary = message.aminoBinary?.length ? base64FromBytes(message.aminoBinary) : undefined;
     return obj;
   },
   fromAminoMsg(object: TxDecodeAminoRequestAminoMsg): TxDecodeAminoRequest {
@@ -2769,6 +2785,8 @@ export const TxDecodeAminoRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxDecodeAminoRequest.typeUrl, TxDecodeAminoRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxDecodeAminoRequest.aminoType, TxDecodeAminoRequest.typeUrl);
 function createBaseTxDecodeAminoResponse(): TxDecodeAminoResponse {
   return {
     aminoJson: ""
@@ -2830,7 +2848,7 @@ export const TxDecodeAminoResponse = {
   },
   toAmino(message: TxDecodeAminoResponse): TxDecodeAminoResponseAmino {
     const obj: any = {};
-    obj.amino_json = message.aminoJson === "" ? undefined : message.aminoJson;
+    obj.amino_json = message.aminoJson ? message.aminoJson : undefined;
     return obj;
   },
   fromAminoMsg(object: TxDecodeAminoResponseAminoMsg): TxDecodeAminoResponse {
@@ -2856,3 +2874,5 @@ export const TxDecodeAminoResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(TxDecodeAminoResponse.typeUrl, TxDecodeAminoResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(TxDecodeAminoResponse.aminoType, TxDecodeAminoResponse.typeUrl);

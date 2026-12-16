@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * Op is a message describing a benchmark operation.
  * @name Op
@@ -179,13 +180,13 @@ export const Op = {
   },
   toAmino(message: Op): OpAmino {
     const obj: any = {};
-    obj.seed = message.seed !== BigInt(0) ? message.seed?.toString() : undefined;
-    obj.actor = message.actor === "" ? undefined : message.actor;
-    obj.key_length = message.keyLength !== BigInt(0) ? message.keyLength?.toString() : undefined;
-    obj.value_length = message.valueLength !== BigInt(0) ? message.valueLength?.toString() : undefined;
-    obj.iterations = message.iterations === 0 ? undefined : message.iterations;
-    obj.delete = message.delete === false ? undefined : message.delete;
-    obj.exists = message.exists === false ? undefined : message.exists;
+    obj.seed = message.seed ? message.seed.toString() : undefined;
+    obj.actor = message.actor ? message.actor : undefined;
+    obj.key_length = message.keyLength ? message.keyLength.toString() : undefined;
+    obj.value_length = message.valueLength ? message.valueLength.toString() : undefined;
+    obj.iterations = message.iterations ? message.iterations : undefined;
+    obj.delete = message.delete ? true : undefined;
+    obj.exists = message.exists ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: OpAminoMsg): Op {
@@ -211,3 +212,5 @@ export const Op = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(Op.typeUrl, Op);
+GlobalDecoderRegistry.registerAminoProtoMapping(Op.aminoType, Op.typeUrl);

@@ -1,5 +1,6 @@
 //@ts-nocheck
 import { BinaryReader, BinaryWriter } from "../../../binary";
+import { GlobalDecoderRegistry } from "../../../registry";
 /**
  * QueryGetCountRequest defines the request type for querying x/mock count.
  * @name QueryGetCountRequest
@@ -137,6 +138,8 @@ export const QueryGetCountRequest = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGetCountRequest.typeUrl, QueryGetCountRequest);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGetCountRequest.aminoType, QueryGetCountRequest.typeUrl);
 function createBaseQueryGetCountResponse(): QueryGetCountResponse {
   return {
     totalCount: BigInt(0)
@@ -197,7 +200,7 @@ export const QueryGetCountResponse = {
   },
   toAmino(message: QueryGetCountResponse): QueryGetCountResponseAmino {
     const obj: any = {};
-    obj.total_count = message.totalCount !== BigInt(0) ? message.totalCount?.toString() : undefined;
+    obj.total_count = message.totalCount ? message.totalCount.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryGetCountResponseAminoMsg): QueryGetCountResponse {
@@ -223,3 +226,5 @@ export const QueryGetCountResponse = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(QueryGetCountResponse.typeUrl, QueryGetCountResponse);
+GlobalDecoderRegistry.registerAminoProtoMapping(QueryGetCountResponse.aminoType, QueryGetCountResponse.typeUrl);

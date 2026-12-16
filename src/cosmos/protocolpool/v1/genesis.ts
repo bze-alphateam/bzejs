@@ -123,12 +123,8 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    if (message.continuousFunds) {
-      obj.continuous_funds = message.continuousFunds.map(e => e ? ContinuousFund.toAmino(e) : undefined);
-    } else {
-      obj.continuous_funds = message.continuousFunds;
-    }
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
+    obj.continuous_funds = message.continuousFunds?.length ? message.continuousFunds.map(e => e ? ContinuousFund.toAmino(e) : undefined) : undefined;
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -160,3 +156,5 @@ export const GenesisState = {
     Params.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);
+GlobalDecoderRegistry.registerAminoProtoMapping(GenesisState.aminoType, GenesisState.typeUrl);

@@ -171,33 +171,13 @@ export const GenesisState = {
   },
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
-    obj.params = message.params ? Params.toAmino(message.params) : undefined;
-    if (message.rateLimits) {
-      obj.rate_limits = message.rateLimits.map(e => e ? RateLimit.toAmino(e) : undefined);
-    } else {
-      obj.rate_limits = message.rateLimits;
-    }
-    if (message.whitelistedAddressPairs) {
-      obj.whitelisted_address_pairs = message.whitelistedAddressPairs.map(e => e ? WhitelistedAddressPair.toAmino(e) : undefined);
-    } else {
-      obj.whitelisted_address_pairs = message.whitelistedAddressPairs;
-    }
-    if (message.blacklistedDenoms) {
-      obj.blacklisted_denoms = message.blacklistedDenoms.map(e => e);
-    } else {
-      obj.blacklisted_denoms = message.blacklistedDenoms;
-    }
-    if (message.pendingSendPacketSequenceNumbers) {
-      obj.pending_send_packet_sequence_numbers = message.pendingSendPacketSequenceNumbers.map(e => e);
-    } else {
-      obj.pending_send_packet_sequence_numbers = message.pendingSendPacketSequenceNumbers;
-    }
-    obj.hour_epoch = message.hourEpoch ? HourEpoch.toAmino(message.hourEpoch) : undefined;
-    if (message.pendingRecvPacketSequenceNumbers) {
-      obj.pending_recv_packet_sequence_numbers = message.pendingRecvPacketSequenceNumbers.map(e => e);
-    } else {
-      obj.pending_recv_packet_sequence_numbers = message.pendingRecvPacketSequenceNumbers;
-    }
+    obj.params = Params.toAmino(message.params ?? Params.fromPartial({}));
+    obj.rate_limits = message.rateLimits?.length ? message.rateLimits.map(e => e ? RateLimit.toAmino(e) : undefined) : undefined;
+    obj.whitelisted_address_pairs = message.whitelistedAddressPairs?.length ? message.whitelistedAddressPairs.map(e => e ? WhitelistedAddressPair.toAmino(e) : undefined) : undefined;
+    obj.blacklisted_denoms = message.blacklistedDenoms?.length ? message.blacklistedDenoms.map(e => e) : undefined;
+    obj.pending_send_packet_sequence_numbers = message.pendingSendPacketSequenceNumbers?.length ? message.pendingSendPacketSequenceNumbers.map(e => e) : undefined;
+    obj.hour_epoch = HourEpoch.toAmino(message.hourEpoch ?? HourEpoch.fromPartial({}));
+    obj.pending_recv_packet_sequence_numbers = message.pendingRecvPacketSequenceNumbers?.length ? message.pendingRecvPacketSequenceNumbers.map(e => e) : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {
@@ -225,3 +205,4 @@ export const GenesisState = {
     HourEpoch.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(GenesisState.typeUrl, GenesisState);

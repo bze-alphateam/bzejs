@@ -135,9 +135,9 @@ export const Block = {
   },
   toAmino(message: Block): BlockAmino {
     const obj: any = {};
-    obj.header = message.header ? Header.toAmino(message.header) : undefined;
-    obj.data = message.data ? Data.toAmino(message.data) : undefined;
-    obj.evidence = message.evidence ? EvidenceList.toAmino(message.evidence) : undefined;
+    obj.header = Header.toAmino(message.header ?? Header.fromPartial({}));
+    obj.data = Data.toAmino(message.data ?? Data.fromPartial({}));
+    obj.evidence = EvidenceList.toAmino(message.evidence ?? EvidenceList.fromPartial({}));
     obj.last_commit = message.lastCommit ? Commit.toAmino(message.lastCommit) : undefined;
     return obj;
   },
@@ -166,3 +166,4 @@ export const Block = {
     Commit.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Block.typeUrl, Block);

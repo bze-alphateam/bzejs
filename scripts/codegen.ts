@@ -5,6 +5,7 @@ import { rimrafSync as rimraf } from 'rimraf';
 
 import { AMINO_MAP } from './aminos';
 import { patchAmino } from './patch-amino';
+import { loadProtoFiles, qualifySamePackageTypes } from './proto-annotations';
 
 const protoDirs: string[] = [join(__dirname, '/../protos')];
 const outPath: string = join(__dirname, '../src');
@@ -20,10 +21,13 @@ export const options: TelescopeInput = {
     interfaces: {
       enabled: true,
       useUnionTypes: true,
-      useGlobalDecoderRegistry: true
+      useGlobalDecoderRegistry: true,
+      registerAllDecodersToGlobal: true
     },
     prototypes: {
       enabled: true,
+      // resolve same-package field types the way protoc does (see proto-annotations.ts)
+      patch: qualifySamePackageTypes(loadProtoFiles(protoDirs[0])),
       excluded: {
         packages: [
           'ibc.applications.fee.v1', // issue with parsing protos (LCD routes with nested objects in params)

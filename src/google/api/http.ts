@@ -1140,12 +1140,8 @@ export const Http = {
   },
   toAmino(message: Http): HttpAmino {
     const obj: any = {};
-    if (message.rules) {
-      obj.rules = message.rules.map(e => e ? HttpRule.toAmino(e) : undefined);
-    } else {
-      obj.rules = message.rules;
-    }
-    obj.fully_decode_reserved_expansion = message.fullyDecodeReservedExpansion === false ? undefined : message.fullyDecodeReservedExpansion;
+    obj.rules = message.rules?.length ? message.rules.map(e => e ? HttpRule.toAmino(e) : undefined) : undefined;
+    obj.fully_decode_reserved_expansion = message.fullyDecodeReservedExpansion ? true : undefined;
     return obj;
   },
   fromAminoMsg(object: HttpAminoMsg): Http {
@@ -1170,6 +1166,7 @@ export const Http = {
     HttpRule.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(Http.typeUrl, Http);
 function createBaseHttpRule(): HttpRule {
   return {
     selector: "",
@@ -1589,20 +1586,16 @@ export const HttpRule = {
   },
   toAmino(message: HttpRule): HttpRuleAmino {
     const obj: any = {};
-    obj.selector = message.selector === "" ? undefined : message.selector;
+    obj.selector = message.selector ? message.selector : undefined;
     obj.get = message.get === null ? undefined : message.get;
     obj.put = message.put === null ? undefined : message.put;
     obj.post = message.post === null ? undefined : message.post;
     obj.delete = message.delete === null ? undefined : message.delete;
     obj.patch = message.patch === null ? undefined : message.patch;
     obj.custom = message.custom ? CustomHttpPattern.toAmino(message.custom) : undefined;
-    obj.body = message.body === "" ? undefined : message.body;
-    obj.response_body = message.responseBody === "" ? undefined : message.responseBody;
-    if (message.additionalBindings) {
-      obj.additional_bindings = message.additionalBindings.map(e => e ? HttpRule.toAmino(e) : undefined);
-    } else {
-      obj.additional_bindings = message.additionalBindings;
-    }
+    obj.body = message.body ? message.body : undefined;
+    obj.response_body = message.responseBody ? message.responseBody : undefined;
+    obj.additional_bindings = message.additionalBindings?.length ? message.additionalBindings.map(e => e ? HttpRule.toAmino(e) : undefined) : undefined;
     return obj;
   },
   fromAminoMsg(object: HttpRuleAminoMsg): HttpRule {
@@ -1628,6 +1621,7 @@ export const HttpRule = {
     HttpRule.registerTypeUrl();
   }
 };
+GlobalDecoderRegistry.registerAminoCodec(HttpRule.typeUrl, HttpRule);
 function createBaseCustomHttpPattern(): CustomHttpPattern {
   return {
     kind: "",
@@ -1698,8 +1692,8 @@ export const CustomHttpPattern = {
   },
   toAmino(message: CustomHttpPattern): CustomHttpPatternAmino {
     const obj: any = {};
-    obj.kind = message.kind === "" ? undefined : message.kind;
-    obj.path = message.path === "" ? undefined : message.path;
+    obj.kind = message.kind ? message.kind : undefined;
+    obj.path = message.path ? message.path : undefined;
     return obj;
   },
   fromAminoMsg(object: CustomHttpPatternAminoMsg): CustomHttpPattern {
@@ -1719,3 +1713,4 @@ export const CustomHttpPattern = {
   },
   registerTypeUrl() {}
 };
+GlobalDecoderRegistry.registerAminoCodec(CustomHttpPattern.typeUrl, CustomHttpPattern);
