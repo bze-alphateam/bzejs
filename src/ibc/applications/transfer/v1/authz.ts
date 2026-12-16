@@ -277,7 +277,7 @@ function createBaseTransferAuthorization(): TransferAuthorization {
  */
 export const TransferAuthorization = {
   typeUrl: "/ibc.applications.transfer.v1.TransferAuthorization",
-  aminoType: "cosmos-sdk/TransferAuthorization",
+  aminoType: "/ibc.applications.transfer.v1.TransferAuthorization",
   is(o: any): o is TransferAuthorization {
     return o && (o.$typeUrl === TransferAuthorization.typeUrl || Array.isArray(o.allocations) && (!o.allocations.length || Allocation.is(o.allocations[0])));
   },
@@ -330,7 +330,7 @@ export const TransferAuthorization = {
   },
   toAminoMsg(message: TransferAuthorization): TransferAuthorizationAminoMsg {
     return {
-      type: "cosmos-sdk/TransferAuthorization",
+      type: "/ibc.applications.transfer.v1.TransferAuthorization",
       value: TransferAuthorization.toAmino(message)
     };
   },

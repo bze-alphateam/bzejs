@@ -258,9 +258,12 @@ function fixAminoTypes(file: string, content: string, messages: Map<string, Prot
       // telescope drops the parent of nested messages from their type URL; only check top-level ones
       if (!msg.tsName.includes('_') && typeUrl !== `/${msg.fullName}`) fail(`type URL ${typeUrl} of ${name} does not match ${msg.fullName}`);
       const name_ = msg.options['(amino.name)'] as string | undefined;
-      // only messages a transaction can carry (they name a signer) fall back to the type URL;
-      // other types keep telescope's names, which nothing signs
-      if (name_ === undefined && msg.options['(cosmos.msg.v1.signer)'] === undefined) return whole;
+      // only types a transaction can carry (messages naming a signer, and the interface
+      // implementations packed in an Any) fall back to the type URL; other types keep
+      // telescope's names, which nothing signs
+      const signable = msg.options['(cosmos.msg.v1.signer)'] !== undefined
+        || msg.options['(cosmos_proto.implements_interface)'] !== undefined;
+      if (name_ === undefined && !signable) return whole;
       const want = name_ ?? typeUrl;
       if (want === aminoType) return whole;
       renames.push([name, aminoType, want]);

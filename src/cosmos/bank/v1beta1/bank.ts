@@ -826,7 +826,7 @@ function createBaseSupply(): Supply {
  */
 export const Supply = {
   typeUrl: "/cosmos.bank.v1beta1.Supply",
-  aminoType: "cosmos-sdk/Supply",
+  aminoType: "/cosmos.bank.v1beta1.Supply",
   is(o: any): o is Supply {
     return o && (o.$typeUrl === Supply.typeUrl || Array.isArray(o.total) && (!o.total.length || Coin.is(o.total[0])));
   },
@@ -879,7 +879,7 @@ export const Supply = {
   },
   toAminoMsg(message: Supply): SupplyAminoMsg {
     return {
-      type: "cosmos-sdk/Supply",
+      type: "/cosmos.bank.v1beta1.Supply",
       value: Supply.toAmino(message)
     };
   },

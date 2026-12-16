@@ -1438,7 +1438,7 @@ function createBaseCommunityPoolSpendProposal(): CommunityPoolSpendProposal {
  */
 export const CommunityPoolSpendProposal = {
   typeUrl: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposal",
-  aminoType: "cosmos-sdk/CommunityPoolSpendProposal",
+  aminoType: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposal",
   is(o: any): o is CommunityPoolSpendProposal {
     return o && (o.$typeUrl === CommunityPoolSpendProposal.typeUrl || typeof o.title === "string" && typeof o.description === "string" && typeof o.recipient === "string" && Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -1524,7 +1524,7 @@ export const CommunityPoolSpendProposal = {
   },
   toAminoMsg(message: CommunityPoolSpendProposal): CommunityPoolSpendProposalAminoMsg {
     return {
-      type: "cosmos-sdk/CommunityPoolSpendProposal",
+      type: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposal",
       value: CommunityPoolSpendProposal.toAmino(message)
     };
   },
@@ -1791,7 +1791,7 @@ function createBaseCommunityPoolSpendProposalWithDeposit(): CommunityPoolSpendPr
  */
 export const CommunityPoolSpendProposalWithDeposit = {
   typeUrl: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposalWithDeposit",
-  aminoType: "cosmos-sdk/CommunityPoolSpendProposalWithDeposit",
+  aminoType: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposalWithDeposit",
   is(o: any): o is CommunityPoolSpendProposalWithDeposit {
     return o && (o.$typeUrl === CommunityPoolSpendProposalWithDeposit.typeUrl || typeof o.title === "string" && typeof o.description === "string" && typeof o.recipient === "string" && typeof o.amount === "string" && typeof o.deposit === "string");
   },
@@ -1890,7 +1890,7 @@ export const CommunityPoolSpendProposalWithDeposit = {
   },
   toAminoMsg(message: CommunityPoolSpendProposalWithDeposit): CommunityPoolSpendProposalWithDepositAminoMsg {
     return {
-      type: "cosmos-sdk/CommunityPoolSpendProposalWithDeposit",
+      type: "/cosmos.distribution.v1beta1.CommunityPoolSpendProposalWithDeposit",
       value: CommunityPoolSpendProposalWithDeposit.toAmino(message)
     };
   },

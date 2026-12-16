@@ -57,7 +57,7 @@ function createBaseInterchainAccount(): InterchainAccount {
  */
 export const InterchainAccount = {
   typeUrl: "/ibc.applications.interchain_accounts.v1.InterchainAccount",
-  aminoType: "cosmos-sdk/InterchainAccount",
+  aminoType: "/ibc.applications.interchain_accounts.v1.InterchainAccount",
   is(o: any): o is InterchainAccount {
     return o && (o.$typeUrl === InterchainAccount.typeUrl || typeof o.accountOwner === "string");
   },
@@ -123,7 +123,7 @@ export const InterchainAccount = {
   },
   toAminoMsg(message: InterchainAccount): InterchainAccountAminoMsg {
     return {
-      type: "cosmos-sdk/InterchainAccount",
+      type: "/ibc.applications.interchain_accounts.v1.InterchainAccount",
       value: InterchainAccount.toAmino(message)
     };
   },
