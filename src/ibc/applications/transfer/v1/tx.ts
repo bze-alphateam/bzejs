@@ -463,7 +463,7 @@ function createBaseMsgTransferResponse(): MsgTransferResponse {
  */
 export const MsgTransferResponse = {
   typeUrl: "/ibc.applications.transfer.v1.MsgTransferResponse",
-  aminoType: "cosmos-sdk/MsgTransferResponse",
+  aminoType: "/ibc.applications.transfer.v1.MsgTransferResponse",
   is(o: any): o is MsgTransferResponse {
     return o && (o.$typeUrl === MsgTransferResponse.typeUrl || typeof o.sequence === "bigint");
   },
@@ -518,7 +518,7 @@ export const MsgTransferResponse = {
   },
   toAminoMsg(message: MsgTransferResponse): MsgTransferResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgTransferResponse",
+      type: "/ibc.applications.transfer.v1.MsgTransferResponse",
       value: MsgTransferResponse.toAmino(message)
     };
   },
@@ -655,7 +655,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/ibc.applications.transfer.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/ibc.applications.transfer.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -699,7 +699,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/ibc.applications.transfer.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },

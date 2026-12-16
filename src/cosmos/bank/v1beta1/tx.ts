@@ -466,7 +466,7 @@ function createBaseMsgSendResponse(): MsgSendResponse {
  */
 export const MsgSendResponse = {
   typeUrl: "/cosmos.bank.v1beta1.MsgSendResponse",
-  aminoType: "cosmos-sdk/MsgSendResponse",
+  aminoType: "/cosmos.bank.v1beta1.MsgSendResponse",
   is(o: any): o is MsgSendResponse {
     return o && o.$typeUrl === MsgSendResponse.typeUrl;
   },
@@ -510,7 +510,7 @@ export const MsgSendResponse = {
   },
   toAminoMsg(message: MsgSendResponse): MsgSendResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSendResponse",
+      type: "/cosmos.bank.v1beta1.MsgSendResponse",
       value: MsgSendResponse.toAmino(message)
     };
   },
@@ -643,7 +643,7 @@ function createBaseMsgMultiSendResponse(): MsgMultiSendResponse {
  */
 export const MsgMultiSendResponse = {
   typeUrl: "/cosmos.bank.v1beta1.MsgMultiSendResponse",
-  aminoType: "cosmos-sdk/MsgMultiSendResponse",
+  aminoType: "/cosmos.bank.v1beta1.MsgMultiSendResponse",
   is(o: any): o is MsgMultiSendResponse {
     return o && o.$typeUrl === MsgMultiSendResponse.typeUrl;
   },
@@ -687,7 +687,7 @@ export const MsgMultiSendResponse = {
   },
   toAminoMsg(message: MsgMultiSendResponse): MsgMultiSendResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgMultiSendResponse",
+      type: "/cosmos.bank.v1beta1.MsgMultiSendResponse",
       value: MsgMultiSendResponse.toAmino(message)
     };
   },
@@ -824,7 +824,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/cosmos.bank.v1beta1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/cosmos.bank.v1beta1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -868,7 +868,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/cosmos.bank.v1beta1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },
@@ -1016,7 +1016,7 @@ function createBaseMsgSetSendEnabledResponse(): MsgSetSendEnabledResponse {
  */
 export const MsgSetSendEnabledResponse = {
   typeUrl: "/cosmos.bank.v1beta1.MsgSetSendEnabledResponse",
-  aminoType: "cosmos-sdk/MsgSetSendEnabledResponse",
+  aminoType: "/cosmos.bank.v1beta1.MsgSetSendEnabledResponse",
   is(o: any): o is MsgSetSendEnabledResponse {
     return o && o.$typeUrl === MsgSetSendEnabledResponse.typeUrl;
   },
@@ -1060,7 +1060,7 @@ export const MsgSetSendEnabledResponse = {
   },
   toAminoMsg(message: MsgSetSendEnabledResponse): MsgSetSendEnabledResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSetSendEnabledResponse",
+      type: "/cosmos.bank.v1beta1.MsgSetSendEnabledResponse",
       value: MsgSetSendEnabledResponse.toAmino(message)
     };
   },

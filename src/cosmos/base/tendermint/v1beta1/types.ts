@@ -214,7 +214,7 @@ function createBaseBlock(): Block {
  */
 export const Block = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.Block",
-  aminoType: "cosmos-sdk/Block",
+  aminoType: "/cosmos.base.tendermint.v1beta1.Block",
   is(o: any): o is Block {
     return o && (o.$typeUrl === Block.typeUrl || Header.is(o.header) && Data.is(o.data) && EvidenceList.is(o.evidence));
   },
@@ -302,7 +302,7 @@ export const Block = {
   },
   toAminoMsg(message: Block): BlockAminoMsg {
     return {
-      type: "cosmos-sdk/Block",
+      type: "/cosmos.base.tendermint.v1beta1.Block",
       value: Block.toAmino(message)
     };
   },
@@ -356,7 +356,7 @@ function createBaseHeader(): Header {
  */
 export const Header = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.Header",
-  aminoType: "cosmos-sdk/Header",
+  aminoType: "/cosmos.base.tendermint.v1beta1.Header",
   is(o: any): o is Header {
     return o && (o.$typeUrl === Header.typeUrl || Consensus.is(o.version) && typeof o.chainId === "string" && typeof o.height === "bigint" && Timestamp.is(o.time) && BlockID.is(o.lastBlockId) && (o.lastCommitHash instanceof Uint8Array || typeof o.lastCommitHash === "string") && (o.dataHash instanceof Uint8Array || typeof o.dataHash === "string") && (o.validatorsHash instanceof Uint8Array || typeof o.validatorsHash === "string") && (o.nextValidatorsHash instanceof Uint8Array || typeof o.nextValidatorsHash === "string") && (o.consensusHash instanceof Uint8Array || typeof o.consensusHash === "string") && (o.appHash instanceof Uint8Array || typeof o.appHash === "string") && (o.lastResultsHash instanceof Uint8Array || typeof o.lastResultsHash === "string") && (o.evidenceHash instanceof Uint8Array || typeof o.evidenceHash === "string") && typeof o.proposerAddress === "string");
   },
@@ -554,7 +554,7 @@ export const Header = {
   },
   toAminoMsg(message: Header): HeaderAminoMsg {
     return {
-      type: "cosmos-sdk/Header",
+      type: "/cosmos.base.tendermint.v1beta1.Header",
       value: Header.toAmino(message)
     };
   },

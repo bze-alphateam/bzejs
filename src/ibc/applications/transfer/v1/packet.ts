@@ -103,7 +103,7 @@ function createBaseFungibleTokenPacketData(): FungibleTokenPacketData {
  */
 export const FungibleTokenPacketData = {
   typeUrl: "/ibc.applications.transfer.v1.FungibleTokenPacketData",
-  aminoType: "cosmos-sdk/FungibleTokenPacketData",
+  aminoType: "/ibc.applications.transfer.v1.FungibleTokenPacketData",
   is(o: any): o is FungibleTokenPacketData {
     return o && (o.$typeUrl === FungibleTokenPacketData.typeUrl || typeof o.denom === "string" && typeof o.amount === "string" && typeof o.sender === "string" && typeof o.receiver === "string" && typeof o.memo === "string");
   },
@@ -202,7 +202,7 @@ export const FungibleTokenPacketData = {
   },
   toAminoMsg(message: FungibleTokenPacketData): FungibleTokenPacketDataAminoMsg {
     return {
-      type: "cosmos-sdk/FungibleTokenPacketData",
+      type: "/ibc.applications.transfer.v1.FungibleTokenPacketData",
       value: FungibleTokenPacketData.toAmino(message)
     };
   },

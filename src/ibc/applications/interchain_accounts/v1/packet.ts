@@ -132,7 +132,7 @@ function createBaseInterchainAccountPacketData(): InterchainAccountPacketData {
  */
 export const InterchainAccountPacketData = {
   typeUrl: "/ibc.applications.interchain_accounts.v1.InterchainAccountPacketData",
-  aminoType: "cosmos-sdk/InterchainAccountPacketData",
+  aminoType: "/ibc.applications.interchain_accounts.v1.InterchainAccountPacketData",
   is(o: any): o is InterchainAccountPacketData {
     return o && (o.$typeUrl === InterchainAccountPacketData.typeUrl || isSet(o.type) && (o.data instanceof Uint8Array || typeof o.data === "string") && typeof o.memo === "string");
   },
@@ -209,7 +209,7 @@ export const InterchainAccountPacketData = {
   },
   toAminoMsg(message: InterchainAccountPacketData): InterchainAccountPacketDataAminoMsg {
     return {
-      type: "cosmos-sdk/InterchainAccountPacketData",
+      type: "/ibc.applications.interchain_accounts.v1.InterchainAccountPacketData",
       value: InterchainAccountPacketData.toAmino(message)
     };
   },
@@ -242,7 +242,7 @@ function createBaseCosmosTx(): CosmosTx {
  */
 export const CosmosTx = {
   typeUrl: "/ibc.applications.interchain_accounts.v1.CosmosTx",
-  aminoType: "cosmos-sdk/CosmosTx",
+  aminoType: "/ibc.applications.interchain_accounts.v1.CosmosTx",
   is(o: any): o is CosmosTx {
     return o && (o.$typeUrl === CosmosTx.typeUrl || Array.isArray(o.messages) && (!o.messages.length || Any.is(o.messages[0])));
   },
@@ -295,7 +295,7 @@ export const CosmosTx = {
   },
   toAminoMsg(message: CosmosTx): CosmosTxAminoMsg {
     return {
-      type: "cosmos-sdk/CosmosTx",
+      type: "/ibc.applications.interchain_accounts.v1.CosmosTx",
       value: CosmosTx.toAmino(message)
     };
   },

@@ -160,7 +160,7 @@ function createBaseListenFinalizeBlockRequest(): ListenFinalizeBlockRequest {
  */
 export const ListenFinalizeBlockRequest = {
   typeUrl: "/cosmos.store.streaming.abci.ListenFinalizeBlockRequest",
-  aminoType: "cosmos-sdk/ListenFinalizeBlockRequest",
+  aminoType: "/cosmos.store.streaming.abci.ListenFinalizeBlockRequest",
   is(o: any): o is ListenFinalizeBlockRequest {
     return o && o.$typeUrl === ListenFinalizeBlockRequest.typeUrl;
   },
@@ -226,7 +226,7 @@ export const ListenFinalizeBlockRequest = {
   },
   toAminoMsg(message: ListenFinalizeBlockRequest): ListenFinalizeBlockRequestAminoMsg {
     return {
-      type: "cosmos-sdk/ListenFinalizeBlockRequest",
+      type: "/cosmos.store.streaming.abci.ListenFinalizeBlockRequest",
       value: ListenFinalizeBlockRequest.toAmino(message)
     };
   },
@@ -263,7 +263,7 @@ function createBaseListenFinalizeBlockResponse(): ListenFinalizeBlockResponse {
  */
 export const ListenFinalizeBlockResponse = {
   typeUrl: "/cosmos.store.streaming.abci.ListenFinalizeBlockResponse",
-  aminoType: "cosmos-sdk/ListenFinalizeBlockResponse",
+  aminoType: "/cosmos.store.streaming.abci.ListenFinalizeBlockResponse",
   is(o: any): o is ListenFinalizeBlockResponse {
     return o && o.$typeUrl === ListenFinalizeBlockResponse.typeUrl;
   },
@@ -307,7 +307,7 @@ export const ListenFinalizeBlockResponse = {
   },
   toAminoMsg(message: ListenFinalizeBlockResponse): ListenFinalizeBlockResponseAminoMsg {
     return {
-      type: "cosmos-sdk/ListenFinalizeBlockResponse",
+      type: "/cosmos.store.streaming.abci.ListenFinalizeBlockResponse",
       value: ListenFinalizeBlockResponse.toAmino(message)
     };
   },
@@ -342,7 +342,7 @@ function createBaseListenCommitRequest(): ListenCommitRequest {
  */
 export const ListenCommitRequest = {
   typeUrl: "/cosmos.store.streaming.abci.ListenCommitRequest",
-  aminoType: "cosmos-sdk/ListenCommitRequest",
+  aminoType: "/cosmos.store.streaming.abci.ListenCommitRequest",
   is(o: any): o is ListenCommitRequest {
     return o && (o.$typeUrl === ListenCommitRequest.typeUrl || typeof o.blockHeight === "bigint" && Array.isArray(o.changeSet) && (!o.changeSet.length || StoreKVPair.is(o.changeSet[0])));
   },
@@ -417,7 +417,7 @@ export const ListenCommitRequest = {
   },
   toAminoMsg(message: ListenCommitRequest): ListenCommitRequestAminoMsg {
     return {
-      type: "cosmos-sdk/ListenCommitRequest",
+      type: "/cosmos.store.streaming.abci.ListenCommitRequest",
       value: ListenCommitRequest.toAmino(message)
     };
   },
@@ -454,7 +454,7 @@ function createBaseListenCommitResponse(): ListenCommitResponse {
  */
 export const ListenCommitResponse = {
   typeUrl: "/cosmos.store.streaming.abci.ListenCommitResponse",
-  aminoType: "cosmos-sdk/ListenCommitResponse",
+  aminoType: "/cosmos.store.streaming.abci.ListenCommitResponse",
   is(o: any): o is ListenCommitResponse {
     return o && o.$typeUrl === ListenCommitResponse.typeUrl;
   },
@@ -498,7 +498,7 @@ export const ListenCommitResponse = {
   },
   toAminoMsg(message: ListenCommitResponse): ListenCommitResponseAminoMsg {
     return {
-      type: "cosmos-sdk/ListenCommitResponse",
+      type: "/cosmos.store.streaming.abci.ListenCommitResponse",
       value: ListenCommitResponse.toAmino(message)
     };
   },

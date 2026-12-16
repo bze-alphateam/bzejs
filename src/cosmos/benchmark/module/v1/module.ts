@@ -180,7 +180,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.benchmark.module.v1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.benchmark.module.v1.Module",
   is(o: any): o is Module {
     return o && o.$typeUrl === Module.typeUrl;
   },
@@ -235,7 +235,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.benchmark.module.v1.Module",
       value: Module.toAmino(message)
     };
   },
@@ -283,7 +283,7 @@ function createBaseGeneratorParams(): GeneratorParams {
  */
 export const GeneratorParams = {
   typeUrl: "/cosmos.benchmark.module.v1.GeneratorParams",
-  aminoType: "cosmos-sdk/GeneratorParams",
+  aminoType: "/cosmos.benchmark.module.v1.GeneratorParams",
   is(o: any): o is GeneratorParams {
     return o && (o.$typeUrl === GeneratorParams.typeUrl || typeof o.seed === "bigint" && typeof o.bucketCount === "bigint" && typeof o.keyMean === "bigint" && typeof o.keyStdDev === "bigint" && typeof o.valueMean === "bigint" && typeof o.valueStdDev === "bigint" && typeof o.genesisCount === "bigint" && typeof o.insertWeight === "number" && typeof o.updateWeight === "number" && typeof o.getWeight === "number" && typeof o.deleteWeight === "number");
   },
@@ -448,7 +448,7 @@ export const GeneratorParams = {
   },
   toAminoMsg(message: GeneratorParams): GeneratorParamsAminoMsg {
     return {
-      type: "cosmos-sdk/GeneratorParams",
+      type: "/cosmos.benchmark.module.v1.GeneratorParams",
       value: GeneratorParams.toAmino(message)
     };
   },

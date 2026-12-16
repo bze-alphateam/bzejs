@@ -209,7 +209,7 @@ function createBaseEpochInfo(): EpochInfo {
  */
 export const EpochInfo = {
   typeUrl: "/cosmos.epochs.v1beta1.EpochInfo",
-  aminoType: "cosmos-sdk/EpochInfo",
+  aminoType: "/cosmos.epochs.v1beta1.EpochInfo",
   is(o: any): o is EpochInfo {
     return o && (o.$typeUrl === EpochInfo.typeUrl || typeof o.identifier === "string" && Timestamp.is(o.startTime) && Duration.is(o.duration) && typeof o.currentEpoch === "bigint" && Timestamp.is(o.currentEpochStartTime) && typeof o.epochCountingStarted === "boolean" && typeof o.currentEpochStartHeight === "bigint");
   },
@@ -330,7 +330,7 @@ export const EpochInfo = {
   },
   toAminoMsg(message: EpochInfo): EpochInfoAminoMsg {
     return {
-      type: "cosmos-sdk/EpochInfo",
+      type: "/cosmos.epochs.v1beta1.EpochInfo",
       value: EpochInfo.toAmino(message)
     };
   },
@@ -363,7 +363,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.epochs.v1beta1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.epochs.v1beta1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.epochs) && (!o.epochs.length || EpochInfo.is(o.epochs[0])));
   },
@@ -416,7 +416,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.epochs.v1beta1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },

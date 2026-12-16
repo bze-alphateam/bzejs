@@ -425,7 +425,7 @@ function createBaseQueryCurrentPlanRequest(): QueryCurrentPlanRequest {
  */
 export const QueryCurrentPlanRequest = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryCurrentPlanRequest",
-  aminoType: "cosmos-sdk/QueryCurrentPlanRequest",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryCurrentPlanRequest",
   is(o: any): o is QueryCurrentPlanRequest {
     return o && o.$typeUrl === QueryCurrentPlanRequest.typeUrl;
   },
@@ -469,7 +469,7 @@ export const QueryCurrentPlanRequest = {
   },
   toAminoMsg(message: QueryCurrentPlanRequest): QueryCurrentPlanRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCurrentPlanRequest",
+      type: "/cosmos.upgrade.v1beta1.QueryCurrentPlanRequest",
       value: QueryCurrentPlanRequest.toAmino(message)
     };
   },
@@ -503,7 +503,7 @@ function createBaseQueryCurrentPlanResponse(): QueryCurrentPlanResponse {
  */
 export const QueryCurrentPlanResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryCurrentPlanResponse",
-  aminoType: "cosmos-sdk/QueryCurrentPlanResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryCurrentPlanResponse",
   is(o: any): o is QueryCurrentPlanResponse {
     return o && o.$typeUrl === QueryCurrentPlanResponse.typeUrl;
   },
@@ -558,7 +558,7 @@ export const QueryCurrentPlanResponse = {
   },
   toAminoMsg(message: QueryCurrentPlanResponse): QueryCurrentPlanResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCurrentPlanResponse",
+      type: "/cosmos.upgrade.v1beta1.QueryCurrentPlanResponse",
       value: QueryCurrentPlanResponse.toAmino(message)
     };
   },
@@ -597,7 +597,7 @@ function createBaseQueryAppliedPlanRequest(): QueryAppliedPlanRequest {
  */
 export const QueryAppliedPlanRequest = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryAppliedPlanRequest",
-  aminoType: "cosmos-sdk/QueryAppliedPlanRequest",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryAppliedPlanRequest",
   is(o: any): o is QueryAppliedPlanRequest {
     return o && (o.$typeUrl === QueryAppliedPlanRequest.typeUrl || typeof o.name === "string");
   },
@@ -652,7 +652,7 @@ export const QueryAppliedPlanRequest = {
   },
   toAminoMsg(message: QueryAppliedPlanRequest): QueryAppliedPlanRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAppliedPlanRequest",
+      type: "/cosmos.upgrade.v1beta1.QueryAppliedPlanRequest",
       value: QueryAppliedPlanRequest.toAmino(message)
     };
   },
@@ -686,7 +686,7 @@ function createBaseQueryAppliedPlanResponse(): QueryAppliedPlanResponse {
  */
 export const QueryAppliedPlanResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryAppliedPlanResponse",
-  aminoType: "cosmos-sdk/QueryAppliedPlanResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryAppliedPlanResponse",
   is(o: any): o is QueryAppliedPlanResponse {
     return o && (o.$typeUrl === QueryAppliedPlanResponse.typeUrl || typeof o.height === "bigint");
   },
@@ -741,7 +741,7 @@ export const QueryAppliedPlanResponse = {
   },
   toAminoMsg(message: QueryAppliedPlanResponse): QueryAppliedPlanResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAppliedPlanResponse",
+      type: "/cosmos.upgrade.v1beta1.QueryAppliedPlanResponse",
       value: QueryAppliedPlanResponse.toAmino(message)
     };
   },
@@ -776,7 +776,7 @@ function createBaseQueryUpgradedConsensusStateRequest(): QueryUpgradedConsensusS
  */
 export const QueryUpgradedConsensusStateRequest = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryUpgradedConsensusStateRequest",
-  aminoType: "cosmos-sdk/QueryUpgradedConsensusStateRequest",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryUpgradedConsensusStateRequest",
   is(o: any): o is QueryUpgradedConsensusStateRequest {
     return o && (o.$typeUrl === QueryUpgradedConsensusStateRequest.typeUrl || typeof o.lastHeight === "bigint");
   },
@@ -831,7 +831,7 @@ export const QueryUpgradedConsensusStateRequest = {
   },
   toAminoMsg(message: QueryUpgradedConsensusStateRequest): QueryUpgradedConsensusStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedConsensusStateRequest",
+      type: "/cosmos.upgrade.v1beta1.QueryUpgradedConsensusStateRequest",
       value: QueryUpgradedConsensusStateRequest.toAmino(message)
     };
   },
@@ -866,7 +866,7 @@ function createBaseQueryUpgradedConsensusStateResponse(): QueryUpgradedConsensus
  */
 export const QueryUpgradedConsensusStateResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryUpgradedConsensusStateResponse",
-  aminoType: "cosmos-sdk/QueryUpgradedConsensusStateResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryUpgradedConsensusStateResponse",
   is(o: any): o is QueryUpgradedConsensusStateResponse {
     return o && (o.$typeUrl === QueryUpgradedConsensusStateResponse.typeUrl || o.upgradedConsensusState instanceof Uint8Array || typeof o.upgradedConsensusState === "string");
   },
@@ -921,7 +921,7 @@ export const QueryUpgradedConsensusStateResponse = {
   },
   toAminoMsg(message: QueryUpgradedConsensusStateResponse): QueryUpgradedConsensusStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedConsensusStateResponse",
+      type: "/cosmos.upgrade.v1beta1.QueryUpgradedConsensusStateResponse",
       value: QueryUpgradedConsensusStateResponse.toAmino(message)
     };
   },
@@ -955,7 +955,7 @@ function createBaseQueryModuleVersionsRequest(): QueryModuleVersionsRequest {
  */
 export const QueryModuleVersionsRequest = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryModuleVersionsRequest",
-  aminoType: "cosmos-sdk/QueryModuleVersionsRequest",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryModuleVersionsRequest",
   is(o: any): o is QueryModuleVersionsRequest {
     return o && (o.$typeUrl === QueryModuleVersionsRequest.typeUrl || typeof o.moduleName === "string");
   },
@@ -1010,7 +1010,7 @@ export const QueryModuleVersionsRequest = {
   },
   toAminoMsg(message: QueryModuleVersionsRequest): QueryModuleVersionsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryModuleVersionsRequest",
+      type: "/cosmos.upgrade.v1beta1.QueryModuleVersionsRequest",
       value: QueryModuleVersionsRequest.toAmino(message)
     };
   },
@@ -1044,7 +1044,7 @@ function createBaseQueryModuleVersionsResponse(): QueryModuleVersionsResponse {
  */
 export const QueryModuleVersionsResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryModuleVersionsResponse",
-  aminoType: "cosmos-sdk/QueryModuleVersionsResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryModuleVersionsResponse",
   is(o: any): o is QueryModuleVersionsResponse {
     return o && (o.$typeUrl === QueryModuleVersionsResponse.typeUrl || Array.isArray(o.moduleVersions) && (!o.moduleVersions.length || ModuleVersion.is(o.moduleVersions[0])));
   },
@@ -1097,7 +1097,7 @@ export const QueryModuleVersionsResponse = {
   },
   toAminoMsg(message: QueryModuleVersionsResponse): QueryModuleVersionsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryModuleVersionsResponse",
+      type: "/cosmos.upgrade.v1beta1.QueryModuleVersionsResponse",
       value: QueryModuleVersionsResponse.toAmino(message)
     };
   },
@@ -1133,7 +1133,7 @@ function createBaseQueryAuthorityRequest(): QueryAuthorityRequest {
  */
 export const QueryAuthorityRequest = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryAuthorityRequest",
-  aminoType: "cosmos-sdk/QueryAuthorityRequest",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryAuthorityRequest",
   is(o: any): o is QueryAuthorityRequest {
     return o && o.$typeUrl === QueryAuthorityRequest.typeUrl;
   },
@@ -1177,7 +1177,7 @@ export const QueryAuthorityRequest = {
   },
   toAminoMsg(message: QueryAuthorityRequest): QueryAuthorityRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAuthorityRequest",
+      type: "/cosmos.upgrade.v1beta1.QueryAuthorityRequest",
       value: QueryAuthorityRequest.toAmino(message)
     };
   },
@@ -1210,7 +1210,7 @@ function createBaseQueryAuthorityResponse(): QueryAuthorityResponse {
  */
 export const QueryAuthorityResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.QueryAuthorityResponse",
-  aminoType: "cosmos-sdk/QueryAuthorityResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.QueryAuthorityResponse",
   is(o: any): o is QueryAuthorityResponse {
     return o && (o.$typeUrl === QueryAuthorityResponse.typeUrl || typeof o.address === "string");
   },
@@ -1265,7 +1265,7 @@ export const QueryAuthorityResponse = {
   },
   toAminoMsg(message: QueryAuthorityResponse): QueryAuthorityResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAuthorityResponse",
+      type: "/cosmos.upgrade.v1beta1.QueryAuthorityResponse",
       value: QueryAuthorityResponse.toAmino(message)
     };
   },

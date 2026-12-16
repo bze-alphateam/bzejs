@@ -382,7 +382,7 @@ function createBaseMsgStoreCodeResponse(): MsgStoreCodeResponse {
  */
 export const MsgStoreCodeResponse = {
   typeUrl: "/ibc.lightclients.wasm.v1.MsgStoreCodeResponse",
-  aminoType: "cosmos-sdk/MsgStoreCodeResponse",
+  aminoType: "/ibc.lightclients.wasm.v1.MsgStoreCodeResponse",
   is(o: any): o is MsgStoreCodeResponse {
     return o && (o.$typeUrl === MsgStoreCodeResponse.typeUrl || o.checksum instanceof Uint8Array || typeof o.checksum === "string");
   },
@@ -437,7 +437,7 @@ export const MsgStoreCodeResponse = {
   },
   toAminoMsg(message: MsgStoreCodeResponse): MsgStoreCodeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgStoreCodeResponse",
+      type: "/ibc.lightclients.wasm.v1.MsgStoreCodeResponse",
       value: MsgStoreCodeResponse.toAmino(message)
     };
   },
@@ -568,7 +568,7 @@ function createBaseMsgRemoveChecksumResponse(): MsgRemoveChecksumResponse {
  */
 export const MsgRemoveChecksumResponse = {
   typeUrl: "/ibc.lightclients.wasm.v1.MsgRemoveChecksumResponse",
-  aminoType: "cosmos-sdk/MsgRemoveChecksumResponse",
+  aminoType: "/ibc.lightclients.wasm.v1.MsgRemoveChecksumResponse",
   is(o: any): o is MsgRemoveChecksumResponse {
     return o && o.$typeUrl === MsgRemoveChecksumResponse.typeUrl;
   },
@@ -612,7 +612,7 @@ export const MsgRemoveChecksumResponse = {
   },
   toAminoMsg(message: MsgRemoveChecksumResponse): MsgRemoveChecksumResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRemoveChecksumResponse",
+      type: "/ibc.lightclients.wasm.v1.MsgRemoveChecksumResponse",
       value: MsgRemoveChecksumResponse.toAmino(message)
     };
   },
@@ -767,7 +767,7 @@ function createBaseMsgMigrateContractResponse(): MsgMigrateContractResponse {
  */
 export const MsgMigrateContractResponse = {
   typeUrl: "/ibc.lightclients.wasm.v1.MsgMigrateContractResponse",
-  aminoType: "cosmos-sdk/MsgMigrateContractResponse",
+  aminoType: "/ibc.lightclients.wasm.v1.MsgMigrateContractResponse",
   is(o: any): o is MsgMigrateContractResponse {
     return o && o.$typeUrl === MsgMigrateContractResponse.typeUrl;
   },
@@ -811,7 +811,7 @@ export const MsgMigrateContractResponse = {
   },
   toAminoMsg(message: MsgMigrateContractResponse): MsgMigrateContractResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgMigrateContractResponse",
+      type: "/ibc.lightclients.wasm.v1.MsgMigrateContractResponse",
       value: MsgMigrateContractResponse.toAmino(message)
     };
   },

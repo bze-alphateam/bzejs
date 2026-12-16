@@ -517,7 +517,7 @@ function createBaseSendEnabled(): SendEnabled {
  */
 export const SendEnabled = {
   typeUrl: "/cosmos.bank.v1beta1.SendEnabled",
-  aminoType: "cosmos-sdk/SendEnabled",
+  aminoType: "/cosmos.bank.v1beta1.SendEnabled",
   is(o: any): o is SendEnabled {
     return o && (o.$typeUrl === SendEnabled.typeUrl || typeof o.denom === "string" && typeof o.enabled === "boolean");
   },
@@ -583,7 +583,7 @@ export const SendEnabled = {
   },
   toAminoMsg(message: SendEnabled): SendEnabledAminoMsg {
     return {
-      type: "cosmos-sdk/SendEnabled",
+      type: "/cosmos.bank.v1beta1.SendEnabled",
       value: SendEnabled.toAmino(message)
     };
   },
@@ -720,7 +720,7 @@ function createBaseOutput(): Output {
  */
 export const Output = {
   typeUrl: "/cosmos.bank.v1beta1.Output",
-  aminoType: "cosmos-sdk/Output",
+  aminoType: "/cosmos.bank.v1beta1.Output",
   is(o: any): o is Output {
     return o && (o.$typeUrl === Output.typeUrl || typeof o.address === "string" && Array.isArray(o.coins) && (!o.coins.length || Coin.is(o.coins[0])));
   },
@@ -784,7 +784,7 @@ export const Output = {
   },
   toAminoMsg(message: Output): OutputAminoMsg {
     return {
-      type: "cosmos-sdk/Output",
+      type: "/cosmos.bank.v1beta1.Output",
       value: Output.toAmino(message)
     };
   },
@@ -922,7 +922,7 @@ function createBaseDenomUnit(): DenomUnit {
  */
 export const DenomUnit = {
   typeUrl: "/cosmos.bank.v1beta1.DenomUnit",
-  aminoType: "cosmos-sdk/DenomUnit",
+  aminoType: "/cosmos.bank.v1beta1.DenomUnit",
   is(o: any): o is DenomUnit {
     return o && (o.$typeUrl === DenomUnit.typeUrl || typeof o.denom === "string" && typeof o.exponent === "number" && Array.isArray(o.aliases) && (!o.aliases.length || typeof o.aliases[0] === "string"));
   },
@@ -997,7 +997,7 @@ export const DenomUnit = {
   },
   toAminoMsg(message: DenomUnit): DenomUnitAminoMsg {
     return {
-      type: "cosmos-sdk/DenomUnit",
+      type: "/cosmos.bank.v1beta1.DenomUnit",
       value: DenomUnit.toAmino(message)
     };
   },
@@ -1038,7 +1038,7 @@ function createBaseMetadata(): Metadata {
  */
 export const Metadata = {
   typeUrl: "/cosmos.bank.v1beta1.Metadata",
-  aminoType: "cosmos-sdk/Metadata",
+  aminoType: "/cosmos.bank.v1beta1.Metadata",
   is(o: any): o is Metadata {
     return o && (o.$typeUrl === Metadata.typeUrl || typeof o.description === "string" && Array.isArray(o.denomUnits) && (!o.denomUnits.length || DenomUnit.is(o.denomUnits[0])) && typeof o.base === "string" && typeof o.display === "string" && typeof o.name === "string" && typeof o.symbol === "string" && typeof o.uri === "string" && typeof o.uriHash === "string");
   },
@@ -1168,7 +1168,7 @@ export const Metadata = {
   },
   toAminoMsg(message: Metadata): MetadataAminoMsg {
     return {
-      type: "cosmos-sdk/Metadata",
+      type: "/cosmos.bank.v1beta1.Metadata",
       value: Metadata.toAmino(message)
     };
   },

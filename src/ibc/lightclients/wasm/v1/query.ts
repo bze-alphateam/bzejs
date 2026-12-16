@@ -183,7 +183,7 @@ function createBaseQueryChecksumsRequest(): QueryChecksumsRequest {
  */
 export const QueryChecksumsRequest = {
   typeUrl: "/ibc.lightclients.wasm.v1.QueryChecksumsRequest",
-  aminoType: "cosmos-sdk/QueryChecksumsRequest",
+  aminoType: "/ibc.lightclients.wasm.v1.QueryChecksumsRequest",
   is(o: any): o is QueryChecksumsRequest {
     return o && o.$typeUrl === QueryChecksumsRequest.typeUrl;
   },
@@ -238,7 +238,7 @@ export const QueryChecksumsRequest = {
   },
   toAminoMsg(message: QueryChecksumsRequest): QueryChecksumsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryChecksumsRequest",
+      type: "/ibc.lightclients.wasm.v1.QueryChecksumsRequest",
       value: QueryChecksumsRequest.toAmino(message)
     };
   },
@@ -277,7 +277,7 @@ function createBaseQueryChecksumsResponse(): QueryChecksumsResponse {
  */
 export const QueryChecksumsResponse = {
   typeUrl: "/ibc.lightclients.wasm.v1.QueryChecksumsResponse",
-  aminoType: "cosmos-sdk/QueryChecksumsResponse",
+  aminoType: "/ibc.lightclients.wasm.v1.QueryChecksumsResponse",
   is(o: any): o is QueryChecksumsResponse {
     return o && (o.$typeUrl === QueryChecksumsResponse.typeUrl || Array.isArray(o.checksums) && (!o.checksums.length || typeof o.checksums[0] === "string"));
   },
@@ -341,7 +341,7 @@ export const QueryChecksumsResponse = {
   },
   toAminoMsg(message: QueryChecksumsResponse): QueryChecksumsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryChecksumsResponse",
+      type: "/ibc.lightclients.wasm.v1.QueryChecksumsResponse",
       value: QueryChecksumsResponse.toAmino(message)
     };
   },
@@ -379,7 +379,7 @@ function createBaseQueryCodeRequest(): QueryCodeRequest {
  */
 export const QueryCodeRequest = {
   typeUrl: "/ibc.lightclients.wasm.v1.QueryCodeRequest",
-  aminoType: "cosmos-sdk/QueryCodeRequest",
+  aminoType: "/ibc.lightclients.wasm.v1.QueryCodeRequest",
   is(o: any): o is QueryCodeRequest {
     return o && (o.$typeUrl === QueryCodeRequest.typeUrl || typeof o.checksum === "string");
   },
@@ -434,7 +434,7 @@ export const QueryCodeRequest = {
   },
   toAminoMsg(message: QueryCodeRequest): QueryCodeRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCodeRequest",
+      type: "/ibc.lightclients.wasm.v1.QueryCodeRequest",
       value: QueryCodeRequest.toAmino(message)
     };
   },
@@ -467,7 +467,7 @@ function createBaseQueryCodeResponse(): QueryCodeResponse {
  */
 export const QueryCodeResponse = {
   typeUrl: "/ibc.lightclients.wasm.v1.QueryCodeResponse",
-  aminoType: "cosmos-sdk/QueryCodeResponse",
+  aminoType: "/ibc.lightclients.wasm.v1.QueryCodeResponse",
   is(o: any): o is QueryCodeResponse {
     return o && (o.$typeUrl === QueryCodeResponse.typeUrl || o.data instanceof Uint8Array || typeof o.data === "string");
   },
@@ -522,7 +522,7 @@ export const QueryCodeResponse = {
   },
   toAminoMsg(message: QueryCodeResponse): QueryCodeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCodeResponse",
+      type: "/ibc.lightclients.wasm.v1.QueryCodeResponse",
       value: QueryCodeResponse.toAmino(message)
     };
   },

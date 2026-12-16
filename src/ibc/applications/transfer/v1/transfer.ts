@@ -81,7 +81,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/ibc.applications.transfer.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/ibc.applications.transfer.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || typeof o.sendEnabled === "boolean" && typeof o.receiveEnabled === "boolean");
   },
@@ -147,7 +147,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/ibc.applications.transfer.v1.Params",
       value: Params.toAmino(message)
     };
   },

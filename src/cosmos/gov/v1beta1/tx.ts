@@ -520,7 +520,7 @@ function createBaseMsgSubmitProposalResponse(): MsgSubmitProposalResponse {
  */
 export const MsgSubmitProposalResponse = {
   typeUrl: "/cosmos.gov.v1beta1.MsgSubmitProposalResponse",
-  aminoType: "cosmos-sdk/MsgSubmitProposalResponse",
+  aminoType: "/cosmos.gov.v1beta1.MsgSubmitProposalResponse",
   is(o: any): o is MsgSubmitProposalResponse {
     return o && (o.$typeUrl === MsgSubmitProposalResponse.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -575,7 +575,7 @@ export const MsgSubmitProposalResponse = {
   },
   toAminoMsg(message: MsgSubmitProposalResponse): MsgSubmitProposalResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSubmitProposalResponse",
+      type: "/cosmos.gov.v1beta1.MsgSubmitProposalResponse",
       value: MsgSubmitProposalResponse.toAmino(message)
     };
   },
@@ -718,7 +718,7 @@ function createBaseMsgVoteResponse(): MsgVoteResponse {
  */
 export const MsgVoteResponse = {
   typeUrl: "/cosmos.gov.v1beta1.MsgVoteResponse",
-  aminoType: "cosmos-sdk/MsgVoteResponse",
+  aminoType: "/cosmos.gov.v1beta1.MsgVoteResponse",
   is(o: any): o is MsgVoteResponse {
     return o && o.$typeUrl === MsgVoteResponse.typeUrl;
   },
@@ -762,7 +762,7 @@ export const MsgVoteResponse = {
   },
   toAminoMsg(message: MsgVoteResponse): MsgVoteResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgVoteResponse",
+      type: "/cosmos.gov.v1beta1.MsgVoteResponse",
       value: MsgVoteResponse.toAmino(message)
     };
   },
@@ -908,7 +908,7 @@ function createBaseMsgVoteWeightedResponse(): MsgVoteWeightedResponse {
  */
 export const MsgVoteWeightedResponse = {
   typeUrl: "/cosmos.gov.v1beta1.MsgVoteWeightedResponse",
-  aminoType: "cosmos-sdk/MsgVoteWeightedResponse",
+  aminoType: "/cosmos.gov.v1beta1.MsgVoteWeightedResponse",
   is(o: any): o is MsgVoteWeightedResponse {
     return o && o.$typeUrl === MsgVoteWeightedResponse.typeUrl;
   },
@@ -952,7 +952,7 @@ export const MsgVoteWeightedResponse = {
   },
   toAminoMsg(message: MsgVoteWeightedResponse): MsgVoteWeightedResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgVoteWeightedResponse",
+      type: "/cosmos.gov.v1beta1.MsgVoteWeightedResponse",
       value: MsgVoteWeightedResponse.toAmino(message)
     };
   },
@@ -1098,7 +1098,7 @@ function createBaseMsgDepositResponse(): MsgDepositResponse {
  */
 export const MsgDepositResponse = {
   typeUrl: "/cosmos.gov.v1beta1.MsgDepositResponse",
-  aminoType: "cosmos-sdk/MsgDepositResponse",
+  aminoType: "/cosmos.gov.v1beta1.MsgDepositResponse",
   is(o: any): o is MsgDepositResponse {
     return o && o.$typeUrl === MsgDepositResponse.typeUrl;
   },
@@ -1142,7 +1142,7 @@ export const MsgDepositResponse = {
   },
   toAminoMsg(message: MsgDepositResponse): MsgDepositResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgDepositResponse",
+      type: "/cosmos.gov.v1beta1.MsgDepositResponse",
       value: MsgDepositResponse.toAmino(message)
     };
   },

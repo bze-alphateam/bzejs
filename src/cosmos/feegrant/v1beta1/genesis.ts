@@ -50,7 +50,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.feegrant.v1beta1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.feegrant.v1beta1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.allowances) && (!o.allowances.length || Grant.is(o.allowances[0])));
   },
@@ -103,7 +103,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.feegrant.v1beta1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },

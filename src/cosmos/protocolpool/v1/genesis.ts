@@ -68,7 +68,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.protocolpool.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.protocolpool.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.continuousFunds) && (!o.continuousFunds.length || ContinuousFund.is(o.continuousFunds[0])) && Params.is(o.params));
   },
@@ -132,7 +132,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.protocolpool.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },

@@ -1110,7 +1110,7 @@ function createBaseQueryClientStateRequest(): QueryClientStateRequest {
  */
 export const QueryClientStateRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientStateRequest",
-  aminoType: "cosmos-sdk/QueryClientStateRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientStateRequest",
   is(o: any): o is QueryClientStateRequest {
     return o && (o.$typeUrl === QueryClientStateRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -1165,7 +1165,7 @@ export const QueryClientStateRequest = {
   },
   toAminoMsg(message: QueryClientStateRequest): QueryClientStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStateRequest",
+      type: "/ibc.core.client.v1.QueryClientStateRequest",
       value: QueryClientStateRequest.toAmino(message)
     };
   },
@@ -1202,7 +1202,7 @@ function createBaseQueryClientStateResponse(): QueryClientStateResponse {
  */
 export const QueryClientStateResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientStateResponse",
-  aminoType: "cosmos-sdk/QueryClientStateResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientStateResponse",
   is(o: any): o is QueryClientStateResponse {
     return o && (o.$typeUrl === QueryClientStateResponse.typeUrl || (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight));
   },
@@ -1279,7 +1279,7 @@ export const QueryClientStateResponse = {
   },
   toAminoMsg(message: QueryClientStateResponse): QueryClientStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStateResponse",
+      type: "/ibc.core.client.v1.QueryClientStateResponse",
       value: QueryClientStateResponse.toAmino(message)
     };
   },
@@ -1318,7 +1318,7 @@ function createBaseQueryClientStatesRequest(): QueryClientStatesRequest {
  */
 export const QueryClientStatesRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientStatesRequest",
-  aminoType: "cosmos-sdk/QueryClientStatesRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientStatesRequest",
   is(o: any): o is QueryClientStatesRequest {
     return o && o.$typeUrl === QueryClientStatesRequest.typeUrl;
   },
@@ -1373,7 +1373,7 @@ export const QueryClientStatesRequest = {
   },
   toAminoMsg(message: QueryClientStatesRequest): QueryClientStatesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStatesRequest",
+      type: "/ibc.core.client.v1.QueryClientStatesRequest",
       value: QueryClientStatesRequest.toAmino(message)
     };
   },
@@ -1413,7 +1413,7 @@ function createBaseQueryClientStatesResponse(): QueryClientStatesResponse {
  */
 export const QueryClientStatesResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientStatesResponse",
-  aminoType: "cosmos-sdk/QueryClientStatesResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientStatesResponse",
   is(o: any): o is QueryClientStatesResponse {
     return o && (o.$typeUrl === QueryClientStatesResponse.typeUrl || Array.isArray(o.clientStates) && (!o.clientStates.length || IdentifiedClientState.is(o.clientStates[0])));
   },
@@ -1477,7 +1477,7 @@ export const QueryClientStatesResponse = {
   },
   toAminoMsg(message: QueryClientStatesResponse): QueryClientStatesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStatesResponse",
+      type: "/ibc.core.client.v1.QueryClientStatesResponse",
       value: QueryClientStatesResponse.toAmino(message)
     };
   },
@@ -1521,7 +1521,7 @@ function createBaseQueryConsensusStateRequest(): QueryConsensusStateRequest {
  */
 export const QueryConsensusStateRequest = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStateRequest",
-  aminoType: "cosmos-sdk/QueryConsensusStateRequest",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStateRequest",
   is(o: any): o is QueryConsensusStateRequest {
     return o && (o.$typeUrl === QueryConsensusStateRequest.typeUrl || typeof o.clientId === "string" && typeof o.revisionNumber === "bigint" && typeof o.revisionHeight === "bigint" && typeof o.latestHeight === "boolean");
   },
@@ -1609,7 +1609,7 @@ export const QueryConsensusStateRequest = {
   },
   toAminoMsg(message: QueryConsensusStateRequest): QueryConsensusStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStateRequest",
+      type: "/ibc.core.client.v1.QueryConsensusStateRequest",
       value: QueryConsensusStateRequest.toAmino(message)
     };
   },
@@ -1645,7 +1645,7 @@ function createBaseQueryConsensusStateResponse(): QueryConsensusStateResponse {
  */
 export const QueryConsensusStateResponse = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStateResponse",
-  aminoType: "cosmos-sdk/QueryConsensusStateResponse",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStateResponse",
   is(o: any): o is QueryConsensusStateResponse {
     return o && (o.$typeUrl === QueryConsensusStateResponse.typeUrl || (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight));
   },
@@ -1722,7 +1722,7 @@ export const QueryConsensusStateResponse = {
   },
   toAminoMsg(message: QueryConsensusStateResponse): QueryConsensusStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStateResponse",
+      type: "/ibc.core.client.v1.QueryConsensusStateResponse",
       value: QueryConsensusStateResponse.toAmino(message)
     };
   },
@@ -1762,7 +1762,7 @@ function createBaseQueryConsensusStatesRequest(): QueryConsensusStatesRequest {
  */
 export const QueryConsensusStatesRequest = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStatesRequest",
-  aminoType: "cosmos-sdk/QueryConsensusStatesRequest",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStatesRequest",
   is(o: any): o is QueryConsensusStatesRequest {
     return o && (o.$typeUrl === QueryConsensusStatesRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -1828,7 +1828,7 @@ export const QueryConsensusStatesRequest = {
   },
   toAminoMsg(message: QueryConsensusStatesRequest): QueryConsensusStatesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStatesRequest",
+      type: "/ibc.core.client.v1.QueryConsensusStatesRequest",
       value: QueryConsensusStatesRequest.toAmino(message)
     };
   },
@@ -1868,7 +1868,7 @@ function createBaseQueryConsensusStatesResponse(): QueryConsensusStatesResponse 
  */
 export const QueryConsensusStatesResponse = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStatesResponse",
-  aminoType: "cosmos-sdk/QueryConsensusStatesResponse",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStatesResponse",
   is(o: any): o is QueryConsensusStatesResponse {
     return o && (o.$typeUrl === QueryConsensusStatesResponse.typeUrl || Array.isArray(o.consensusStates) && (!o.consensusStates.length || ConsensusStateWithHeight.is(o.consensusStates[0])));
   },
@@ -1932,7 +1932,7 @@ export const QueryConsensusStatesResponse = {
   },
   toAminoMsg(message: QueryConsensusStatesResponse): QueryConsensusStatesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStatesResponse",
+      type: "/ibc.core.client.v1.QueryConsensusStatesResponse",
       value: QueryConsensusStatesResponse.toAmino(message)
     };
   },
@@ -1973,7 +1973,7 @@ function createBaseQueryConsensusStateHeightsRequest(): QueryConsensusStateHeigh
  */
 export const QueryConsensusStateHeightsRequest = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStateHeightsRequest",
-  aminoType: "cosmos-sdk/QueryConsensusStateHeightsRequest",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStateHeightsRequest",
   is(o: any): o is QueryConsensusStateHeightsRequest {
     return o && (o.$typeUrl === QueryConsensusStateHeightsRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -2039,7 +2039,7 @@ export const QueryConsensusStateHeightsRequest = {
   },
   toAminoMsg(message: QueryConsensusStateHeightsRequest): QueryConsensusStateHeightsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStateHeightsRequest",
+      type: "/ibc.core.client.v1.QueryConsensusStateHeightsRequest",
       value: QueryConsensusStateHeightsRequest.toAmino(message)
     };
   },
@@ -2079,7 +2079,7 @@ function createBaseQueryConsensusStateHeightsResponse(): QueryConsensusStateHeig
  */
 export const QueryConsensusStateHeightsResponse = {
   typeUrl: "/ibc.core.client.v1.QueryConsensusStateHeightsResponse",
-  aminoType: "cosmos-sdk/QueryConsensusStateHeightsResponse",
+  aminoType: "/ibc.core.client.v1.QueryConsensusStateHeightsResponse",
   is(o: any): o is QueryConsensusStateHeightsResponse {
     return o && (o.$typeUrl === QueryConsensusStateHeightsResponse.typeUrl || Array.isArray(o.consensusStateHeights) && (!o.consensusStateHeights.length || Height.is(o.consensusStateHeights[0])));
   },
@@ -2143,7 +2143,7 @@ export const QueryConsensusStateHeightsResponse = {
   },
   toAminoMsg(message: QueryConsensusStateHeightsResponse): QueryConsensusStateHeightsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryConsensusStateHeightsResponse",
+      type: "/ibc.core.client.v1.QueryConsensusStateHeightsResponse",
       value: QueryConsensusStateHeightsResponse.toAmino(message)
     };
   },
@@ -2183,7 +2183,7 @@ function createBaseQueryClientStatusRequest(): QueryClientStatusRequest {
  */
 export const QueryClientStatusRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientStatusRequest",
-  aminoType: "cosmos-sdk/QueryClientStatusRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientStatusRequest",
   is(o: any): o is QueryClientStatusRequest {
     return o && (o.$typeUrl === QueryClientStatusRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -2238,7 +2238,7 @@ export const QueryClientStatusRequest = {
   },
   toAminoMsg(message: QueryClientStatusRequest): QueryClientStatusRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStatusRequest",
+      type: "/ibc.core.client.v1.QueryClientStatusRequest",
       value: QueryClientStatusRequest.toAmino(message)
     };
   },
@@ -2272,7 +2272,7 @@ function createBaseQueryClientStatusResponse(): QueryClientStatusResponse {
  */
 export const QueryClientStatusResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientStatusResponse",
-  aminoType: "cosmos-sdk/QueryClientStatusResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientStatusResponse",
   is(o: any): o is QueryClientStatusResponse {
     return o && (o.$typeUrl === QueryClientStatusResponse.typeUrl || typeof o.status === "string");
   },
@@ -2327,7 +2327,7 @@ export const QueryClientStatusResponse = {
   },
   toAminoMsg(message: QueryClientStatusResponse): QueryClientStatusResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientStatusResponse",
+      type: "/ibc.core.client.v1.QueryClientStatusResponse",
       value: QueryClientStatusResponse.toAmino(message)
     };
   },
@@ -2359,7 +2359,7 @@ function createBaseQueryClientParamsRequest(): QueryClientParamsRequest {
  */
 export const QueryClientParamsRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientParamsRequest",
-  aminoType: "cosmos-sdk/QueryClientParamsRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientParamsRequest",
   is(o: any): o is QueryClientParamsRequest {
     return o && o.$typeUrl === QueryClientParamsRequest.typeUrl;
   },
@@ -2403,7 +2403,7 @@ export const QueryClientParamsRequest = {
   },
   toAminoMsg(message: QueryClientParamsRequest): QueryClientParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientParamsRequest",
+      type: "/ibc.core.client.v1.QueryClientParamsRequest",
       value: QueryClientParamsRequest.toAmino(message)
     };
   },
@@ -2437,7 +2437,7 @@ function createBaseQueryClientParamsResponse(): QueryClientParamsResponse {
  */
 export const QueryClientParamsResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientParamsResponse",
-  aminoType: "cosmos-sdk/QueryClientParamsResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientParamsResponse",
   is(o: any): o is QueryClientParamsResponse {
     return o && o.$typeUrl === QueryClientParamsResponse.typeUrl;
   },
@@ -2492,7 +2492,7 @@ export const QueryClientParamsResponse = {
   },
   toAminoMsg(message: QueryClientParamsResponse): QueryClientParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientParamsResponse",
+      type: "/ibc.core.client.v1.QueryClientParamsResponse",
       value: QueryClientParamsResponse.toAmino(message)
     };
   },
@@ -2531,7 +2531,7 @@ function createBaseQueryClientCreatorRequest(): QueryClientCreatorRequest {
  */
 export const QueryClientCreatorRequest = {
   typeUrl: "/ibc.core.client.v1.QueryClientCreatorRequest",
-  aminoType: "cosmos-sdk/QueryClientCreatorRequest",
+  aminoType: "/ibc.core.client.v1.QueryClientCreatorRequest",
   is(o: any): o is QueryClientCreatorRequest {
     return o && (o.$typeUrl === QueryClientCreatorRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -2586,7 +2586,7 @@ export const QueryClientCreatorRequest = {
   },
   toAminoMsg(message: QueryClientCreatorRequest): QueryClientCreatorRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientCreatorRequest",
+      type: "/ibc.core.client.v1.QueryClientCreatorRequest",
       value: QueryClientCreatorRequest.toAmino(message)
     };
   },
@@ -2620,7 +2620,7 @@ function createBaseQueryClientCreatorResponse(): QueryClientCreatorResponse {
  */
 export const QueryClientCreatorResponse = {
   typeUrl: "/ibc.core.client.v1.QueryClientCreatorResponse",
-  aminoType: "cosmos-sdk/QueryClientCreatorResponse",
+  aminoType: "/ibc.core.client.v1.QueryClientCreatorResponse",
   is(o: any): o is QueryClientCreatorResponse {
     return o && (o.$typeUrl === QueryClientCreatorResponse.typeUrl || typeof o.creator === "string");
   },
@@ -2675,7 +2675,7 @@ export const QueryClientCreatorResponse = {
   },
   toAminoMsg(message: QueryClientCreatorResponse): QueryClientCreatorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryClientCreatorResponse",
+      type: "/ibc.core.client.v1.QueryClientCreatorResponse",
       value: QueryClientCreatorResponse.toAmino(message)
     };
   },
@@ -2707,7 +2707,7 @@ function createBaseQueryUpgradedClientStateRequest(): QueryUpgradedClientStateRe
  */
 export const QueryUpgradedClientStateRequest = {
   typeUrl: "/ibc.core.client.v1.QueryUpgradedClientStateRequest",
-  aminoType: "cosmos-sdk/QueryUpgradedClientStateRequest",
+  aminoType: "/ibc.core.client.v1.QueryUpgradedClientStateRequest",
   is(o: any): o is QueryUpgradedClientStateRequest {
     return o && o.$typeUrl === QueryUpgradedClientStateRequest.typeUrl;
   },
@@ -2751,7 +2751,7 @@ export const QueryUpgradedClientStateRequest = {
   },
   toAminoMsg(message: QueryUpgradedClientStateRequest): QueryUpgradedClientStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedClientStateRequest",
+      type: "/ibc.core.client.v1.QueryUpgradedClientStateRequest",
       value: QueryUpgradedClientStateRequest.toAmino(message)
     };
   },
@@ -2785,7 +2785,7 @@ function createBaseQueryUpgradedClientStateResponse(): QueryUpgradedClientStateR
  */
 export const QueryUpgradedClientStateResponse = {
   typeUrl: "/ibc.core.client.v1.QueryUpgradedClientStateResponse",
-  aminoType: "cosmos-sdk/QueryUpgradedClientStateResponse",
+  aminoType: "/ibc.core.client.v1.QueryUpgradedClientStateResponse",
   is(o: any): o is QueryUpgradedClientStateResponse {
     return o && o.$typeUrl === QueryUpgradedClientStateResponse.typeUrl;
   },
@@ -2840,7 +2840,7 @@ export const QueryUpgradedClientStateResponse = {
   },
   toAminoMsg(message: QueryUpgradedClientStateResponse): QueryUpgradedClientStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedClientStateResponse",
+      type: "/ibc.core.client.v1.QueryUpgradedClientStateResponse",
       value: QueryUpgradedClientStateResponse.toAmino(message)
     };
   },
@@ -2872,7 +2872,7 @@ function createBaseQueryUpgradedConsensusStateRequest(): QueryUpgradedConsensusS
  */
 export const QueryUpgradedConsensusStateRequest = {
   typeUrl: "/ibc.core.client.v1.QueryUpgradedConsensusStateRequest",
-  aminoType: "cosmos-sdk/QueryUpgradedConsensusStateRequest",
+  aminoType: "/ibc.core.client.v1.QueryUpgradedConsensusStateRequest",
   is(o: any): o is QueryUpgradedConsensusStateRequest {
     return o && o.$typeUrl === QueryUpgradedConsensusStateRequest.typeUrl;
   },
@@ -2916,7 +2916,7 @@ export const QueryUpgradedConsensusStateRequest = {
   },
   toAminoMsg(message: QueryUpgradedConsensusStateRequest): QueryUpgradedConsensusStateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedConsensusStateRequest",
+      type: "/ibc.core.client.v1.QueryUpgradedConsensusStateRequest",
       value: QueryUpgradedConsensusStateRequest.toAmino(message)
     };
   },
@@ -2950,7 +2950,7 @@ function createBaseQueryUpgradedConsensusStateResponse(): QueryUpgradedConsensus
  */
 export const QueryUpgradedConsensusStateResponse = {
   typeUrl: "/ibc.core.client.v1.QueryUpgradedConsensusStateResponse",
-  aminoType: "cosmos-sdk/QueryUpgradedConsensusStateResponse",
+  aminoType: "/ibc.core.client.v1.QueryUpgradedConsensusStateResponse",
   is(o: any): o is QueryUpgradedConsensusStateResponse {
     return o && o.$typeUrl === QueryUpgradedConsensusStateResponse.typeUrl;
   },
@@ -3005,7 +3005,7 @@ export const QueryUpgradedConsensusStateResponse = {
   },
   toAminoMsg(message: QueryUpgradedConsensusStateResponse): QueryUpgradedConsensusStateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUpgradedConsensusStateResponse",
+      type: "/ibc.core.client.v1.QueryUpgradedConsensusStateResponse",
       value: QueryUpgradedConsensusStateResponse.toAmino(message)
     };
   },
@@ -3044,7 +3044,7 @@ function createBaseQueryVerifyMembershipRequest(): QueryVerifyMembershipRequest 
  */
 export const QueryVerifyMembershipRequest = {
   typeUrl: "/ibc.core.client.v1.QueryVerifyMembershipRequest",
-  aminoType: "cosmos-sdk/QueryVerifyMembershipRequest",
+  aminoType: "/ibc.core.client.v1.QueryVerifyMembershipRequest",
   is(o: any): o is QueryVerifyMembershipRequest {
     return o && (o.$typeUrl === QueryVerifyMembershipRequest.typeUrl || typeof o.clientId === "string" && (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight) && (o.value instanceof Uint8Array || typeof o.value === "string") && typeof o.timeDelay === "bigint" && typeof o.blockDelay === "bigint" && MerklePath.is(o.merklePath));
   },
@@ -3165,7 +3165,7 @@ export const QueryVerifyMembershipRequest = {
   },
   toAminoMsg(message: QueryVerifyMembershipRequest): QueryVerifyMembershipRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryVerifyMembershipRequest",
+      type: "/ibc.core.client.v1.QueryVerifyMembershipRequest",
       value: QueryVerifyMembershipRequest.toAmino(message)
     };
   },
@@ -3204,7 +3204,7 @@ function createBaseQueryVerifyMembershipResponse(): QueryVerifyMembershipRespons
  */
 export const QueryVerifyMembershipResponse = {
   typeUrl: "/ibc.core.client.v1.QueryVerifyMembershipResponse",
-  aminoType: "cosmos-sdk/QueryVerifyMembershipResponse",
+  aminoType: "/ibc.core.client.v1.QueryVerifyMembershipResponse",
   is(o: any): o is QueryVerifyMembershipResponse {
     return o && (o.$typeUrl === QueryVerifyMembershipResponse.typeUrl || typeof o.success === "boolean");
   },
@@ -3259,7 +3259,7 @@ export const QueryVerifyMembershipResponse = {
   },
   toAminoMsg(message: QueryVerifyMembershipResponse): QueryVerifyMembershipResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryVerifyMembershipResponse",
+      type: "/ibc.core.client.v1.QueryVerifyMembershipResponse",
       value: QueryVerifyMembershipResponse.toAmino(message)
     };
   },

@@ -105,7 +105,7 @@ function createBaseMultiSignature(): MultiSignature {
  */
 export const MultiSignature = {
   typeUrl: "/cosmos.crypto.multisig.v1beta1.MultiSignature",
-  aminoType: "cosmos-sdk/MultiSignature",
+  aminoType: "/cosmos.crypto.multisig.v1beta1.MultiSignature",
   is(o: any): o is MultiSignature {
     return o && (o.$typeUrl === MultiSignature.typeUrl || Array.isArray(o.signatures) && (!o.signatures.length || o.signatures[0] instanceof Uint8Array || typeof o.signatures[0] === "string"));
   },
@@ -158,7 +158,7 @@ export const MultiSignature = {
   },
   toAminoMsg(message: MultiSignature): MultiSignatureAminoMsg {
     return {
-      type: "cosmos-sdk/MultiSignature",
+      type: "/cosmos.crypto.multisig.v1beta1.MultiSignature",
       value: MultiSignature.toAmino(message)
     };
   },
@@ -195,7 +195,7 @@ function createBaseCompactBitArray(): CompactBitArray {
  */
 export const CompactBitArray = {
   typeUrl: "/cosmos.crypto.multisig.v1beta1.CompactBitArray",
-  aminoType: "cosmos-sdk/CompactBitArray",
+  aminoType: "/cosmos.crypto.multisig.v1beta1.CompactBitArray",
   is(o: any): o is CompactBitArray {
     return o && (o.$typeUrl === CompactBitArray.typeUrl || typeof o.extraBitsStored === "number" && (o.elems instanceof Uint8Array || typeof o.elems === "string"));
   },
@@ -261,7 +261,7 @@ export const CompactBitArray = {
   },
   toAminoMsg(message: CompactBitArray): CompactBitArrayAminoMsg {
     return {
-      type: "cosmos-sdk/CompactBitArray",
+      type: "/cosmos.crypto.multisig.v1beta1.CompactBitArray",
       value: CompactBitArray.toAmino(message)
     };
   },

@@ -153,7 +153,7 @@ function createBaseMinter(): Minter {
  */
 export const Minter = {
   typeUrl: "/cosmos.mint.v1beta1.Minter",
-  aminoType: "cosmos-sdk/Minter",
+  aminoType: "/cosmos.mint.v1beta1.Minter",
   is(o: any): o is Minter {
     return o && (o.$typeUrl === Minter.typeUrl || typeof o.inflation === "string" && typeof o.annualProvisions === "string");
   },
@@ -219,7 +219,7 @@ export const Minter = {
   },
   toAminoMsg(message: Minter): MinterAminoMsg {
     return {
-      type: "cosmos-sdk/Minter",
+      type: "/cosmos.mint.v1beta1.Minter",
       value: Minter.toAmino(message)
     };
   },

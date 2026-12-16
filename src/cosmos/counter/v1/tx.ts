@@ -205,7 +205,7 @@ function createBaseMsgIncreaseCountResponse(): MsgIncreaseCountResponse {
  */
 export const MsgIncreaseCountResponse = {
   typeUrl: "/cosmos.counter.v1.MsgIncreaseCountResponse",
-  aminoType: "cosmos-sdk/MsgIncreaseCountResponse",
+  aminoType: "/cosmos.counter.v1.MsgIncreaseCountResponse",
   is(o: any): o is MsgIncreaseCountResponse {
     return o && (o.$typeUrl === MsgIncreaseCountResponse.typeUrl || typeof o.newCount === "bigint");
   },
@@ -260,7 +260,7 @@ export const MsgIncreaseCountResponse = {
   },
   toAminoMsg(message: MsgIncreaseCountResponse): MsgIncreaseCountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgIncreaseCountResponse",
+      type: "/cosmos.counter.v1.MsgIncreaseCountResponse",
       value: MsgIncreaseCountResponse.toAmino(message)
     };
   },

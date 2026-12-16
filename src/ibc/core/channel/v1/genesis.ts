@@ -128,7 +128,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/ibc.core.channel.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/ibc.core.channel.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.channels) && (!o.channels.length || IdentifiedChannel.is(o.channels[0])) && Array.isArray(o.acknowledgements) && (!o.acknowledgements.length || PacketState.is(o.acknowledgements[0])) && Array.isArray(o.commitments) && (!o.commitments.length || PacketState.is(o.commitments[0])) && Array.isArray(o.receipts) && (!o.receipts.length || PacketState.is(o.receipts[0])) && Array.isArray(o.sendSequences) && (!o.sendSequences.length || PacketSequence.is(o.sendSequences[0])) && Array.isArray(o.recvSequences) && (!o.recvSequences.length || PacketSequence.is(o.recvSequences[0])) && Array.isArray(o.ackSequences) && (!o.ackSequences.length || PacketSequence.is(o.ackSequences[0])) && typeof o.nextChannelSequence === "bigint");
   },
@@ -246,7 +246,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/ibc.core.channel.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -289,7 +289,7 @@ function createBasePacketSequence(): PacketSequence {
  */
 export const PacketSequence = {
   typeUrl: "/ibc.core.channel.v1.PacketSequence",
-  aminoType: "cosmos-sdk/PacketSequence",
+  aminoType: "/ibc.core.channel.v1.PacketSequence",
   is(o: any): o is PacketSequence {
     return o && (o.$typeUrl === PacketSequence.typeUrl || typeof o.portId === "string" && typeof o.channelId === "string" && typeof o.sequence === "bigint");
   },
@@ -366,7 +366,7 @@ export const PacketSequence = {
   },
   toAminoMsg(message: PacketSequence): PacketSequenceAminoMsg {
     return {
-      type: "cosmos-sdk/PacketSequence",
+      type: "/ibc.core.channel.v1.PacketSequence",
       value: PacketSequence.toAmino(message)
     };
   },

@@ -335,7 +335,9 @@ function fixAminoFieldNames(file: string, content: string, messages: Map<string,
   const block = (start: string, end: string, where: string): [number, number] => {
     const from = content.indexOf(start);
     if (from < 0) fail(`no ${where} in ${file}`);
-    return [from, content.indexOf(end, from)];
+    const to = content.indexOf(end, from);
+    if (to < 0) fail(`no end of ${where} in ${file}`);
+    return [from, to];
   };
   const edit = (range: [number, number], re: RegExp, to: string, where: string, required: boolean) => {
     const part = content.slice(range[0], range[1]);
@@ -359,6 +361,66 @@ function fixAminoFieldNames(file: string, content: string, messages: Map<string,
   return content;
 }
 
+/**
+ * Message types with (amino.message_encoding) that keep telescope's encoding although the chain
+ * uses its own encoder. An account is never part of a transaction, and no chain fixture covers
+ * the module_account form, so it is left as generated (a known gap).
+ */
+const KNOWN_UNMATCHED_ENCODINGS = new Set(['cosmos.auth.v1beta1.ModuleAccount']);
+
+/**
+ * (amino.message_encoding) replaces a message's whole amino form, as the chain's aminojson
+ * encoders do:
+ *   - key_field (secp256k1 / ed25519 keys): the base64 of the `key` field, `null` when empty;
+ *   - threshold_string (multisig LegacyAminoPubKey): `{"pubkeys": [...] or [], "threshold": "<n>"}`.
+ * Any other encoding stops codegen.
+ */
+function fixMessageEncodings(file: string, content: string, messages: Map<string, ProtoMessage>): string {
+  for (const msg of messages.values()) {
+    const encoding = msg.options['(amino.message_encoding)'] as string | undefined;
+    if (encoding === undefined) continue;
+    const N = msg.tsName;
+    const fields = msg.fields.map((f) => `${f.orig}:${f.type}${f.repeated ? '[]' : ''}`).join(',');
+    if (encoding === 'key_field') {
+      if (fields !== 'key:bytes') fail(`${msg.fullName}: key_field encoding needs a single bytes field "key", has ${fields}`);
+      content = replaceOnce(content, file,
+        `export interface ${N}Amino {\n  key?: string;\n}\n`,
+        `export type ${N}Amino = string | null;\n`);
+      content = replaceOnce(content, file,
+        `  isAmino(o: any): o is ${N}Amino {\n    return o && (o.$typeUrl === ${N}.typeUrl || o.key instanceof Uint8Array || typeof o.key === "string");\n  },\n`,
+        `  isAmino(o: any): o is ${N}Amino {\n    return typeof o === "string";\n  },\n`);
+      content = replaceOnce(content, file,
+        `  fromAmino(object: ${N}Amino): ${N} {\n    const message = createBase${N}();\n    if (object.key !== undefined && object.key !== null) {\n      message.key = bytesFromBase64(object.key);\n    }\n    return message;\n  },\n`,
+        `  fromAmino(object: ${N}Amino): ${N} {\n    const message = createBase${N}();\n    if (object !== undefined && object !== null) {\n      message.key = bytesFromBase64(object);\n    }\n    return message;\n  },\n`);
+      content = replaceOnce(content, file,
+        `  toAmino(message: ${N}): ${N}Amino {\n    const obj: any = {};\n    obj.key = message.key?.length ? base64FromBytes(message.key) : undefined;\n    return obj;\n  },\n`,
+        `  toAmino(message: ${N}): ${N}Amino {\n    return message.key?.length ? base64FromBytes(message.key) : null;\n  },\n`);
+    } else if (encoding === 'threshold_string') {
+      if (fields !== 'threshold:uint32,public_keys:google.protobuf.Any[]') {
+        fail(`${msg.fullName}: threshold_string encoding expects threshold + public_keys, has ${fields}`);
+      }
+      content = replaceOnce(content, file,
+        `export interface ${N}Amino {\n  threshold?: number;\n  pubkeys?: AnyAmino[];\n}\n`,
+        `export interface ${N}Amino {\n  threshold: string;\n  pubkeys: AnyAmino[];\n}\n`);
+      content = replaceOnce(content, file,
+        `typeof o.threshold === "number" && Array.isArray(o.pubkeys)`,
+        `typeof o.threshold === "string" && Array.isArray(o.pubkeys)`);
+      content = replaceOnce(content, file,
+        `      message.threshold = object.threshold;\n`,
+        `      message.threshold = Number(object.threshold);\n`);
+      content = replaceOnce(content, file,
+        `    obj.threshold = message.threshold ? message.threshold : undefined;\n    obj.pubkeys = message.publicKeys?.length ? message.publicKeys.map(e => e ? GlobalDecoderRegistry.toAminoMsg(e) : undefined) : undefined;\n`,
+        `    obj.pubkeys = message.publicKeys?.length ? message.publicKeys.map(e => GlobalDecoderRegistry.toAminoMsg(e)) : [];\n    obj.threshold = message.threshold.toString();\n`);
+    } else if (KNOWN_UNMATCHED_ENCODINGS.has(msg.fullName)) {
+      // known gap, see KNOWN_UNMATCHED_ENCODINGS
+      continue;
+    } else {
+      fail(`${msg.fullName}: amino.message_encoding "${encoding}" has no rule`);
+    }
+  }
+  return content;
+}
+
 /** The chain names a message by its (amino.name), or by its type URL when it has none. */
 function fixAminoTypes(file: string, content: string, messages: Map<string, ProtoMessage>): string {
   const renames: [string, string, string][] = [];
@@ -368,10 +430,8 @@ function fixAminoTypes(file: string, content: string, messages: Map<string, Prot
       // telescope drops the parent of nested messages from their type URL; only check top-level ones
       if (!msg.tsName.includes('_') && typeUrl !== `/${msg.fullName}`) fail(`type URL ${typeUrl} of ${name} does not match ${msg.fullName}`);
       const name_ = msg.options['(amino.name)'] as string | undefined;
-      // only types a transaction can carry (messages naming a signer, and the interface
-      // implementations packed in an Any) fall back to the type URL; other types keep
-      // telescope's names, which nothing signs
-      if (name_ === undefined && !isSignable(msg)) return whole;
+      // the chain names every packed message this way, and a plain google.protobuf.Any field
+      // (IBC client states, consensus states, headers, ...) can carry any type
       const want = name_ ?? typeUrl;
       if (want === aminoType) return whole;
       renames.push([name, aminoType, want]);
@@ -596,6 +656,7 @@ export function patchAmino(): void {
       c = fixRawDecFromAmino(file, c, messages);
       c = fixPlainAnyFromAmino(file, c, messages);
       c = fixAminoFieldNames(file, c, messages);
+      c = fixMessageEncodings(file, c, messages);
       c = fixAminoTypes(file, c, messages);
       c = addHelperImport(file, c);
     }

@@ -325,7 +325,7 @@ function createBaseMsgRegisterCounterpartyResponse(): MsgRegisterCounterpartyRes
  */
 export const MsgRegisterCounterpartyResponse = {
   typeUrl: "/ibc.core.client.v2.MsgRegisterCounterpartyResponse",
-  aminoType: "cosmos-sdk/MsgRegisterCounterpartyResponse",
+  aminoType: "/ibc.core.client.v2.MsgRegisterCounterpartyResponse",
   is(o: any): o is MsgRegisterCounterpartyResponse {
     return o && o.$typeUrl === MsgRegisterCounterpartyResponse.typeUrl;
   },
@@ -369,7 +369,7 @@ export const MsgRegisterCounterpartyResponse = {
   },
   toAminoMsg(message: MsgRegisterCounterpartyResponse): MsgRegisterCounterpartyResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRegisterCounterpartyResponse",
+      type: "/ibc.core.client.v2.MsgRegisterCounterpartyResponse",
       value: MsgRegisterCounterpartyResponse.toAmino(message)
     };
   },
@@ -517,7 +517,7 @@ function createBaseMsgUpdateClientConfigResponse(): MsgUpdateClientConfigRespons
  */
 export const MsgUpdateClientConfigResponse = {
   typeUrl: "/ibc.core.client.v2.MsgUpdateClientConfigResponse",
-  aminoType: "cosmos-sdk/MsgUpdateClientConfigResponse",
+  aminoType: "/ibc.core.client.v2.MsgUpdateClientConfigResponse",
   is(o: any): o is MsgUpdateClientConfigResponse {
     return o && o.$typeUrl === MsgUpdateClientConfigResponse.typeUrl;
   },
@@ -561,7 +561,7 @@ export const MsgUpdateClientConfigResponse = {
   },
   toAminoMsg(message: MsgUpdateClientConfigResponse): MsgUpdateClientConfigResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateClientConfigResponse",
+      type: "/ibc.core.client.v2.MsgUpdateClientConfigResponse",
       value: MsgUpdateClientConfigResponse.toAmino(message)
     };
   },

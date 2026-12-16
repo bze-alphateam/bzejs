@@ -144,7 +144,7 @@ function createBaseAllocation(): Allocation {
  */
 export const Allocation = {
   typeUrl: "/ibc.applications.transfer.v1.Allocation",
-  aminoType: "cosmos-sdk/Allocation",
+  aminoType: "/ibc.applications.transfer.v1.Allocation",
   is(o: any): o is Allocation {
     return o && (o.$typeUrl === Allocation.typeUrl || typeof o.sourcePort === "string" && typeof o.sourceChannel === "string" && Array.isArray(o.spendLimit) && (!o.spendLimit.length || Coin.is(o.spendLimit[0])) && Array.isArray(o.allowList) && (!o.allowList.length || typeof o.allowList[0] === "string") && Array.isArray(o.allowedPacketData) && (!o.allowedPacketData.length || typeof o.allowedPacketData[0] === "string"));
   },
@@ -237,7 +237,7 @@ export const Allocation = {
   },
   toAminoMsg(message: Allocation): AllocationAminoMsg {
     return {
-      type: "cosmos-sdk/Allocation",
+      type: "/ibc.applications.transfer.v1.Allocation",
       value: Allocation.toAmino(message)
     };
   },

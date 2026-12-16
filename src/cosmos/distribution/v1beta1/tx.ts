@@ -661,7 +661,7 @@ function createBaseMsgSetWithdrawAddressResponse(): MsgSetWithdrawAddressRespons
  */
 export const MsgSetWithdrawAddressResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.MsgSetWithdrawAddressResponse",
-  aminoType: "cosmos-sdk/MsgSetWithdrawAddressResponse",
+  aminoType: "/cosmos.distribution.v1beta1.MsgSetWithdrawAddressResponse",
   is(o: any): o is MsgSetWithdrawAddressResponse {
     return o && o.$typeUrl === MsgSetWithdrawAddressResponse.typeUrl;
   },
@@ -705,7 +705,7 @@ export const MsgSetWithdrawAddressResponse = {
   },
   toAminoMsg(message: MsgSetWithdrawAddressResponse): MsgSetWithdrawAddressResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSetWithdrawAddressResponse",
+      type: "/cosmos.distribution.v1beta1.MsgSetWithdrawAddressResponse",
       value: MsgSetWithdrawAddressResponse.toAmino(message)
     };
   },
@@ -840,7 +840,7 @@ function createBaseMsgWithdrawDelegatorRewardResponse(): MsgWithdrawDelegatorRew
  */
 export const MsgWithdrawDelegatorRewardResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.MsgWithdrawDelegatorRewardResponse",
-  aminoType: "cosmos-sdk/MsgWithdrawDelegatorRewardResponse",
+  aminoType: "/cosmos.distribution.v1beta1.MsgWithdrawDelegatorRewardResponse",
   is(o: any): o is MsgWithdrawDelegatorRewardResponse {
     return o && (o.$typeUrl === MsgWithdrawDelegatorRewardResponse.typeUrl || Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -893,7 +893,7 @@ export const MsgWithdrawDelegatorRewardResponse = {
   },
   toAminoMsg(message: MsgWithdrawDelegatorRewardResponse): MsgWithdrawDelegatorRewardResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgWithdrawDelegatorRewardResponse",
+      type: "/cosmos.distribution.v1beta1.MsgWithdrawDelegatorRewardResponse",
       value: MsgWithdrawDelegatorRewardResponse.toAmino(message)
     };
   },
@@ -1021,7 +1021,7 @@ function createBaseMsgWithdrawValidatorCommissionResponse(): MsgWithdrawValidato
  */
 export const MsgWithdrawValidatorCommissionResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.MsgWithdrawValidatorCommissionResponse",
-  aminoType: "cosmos-sdk/MsgWithdrawValidatorCommissionResponse",
+  aminoType: "/cosmos.distribution.v1beta1.MsgWithdrawValidatorCommissionResponse",
   is(o: any): o is MsgWithdrawValidatorCommissionResponse {
     return o && (o.$typeUrl === MsgWithdrawValidatorCommissionResponse.typeUrl || Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -1074,7 +1074,7 @@ export const MsgWithdrawValidatorCommissionResponse = {
   },
   toAminoMsg(message: MsgWithdrawValidatorCommissionResponse): MsgWithdrawValidatorCommissionResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgWithdrawValidatorCommissionResponse",
+      type: "/cosmos.distribution.v1beta1.MsgWithdrawValidatorCommissionResponse",
       value: MsgWithdrawValidatorCommissionResponse.toAmino(message)
     };
   },
@@ -1214,7 +1214,7 @@ function createBaseMsgFundCommunityPoolResponse(): MsgFundCommunityPoolResponse 
  */
 export const MsgFundCommunityPoolResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.MsgFundCommunityPoolResponse",
-  aminoType: "cosmos-sdk/MsgFundCommunityPoolResponse",
+  aminoType: "/cosmos.distribution.v1beta1.MsgFundCommunityPoolResponse",
   is(o: any): o is MsgFundCommunityPoolResponse {
     return o && o.$typeUrl === MsgFundCommunityPoolResponse.typeUrl;
   },
@@ -1258,7 +1258,7 @@ export const MsgFundCommunityPoolResponse = {
   },
   toAminoMsg(message: MsgFundCommunityPoolResponse): MsgFundCommunityPoolResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgFundCommunityPoolResponse",
+      type: "/cosmos.distribution.v1beta1.MsgFundCommunityPoolResponse",
       value: MsgFundCommunityPoolResponse.toAmino(message)
     };
   },
@@ -1395,7 +1395,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/cosmos.distribution.v1beta1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -1439,7 +1439,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/cosmos.distribution.v1beta1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },
@@ -1588,7 +1588,7 @@ function createBaseMsgCommunityPoolSpendResponse(): MsgCommunityPoolSpendRespons
  */
 export const MsgCommunityPoolSpendResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.MsgCommunityPoolSpendResponse",
-  aminoType: "cosmos-sdk/MsgCommunityPoolSpendResponse",
+  aminoType: "/cosmos.distribution.v1beta1.MsgCommunityPoolSpendResponse",
   is(o: any): o is MsgCommunityPoolSpendResponse {
     return o && o.$typeUrl === MsgCommunityPoolSpendResponse.typeUrl;
   },
@@ -1632,7 +1632,7 @@ export const MsgCommunityPoolSpendResponse = {
   },
   toAminoMsg(message: MsgCommunityPoolSpendResponse): MsgCommunityPoolSpendResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCommunityPoolSpendResponse",
+      type: "/cosmos.distribution.v1beta1.MsgCommunityPoolSpendResponse",
       value: MsgCommunityPoolSpendResponse.toAmino(message)
     };
   },
@@ -1780,7 +1780,7 @@ function createBaseMsgDepositValidatorRewardsPoolResponse(): MsgDepositValidator
  */
 export const MsgDepositValidatorRewardsPoolResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.MsgDepositValidatorRewardsPoolResponse",
-  aminoType: "cosmos-sdk/MsgDepositValidatorRewardsPoolResponse",
+  aminoType: "/cosmos.distribution.v1beta1.MsgDepositValidatorRewardsPoolResponse",
   is(o: any): o is MsgDepositValidatorRewardsPoolResponse {
     return o && o.$typeUrl === MsgDepositValidatorRewardsPoolResponse.typeUrl;
   },
@@ -1824,7 +1824,7 @@ export const MsgDepositValidatorRewardsPoolResponse = {
   },
   toAminoMsg(message: MsgDepositValidatorRewardsPoolResponse): MsgDepositValidatorRewardsPoolResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgDepositValidatorRewardsPoolResponse",
+      type: "/cosmos.distribution.v1beta1.MsgDepositValidatorRewardsPoolResponse",
       value: MsgDepositValidatorRewardsPoolResponse.toAmino(message)
     };
   },

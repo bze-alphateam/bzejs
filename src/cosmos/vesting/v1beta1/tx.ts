@@ -397,7 +397,7 @@ function createBaseMsgCreateVestingAccountResponse(): MsgCreateVestingAccountRes
  */
 export const MsgCreateVestingAccountResponse = {
   typeUrl: "/cosmos.vesting.v1beta1.MsgCreateVestingAccountResponse",
-  aminoType: "cosmos-sdk/MsgCreateVestingAccountResponse",
+  aminoType: "/cosmos.vesting.v1beta1.MsgCreateVestingAccountResponse",
   is(o: any): o is MsgCreateVestingAccountResponse {
     return o && o.$typeUrl === MsgCreateVestingAccountResponse.typeUrl;
   },
@@ -441,7 +441,7 @@ export const MsgCreateVestingAccountResponse = {
   },
   toAminoMsg(message: MsgCreateVestingAccountResponse): MsgCreateVestingAccountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCreateVestingAccountResponse",
+      type: "/cosmos.vesting.v1beta1.MsgCreateVestingAccountResponse",
       value: MsgCreateVestingAccountResponse.toAmino(message)
     };
   },
@@ -588,7 +588,7 @@ function createBaseMsgCreatePermanentLockedAccountResponse(): MsgCreatePermanent
  */
 export const MsgCreatePermanentLockedAccountResponse = {
   typeUrl: "/cosmos.vesting.v1beta1.MsgCreatePermanentLockedAccountResponse",
-  aminoType: "cosmos-sdk/MsgCreatePermanentLockedAccountResponse",
+  aminoType: "/cosmos.vesting.v1beta1.MsgCreatePermanentLockedAccountResponse",
   is(o: any): o is MsgCreatePermanentLockedAccountResponse {
     return o && o.$typeUrl === MsgCreatePermanentLockedAccountResponse.typeUrl;
   },
@@ -632,7 +632,7 @@ export const MsgCreatePermanentLockedAccountResponse = {
   },
   toAminoMsg(message: MsgCreatePermanentLockedAccountResponse): MsgCreatePermanentLockedAccountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCreatePermanentLockedAccountResponse",
+      type: "/cosmos.vesting.v1beta1.MsgCreatePermanentLockedAccountResponse",
       value: MsgCreatePermanentLockedAccountResponse.toAmino(message)
     };
   },
@@ -792,7 +792,7 @@ function createBaseMsgCreatePeriodicVestingAccountResponse(): MsgCreatePeriodicV
  */
 export const MsgCreatePeriodicVestingAccountResponse = {
   typeUrl: "/cosmos.vesting.v1beta1.MsgCreatePeriodicVestingAccountResponse",
-  aminoType: "cosmos-sdk/MsgCreatePeriodicVestingAccountResponse",
+  aminoType: "/cosmos.vesting.v1beta1.MsgCreatePeriodicVestingAccountResponse",
   is(o: any): o is MsgCreatePeriodicVestingAccountResponse {
     return o && o.$typeUrl === MsgCreatePeriodicVestingAccountResponse.typeUrl;
   },
@@ -836,7 +836,7 @@ export const MsgCreatePeriodicVestingAccountResponse = {
   },
   toAminoMsg(message: MsgCreatePeriodicVestingAccountResponse): MsgCreatePeriodicVestingAccountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCreatePeriodicVestingAccountResponse",
+      type: "/cosmos.vesting.v1beta1.MsgCreatePeriodicVestingAccountResponse",
       value: MsgCreatePeriodicVestingAccountResponse.toAmino(message)
     };
   },

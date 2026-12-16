@@ -309,7 +309,7 @@ function createBaseGrant(): Grant {
  */
 export const Grant = {
   typeUrl: "/cosmos.authz.v1beta1.Grant",
-  aminoType: "cosmos-sdk/Grant",
+  aminoType: "/cosmos.authz.v1beta1.Grant",
   is(o: any): o is Grant {
     return o && o.$typeUrl === Grant.typeUrl;
   },
@@ -375,7 +375,7 @@ export const Grant = {
   },
   toAminoMsg(message: Grant): GrantAminoMsg {
     return {
-      type: "cosmos-sdk/Grant",
+      type: "/cosmos.authz.v1beta1.Grant",
       value: Grant.toAmino(message)
     };
   },
@@ -420,7 +420,7 @@ function createBaseGrantAuthorization(): GrantAuthorization {
  */
 export const GrantAuthorization = {
   typeUrl: "/cosmos.authz.v1beta1.GrantAuthorization",
-  aminoType: "cosmos-sdk/GrantAuthorization",
+  aminoType: "/cosmos.authz.v1beta1.GrantAuthorization",
   is(o: any): o is GrantAuthorization {
     return o && (o.$typeUrl === GrantAuthorization.typeUrl || typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -508,7 +508,7 @@ export const GrantAuthorization = {
   },
   toAminoMsg(message: GrantAuthorization): GrantAuthorizationAminoMsg {
     return {
-      type: "cosmos-sdk/GrantAuthorization",
+      type: "/cosmos.authz.v1beta1.GrantAuthorization",
       value: GrantAuthorization.toAmino(message)
     };
   },
@@ -549,7 +549,7 @@ function createBaseGrantQueueItem(): GrantQueueItem {
  */
 export const GrantQueueItem = {
   typeUrl: "/cosmos.authz.v1beta1.GrantQueueItem",
-  aminoType: "cosmos-sdk/GrantQueueItem",
+  aminoType: "/cosmos.authz.v1beta1.GrantQueueItem",
   is(o: any): o is GrantQueueItem {
     return o && (o.$typeUrl === GrantQueueItem.typeUrl || Array.isArray(o.msgTypeUrls) && (!o.msgTypeUrls.length || typeof o.msgTypeUrls[0] === "string"));
   },
@@ -602,7 +602,7 @@ export const GrantQueueItem = {
   },
   toAminoMsg(message: GrantQueueItem): GrantQueueItemAminoMsg {
     return {
-      type: "cosmos-sdk/GrantQueueItem",
+      type: "/cosmos.authz.v1beta1.GrantQueueItem",
       value: GrantQueueItem.toAmino(message)
     };
   },

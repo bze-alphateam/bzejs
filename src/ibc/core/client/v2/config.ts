@@ -67,7 +67,7 @@ function createBaseConfig(): Config {
  */
 export const Config = {
   typeUrl: "/ibc.core.client.v2.Config",
-  aminoType: "cosmos-sdk/Config",
+  aminoType: "/ibc.core.client.v2.Config",
   is(o: any): o is Config {
     return o && (o.$typeUrl === Config.typeUrl || Array.isArray(o.allowedRelayers) && (!o.allowedRelayers.length || typeof o.allowedRelayers[0] === "string"));
   },
@@ -120,7 +120,7 @@ export const Config = {
   },
   toAminoMsg(message: Config): ConfigAminoMsg {
     return {
-      type: "cosmos-sdk/Config",
+      type: "/ibc.core.client.v2.Config",
       value: Config.toAmino(message)
     };
   },

@@ -235,7 +235,7 @@ function createBaseQueryAccountRequest(): QueryAccountRequest {
  */
 export const QueryAccountRequest = {
   typeUrl: "/cosmos.circuit.v1.QueryAccountRequest",
-  aminoType: "cosmos-sdk/QueryAccountRequest",
+  aminoType: "/cosmos.circuit.v1.QueryAccountRequest",
   is(o: any): o is QueryAccountRequest {
     return o && (o.$typeUrl === QueryAccountRequest.typeUrl || typeof o.address === "string");
   },
@@ -290,7 +290,7 @@ export const QueryAccountRequest = {
   },
   toAminoMsg(message: QueryAccountRequest): QueryAccountRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountRequest",
+      type: "/cosmos.circuit.v1.QueryAccountRequest",
       value: QueryAccountRequest.toAmino(message)
     };
   },
@@ -323,7 +323,7 @@ function createBaseAccountResponse(): AccountResponse {
  */
 export const AccountResponse = {
   typeUrl: "/cosmos.circuit.v1.AccountResponse",
-  aminoType: "cosmos-sdk/AccountResponse",
+  aminoType: "/cosmos.circuit.v1.AccountResponse",
   is(o: any): o is AccountResponse {
     return o && o.$typeUrl === AccountResponse.typeUrl;
   },
@@ -378,7 +378,7 @@ export const AccountResponse = {
   },
   toAminoMsg(message: AccountResponse): AccountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/AccountResponse",
+      type: "/cosmos.circuit.v1.AccountResponse",
       value: AccountResponse.toAmino(message)
     };
   },
@@ -416,7 +416,7 @@ function createBaseQueryAccountsRequest(): QueryAccountsRequest {
  */
 export const QueryAccountsRequest = {
   typeUrl: "/cosmos.circuit.v1.QueryAccountsRequest",
-  aminoType: "cosmos-sdk/QueryAccountsRequest",
+  aminoType: "/cosmos.circuit.v1.QueryAccountsRequest",
   is(o: any): o is QueryAccountsRequest {
     return o && o.$typeUrl === QueryAccountsRequest.typeUrl;
   },
@@ -471,7 +471,7 @@ export const QueryAccountsRequest = {
   },
   toAminoMsg(message: QueryAccountsRequest): QueryAccountsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAccountsRequest",
+      type: "/cosmos.circuit.v1.QueryAccountsRequest",
       value: QueryAccountsRequest.toAmino(message)
     };
   },
@@ -510,7 +510,7 @@ function createBaseAccountsResponse(): AccountsResponse {
  */
 export const AccountsResponse = {
   typeUrl: "/cosmos.circuit.v1.AccountsResponse",
-  aminoType: "cosmos-sdk/AccountsResponse",
+  aminoType: "/cosmos.circuit.v1.AccountsResponse",
   is(o: any): o is AccountsResponse {
     return o && (o.$typeUrl === AccountsResponse.typeUrl || Array.isArray(o.accounts) && (!o.accounts.length || GenesisAccountPermissions.is(o.accounts[0])));
   },
@@ -574,7 +574,7 @@ export const AccountsResponse = {
   },
   toAminoMsg(message: AccountsResponse): AccountsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/AccountsResponse",
+      type: "/cosmos.circuit.v1.AccountsResponse",
       value: AccountsResponse.toAmino(message)
     };
   },
@@ -611,7 +611,7 @@ function createBaseQueryDisabledListRequest(): QueryDisabledListRequest {
  */
 export const QueryDisabledListRequest = {
   typeUrl: "/cosmos.circuit.v1.QueryDisabledListRequest",
-  aminoType: "cosmos-sdk/QueryDisabledListRequest",
+  aminoType: "/cosmos.circuit.v1.QueryDisabledListRequest",
   is(o: any): o is QueryDisabledListRequest {
     return o && o.$typeUrl === QueryDisabledListRequest.typeUrl;
   },
@@ -655,7 +655,7 @@ export const QueryDisabledListRequest = {
   },
   toAminoMsg(message: QueryDisabledListRequest): QueryDisabledListRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDisabledListRequest",
+      type: "/cosmos.circuit.v1.QueryDisabledListRequest",
       value: QueryDisabledListRequest.toAmino(message)
     };
   },
@@ -688,7 +688,7 @@ function createBaseDisabledListResponse(): DisabledListResponse {
  */
 export const DisabledListResponse = {
   typeUrl: "/cosmos.circuit.v1.DisabledListResponse",
-  aminoType: "cosmos-sdk/DisabledListResponse",
+  aminoType: "/cosmos.circuit.v1.DisabledListResponse",
   is(o: any): o is DisabledListResponse {
     return o && (o.$typeUrl === DisabledListResponse.typeUrl || Array.isArray(o.disabledList) && (!o.disabledList.length || typeof o.disabledList[0] === "string"));
   },
@@ -741,7 +741,7 @@ export const DisabledListResponse = {
   },
   toAminoMsg(message: DisabledListResponse): DisabledListResponseAminoMsg {
     return {
-      type: "cosmos-sdk/DisabledListResponse",
+      type: "/cosmos.circuit.v1.DisabledListResponse",
       value: DisabledListResponse.toAmino(message)
     };
   },

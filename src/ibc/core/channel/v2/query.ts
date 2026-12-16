@@ -878,7 +878,7 @@ function createBaseQueryNextSequenceSendRequest(): QueryNextSequenceSendRequest 
  */
 export const QueryNextSequenceSendRequest = {
   typeUrl: "/ibc.core.channel.v2.QueryNextSequenceSendRequest",
-  aminoType: "cosmos-sdk/QueryNextSequenceSendRequest",
+  aminoType: "/ibc.core.channel.v2.QueryNextSequenceSendRequest",
   is(o: any): o is QueryNextSequenceSendRequest {
     return o && (o.$typeUrl === QueryNextSequenceSendRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -933,7 +933,7 @@ export const QueryNextSequenceSendRequest = {
   },
   toAminoMsg(message: QueryNextSequenceSendRequest): QueryNextSequenceSendRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryNextSequenceSendRequest",
+      type: "/ibc.core.channel.v2.QueryNextSequenceSendRequest",
       value: QueryNextSequenceSendRequest.toAmino(message)
     };
   },
@@ -968,7 +968,7 @@ function createBaseQueryNextSequenceSendResponse(): QueryNextSequenceSendRespons
  */
 export const QueryNextSequenceSendResponse = {
   typeUrl: "/ibc.core.channel.v2.QueryNextSequenceSendResponse",
-  aminoType: "cosmos-sdk/QueryNextSequenceSendResponse",
+  aminoType: "/ibc.core.channel.v2.QueryNextSequenceSendResponse",
   is(o: any): o is QueryNextSequenceSendResponse {
     return o && (o.$typeUrl === QueryNextSequenceSendResponse.typeUrl || typeof o.nextSequenceSend === "bigint" && (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight));
   },
@@ -1045,7 +1045,7 @@ export const QueryNextSequenceSendResponse = {
   },
   toAminoMsg(message: QueryNextSequenceSendResponse): QueryNextSequenceSendResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryNextSequenceSendResponse",
+      type: "/ibc.core.channel.v2.QueryNextSequenceSendResponse",
       value: QueryNextSequenceSendResponse.toAmino(message)
     };
   },
@@ -1084,7 +1084,7 @@ function createBaseQueryPacketCommitmentRequest(): QueryPacketCommitmentRequest 
  */
 export const QueryPacketCommitmentRequest = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketCommitmentRequest",
-  aminoType: "cosmos-sdk/QueryPacketCommitmentRequest",
+  aminoType: "/ibc.core.channel.v2.QueryPacketCommitmentRequest",
   is(o: any): o is QueryPacketCommitmentRequest {
     return o && (o.$typeUrl === QueryPacketCommitmentRequest.typeUrl || typeof o.clientId === "string" && typeof o.sequence === "bigint");
   },
@@ -1150,7 +1150,7 @@ export const QueryPacketCommitmentRequest = {
   },
   toAminoMsg(message: QueryPacketCommitmentRequest): QueryPacketCommitmentRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketCommitmentRequest",
+      type: "/ibc.core.channel.v2.QueryPacketCommitmentRequest",
       value: QueryPacketCommitmentRequest.toAmino(message)
     };
   },
@@ -1185,7 +1185,7 @@ function createBaseQueryPacketCommitmentResponse(): QueryPacketCommitmentRespons
  */
 export const QueryPacketCommitmentResponse = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketCommitmentResponse",
-  aminoType: "cosmos-sdk/QueryPacketCommitmentResponse",
+  aminoType: "/ibc.core.channel.v2.QueryPacketCommitmentResponse",
   is(o: any): o is QueryPacketCommitmentResponse {
     return o && (o.$typeUrl === QueryPacketCommitmentResponse.typeUrl || (o.commitment instanceof Uint8Array || typeof o.commitment === "string") && (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight));
   },
@@ -1262,7 +1262,7 @@ export const QueryPacketCommitmentResponse = {
   },
   toAminoMsg(message: QueryPacketCommitmentResponse): QueryPacketCommitmentResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketCommitmentResponse",
+      type: "/ibc.core.channel.v2.QueryPacketCommitmentResponse",
       value: QueryPacketCommitmentResponse.toAmino(message)
     };
   },
@@ -1301,7 +1301,7 @@ function createBaseQueryPacketCommitmentsRequest(): QueryPacketCommitmentsReques
  */
 export const QueryPacketCommitmentsRequest = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketCommitmentsRequest",
-  aminoType: "cosmos-sdk/QueryPacketCommitmentsRequest",
+  aminoType: "/ibc.core.channel.v2.QueryPacketCommitmentsRequest",
   is(o: any): o is QueryPacketCommitmentsRequest {
     return o && (o.$typeUrl === QueryPacketCommitmentsRequest.typeUrl || typeof o.clientId === "string");
   },
@@ -1367,7 +1367,7 @@ export const QueryPacketCommitmentsRequest = {
   },
   toAminoMsg(message: QueryPacketCommitmentsRequest): QueryPacketCommitmentsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketCommitmentsRequest",
+      type: "/ibc.core.channel.v2.QueryPacketCommitmentsRequest",
       value: QueryPacketCommitmentsRequest.toAmino(message)
     };
   },
@@ -1407,7 +1407,7 @@ function createBaseQueryPacketCommitmentsResponse(): QueryPacketCommitmentsRespo
  */
 export const QueryPacketCommitmentsResponse = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketCommitmentsResponse",
-  aminoType: "cosmos-sdk/QueryPacketCommitmentsResponse",
+  aminoType: "/ibc.core.channel.v2.QueryPacketCommitmentsResponse",
   is(o: any): o is QueryPacketCommitmentsResponse {
     return o && (o.$typeUrl === QueryPacketCommitmentsResponse.typeUrl || Array.isArray(o.commitments) && (!o.commitments.length || PacketState.is(o.commitments[0])) && Height.is(o.height));
   },
@@ -1482,7 +1482,7 @@ export const QueryPacketCommitmentsResponse = {
   },
   toAminoMsg(message: QueryPacketCommitmentsResponse): QueryPacketCommitmentsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketCommitmentsResponse",
+      type: "/ibc.core.channel.v2.QueryPacketCommitmentsResponse",
       value: QueryPacketCommitmentsResponse.toAmino(message)
     };
   },
@@ -1523,7 +1523,7 @@ function createBaseQueryPacketAcknowledgementRequest(): QueryPacketAcknowledgeme
  */
 export const QueryPacketAcknowledgementRequest = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketAcknowledgementRequest",
-  aminoType: "cosmos-sdk/QueryPacketAcknowledgementRequest",
+  aminoType: "/ibc.core.channel.v2.QueryPacketAcknowledgementRequest",
   is(o: any): o is QueryPacketAcknowledgementRequest {
     return o && (o.$typeUrl === QueryPacketAcknowledgementRequest.typeUrl || typeof o.clientId === "string" && typeof o.sequence === "bigint");
   },
@@ -1589,7 +1589,7 @@ export const QueryPacketAcknowledgementRequest = {
   },
   toAminoMsg(message: QueryPacketAcknowledgementRequest): QueryPacketAcknowledgementRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketAcknowledgementRequest",
+      type: "/ibc.core.channel.v2.QueryPacketAcknowledgementRequest",
       value: QueryPacketAcknowledgementRequest.toAmino(message)
     };
   },
@@ -1624,7 +1624,7 @@ function createBaseQueryPacketAcknowledgementResponse(): QueryPacketAcknowledgem
  */
 export const QueryPacketAcknowledgementResponse = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketAcknowledgementResponse",
-  aminoType: "cosmos-sdk/QueryPacketAcknowledgementResponse",
+  aminoType: "/ibc.core.channel.v2.QueryPacketAcknowledgementResponse",
   is(o: any): o is QueryPacketAcknowledgementResponse {
     return o && (o.$typeUrl === QueryPacketAcknowledgementResponse.typeUrl || (o.acknowledgement instanceof Uint8Array || typeof o.acknowledgement === "string") && (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight));
   },
@@ -1701,7 +1701,7 @@ export const QueryPacketAcknowledgementResponse = {
   },
   toAminoMsg(message: QueryPacketAcknowledgementResponse): QueryPacketAcknowledgementResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketAcknowledgementResponse",
+      type: "/ibc.core.channel.v2.QueryPacketAcknowledgementResponse",
       value: QueryPacketAcknowledgementResponse.toAmino(message)
     };
   },
@@ -1742,7 +1742,7 @@ function createBaseQueryPacketAcknowledgementsRequest(): QueryPacketAcknowledgem
  */
 export const QueryPacketAcknowledgementsRequest = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketAcknowledgementsRequest",
-  aminoType: "cosmos-sdk/QueryPacketAcknowledgementsRequest",
+  aminoType: "/ibc.core.channel.v2.QueryPacketAcknowledgementsRequest",
   is(o: any): o is QueryPacketAcknowledgementsRequest {
     return o && (o.$typeUrl === QueryPacketAcknowledgementsRequest.typeUrl || typeof o.clientId === "string" && Array.isArray(o.packetCommitmentSequences) && (!o.packetCommitmentSequences.length || typeof o.packetCommitmentSequences[0] === "bigint"));
   },
@@ -1826,7 +1826,7 @@ export const QueryPacketAcknowledgementsRequest = {
   },
   toAminoMsg(message: QueryPacketAcknowledgementsRequest): QueryPacketAcknowledgementsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketAcknowledgementsRequest",
+      type: "/ibc.core.channel.v2.QueryPacketAcknowledgementsRequest",
       value: QueryPacketAcknowledgementsRequest.toAmino(message)
     };
   },
@@ -1867,7 +1867,7 @@ function createBaseQueryPacketAcknowledgementsResponse(): QueryPacketAcknowledge
  */
 export const QueryPacketAcknowledgementsResponse = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketAcknowledgementsResponse",
-  aminoType: "cosmos-sdk/QueryPacketAcknowledgementsResponse",
+  aminoType: "/ibc.core.channel.v2.QueryPacketAcknowledgementsResponse",
   is(o: any): o is QueryPacketAcknowledgementsResponse {
     return o && (o.$typeUrl === QueryPacketAcknowledgementsResponse.typeUrl || Array.isArray(o.acknowledgements) && (!o.acknowledgements.length || PacketState.is(o.acknowledgements[0])) && Height.is(o.height));
   },
@@ -1942,7 +1942,7 @@ export const QueryPacketAcknowledgementsResponse = {
   },
   toAminoMsg(message: QueryPacketAcknowledgementsResponse): QueryPacketAcknowledgementsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketAcknowledgementsResponse",
+      type: "/ibc.core.channel.v2.QueryPacketAcknowledgementsResponse",
       value: QueryPacketAcknowledgementsResponse.toAmino(message)
     };
   },
@@ -1983,7 +1983,7 @@ function createBaseQueryPacketReceiptRequest(): QueryPacketReceiptRequest {
  */
 export const QueryPacketReceiptRequest = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketReceiptRequest",
-  aminoType: "cosmos-sdk/QueryPacketReceiptRequest",
+  aminoType: "/ibc.core.channel.v2.QueryPacketReceiptRequest",
   is(o: any): o is QueryPacketReceiptRequest {
     return o && (o.$typeUrl === QueryPacketReceiptRequest.typeUrl || typeof o.clientId === "string" && typeof o.sequence === "bigint");
   },
@@ -2049,7 +2049,7 @@ export const QueryPacketReceiptRequest = {
   },
   toAminoMsg(message: QueryPacketReceiptRequest): QueryPacketReceiptRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketReceiptRequest",
+      type: "/ibc.core.channel.v2.QueryPacketReceiptRequest",
       value: QueryPacketReceiptRequest.toAmino(message)
     };
   },
@@ -2084,7 +2084,7 @@ function createBaseQueryPacketReceiptResponse(): QueryPacketReceiptResponse {
  */
 export const QueryPacketReceiptResponse = {
   typeUrl: "/ibc.core.channel.v2.QueryPacketReceiptResponse",
-  aminoType: "cosmos-sdk/QueryPacketReceiptResponse",
+  aminoType: "/ibc.core.channel.v2.QueryPacketReceiptResponse",
   is(o: any): o is QueryPacketReceiptResponse {
     return o && (o.$typeUrl === QueryPacketReceiptResponse.typeUrl || typeof o.received === "boolean" && (o.proof instanceof Uint8Array || typeof o.proof === "string") && Height.is(o.proofHeight));
   },
@@ -2161,7 +2161,7 @@ export const QueryPacketReceiptResponse = {
   },
   toAminoMsg(message: QueryPacketReceiptResponse): QueryPacketReceiptResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryPacketReceiptResponse",
+      type: "/ibc.core.channel.v2.QueryPacketReceiptResponse",
       value: QueryPacketReceiptResponse.toAmino(message)
     };
   },
@@ -2200,7 +2200,7 @@ function createBaseQueryUnreceivedPacketsRequest(): QueryUnreceivedPacketsReques
  */
 export const QueryUnreceivedPacketsRequest = {
   typeUrl: "/ibc.core.channel.v2.QueryUnreceivedPacketsRequest",
-  aminoType: "cosmos-sdk/QueryUnreceivedPacketsRequest",
+  aminoType: "/ibc.core.channel.v2.QueryUnreceivedPacketsRequest",
   is(o: any): o is QueryUnreceivedPacketsRequest {
     return o && (o.$typeUrl === QueryUnreceivedPacketsRequest.typeUrl || typeof o.clientId === "string" && Array.isArray(o.sequences) && (!o.sequences.length || typeof o.sequences[0] === "bigint"));
   },
@@ -2273,7 +2273,7 @@ export const QueryUnreceivedPacketsRequest = {
   },
   toAminoMsg(message: QueryUnreceivedPacketsRequest): QueryUnreceivedPacketsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUnreceivedPacketsRequest",
+      type: "/ibc.core.channel.v2.QueryUnreceivedPacketsRequest",
       value: QueryUnreceivedPacketsRequest.toAmino(message)
     };
   },
@@ -2307,7 +2307,7 @@ function createBaseQueryUnreceivedPacketsResponse(): QueryUnreceivedPacketsRespo
  */
 export const QueryUnreceivedPacketsResponse = {
   typeUrl: "/ibc.core.channel.v2.QueryUnreceivedPacketsResponse",
-  aminoType: "cosmos-sdk/QueryUnreceivedPacketsResponse",
+  aminoType: "/ibc.core.channel.v2.QueryUnreceivedPacketsResponse",
   is(o: any): o is QueryUnreceivedPacketsResponse {
     return o && (o.$typeUrl === QueryUnreceivedPacketsResponse.typeUrl || Array.isArray(o.sequences) && (!o.sequences.length || typeof o.sequences[0] === "bigint") && Height.is(o.height));
   },
@@ -2380,7 +2380,7 @@ export const QueryUnreceivedPacketsResponse = {
   },
   toAminoMsg(message: QueryUnreceivedPacketsResponse): QueryUnreceivedPacketsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUnreceivedPacketsResponse",
+      type: "/ibc.core.channel.v2.QueryUnreceivedPacketsResponse",
       value: QueryUnreceivedPacketsResponse.toAmino(message)
     };
   },
@@ -2420,7 +2420,7 @@ function createBaseQueryUnreceivedAcksRequest(): QueryUnreceivedAcksRequest {
  */
 export const QueryUnreceivedAcksRequest = {
   typeUrl: "/ibc.core.channel.v2.QueryUnreceivedAcksRequest",
-  aminoType: "cosmos-sdk/QueryUnreceivedAcksRequest",
+  aminoType: "/ibc.core.channel.v2.QueryUnreceivedAcksRequest",
   is(o: any): o is QueryUnreceivedAcksRequest {
     return o && (o.$typeUrl === QueryUnreceivedAcksRequest.typeUrl || typeof o.clientId === "string" && Array.isArray(o.packetAckSequences) && (!o.packetAckSequences.length || typeof o.packetAckSequences[0] === "bigint"));
   },
@@ -2493,7 +2493,7 @@ export const QueryUnreceivedAcksRequest = {
   },
   toAminoMsg(message: QueryUnreceivedAcksRequest): QueryUnreceivedAcksRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUnreceivedAcksRequest",
+      type: "/ibc.core.channel.v2.QueryUnreceivedAcksRequest",
       value: QueryUnreceivedAcksRequest.toAmino(message)
     };
   },
@@ -2528,7 +2528,7 @@ function createBaseQueryUnreceivedAcksResponse(): QueryUnreceivedAcksResponse {
  */
 export const QueryUnreceivedAcksResponse = {
   typeUrl: "/ibc.core.channel.v2.QueryUnreceivedAcksResponse",
-  aminoType: "cosmos-sdk/QueryUnreceivedAcksResponse",
+  aminoType: "/ibc.core.channel.v2.QueryUnreceivedAcksResponse",
   is(o: any): o is QueryUnreceivedAcksResponse {
     return o && (o.$typeUrl === QueryUnreceivedAcksResponse.typeUrl || Array.isArray(o.sequences) && (!o.sequences.length || typeof o.sequences[0] === "bigint") && Height.is(o.height));
   },
@@ -2601,7 +2601,7 @@ export const QueryUnreceivedAcksResponse = {
   },
   toAminoMsg(message: QueryUnreceivedAcksResponse): QueryUnreceivedAcksResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryUnreceivedAcksResponse",
+      type: "/ibc.core.channel.v2.QueryUnreceivedAcksResponse",
       value: QueryUnreceivedAcksResponse.toAmino(message)
     };
   },

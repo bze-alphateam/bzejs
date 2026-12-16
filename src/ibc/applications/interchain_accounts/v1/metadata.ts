@@ -111,7 +111,7 @@ function createBaseMetadata(): Metadata {
  */
 export const Metadata = {
   typeUrl: "/ibc.applications.interchain_accounts.v1.Metadata",
-  aminoType: "cosmos-sdk/Metadata",
+  aminoType: "/ibc.applications.interchain_accounts.v1.Metadata",
   is(o: any): o is Metadata {
     return o && (o.$typeUrl === Metadata.typeUrl || typeof o.version === "string" && typeof o.controllerConnectionId === "string" && typeof o.hostConnectionId === "string" && typeof o.address === "string" && typeof o.encoding === "string" && typeof o.txType === "string");
   },
@@ -221,7 +221,7 @@ export const Metadata = {
   },
   toAminoMsg(message: Metadata): MetadataAminoMsg {
     return {
-      type: "cosmos-sdk/Metadata",
+      type: "/ibc.applications.interchain_accounts.v1.Metadata",
       value: Metadata.toAmino(message)
     };
   },

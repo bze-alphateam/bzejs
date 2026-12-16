@@ -69,7 +69,7 @@ function createBaseConfig(): Config {
  */
 export const Config = {
   typeUrl: "/cosmos.tx.config.v1.Config",
-  aminoType: "cosmos-sdk/Config",
+  aminoType: "/cosmos.tx.config.v1.Config",
   is(o: any): o is Config {
     return o && (o.$typeUrl === Config.typeUrl || typeof o.skipAnteHandler === "boolean" && typeof o.skipPostHandler === "boolean");
   },
@@ -135,7 +135,7 @@ export const Config = {
   },
   toAminoMsg(message: Config): ConfigAminoMsg {
     return {
-      type: "cosmos-sdk/Config",
+      type: "/cosmos.tx.config.v1.Config",
       value: Config.toAmino(message)
     };
   },

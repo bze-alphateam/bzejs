@@ -97,7 +97,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/ibc.lightclients.wasm.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/ibc.lightclients.wasm.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.contracts) && (!o.contracts.length || Contract.is(o.contracts[0])));
   },
@@ -150,7 +150,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/ibc.lightclients.wasm.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -188,7 +188,7 @@ function createBaseContract(): Contract {
  */
 export const Contract = {
   typeUrl: "/ibc.lightclients.wasm.v1.Contract",
-  aminoType: "cosmos-sdk/Contract",
+  aminoType: "/ibc.lightclients.wasm.v1.Contract",
   is(o: any): o is Contract {
     return o && (o.$typeUrl === Contract.typeUrl || o.codeBytes instanceof Uint8Array || typeof o.codeBytes === "string");
   },
@@ -243,7 +243,7 @@ export const Contract = {
   },
   toAminoMsg(message: Contract): ContractAminoMsg {
     return {
-      type: "cosmos-sdk/Contract",
+      type: "/ibc.lightclients.wasm.v1.Contract",
       value: Contract.toAmino(message)
     };
   },

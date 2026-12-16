@@ -73,7 +73,7 @@ function createBaseOp(): Op {
  */
 export const Op = {
   typeUrl: "/cosmos.benchmark.v1.Op",
-  aminoType: "cosmos-sdk/Op",
+  aminoType: "/cosmos.benchmark.v1.Op",
   is(o: any): o is Op {
     return o && (o.$typeUrl === Op.typeUrl || typeof o.seed === "bigint" && typeof o.actor === "string" && typeof o.keyLength === "bigint" && typeof o.valueLength === "bigint" && typeof o.iterations === "number" && typeof o.delete === "boolean" && typeof o.exists === "boolean");
   },
@@ -194,7 +194,7 @@ export const Op = {
   },
   toAminoMsg(message: Op): OpAminoMsg {
     return {
-      type: "cosmos-sdk/Op",
+      type: "/cosmos.benchmark.v1.Op",
       value: Op.toAmino(message)
     };
   },

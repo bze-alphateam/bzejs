@@ -747,7 +747,7 @@ function createBaseMsgConnectionOpenInitResponse(): MsgConnectionOpenInitRespons
  */
 export const MsgConnectionOpenInitResponse = {
   typeUrl: "/ibc.core.connection.v1.MsgConnectionOpenInitResponse",
-  aminoType: "cosmos-sdk/MsgConnectionOpenInitResponse",
+  aminoType: "/ibc.core.connection.v1.MsgConnectionOpenInitResponse",
   is(o: any): o is MsgConnectionOpenInitResponse {
     return o && o.$typeUrl === MsgConnectionOpenInitResponse.typeUrl;
   },
@@ -791,7 +791,7 @@ export const MsgConnectionOpenInitResponse = {
   },
   toAminoMsg(message: MsgConnectionOpenInitResponse): MsgConnectionOpenInitResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgConnectionOpenInitResponse",
+      type: "/ibc.core.connection.v1.MsgConnectionOpenInitResponse",
       value: MsgConnectionOpenInitResponse.toAmino(message)
     };
   },
@@ -1060,7 +1060,7 @@ function createBaseMsgConnectionOpenTryResponse(): MsgConnectionOpenTryResponse 
  */
 export const MsgConnectionOpenTryResponse = {
   typeUrl: "/ibc.core.connection.v1.MsgConnectionOpenTryResponse",
-  aminoType: "cosmos-sdk/MsgConnectionOpenTryResponse",
+  aminoType: "/ibc.core.connection.v1.MsgConnectionOpenTryResponse",
   is(o: any): o is MsgConnectionOpenTryResponse {
     return o && o.$typeUrl === MsgConnectionOpenTryResponse.typeUrl;
   },
@@ -1104,7 +1104,7 @@ export const MsgConnectionOpenTryResponse = {
   },
   toAminoMsg(message: MsgConnectionOpenTryResponse): MsgConnectionOpenTryResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgConnectionOpenTryResponse",
+      type: "/ibc.core.connection.v1.MsgConnectionOpenTryResponse",
       value: MsgConnectionOpenTryResponse.toAmino(message)
     };
   },
@@ -1349,7 +1349,7 @@ function createBaseMsgConnectionOpenAckResponse(): MsgConnectionOpenAckResponse 
  */
 export const MsgConnectionOpenAckResponse = {
   typeUrl: "/ibc.core.connection.v1.MsgConnectionOpenAckResponse",
-  aminoType: "cosmos-sdk/MsgConnectionOpenAckResponse",
+  aminoType: "/ibc.core.connection.v1.MsgConnectionOpenAckResponse",
   is(o: any): o is MsgConnectionOpenAckResponse {
     return o && o.$typeUrl === MsgConnectionOpenAckResponse.typeUrl;
   },
@@ -1393,7 +1393,7 @@ export const MsgConnectionOpenAckResponse = {
   },
   toAminoMsg(message: MsgConnectionOpenAckResponse): MsgConnectionOpenAckResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgConnectionOpenAckResponse",
+      type: "/ibc.core.connection.v1.MsgConnectionOpenAckResponse",
       value: MsgConnectionOpenAckResponse.toAmino(message)
     };
   },
@@ -1555,7 +1555,7 @@ function createBaseMsgConnectionOpenConfirmResponse(): MsgConnectionOpenConfirmR
  */
 export const MsgConnectionOpenConfirmResponse = {
   typeUrl: "/ibc.core.connection.v1.MsgConnectionOpenConfirmResponse",
-  aminoType: "cosmos-sdk/MsgConnectionOpenConfirmResponse",
+  aminoType: "/ibc.core.connection.v1.MsgConnectionOpenConfirmResponse",
   is(o: any): o is MsgConnectionOpenConfirmResponse {
     return o && o.$typeUrl === MsgConnectionOpenConfirmResponse.typeUrl;
   },
@@ -1599,7 +1599,7 @@ export const MsgConnectionOpenConfirmResponse = {
   },
   toAminoMsg(message: MsgConnectionOpenConfirmResponse): MsgConnectionOpenConfirmResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgConnectionOpenConfirmResponse",
+      type: "/ibc.core.connection.v1.MsgConnectionOpenConfirmResponse",
       value: MsgConnectionOpenConfirmResponse.toAmino(message)
     };
   },
@@ -1735,7 +1735,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/ibc.core.connection.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/ibc.core.connection.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -1779,7 +1779,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/ibc.core.connection.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },

@@ -755,7 +755,7 @@ function createBaseWeightedVoteOption(): WeightedVoteOption {
  */
 export const WeightedVoteOption = {
   typeUrl: "/cosmos.gov.v1beta1.WeightedVoteOption",
-  aminoType: "cosmos-sdk/WeightedVoteOption",
+  aminoType: "/cosmos.gov.v1beta1.WeightedVoteOption",
   is(o: any): o is WeightedVoteOption {
     return o && (o.$typeUrl === WeightedVoteOption.typeUrl || isSet(o.option) && typeof o.weight === "string");
   },
@@ -821,7 +821,7 @@ export const WeightedVoteOption = {
   },
   toAminoMsg(message: WeightedVoteOption): WeightedVoteOptionAminoMsg {
     return {
-      type: "cosmos-sdk/WeightedVoteOption",
+      type: "/cosmos.gov.v1beta1.WeightedVoteOption",
       value: WeightedVoteOption.toAmino(message)
     };
   },
@@ -965,7 +965,7 @@ function createBaseDeposit(): Deposit {
  */
 export const Deposit = {
   typeUrl: "/cosmos.gov.v1beta1.Deposit",
-  aminoType: "cosmos-sdk/Deposit",
+  aminoType: "/cosmos.gov.v1beta1.Deposit",
   is(o: any): o is Deposit {
     return o && (o.$typeUrl === Deposit.typeUrl || typeof o.proposalId === "bigint" && typeof o.depositor === "string" && Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -1040,7 +1040,7 @@ export const Deposit = {
   },
   toAminoMsg(message: Deposit): DepositAminoMsg {
     return {
-      type: "cosmos-sdk/Deposit",
+      type: "/cosmos.gov.v1beta1.Deposit",
       value: Deposit.toAmino(message)
     };
   },
@@ -1086,7 +1086,7 @@ function createBaseProposal(): Proposal {
  */
 export const Proposal = {
   typeUrl: "/cosmos.gov.v1beta1.Proposal",
-  aminoType: "cosmos-sdk/Proposal",
+  aminoType: "/cosmos.gov.v1beta1.Proposal",
   is(o: any): o is Proposal {
     return o && (o.$typeUrl === Proposal.typeUrl || typeof o.proposalId === "bigint" && isSet(o.status) && TallyResult.is(o.finalTallyResult) && Timestamp.is(o.submitTime) && Timestamp.is(o.depositEndTime) && Array.isArray(o.totalDeposit) && (!o.totalDeposit.length || Coin.is(o.totalDeposit[0])) && Timestamp.is(o.votingStartTime) && Timestamp.is(o.votingEndTime));
   },
@@ -1227,7 +1227,7 @@ export const Proposal = {
   },
   toAminoMsg(message: Proposal): ProposalAminoMsg {
     return {
-      type: "cosmos-sdk/Proposal",
+      type: "/cosmos.gov.v1beta1.Proposal",
       value: Proposal.toAmino(message)
     };
   },
@@ -1277,7 +1277,7 @@ function createBaseTallyResult(): TallyResult {
  */
 export const TallyResult = {
   typeUrl: "/cosmos.gov.v1beta1.TallyResult",
-  aminoType: "cosmos-sdk/TallyResult",
+  aminoType: "/cosmos.gov.v1beta1.TallyResult",
   is(o: any): o is TallyResult {
     return o && (o.$typeUrl === TallyResult.typeUrl || typeof o.yes === "string" && typeof o.abstain === "string" && typeof o.no === "string" && typeof o.noWithVeto === "string");
   },
@@ -1365,7 +1365,7 @@ export const TallyResult = {
   },
   toAminoMsg(message: TallyResult): TallyResultAminoMsg {
     return {
-      type: "cosmos-sdk/TallyResult",
+      type: "/cosmos.gov.v1beta1.TallyResult",
       value: TallyResult.toAmino(message)
     };
   },
@@ -1402,7 +1402,7 @@ function createBaseVote(): Vote {
  */
 export const Vote = {
   typeUrl: "/cosmos.gov.v1beta1.Vote",
-  aminoType: "cosmos-sdk/Vote",
+  aminoType: "/cosmos.gov.v1beta1.Vote",
   is(o: any): o is Vote {
     return o && (o.$typeUrl === Vote.typeUrl || typeof o.proposalId === "bigint" && typeof o.voter === "string" && isSet(o.option) && Array.isArray(o.options) && (!o.options.length || WeightedVoteOption.is(o.options[0])));
   },
@@ -1488,7 +1488,7 @@ export const Vote = {
   },
   toAminoMsg(message: Vote): VoteAminoMsg {
     return {
-      type: "cosmos-sdk/Vote",
+      type: "/cosmos.gov.v1beta1.Vote",
       value: Vote.toAmino(message)
     };
   },
@@ -1527,7 +1527,7 @@ function createBaseDepositParams(): DepositParams {
  */
 export const DepositParams = {
   typeUrl: "/cosmos.gov.v1beta1.DepositParams",
-  aminoType: "cosmos-sdk/DepositParams",
+  aminoType: "/cosmos.gov.v1beta1.DepositParams",
   is(o: any): o is DepositParams {
     return o && (o.$typeUrl === DepositParams.typeUrl || Array.isArray(o.minDeposit) && (!o.minDeposit.length || Coin.is(o.minDeposit[0])) && Duration.is(o.maxDepositPeriod));
   },
@@ -1591,7 +1591,7 @@ export const DepositParams = {
   },
   toAminoMsg(message: DepositParams): DepositParamsAminoMsg {
     return {
-      type: "cosmos-sdk/DepositParams",
+      type: "/cosmos.gov.v1beta1.DepositParams",
       value: DepositParams.toAmino(message)
     };
   },
@@ -1629,7 +1629,7 @@ function createBaseVotingParams(): VotingParams {
  */
 export const VotingParams = {
   typeUrl: "/cosmos.gov.v1beta1.VotingParams",
-  aminoType: "cosmos-sdk/VotingParams",
+  aminoType: "/cosmos.gov.v1beta1.VotingParams",
   is(o: any): o is VotingParams {
     return o && (o.$typeUrl === VotingParams.typeUrl || Duration.is(o.votingPeriod));
   },
@@ -1684,7 +1684,7 @@ export const VotingParams = {
   },
   toAminoMsg(message: VotingParams): VotingParamsAminoMsg {
     return {
-      type: "cosmos-sdk/VotingParams",
+      type: "/cosmos.gov.v1beta1.VotingParams",
       value: VotingParams.toAmino(message)
     };
   },
@@ -1719,7 +1719,7 @@ function createBaseTallyParams(): TallyParams {
  */
 export const TallyParams = {
   typeUrl: "/cosmos.gov.v1beta1.TallyParams",
-  aminoType: "cosmos-sdk/TallyParams",
+  aminoType: "/cosmos.gov.v1beta1.TallyParams",
   is(o: any): o is TallyParams {
     return o && (o.$typeUrl === TallyParams.typeUrl || (o.quorum instanceof Uint8Array || typeof o.quorum === "string") && (o.threshold instanceof Uint8Array || typeof o.threshold === "string") && (o.vetoThreshold instanceof Uint8Array || typeof o.vetoThreshold === "string"));
   },
@@ -1796,7 +1796,7 @@ export const TallyParams = {
   },
   toAminoMsg(message: TallyParams): TallyParamsAminoMsg {
     return {
-      type: "cosmos-sdk/TallyParams",
+      type: "/cosmos.gov.v1beta1.TallyParams",
       value: TallyParams.toAmino(message)
     };
   },

@@ -326,7 +326,7 @@ function createBasePacket(): Packet {
  */
 export const Packet = {
   typeUrl: "/ibc.core.channel.v2.Packet",
-  aminoType: "cosmos-sdk/Packet",
+  aminoType: "/ibc.core.channel.v2.Packet",
   is(o: any): o is Packet {
     return o && (o.$typeUrl === Packet.typeUrl || typeof o.sequence === "bigint" && typeof o.sourceClient === "string" && typeof o.destinationClient === "string" && typeof o.timeoutTimestamp === "bigint" && Array.isArray(o.payloads) && (!o.payloads.length || Payload.is(o.payloads[0])));
   },
@@ -423,7 +423,7 @@ export const Packet = {
   },
   toAminoMsg(message: Packet): PacketAminoMsg {
     return {
-      type: "cosmos-sdk/Packet",
+      type: "/ibc.core.channel.v2.Packet",
       value: Packet.toAmino(message)
     };
   },
@@ -465,7 +465,7 @@ function createBasePayload(): Payload {
  */
 export const Payload = {
   typeUrl: "/ibc.core.channel.v2.Payload",
-  aminoType: "cosmos-sdk/Payload",
+  aminoType: "/ibc.core.channel.v2.Payload",
   is(o: any): o is Payload {
     return o && (o.$typeUrl === Payload.typeUrl || typeof o.sourcePort === "string" && typeof o.destinationPort === "string" && typeof o.version === "string" && typeof o.encoding === "string" && (o.value instanceof Uint8Array || typeof o.value === "string"));
   },
@@ -564,7 +564,7 @@ export const Payload = {
   },
   toAminoMsg(message: Payload): PayloadAminoMsg {
     return {
-      type: "cosmos-sdk/Payload",
+      type: "/ibc.core.channel.v2.Payload",
       value: Payload.toAmino(message)
     };
   },
@@ -602,7 +602,7 @@ function createBaseAcknowledgement(): Acknowledgement {
  */
 export const Acknowledgement = {
   typeUrl: "/ibc.core.channel.v2.Acknowledgement",
-  aminoType: "cosmos-sdk/Acknowledgement",
+  aminoType: "/ibc.core.channel.v2.Acknowledgement",
   is(o: any): o is Acknowledgement {
     return o && (o.$typeUrl === Acknowledgement.typeUrl || Array.isArray(o.appAcknowledgements) && (!o.appAcknowledgements.length || o.appAcknowledgements[0] instanceof Uint8Array || typeof o.appAcknowledgements[0] === "string"));
   },
@@ -655,7 +655,7 @@ export const Acknowledgement = {
   },
   toAminoMsg(message: Acknowledgement): AcknowledgementAminoMsg {
     return {
-      type: "cosmos-sdk/Acknowledgement",
+      type: "/ibc.core.channel.v2.Acknowledgement",
       value: Acknowledgement.toAmino(message)
     };
   },
@@ -689,7 +689,7 @@ function createBaseRecvPacketResult(): RecvPacketResult {
  */
 export const RecvPacketResult = {
   typeUrl: "/ibc.core.channel.v2.RecvPacketResult",
-  aminoType: "cosmos-sdk/RecvPacketResult",
+  aminoType: "/ibc.core.channel.v2.RecvPacketResult",
   is(o: any): o is RecvPacketResult {
     return o && (o.$typeUrl === RecvPacketResult.typeUrl || isSet(o.status) && (o.acknowledgement instanceof Uint8Array || typeof o.acknowledgement === "string"));
   },
@@ -755,7 +755,7 @@ export const RecvPacketResult = {
   },
   toAminoMsg(message: RecvPacketResult): RecvPacketResultAminoMsg {
     return {
-      type: "cosmos-sdk/RecvPacketResult",
+      type: "/ibc.core.channel.v2.RecvPacketResult",
       value: RecvPacketResult.toAmino(message)
     };
   },

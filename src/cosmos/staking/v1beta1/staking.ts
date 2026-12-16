@@ -1394,7 +1394,7 @@ function createBaseHistoricalInfo(): HistoricalInfo {
  */
 export const HistoricalInfo = {
   typeUrl: "/cosmos.staking.v1beta1.HistoricalInfo",
-  aminoType: "cosmos-sdk/HistoricalInfo",
+  aminoType: "/cosmos.staking.v1beta1.HistoricalInfo",
   is(o: any): o is HistoricalInfo {
     return o && (o.$typeUrl === HistoricalInfo.typeUrl || Header.is(o.header) && Array.isArray(o.valset) && (!o.valset.length || Validator.is(o.valset[0])));
   },
@@ -1458,7 +1458,7 @@ export const HistoricalInfo = {
   },
   toAminoMsg(message: HistoricalInfo): HistoricalInfoAminoMsg {
     return {
-      type: "cosmos-sdk/HistoricalInfo",
+      type: "/cosmos.staking.v1beta1.HistoricalInfo",
       value: HistoricalInfo.toAmino(message)
     };
   },
@@ -1500,7 +1500,7 @@ function createBaseCommissionRates(): CommissionRates {
  */
 export const CommissionRates = {
   typeUrl: "/cosmos.staking.v1beta1.CommissionRates",
-  aminoType: "cosmos-sdk/CommissionRates",
+  aminoType: "/cosmos.staking.v1beta1.CommissionRates",
   is(o: any): o is CommissionRates {
     return o && (o.$typeUrl === CommissionRates.typeUrl || typeof o.rate === "string" && typeof o.maxRate === "string" && typeof o.maxChangeRate === "string");
   },
@@ -1577,7 +1577,7 @@ export const CommissionRates = {
   },
   toAminoMsg(message: CommissionRates): CommissionRatesAminoMsg {
     return {
-      type: "cosmos-sdk/CommissionRates",
+      type: "/cosmos.staking.v1beta1.CommissionRates",
       value: CommissionRates.toAmino(message)
     };
   },
@@ -1611,7 +1611,7 @@ function createBaseCommission(): Commission {
  */
 export const Commission = {
   typeUrl: "/cosmos.staking.v1beta1.Commission",
-  aminoType: "cosmos-sdk/Commission",
+  aminoType: "/cosmos.staking.v1beta1.Commission",
   is(o: any): o is Commission {
     return o && (o.$typeUrl === Commission.typeUrl || CommissionRates.is(o.commissionRates) && Timestamp.is(o.updateTime));
   },
@@ -1677,7 +1677,7 @@ export const Commission = {
   },
   toAminoMsg(message: Commission): CommissionAminoMsg {
     return {
-      type: "cosmos-sdk/Commission",
+      type: "/cosmos.staking.v1beta1.Commission",
       value: Commission.toAmino(message)
     };
   },
@@ -1719,7 +1719,7 @@ function createBaseDescription(): Description {
  */
 export const Description = {
   typeUrl: "/cosmos.staking.v1beta1.Description",
-  aminoType: "cosmos-sdk/Description",
+  aminoType: "/cosmos.staking.v1beta1.Description",
   is(o: any): o is Description {
     return o && (o.$typeUrl === Description.typeUrl || typeof o.moniker === "string" && typeof o.identity === "string" && typeof o.website === "string" && typeof o.securityContact === "string" && typeof o.details === "string");
   },
@@ -1818,7 +1818,7 @@ export const Description = {
   },
   toAminoMsg(message: Description): DescriptionAminoMsg {
     return {
-      type: "cosmos-sdk/Description",
+      type: "/cosmos.staking.v1beta1.Description",
       value: Description.toAmino(message)
     };
   },
@@ -1870,7 +1870,7 @@ function createBaseValidator(): Validator {
  */
 export const Validator = {
   typeUrl: "/cosmos.staking.v1beta1.Validator",
-  aminoType: "cosmos-sdk/Validator",
+  aminoType: "/cosmos.staking.v1beta1.Validator",
   is(o: any): o is Validator {
     return o && (o.$typeUrl === Validator.typeUrl || typeof o.operatorAddress === "string" && typeof o.jailed === "boolean" && isSet(o.status) && typeof o.tokens === "string" && typeof o.delegatorShares === "string" && Description.is(o.description) && typeof o.unbondingHeight === "bigint" && Timestamp.is(o.unbondingTime) && Commission.is(o.commission) && typeof o.minSelfDelegation === "string" && typeof o.unbondingOnHoldRefCount === "bigint" && Array.isArray(o.unbondingIds) && (!o.unbondingIds.length || typeof o.unbondingIds[0] === "bigint"));
   },
@@ -2064,7 +2064,7 @@ export const Validator = {
   },
   toAminoMsg(message: Validator): ValidatorAminoMsg {
     return {
-      type: "cosmos-sdk/Validator",
+      type: "/cosmos.staking.v1beta1.Validator",
       value: Validator.toAmino(message)
     };
   },
@@ -2103,7 +2103,7 @@ function createBaseValAddresses(): ValAddresses {
  */
 export const ValAddresses = {
   typeUrl: "/cosmos.staking.v1beta1.ValAddresses",
-  aminoType: "cosmos-sdk/ValAddresses",
+  aminoType: "/cosmos.staking.v1beta1.ValAddresses",
   is(o: any): o is ValAddresses {
     return o && (o.$typeUrl === ValAddresses.typeUrl || Array.isArray(o.addresses) && (!o.addresses.length || typeof o.addresses[0] === "string"));
   },
@@ -2156,7 +2156,7 @@ export const ValAddresses = {
   },
   toAminoMsg(message: ValAddresses): ValAddressesAminoMsg {
     return {
-      type: "cosmos-sdk/ValAddresses",
+      type: "/cosmos.staking.v1beta1.ValAddresses",
       value: ValAddresses.toAmino(message)
     };
   },
@@ -2192,7 +2192,7 @@ function createBaseDVPair(): DVPair {
  */
 export const DVPair = {
   typeUrl: "/cosmos.staking.v1beta1.DVPair",
-  aminoType: "cosmos-sdk/DVPair",
+  aminoType: "/cosmos.staking.v1beta1.DVPair",
   is(o: any): o is DVPair {
     return o && (o.$typeUrl === DVPair.typeUrl || typeof o.delegatorAddress === "string" && typeof o.validatorAddress === "string");
   },
@@ -2258,7 +2258,7 @@ export const DVPair = {
   },
   toAminoMsg(message: DVPair): DVPairAminoMsg {
     return {
-      type: "cosmos-sdk/DVPair",
+      type: "/cosmos.staking.v1beta1.DVPair",
       value: DVPair.toAmino(message)
     };
   },
@@ -2291,7 +2291,7 @@ function createBaseDVPairs(): DVPairs {
  */
 export const DVPairs = {
   typeUrl: "/cosmos.staking.v1beta1.DVPairs",
-  aminoType: "cosmos-sdk/DVPairs",
+  aminoType: "/cosmos.staking.v1beta1.DVPairs",
   is(o: any): o is DVPairs {
     return o && (o.$typeUrl === DVPairs.typeUrl || Array.isArray(o.pairs) && (!o.pairs.length || DVPair.is(o.pairs[0])));
   },
@@ -2344,7 +2344,7 @@ export const DVPairs = {
   },
   toAminoMsg(message: DVPairs): DVPairsAminoMsg {
     return {
-      type: "cosmos-sdk/DVPairs",
+      type: "/cosmos.staking.v1beta1.DVPairs",
       value: DVPairs.toAmino(message)
     };
   },
@@ -2387,7 +2387,7 @@ function createBaseDVVTriplet(): DVVTriplet {
  */
 export const DVVTriplet = {
   typeUrl: "/cosmos.staking.v1beta1.DVVTriplet",
-  aminoType: "cosmos-sdk/DVVTriplet",
+  aminoType: "/cosmos.staking.v1beta1.DVVTriplet",
   is(o: any): o is DVVTriplet {
     return o && (o.$typeUrl === DVVTriplet.typeUrl || typeof o.delegatorAddress === "string" && typeof o.validatorSrcAddress === "string" && typeof o.validatorDstAddress === "string");
   },
@@ -2464,7 +2464,7 @@ export const DVVTriplet = {
   },
   toAminoMsg(message: DVVTriplet): DVVTripletAminoMsg {
     return {
-      type: "cosmos-sdk/DVVTriplet",
+      type: "/cosmos.staking.v1beta1.DVVTriplet",
       value: DVVTriplet.toAmino(message)
     };
   },
@@ -2497,7 +2497,7 @@ function createBaseDVVTriplets(): DVVTriplets {
  */
 export const DVVTriplets = {
   typeUrl: "/cosmos.staking.v1beta1.DVVTriplets",
-  aminoType: "cosmos-sdk/DVVTriplets",
+  aminoType: "/cosmos.staking.v1beta1.DVVTriplets",
   is(o: any): o is DVVTriplets {
     return o && (o.$typeUrl === DVVTriplets.typeUrl || Array.isArray(o.triplets) && (!o.triplets.length || DVVTriplet.is(o.triplets[0])));
   },
@@ -2550,7 +2550,7 @@ export const DVVTriplets = {
   },
   toAminoMsg(message: DVVTriplets): DVVTripletsAminoMsg {
     return {
-      type: "cosmos-sdk/DVVTriplets",
+      type: "/cosmos.staking.v1beta1.DVVTriplets",
       value: DVVTriplets.toAmino(message)
     };
   },
@@ -2592,7 +2592,7 @@ function createBaseDelegation(): Delegation {
  */
 export const Delegation = {
   typeUrl: "/cosmos.staking.v1beta1.Delegation",
-  aminoType: "cosmos-sdk/Delegation",
+  aminoType: "/cosmos.staking.v1beta1.Delegation",
   is(o: any): o is Delegation {
     return o && (o.$typeUrl === Delegation.typeUrl || typeof o.delegatorAddress === "string" && typeof o.validatorAddress === "string" && typeof o.shares === "string");
   },
@@ -2669,7 +2669,7 @@ export const Delegation = {
   },
   toAminoMsg(message: Delegation): DelegationAminoMsg {
     return {
-      type: "cosmos-sdk/Delegation",
+      type: "/cosmos.staking.v1beta1.Delegation",
       value: Delegation.toAmino(message)
     };
   },
@@ -2705,7 +2705,7 @@ function createBaseUnbondingDelegation(): UnbondingDelegation {
  */
 export const UnbondingDelegation = {
   typeUrl: "/cosmos.staking.v1beta1.UnbondingDelegation",
-  aminoType: "cosmos-sdk/UnbondingDelegation",
+  aminoType: "/cosmos.staking.v1beta1.UnbondingDelegation",
   is(o: any): o is UnbondingDelegation {
     return o && (o.$typeUrl === UnbondingDelegation.typeUrl || typeof o.delegatorAddress === "string" && typeof o.validatorAddress === "string" && Array.isArray(o.entries) && (!o.entries.length || UnbondingDelegationEntry.is(o.entries[0])));
   },
@@ -2780,7 +2780,7 @@ export const UnbondingDelegation = {
   },
   toAminoMsg(message: UnbondingDelegation): UnbondingDelegationAminoMsg {
     return {
-      type: "cosmos-sdk/UnbondingDelegation",
+      type: "/cosmos.staking.v1beta1.UnbondingDelegation",
       value: UnbondingDelegation.toAmino(message)
     };
   },
@@ -2823,7 +2823,7 @@ function createBaseUnbondingDelegationEntry(): UnbondingDelegationEntry {
  */
 export const UnbondingDelegationEntry = {
   typeUrl: "/cosmos.staking.v1beta1.UnbondingDelegationEntry",
-  aminoType: "cosmos-sdk/UnbondingDelegationEntry",
+  aminoType: "/cosmos.staking.v1beta1.UnbondingDelegationEntry",
   is(o: any): o is UnbondingDelegationEntry {
     return o && (o.$typeUrl === UnbondingDelegationEntry.typeUrl || typeof o.creationHeight === "bigint" && Timestamp.is(o.completionTime) && typeof o.initialBalance === "string" && typeof o.balance === "string" && typeof o.unbondingId === "bigint" && typeof o.unbondingOnHoldRefCount === "bigint");
   },
@@ -2933,7 +2933,7 @@ export const UnbondingDelegationEntry = {
   },
   toAminoMsg(message: UnbondingDelegationEntry): UnbondingDelegationEntryAminoMsg {
     return {
-      type: "cosmos-sdk/UnbondingDelegationEntry",
+      type: "/cosmos.staking.v1beta1.UnbondingDelegationEntry",
       value: UnbondingDelegationEntry.toAmino(message)
     };
   },
@@ -2971,7 +2971,7 @@ function createBaseRedelegationEntry(): RedelegationEntry {
  */
 export const RedelegationEntry = {
   typeUrl: "/cosmos.staking.v1beta1.RedelegationEntry",
-  aminoType: "cosmos-sdk/RedelegationEntry",
+  aminoType: "/cosmos.staking.v1beta1.RedelegationEntry",
   is(o: any): o is RedelegationEntry {
     return o && (o.$typeUrl === RedelegationEntry.typeUrl || typeof o.creationHeight === "bigint" && Timestamp.is(o.completionTime) && typeof o.initialBalance === "string" && typeof o.sharesDst === "string" && typeof o.unbondingId === "bigint" && typeof o.unbondingOnHoldRefCount === "bigint");
   },
@@ -3081,7 +3081,7 @@ export const RedelegationEntry = {
   },
   toAminoMsg(message: RedelegationEntry): RedelegationEntryAminoMsg {
     return {
-      type: "cosmos-sdk/RedelegationEntry",
+      type: "/cosmos.staking.v1beta1.RedelegationEntry",
       value: RedelegationEntry.toAmino(message)
     };
   },
@@ -3118,7 +3118,7 @@ function createBaseRedelegation(): Redelegation {
  */
 export const Redelegation = {
   typeUrl: "/cosmos.staking.v1beta1.Redelegation",
-  aminoType: "cosmos-sdk/Redelegation",
+  aminoType: "/cosmos.staking.v1beta1.Redelegation",
   is(o: any): o is Redelegation {
     return o && (o.$typeUrl === Redelegation.typeUrl || typeof o.delegatorAddress === "string" && typeof o.validatorSrcAddress === "string" && typeof o.validatorDstAddress === "string" && Array.isArray(o.entries) && (!o.entries.length || RedelegationEntry.is(o.entries[0])));
   },
@@ -3204,7 +3204,7 @@ export const Redelegation = {
   },
   toAminoMsg(message: Redelegation): RedelegationAminoMsg {
     return {
-      type: "cosmos-sdk/Redelegation",
+      type: "/cosmos.staking.v1beta1.Redelegation",
       value: Redelegation.toAmino(message)
     };
   },
@@ -3392,7 +3392,7 @@ function createBaseDelegationResponse(): DelegationResponse {
  */
 export const DelegationResponse = {
   typeUrl: "/cosmos.staking.v1beta1.DelegationResponse",
-  aminoType: "cosmos-sdk/DelegationResponse",
+  aminoType: "/cosmos.staking.v1beta1.DelegationResponse",
   is(o: any): o is DelegationResponse {
     return o && (o.$typeUrl === DelegationResponse.typeUrl || Delegation.is(o.delegation) && Coin.is(o.balance));
   },
@@ -3458,7 +3458,7 @@ export const DelegationResponse = {
   },
   toAminoMsg(message: DelegationResponse): DelegationResponseAminoMsg {
     return {
-      type: "cosmos-sdk/DelegationResponse",
+      type: "/cosmos.staking.v1beta1.DelegationResponse",
       value: DelegationResponse.toAmino(message)
     };
   },
@@ -3500,7 +3500,7 @@ function createBaseRedelegationEntryResponse(): RedelegationEntryResponse {
  */
 export const RedelegationEntryResponse = {
   typeUrl: "/cosmos.staking.v1beta1.RedelegationEntryResponse",
-  aminoType: "cosmos-sdk/RedelegationEntryResponse",
+  aminoType: "/cosmos.staking.v1beta1.RedelegationEntryResponse",
   is(o: any): o is RedelegationEntryResponse {
     return o && (o.$typeUrl === RedelegationEntryResponse.typeUrl || RedelegationEntry.is(o.redelegationEntry) && typeof o.balance === "string");
   },
@@ -3566,7 +3566,7 @@ export const RedelegationEntryResponse = {
   },
   toAminoMsg(message: RedelegationEntryResponse): RedelegationEntryResponseAminoMsg {
     return {
-      type: "cosmos-sdk/RedelegationEntryResponse",
+      type: "/cosmos.staking.v1beta1.RedelegationEntryResponse",
       value: RedelegationEntryResponse.toAmino(message)
     };
   },
@@ -3607,7 +3607,7 @@ function createBaseRedelegationResponse(): RedelegationResponse {
  */
 export const RedelegationResponse = {
   typeUrl: "/cosmos.staking.v1beta1.RedelegationResponse",
-  aminoType: "cosmos-sdk/RedelegationResponse",
+  aminoType: "/cosmos.staking.v1beta1.RedelegationResponse",
   is(o: any): o is RedelegationResponse {
     return o && (o.$typeUrl === RedelegationResponse.typeUrl || Redelegation.is(o.redelegation) && Array.isArray(o.entries) && (!o.entries.length || RedelegationEntryResponse.is(o.entries[0])));
   },
@@ -3671,7 +3671,7 @@ export const RedelegationResponse = {
   },
   toAminoMsg(message: RedelegationResponse): RedelegationResponseAminoMsg {
     return {
-      type: "cosmos-sdk/RedelegationResponse",
+      type: "/cosmos.staking.v1beta1.RedelegationResponse",
       value: RedelegationResponse.toAmino(message)
     };
   },
@@ -3712,7 +3712,7 @@ function createBasePool(): Pool {
  */
 export const Pool = {
   typeUrl: "/cosmos.staking.v1beta1.Pool",
-  aminoType: "cosmos-sdk/Pool",
+  aminoType: "/cosmos.staking.v1beta1.Pool",
   is(o: any): o is Pool {
     return o && (o.$typeUrl === Pool.typeUrl || typeof o.notBondedTokens === "string" && typeof o.bondedTokens === "string");
   },
@@ -3778,7 +3778,7 @@ export const Pool = {
   },
   toAminoMsg(message: Pool): PoolAminoMsg {
     return {
-      type: "cosmos-sdk/Pool",
+      type: "/cosmos.staking.v1beta1.Pool",
       value: Pool.toAmino(message)
     };
   },
@@ -3812,7 +3812,7 @@ function createBaseValidatorUpdates(): ValidatorUpdates {
  */
 export const ValidatorUpdates = {
   typeUrl: "/cosmos.staking.v1beta1.ValidatorUpdates",
-  aminoType: "cosmos-sdk/ValidatorUpdates",
+  aminoType: "/cosmos.staking.v1beta1.ValidatorUpdates",
   is(o: any): o is ValidatorUpdates {
     return o && (o.$typeUrl === ValidatorUpdates.typeUrl || Array.isArray(o.updates) && (!o.updates.length || ValidatorUpdate.is(o.updates[0])));
   },
@@ -3865,7 +3865,7 @@ export const ValidatorUpdates = {
   },
   toAminoMsg(message: ValidatorUpdates): ValidatorUpdatesAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorUpdates",
+      type: "/cosmos.staking.v1beta1.ValidatorUpdates",
       value: ValidatorUpdates.toAmino(message)
     };
   },

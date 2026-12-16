@@ -133,7 +133,7 @@ function createBaseStoreKVPair(): StoreKVPair {
  */
 export const StoreKVPair = {
   typeUrl: "/cosmos.store.v1beta1.StoreKVPair",
-  aminoType: "cosmos-sdk/StoreKVPair",
+  aminoType: "/cosmos.store.v1beta1.StoreKVPair",
   is(o: any): o is StoreKVPair {
     return o && (o.$typeUrl === StoreKVPair.typeUrl || typeof o.storeKey === "string" && typeof o.delete === "boolean" && (o.key instanceof Uint8Array || typeof o.key === "string") && (o.value instanceof Uint8Array || typeof o.value === "string"));
   },
@@ -221,7 +221,7 @@ export const StoreKVPair = {
   },
   toAminoMsg(message: StoreKVPair): StoreKVPairAminoMsg {
     return {
-      type: "cosmos-sdk/StoreKVPair",
+      type: "/cosmos.store.v1beta1.StoreKVPair",
       value: StoreKVPair.toAmino(message)
     };
   },
@@ -257,7 +257,7 @@ function createBaseBlockMetadata(): BlockMetadata {
  */
 export const BlockMetadata = {
   typeUrl: "/cosmos.store.v1beta1.BlockMetadata",
-  aminoType: "cosmos-sdk/BlockMetadata",
+  aminoType: "/cosmos.store.v1beta1.BlockMetadata",
   is(o: any): o is BlockMetadata {
     return o && o.$typeUrl === BlockMetadata.typeUrl;
   },
@@ -334,7 +334,7 @@ export const BlockMetadata = {
   },
   toAminoMsg(message: BlockMetadata): BlockMetadataAminoMsg {
     return {
-      type: "cosmos-sdk/BlockMetadata",
+      type: "/cosmos.store.v1beta1.BlockMetadata",
       value: BlockMetadata.toAmino(message)
     };
   },

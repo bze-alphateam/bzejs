@@ -152,7 +152,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.bank.v1beta1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.bank.v1beta1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Params.is(o.params) && Array.isArray(o.balances) && (!o.balances.length || Balance.is(o.balances[0])) && Array.isArray(o.supply) && (!o.supply.length || Coin.is(o.supply[0])) && Array.isArray(o.denomMetadata) && (!o.denomMetadata.length || Metadata.is(o.denomMetadata[0])) && Array.isArray(o.sendEnabled) && (!o.sendEnabled.length || SendEnabled.is(o.sendEnabled[0])));
   },
@@ -243,7 +243,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.bank.v1beta1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -287,7 +287,7 @@ function createBaseBalance(): Balance {
  */
 export const Balance = {
   typeUrl: "/cosmos.bank.v1beta1.Balance",
-  aminoType: "cosmos-sdk/Balance",
+  aminoType: "/cosmos.bank.v1beta1.Balance",
   is(o: any): o is Balance {
     return o && (o.$typeUrl === Balance.typeUrl || typeof o.address === "string" && Array.isArray(o.coins) && (!o.coins.length || Coin.is(o.coins[0])));
   },
@@ -351,7 +351,7 @@ export const Balance = {
   },
   toAminoMsg(message: Balance): BalanceAminoMsg {
     return {
-      type: "cosmos-sdk/Balance",
+      type: "/cosmos.bank.v1beta1.Balance",
       value: Balance.toAmino(message)
     };
   },

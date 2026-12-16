@@ -302,7 +302,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.host.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/ibc.applications.interchain_accounts.host.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -346,7 +346,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/ibc.applications.interchain_accounts.host.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },
@@ -483,7 +483,7 @@ function createBaseMsgModuleQuerySafeResponse(): MsgModuleQuerySafeResponse {
  */
 export const MsgModuleQuerySafeResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.host.v1.MsgModuleQuerySafeResponse",
-  aminoType: "cosmos-sdk/MsgModuleQuerySafeResponse",
+  aminoType: "/ibc.applications.interchain_accounts.host.v1.MsgModuleQuerySafeResponse",
   is(o: any): o is MsgModuleQuerySafeResponse {
     return o && (o.$typeUrl === MsgModuleQuerySafeResponse.typeUrl || typeof o.height === "bigint" && Array.isArray(o.responses) && (!o.responses.length || o.responses[0] instanceof Uint8Array || typeof o.responses[0] === "string"));
   },
@@ -547,7 +547,7 @@ export const MsgModuleQuerySafeResponse = {
   },
   toAminoMsg(message: MsgModuleQuerySafeResponse): MsgModuleQuerySafeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgModuleQuerySafeResponse",
+      type: "/ibc.applications.interchain_accounts.host.v1.MsgModuleQuerySafeResponse",
       value: MsgModuleQuerySafeResponse.toAmino(message)
     };
   },

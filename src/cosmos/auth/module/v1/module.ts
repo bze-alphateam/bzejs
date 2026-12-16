@@ -141,7 +141,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.auth.module.v1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.auth.module.v1.Module",
   is(o: any): o is Module {
     return o && (o.$typeUrl === Module.typeUrl || typeof o.bech32Prefix === "string" && Array.isArray(o.moduleAccountPermissions) && (!o.moduleAccountPermissions.length || ModuleAccountPermission.is(o.moduleAccountPermissions[0])) && typeof o.authority === "string" && typeof o.enableUnorderedTransactions === "boolean");
   },
@@ -227,7 +227,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.auth.module.v1.Module",
       value: Module.toAmino(message)
     };
   },
@@ -266,7 +266,7 @@ function createBaseModuleAccountPermission(): ModuleAccountPermission {
  */
 export const ModuleAccountPermission = {
   typeUrl: "/cosmos.auth.module.v1.ModuleAccountPermission",
-  aminoType: "cosmos-sdk/ModuleAccountPermission",
+  aminoType: "/cosmos.auth.module.v1.ModuleAccountPermission",
   is(o: any): o is ModuleAccountPermission {
     return o && (o.$typeUrl === ModuleAccountPermission.typeUrl || typeof o.account === "string" && Array.isArray(o.permissions) && (!o.permissions.length || typeof o.permissions[0] === "string"));
   },
@@ -330,7 +330,7 @@ export const ModuleAccountPermission = {
   },
   toAminoMsg(message: ModuleAccountPermission): ModuleAccountPermissionAminoMsg {
     return {
-      type: "cosmos-sdk/ModuleAccountPermission",
+      type: "/cosmos.auth.module.v1.ModuleAccountPermission",
       value: ModuleAccountPermission.toAmino(message)
     };
   },

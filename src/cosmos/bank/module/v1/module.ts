@@ -85,7 +85,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.bank.module.v1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.bank.module.v1.Module",
   is(o: any): o is Module {
     return o && (o.$typeUrl === Module.typeUrl || Array.isArray(o.blockedModuleAccountsOverride) && (!o.blockedModuleAccountsOverride.length || typeof o.blockedModuleAccountsOverride[0] === "string") && typeof o.authority === "string" && Array.isArray(o.restrictionsOrder) && (!o.restrictionsOrder.length || typeof o.restrictionsOrder[0] === "string"));
   },
@@ -158,7 +158,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.bank.module.v1.Module",
       value: Module.toAmino(message)
     };
   },

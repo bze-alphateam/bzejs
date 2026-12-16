@@ -650,7 +650,7 @@ function createBaseGrant(): Grant {
  */
 export const Grant = {
   typeUrl: "/cosmos.feegrant.v1beta1.Grant",
-  aminoType: "cosmos-sdk/Grant",
+  aminoType: "/cosmos.feegrant.v1beta1.Grant",
   is(o: any): o is Grant {
     return o && (o.$typeUrl === Grant.typeUrl || typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -727,7 +727,7 @@ export const Grant = {
   },
   toAminoMsg(message: Grant): GrantAminoMsg {
     return {
-      type: "cosmos-sdk/Grant",
+      type: "/cosmos.feegrant.v1beta1.Grant",
       value: Grant.toAmino(message)
     };
   },

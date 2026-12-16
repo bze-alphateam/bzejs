@@ -307,7 +307,7 @@ function createBaseIdentifiedClientState(): IdentifiedClientState {
  */
 export const IdentifiedClientState = {
   typeUrl: "/ibc.core.client.v1.IdentifiedClientState",
-  aminoType: "cosmos-sdk/IdentifiedClientState",
+  aminoType: "/ibc.core.client.v1.IdentifiedClientState",
   is(o: any): o is IdentifiedClientState {
     return o && (o.$typeUrl === IdentifiedClientState.typeUrl || typeof o.clientId === "string");
   },
@@ -373,7 +373,7 @@ export const IdentifiedClientState = {
   },
   toAminoMsg(message: IdentifiedClientState): IdentifiedClientStateAminoMsg {
     return {
-      type: "cosmos-sdk/IdentifiedClientState",
+      type: "/ibc.core.client.v1.IdentifiedClientState",
       value: IdentifiedClientState.toAmino(message)
     };
   },
@@ -408,7 +408,7 @@ function createBaseConsensusStateWithHeight(): ConsensusStateWithHeight {
  */
 export const ConsensusStateWithHeight = {
   typeUrl: "/ibc.core.client.v1.ConsensusStateWithHeight",
-  aminoType: "cosmos-sdk/ConsensusStateWithHeight",
+  aminoType: "/ibc.core.client.v1.ConsensusStateWithHeight",
   is(o: any): o is ConsensusStateWithHeight {
     return o && (o.$typeUrl === ConsensusStateWithHeight.typeUrl || Height.is(o.height));
   },
@@ -474,7 +474,7 @@ export const ConsensusStateWithHeight = {
   },
   toAminoMsg(message: ConsensusStateWithHeight): ConsensusStateWithHeightAminoMsg {
     return {
-      type: "cosmos-sdk/ConsensusStateWithHeight",
+      type: "/ibc.core.client.v1.ConsensusStateWithHeight",
       value: ConsensusStateWithHeight.toAmino(message)
     };
   },
@@ -509,7 +509,7 @@ function createBaseClientConsensusStates(): ClientConsensusStates {
  */
 export const ClientConsensusStates = {
   typeUrl: "/ibc.core.client.v1.ClientConsensusStates",
-  aminoType: "cosmos-sdk/ClientConsensusStates",
+  aminoType: "/ibc.core.client.v1.ClientConsensusStates",
   is(o: any): o is ClientConsensusStates {
     return o && (o.$typeUrl === ClientConsensusStates.typeUrl || typeof o.clientId === "string" && Array.isArray(o.consensusStates) && (!o.consensusStates.length || ConsensusStateWithHeight.is(o.consensusStates[0])));
   },
@@ -573,7 +573,7 @@ export const ClientConsensusStates = {
   },
   toAminoMsg(message: ClientConsensusStates): ClientConsensusStatesAminoMsg {
     return {
-      type: "cosmos-sdk/ClientConsensusStates",
+      type: "/ibc.core.client.v1.ClientConsensusStates",
       value: ClientConsensusStates.toAmino(message)
     };
   },
@@ -624,7 +624,7 @@ function createBaseHeight(): Height {
  */
 export const Height = {
   typeUrl: "/ibc.core.client.v1.Height",
-  aminoType: "cosmos-sdk/Height",
+  aminoType: "/ibc.core.client.v1.Height",
   is(o: any): o is Height {
     return o && (o.$typeUrl === Height.typeUrl || typeof o.revisionNumber === "bigint" && typeof o.revisionHeight === "bigint");
   },
@@ -686,7 +686,7 @@ export const Height = {
   },
   toAminoMsg(message: Height): HeightAminoMsg {
     return {
-      type: "cosmos-sdk/Height",
+      type: "/ibc.core.client.v1.Height",
       value: Height.toAmino(message)
     };
   },
@@ -719,7 +719,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/ibc.core.client.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/ibc.core.client.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || Array.isArray(o.allowedClients) && (!o.allowedClients.length || typeof o.allowedClients[0] === "string"));
   },
@@ -772,7 +772,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/ibc.core.client.v1.Params",
       value: Params.toAmino(message)
     };
   },

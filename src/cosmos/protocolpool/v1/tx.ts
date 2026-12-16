@@ -575,7 +575,7 @@ function createBaseMsgFundCommunityPoolResponse(): MsgFundCommunityPoolResponse 
  */
 export const MsgFundCommunityPoolResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgFundCommunityPoolResponse",
-  aminoType: "cosmos-sdk/MsgFundCommunityPoolResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgFundCommunityPoolResponse",
   is(o: any): o is MsgFundCommunityPoolResponse {
     return o && o.$typeUrl === MsgFundCommunityPoolResponse.typeUrl;
   },
@@ -619,7 +619,7 @@ export const MsgFundCommunityPoolResponse = {
   },
   toAminoMsg(message: MsgFundCommunityPoolResponse): MsgFundCommunityPoolResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgFundCommunityPoolResponse",
+      type: "/cosmos.protocolpool.v1.MsgFundCommunityPoolResponse",
       value: MsgFundCommunityPoolResponse.toAmino(message)
     };
   },
@@ -768,7 +768,7 @@ function createBaseMsgCommunityPoolSpendResponse(): MsgCommunityPoolSpendRespons
  */
 export const MsgCommunityPoolSpendResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCommunityPoolSpendResponse",
-  aminoType: "cosmos-sdk/MsgCommunityPoolSpendResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgCommunityPoolSpendResponse",
   is(o: any): o is MsgCommunityPoolSpendResponse {
     return o && o.$typeUrl === MsgCommunityPoolSpendResponse.typeUrl;
   },
@@ -812,7 +812,7 @@ export const MsgCommunityPoolSpendResponse = {
   },
   toAminoMsg(message: MsgCommunityPoolSpendResponse): MsgCommunityPoolSpendResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCommunityPoolSpendResponse",
+      type: "/cosmos.protocolpool.v1.MsgCommunityPoolSpendResponse",
       value: MsgCommunityPoolSpendResponse.toAmino(message)
     };
   },
@@ -968,7 +968,7 @@ function createBaseMsgCreateContinuousFundResponse(): MsgCreateContinuousFundRes
  */
 export const MsgCreateContinuousFundResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCreateContinuousFundResponse",
-  aminoType: "cosmos-sdk/MsgCreateContinuousFundResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgCreateContinuousFundResponse",
   is(o: any): o is MsgCreateContinuousFundResponse {
     return o && o.$typeUrl === MsgCreateContinuousFundResponse.typeUrl;
   },
@@ -1012,7 +1012,7 @@ export const MsgCreateContinuousFundResponse = {
   },
   toAminoMsg(message: MsgCreateContinuousFundResponse): MsgCreateContinuousFundResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCreateContinuousFundResponse",
+      type: "/cosmos.protocolpool.v1.MsgCreateContinuousFundResponse",
       value: MsgCreateContinuousFundResponse.toAmino(message)
     };
   },
@@ -1148,7 +1148,7 @@ function createBaseMsgCancelContinuousFundResponse(): MsgCancelContinuousFundRes
  */
 export const MsgCancelContinuousFundResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgCancelContinuousFundResponse",
-  aminoType: "cosmos-sdk/MsgCancelContinuousFundResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgCancelContinuousFundResponse",
   is(o: any): o is MsgCancelContinuousFundResponse {
     return o && (o.$typeUrl === MsgCancelContinuousFundResponse.typeUrl || Timestamp.is(o.canceledTime) && typeof o.canceledHeight === "bigint" && typeof o.recipient === "string");
   },
@@ -1225,7 +1225,7 @@ export const MsgCancelContinuousFundResponse = {
   },
   toAminoMsg(message: MsgCancelContinuousFundResponse): MsgCancelContinuousFundResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCancelContinuousFundResponse",
+      type: "/cosmos.protocolpool.v1.MsgCancelContinuousFundResponse",
       value: MsgCancelContinuousFundResponse.toAmino(message)
     };
   },
@@ -1362,7 +1362,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/cosmos.protocolpool.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/cosmos.protocolpool.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -1406,7 +1406,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/cosmos.protocolpool.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },

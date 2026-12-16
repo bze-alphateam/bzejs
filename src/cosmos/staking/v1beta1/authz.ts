@@ -314,7 +314,7 @@ function createBaseStakeAuthorization_Validators(): StakeAuthorization_Validator
  */
 export const StakeAuthorization_Validators = {
   typeUrl: "/cosmos.staking.v1beta1.Validators",
-  aminoType: "cosmos-sdk/Validators",
+  aminoType: "/cosmos.staking.v1beta1.Validators",
   is(o: any): o is StakeAuthorization_Validators {
     return o && (o.$typeUrl === StakeAuthorization_Validators.typeUrl || Array.isArray(o.address) && (!o.address.length || typeof o.address[0] === "string"));
   },
@@ -367,7 +367,7 @@ export const StakeAuthorization_Validators = {
   },
   toAminoMsg(message: StakeAuthorization_Validators): StakeAuthorization_ValidatorsAminoMsg {
     return {
-      type: "cosmos-sdk/Validators",
+      type: "/cosmos.staking.v1beta1.Validators",
       value: StakeAuthorization_Validators.toAmino(message)
     };
   },

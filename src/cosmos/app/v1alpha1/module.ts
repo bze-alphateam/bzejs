@@ -261,7 +261,7 @@ function createBaseModuleDescriptor(): ModuleDescriptor {
  */
 export const ModuleDescriptor = {
   typeUrl: "/cosmos.app.v1alpha1.ModuleDescriptor",
-  aminoType: "cosmos-sdk/ModuleDescriptor",
+  aminoType: "/cosmos.app.v1alpha1.ModuleDescriptor",
   is(o: any): o is ModuleDescriptor {
     return o && (o.$typeUrl === ModuleDescriptor.typeUrl || typeof o.goImport === "string" && Array.isArray(o.usePackage) && (!o.usePackage.length || PackageReference.is(o.usePackage[0])) && Array.isArray(o.canMigrateFrom) && (!o.canMigrateFrom.length || MigrateFromInfo.is(o.canMigrateFrom[0])));
   },
@@ -334,7 +334,7 @@ export const ModuleDescriptor = {
   },
   toAminoMsg(message: ModuleDescriptor): ModuleDescriptorAminoMsg {
     return {
-      type: "cosmos-sdk/ModuleDescriptor",
+      type: "/cosmos.app.v1alpha1.ModuleDescriptor",
       value: ModuleDescriptor.toAmino(message)
     };
   },
@@ -374,7 +374,7 @@ function createBasePackageReference(): PackageReference {
  */
 export const PackageReference = {
   typeUrl: "/cosmos.app.v1alpha1.PackageReference",
-  aminoType: "cosmos-sdk/PackageReference",
+  aminoType: "/cosmos.app.v1alpha1.PackageReference",
   is(o: any): o is PackageReference {
     return o && (o.$typeUrl === PackageReference.typeUrl || typeof o.name === "string" && typeof o.revision === "number");
   },
@@ -440,7 +440,7 @@ export const PackageReference = {
   },
   toAminoMsg(message: PackageReference): PackageReferenceAminoMsg {
     return {
-      type: "cosmos-sdk/PackageReference",
+      type: "/cosmos.app.v1alpha1.PackageReference",
       value: PackageReference.toAmino(message)
     };
   },
@@ -474,7 +474,7 @@ function createBaseMigrateFromInfo(): MigrateFromInfo {
  */
 export const MigrateFromInfo = {
   typeUrl: "/cosmos.app.v1alpha1.MigrateFromInfo",
-  aminoType: "cosmos-sdk/MigrateFromInfo",
+  aminoType: "/cosmos.app.v1alpha1.MigrateFromInfo",
   is(o: any): o is MigrateFromInfo {
     return o && (o.$typeUrl === MigrateFromInfo.typeUrl || typeof o.module === "string");
   },
@@ -529,7 +529,7 @@ export const MigrateFromInfo = {
   },
   toAminoMsg(message: MigrateFromInfo): MigrateFromInfoAminoMsg {
     return {
-      type: "cosmos-sdk/MigrateFromInfo",
+      type: "/cosmos.app.v1alpha1.MigrateFromInfo",
       value: MigrateFromInfo.toAmino(message)
     };
   },

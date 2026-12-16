@@ -133,7 +133,7 @@ function createBaseContinuousFund(): ContinuousFund {
  */
 export const ContinuousFund = {
   typeUrl: "/cosmos.protocolpool.v1.ContinuousFund",
-  aminoType: "cosmos-sdk/ContinuousFund",
+  aminoType: "/cosmos.protocolpool.v1.ContinuousFund",
   is(o: any): o is ContinuousFund {
     return o && (o.$typeUrl === ContinuousFund.typeUrl || typeof o.recipient === "string" && typeof o.percentage === "string");
   },
@@ -210,7 +210,7 @@ export const ContinuousFund = {
   },
   toAminoMsg(message: ContinuousFund): ContinuousFundAminoMsg {
     return {
-      type: "cosmos-sdk/ContinuousFund",
+      type: "/cosmos.protocolpool.v1.ContinuousFund",
       value: ContinuousFund.toAmino(message)
     };
   },
@@ -244,7 +244,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/cosmos.protocolpool.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/cosmos.protocolpool.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || Array.isArray(o.enabledDistributionDenoms) && (!o.enabledDistributionDenoms.length || typeof o.enabledDistributionDenoms[0] === "string") && typeof o.distributionFrequency === "bigint");
   },
@@ -308,7 +308,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/cosmos.protocolpool.v1.Params",
       value: Params.toAmino(message)
     };
   },

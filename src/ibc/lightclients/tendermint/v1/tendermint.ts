@@ -407,7 +407,7 @@ function createBaseClientState(): ClientState {
  */
 export const ClientState = {
   typeUrl: "/ibc.lightclients.tendermint.v1.ClientState",
-  aminoType: "cosmos-sdk/ClientState",
+  aminoType: "/ibc.lightclients.tendermint.v1.ClientState",
   is(o: any): o is ClientState {
     return o && (o.$typeUrl === ClientState.typeUrl || typeof o.chainId === "string" && Fraction.is(o.trustLevel) && Duration.is(o.trustingPeriod) && Duration.is(o.unbondingPeriod) && Duration.is(o.maxClockDrift) && Height.is(o.frozenHeight) && Height.is(o.latestHeight) && Array.isArray(o.proofSpecs) && (!o.proofSpecs.length || ProofSpec.is(o.proofSpecs[0])) && Array.isArray(o.upgradePath) && (!o.upgradePath.length || typeof o.upgradePath[0] === "string") && typeof o.allowUpdateAfterExpiry === "boolean" && typeof o.allowUpdateAfterMisbehaviour === "boolean");
   },
@@ -568,7 +568,7 @@ export const ClientState = {
   },
   toAminoMsg(message: ClientState): ClientStateAminoMsg {
     return {
-      type: "cosmos-sdk/ClientState",
+      type: "/ibc.lightclients.tendermint.v1.ClientState",
       value: ClientState.toAmino(message)
     };
   },
@@ -610,7 +610,7 @@ function createBaseConsensusState(): ConsensusState {
  */
 export const ConsensusState = {
   typeUrl: "/ibc.lightclients.tendermint.v1.ConsensusState",
-  aminoType: "cosmos-sdk/ConsensusState",
+  aminoType: "/ibc.lightclients.tendermint.v1.ConsensusState",
   is(o: any): o is ConsensusState {
     return o && (o.$typeUrl === ConsensusState.typeUrl || Timestamp.is(o.timestamp) && MerkleRoot.is(o.root) && (o.nextValidatorsHash instanceof Uint8Array || typeof o.nextValidatorsHash === "string"));
   },
@@ -687,7 +687,7 @@ export const ConsensusState = {
   },
   toAminoMsg(message: ConsensusState): ConsensusStateAminoMsg {
     return {
-      type: "cosmos-sdk/ConsensusState",
+      type: "/ibc.lightclients.tendermint.v1.ConsensusState",
       value: ConsensusState.toAmino(message)
     };
   },
@@ -728,7 +728,7 @@ function createBaseMisbehaviour(): Misbehaviour {
  */
 export const Misbehaviour = {
   typeUrl: "/ibc.lightclients.tendermint.v1.Misbehaviour",
-  aminoType: "cosmos-sdk/Misbehaviour",
+  aminoType: "/ibc.lightclients.tendermint.v1.Misbehaviour",
   is(o: any): o is Misbehaviour {
     return o && (o.$typeUrl === Misbehaviour.typeUrl || typeof o.clientId === "string");
   },
@@ -805,7 +805,7 @@ export const Misbehaviour = {
   },
   toAminoMsg(message: Misbehaviour): MisbehaviourAminoMsg {
     return {
-      type: "cosmos-sdk/Misbehaviour",
+      type: "/ibc.lightclients.tendermint.v1.Misbehaviour",
       value: Misbehaviour.toAmino(message)
     };
   },
@@ -857,7 +857,7 @@ function createBaseHeader(): Header {
  */
 export const Header = {
   typeUrl: "/ibc.lightclients.tendermint.v1.Header",
-  aminoType: "cosmos-sdk/Header",
+  aminoType: "/ibc.lightclients.tendermint.v1.Header",
   is(o: any): o is Header {
     return o && (o.$typeUrl === Header.typeUrl || Height.is(o.trustedHeight));
   },
@@ -945,7 +945,7 @@ export const Header = {
   },
   toAminoMsg(message: Header): HeaderAminoMsg {
     return {
-      type: "cosmos-sdk/Header",
+      type: "/ibc.lightclients.tendermint.v1.Header",
       value: Header.toAmino(message)
     };
   },
@@ -987,7 +987,7 @@ function createBaseFraction(): Fraction {
  */
 export const Fraction = {
   typeUrl: "/ibc.lightclients.tendermint.v1.Fraction",
-  aminoType: "cosmos-sdk/Fraction",
+  aminoType: "/ibc.lightclients.tendermint.v1.Fraction",
   is(o: any): o is Fraction {
     return o && (o.$typeUrl === Fraction.typeUrl || typeof o.numerator === "bigint" && typeof o.denominator === "bigint");
   },
@@ -1053,7 +1053,7 @@ export const Fraction = {
   },
   toAminoMsg(message: Fraction): FractionAminoMsg {
     return {
-      type: "cosmos-sdk/Fraction",
+      type: "/ibc.lightclients.tendermint.v1.Fraction",
       value: Fraction.toAmino(message)
     };
   },

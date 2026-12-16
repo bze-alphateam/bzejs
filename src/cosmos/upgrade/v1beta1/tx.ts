@@ -267,7 +267,7 @@ function createBaseMsgSoftwareUpgradeResponse(): MsgSoftwareUpgradeResponse {
  */
 export const MsgSoftwareUpgradeResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.MsgSoftwareUpgradeResponse",
-  aminoType: "cosmos-sdk/MsgSoftwareUpgradeResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.MsgSoftwareUpgradeResponse",
   is(o: any): o is MsgSoftwareUpgradeResponse {
     return o && o.$typeUrl === MsgSoftwareUpgradeResponse.typeUrl;
   },
@@ -311,7 +311,7 @@ export const MsgSoftwareUpgradeResponse = {
   },
   toAminoMsg(message: MsgSoftwareUpgradeResponse): MsgSoftwareUpgradeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSoftwareUpgradeResponse",
+      type: "/cosmos.upgrade.v1beta1.MsgSoftwareUpgradeResponse",
       value: MsgSoftwareUpgradeResponse.toAmino(message)
     };
   },
@@ -430,7 +430,7 @@ function createBaseMsgCancelUpgradeResponse(): MsgCancelUpgradeResponse {
  */
 export const MsgCancelUpgradeResponse = {
   typeUrl: "/cosmos.upgrade.v1beta1.MsgCancelUpgradeResponse",
-  aminoType: "cosmos-sdk/MsgCancelUpgradeResponse",
+  aminoType: "/cosmos.upgrade.v1beta1.MsgCancelUpgradeResponse",
   is(o: any): o is MsgCancelUpgradeResponse {
     return o && o.$typeUrl === MsgCancelUpgradeResponse.typeUrl;
   },
@@ -474,7 +474,7 @@ export const MsgCancelUpgradeResponse = {
   },
   toAminoMsg(message: MsgCancelUpgradeResponse): MsgCancelUpgradeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCancelUpgradeResponse",
+      type: "/cosmos.upgrade.v1beta1.MsgCancelUpgradeResponse",
       value: MsgCancelUpgradeResponse.toAmino(message)
     };
   },

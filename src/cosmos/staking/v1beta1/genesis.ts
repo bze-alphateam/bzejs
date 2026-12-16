@@ -181,7 +181,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.staking.v1beta1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.staking.v1beta1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Params.is(o.params) && (o.lastTotalPower instanceof Uint8Array || typeof o.lastTotalPower === "string") && Array.isArray(o.lastValidatorPowers) && (!o.lastValidatorPowers.length || LastValidatorPower.is(o.lastValidatorPowers[0])) && Array.isArray(o.validators) && (!o.validators.length || Validator.is(o.validators[0])) && Array.isArray(o.delegations) && (!o.delegations.length || Delegation.is(o.delegations[0])) && Array.isArray(o.unbondingDelegations) && (!o.unbondingDelegations.length || UnbondingDelegation.is(o.unbondingDelegations[0])) && Array.isArray(o.redelegations) && (!o.redelegations.length || Redelegation.is(o.redelegations[0])) && typeof o.exported === "boolean");
   },
@@ -303,7 +303,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.staking.v1beta1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -347,7 +347,7 @@ function createBaseLastValidatorPower(): LastValidatorPower {
  */
 export const LastValidatorPower = {
   typeUrl: "/cosmos.staking.v1beta1.LastValidatorPower",
-  aminoType: "cosmos-sdk/LastValidatorPower",
+  aminoType: "/cosmos.staking.v1beta1.LastValidatorPower",
   is(o: any): o is LastValidatorPower {
     return o && (o.$typeUrl === LastValidatorPower.typeUrl || typeof o.address === "string" && typeof o.power === "bigint");
   },
@@ -413,7 +413,7 @@ export const LastValidatorPower = {
   },
   toAminoMsg(message: LastValidatorPower): LastValidatorPowerAminoMsg {
     return {
-      type: "cosmos-sdk/LastValidatorPower",
+      type: "/cosmos.staking.v1beta1.LastValidatorPower",
       value: LastValidatorPower.toAmino(message)
     };
   },

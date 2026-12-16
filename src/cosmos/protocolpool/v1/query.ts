@@ -319,7 +319,7 @@ function createBaseQueryCommunityPoolRequest(): QueryCommunityPoolRequest {
  */
 export const QueryCommunityPoolRequest = {
   typeUrl: "/cosmos.protocolpool.v1.QueryCommunityPoolRequest",
-  aminoType: "cosmos-sdk/QueryCommunityPoolRequest",
+  aminoType: "/cosmos.protocolpool.v1.QueryCommunityPoolRequest",
   is(o: any): o is QueryCommunityPoolRequest {
     return o && o.$typeUrl === QueryCommunityPoolRequest.typeUrl;
   },
@@ -363,7 +363,7 @@ export const QueryCommunityPoolRequest = {
   },
   toAminoMsg(message: QueryCommunityPoolRequest): QueryCommunityPoolRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCommunityPoolRequest",
+      type: "/cosmos.protocolpool.v1.QueryCommunityPoolRequest",
       value: QueryCommunityPoolRequest.toAmino(message)
     };
   },
@@ -397,7 +397,7 @@ function createBaseQueryCommunityPoolResponse(): QueryCommunityPoolResponse {
  */
 export const QueryCommunityPoolResponse = {
   typeUrl: "/cosmos.protocolpool.v1.QueryCommunityPoolResponse",
-  aminoType: "cosmos-sdk/QueryCommunityPoolResponse",
+  aminoType: "/cosmos.protocolpool.v1.QueryCommunityPoolResponse",
   is(o: any): o is QueryCommunityPoolResponse {
     return o && (o.$typeUrl === QueryCommunityPoolResponse.typeUrl || Array.isArray(o.pool) && (!o.pool.length || Coin.is(o.pool[0])));
   },
@@ -450,7 +450,7 @@ export const QueryCommunityPoolResponse = {
   },
   toAminoMsg(message: QueryCommunityPoolResponse): QueryCommunityPoolResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCommunityPoolResponse",
+      type: "/cosmos.protocolpool.v1.QueryCommunityPoolResponse",
       value: QueryCommunityPoolResponse.toAmino(message)
     };
   },
@@ -489,7 +489,7 @@ function createBaseQueryContinuousFundRequest(): QueryContinuousFundRequest {
  */
 export const QueryContinuousFundRequest = {
   typeUrl: "/cosmos.protocolpool.v1.QueryContinuousFundRequest",
-  aminoType: "cosmos-sdk/QueryContinuousFundRequest",
+  aminoType: "/cosmos.protocolpool.v1.QueryContinuousFundRequest",
   is(o: any): o is QueryContinuousFundRequest {
     return o && (o.$typeUrl === QueryContinuousFundRequest.typeUrl || typeof o.recipient === "string");
   },
@@ -544,7 +544,7 @@ export const QueryContinuousFundRequest = {
   },
   toAminoMsg(message: QueryContinuousFundRequest): QueryContinuousFundRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryContinuousFundRequest",
+      type: "/cosmos.protocolpool.v1.QueryContinuousFundRequest",
       value: QueryContinuousFundRequest.toAmino(message)
     };
   },
@@ -578,7 +578,7 @@ function createBaseQueryContinuousFundResponse(): QueryContinuousFundResponse {
  */
 export const QueryContinuousFundResponse = {
   typeUrl: "/cosmos.protocolpool.v1.QueryContinuousFundResponse",
-  aminoType: "cosmos-sdk/QueryContinuousFundResponse",
+  aminoType: "/cosmos.protocolpool.v1.QueryContinuousFundResponse",
   is(o: any): o is QueryContinuousFundResponse {
     return o && (o.$typeUrl === QueryContinuousFundResponse.typeUrl || ContinuousFund.is(o.continuousFund));
   },
@@ -633,7 +633,7 @@ export const QueryContinuousFundResponse = {
   },
   toAminoMsg(message: QueryContinuousFundResponse): QueryContinuousFundResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryContinuousFundResponse",
+      type: "/cosmos.protocolpool.v1.QueryContinuousFundResponse",
       value: QueryContinuousFundResponse.toAmino(message)
     };
   },
@@ -670,7 +670,7 @@ function createBaseQueryContinuousFundsRequest(): QueryContinuousFundsRequest {
  */
 export const QueryContinuousFundsRequest = {
   typeUrl: "/cosmos.protocolpool.v1.QueryContinuousFundsRequest",
-  aminoType: "cosmos-sdk/QueryContinuousFundsRequest",
+  aminoType: "/cosmos.protocolpool.v1.QueryContinuousFundsRequest",
   is(o: any): o is QueryContinuousFundsRequest {
     return o && o.$typeUrl === QueryContinuousFundsRequest.typeUrl;
   },
@@ -714,7 +714,7 @@ export const QueryContinuousFundsRequest = {
   },
   toAminoMsg(message: QueryContinuousFundsRequest): QueryContinuousFundsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryContinuousFundsRequest",
+      type: "/cosmos.protocolpool.v1.QueryContinuousFundsRequest",
       value: QueryContinuousFundsRequest.toAmino(message)
     };
   },
@@ -748,7 +748,7 @@ function createBaseQueryContinuousFundsResponse(): QueryContinuousFundsResponse 
  */
 export const QueryContinuousFundsResponse = {
   typeUrl: "/cosmos.protocolpool.v1.QueryContinuousFundsResponse",
-  aminoType: "cosmos-sdk/QueryContinuousFundsResponse",
+  aminoType: "/cosmos.protocolpool.v1.QueryContinuousFundsResponse",
   is(o: any): o is QueryContinuousFundsResponse {
     return o && (o.$typeUrl === QueryContinuousFundsResponse.typeUrl || Array.isArray(o.continuousFunds) && (!o.continuousFunds.length || ContinuousFund.is(o.continuousFunds[0])));
   },
@@ -801,7 +801,7 @@ export const QueryContinuousFundsResponse = {
   },
   toAminoMsg(message: QueryContinuousFundsResponse): QueryContinuousFundsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryContinuousFundsResponse",
+      type: "/cosmos.protocolpool.v1.QueryContinuousFundsResponse",
       value: QueryContinuousFundsResponse.toAmino(message)
     };
   },
@@ -837,7 +837,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.protocolpool.v1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/cosmos.protocolpool.v1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && o.$typeUrl === QueryParamsRequest.typeUrl;
   },
@@ -881,7 +881,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/cosmos.protocolpool.v1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -914,7 +914,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.protocolpool.v1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/cosmos.protocolpool.v1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && (o.$typeUrl === QueryParamsResponse.typeUrl || Params.is(o.params));
   },
@@ -969,7 +969,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/cosmos.protocolpool.v1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },

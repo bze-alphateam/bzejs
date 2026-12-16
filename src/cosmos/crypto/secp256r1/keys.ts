@@ -99,7 +99,7 @@ function createBasePubKey(): PubKey {
  */
 export const PubKey = {
   typeUrl: "/cosmos.crypto.secp256r1.PubKey",
-  aminoType: "cosmos-sdk/PubKey",
+  aminoType: "/cosmos.crypto.secp256r1.PubKey",
   is(o: any): o is PubKey {
     return o && (o.$typeUrl === PubKey.typeUrl || o.key instanceof Uint8Array || typeof o.key === "string");
   },
@@ -154,7 +154,7 @@ export const PubKey = {
   },
   toAminoMsg(message: PubKey): PubKeyAminoMsg {
     return {
-      type: "cosmos-sdk/PubKey",
+      type: "/cosmos.crypto.secp256r1.PubKey",
       value: PubKey.toAmino(message)
     };
   },
@@ -187,7 +187,7 @@ function createBasePrivKey(): PrivKey {
  */
 export const PrivKey = {
   typeUrl: "/cosmos.crypto.secp256r1.PrivKey",
-  aminoType: "cosmos-sdk/PrivKey",
+  aminoType: "/cosmos.crypto.secp256r1.PrivKey",
   is(o: any): o is PrivKey {
     return o && (o.$typeUrl === PrivKey.typeUrl || o.secret instanceof Uint8Array || typeof o.secret === "string");
   },
@@ -242,7 +242,7 @@ export const PrivKey = {
   },
   toAminoMsg(message: PrivKey): PrivKeyAminoMsg {
     return {
-      type: "cosmos-sdk/PrivKey",
+      type: "/cosmos.crypto.secp256r1.PrivKey",
       value: PrivKey.toAmino(message)
     };
   },

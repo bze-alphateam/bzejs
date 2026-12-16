@@ -871,7 +871,7 @@ function createBaseGetValidatorSetByHeightRequest(): GetValidatorSetByHeightRequ
  */
 export const GetValidatorSetByHeightRequest = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetValidatorSetByHeightRequest",
-  aminoType: "cosmos-sdk/GetValidatorSetByHeightRequest",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetValidatorSetByHeightRequest",
   is(o: any): o is GetValidatorSetByHeightRequest {
     return o && (o.$typeUrl === GetValidatorSetByHeightRequest.typeUrl || typeof o.height === "bigint");
   },
@@ -937,7 +937,7 @@ export const GetValidatorSetByHeightRequest = {
   },
   toAminoMsg(message: GetValidatorSetByHeightRequest): GetValidatorSetByHeightRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetValidatorSetByHeightRequest",
+      type: "/cosmos.base.tendermint.v1beta1.GetValidatorSetByHeightRequest",
       value: GetValidatorSetByHeightRequest.toAmino(message)
     };
   },
@@ -977,7 +977,7 @@ function createBaseGetValidatorSetByHeightResponse(): GetValidatorSetByHeightRes
  */
 export const GetValidatorSetByHeightResponse = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetValidatorSetByHeightResponse",
-  aminoType: "cosmos-sdk/GetValidatorSetByHeightResponse",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetValidatorSetByHeightResponse",
   is(o: any): o is GetValidatorSetByHeightResponse {
     return o && (o.$typeUrl === GetValidatorSetByHeightResponse.typeUrl || typeof o.blockHeight === "bigint" && Array.isArray(o.validators) && (!o.validators.length || Validator.is(o.validators[0])));
   },
@@ -1052,7 +1052,7 @@ export const GetValidatorSetByHeightResponse = {
   },
   toAminoMsg(message: GetValidatorSetByHeightResponse): GetValidatorSetByHeightResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetValidatorSetByHeightResponse",
+      type: "/cosmos.base.tendermint.v1beta1.GetValidatorSetByHeightResponse",
       value: GetValidatorSetByHeightResponse.toAmino(message)
     };
   },
@@ -1091,7 +1091,7 @@ function createBaseGetLatestValidatorSetRequest(): GetLatestValidatorSetRequest 
  */
 export const GetLatestValidatorSetRequest = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetLatestValidatorSetRequest",
-  aminoType: "cosmos-sdk/GetLatestValidatorSetRequest",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetLatestValidatorSetRequest",
   is(o: any): o is GetLatestValidatorSetRequest {
     return o && o.$typeUrl === GetLatestValidatorSetRequest.typeUrl;
   },
@@ -1146,7 +1146,7 @@ export const GetLatestValidatorSetRequest = {
   },
   toAminoMsg(message: GetLatestValidatorSetRequest): GetLatestValidatorSetRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetLatestValidatorSetRequest",
+      type: "/cosmos.base.tendermint.v1beta1.GetLatestValidatorSetRequest",
       value: GetLatestValidatorSetRequest.toAmino(message)
     };
   },
@@ -1186,7 +1186,7 @@ function createBaseGetLatestValidatorSetResponse(): GetLatestValidatorSetRespons
  */
 export const GetLatestValidatorSetResponse = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetLatestValidatorSetResponse",
-  aminoType: "cosmos-sdk/GetLatestValidatorSetResponse",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetLatestValidatorSetResponse",
   is(o: any): o is GetLatestValidatorSetResponse {
     return o && (o.$typeUrl === GetLatestValidatorSetResponse.typeUrl || typeof o.blockHeight === "bigint" && Array.isArray(o.validators) && (!o.validators.length || Validator.is(o.validators[0])));
   },
@@ -1261,7 +1261,7 @@ export const GetLatestValidatorSetResponse = {
   },
   toAminoMsg(message: GetLatestValidatorSetResponse): GetLatestValidatorSetResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetLatestValidatorSetResponse",
+      type: "/cosmos.base.tendermint.v1beta1.GetLatestValidatorSetResponse",
       value: GetLatestValidatorSetResponse.toAmino(message)
     };
   },
@@ -1303,7 +1303,7 @@ function createBaseValidator(): Validator {
  */
 export const Validator = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.Validator",
-  aminoType: "cosmos-sdk/Validator",
+  aminoType: "/cosmos.base.tendermint.v1beta1.Validator",
   is(o: any): o is Validator {
     return o && (o.$typeUrl === Validator.typeUrl || typeof o.address === "string" && typeof o.votingPower === "bigint" && typeof o.proposerPriority === "bigint");
   },
@@ -1391,7 +1391,7 @@ export const Validator = {
   },
   toAminoMsg(message: Validator): ValidatorAminoMsg {
     return {
-      type: "cosmos-sdk/Validator",
+      type: "/cosmos.base.tendermint.v1beta1.Validator",
       value: Validator.toAmino(message)
     };
   },
@@ -1424,7 +1424,7 @@ function createBaseGetBlockByHeightRequest(): GetBlockByHeightRequest {
  */
 export const GetBlockByHeightRequest = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetBlockByHeightRequest",
-  aminoType: "cosmos-sdk/GetBlockByHeightRequest",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetBlockByHeightRequest",
   is(o: any): o is GetBlockByHeightRequest {
     return o && (o.$typeUrl === GetBlockByHeightRequest.typeUrl || typeof o.height === "bigint");
   },
@@ -1479,7 +1479,7 @@ export const GetBlockByHeightRequest = {
   },
   toAminoMsg(message: GetBlockByHeightRequest): GetBlockByHeightRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetBlockByHeightRequest",
+      type: "/cosmos.base.tendermint.v1beta1.GetBlockByHeightRequest",
       value: GetBlockByHeightRequest.toAmino(message)
     };
   },
@@ -1514,7 +1514,7 @@ function createBaseGetBlockByHeightResponse(): GetBlockByHeightResponse {
  */
 export const GetBlockByHeightResponse = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetBlockByHeightResponse",
-  aminoType: "cosmos-sdk/GetBlockByHeightResponse",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetBlockByHeightResponse",
   is(o: any): o is GetBlockByHeightResponse {
     return o && o.$typeUrl === GetBlockByHeightResponse.typeUrl;
   },
@@ -1591,7 +1591,7 @@ export const GetBlockByHeightResponse = {
   },
   toAminoMsg(message: GetBlockByHeightResponse): GetBlockByHeightResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetBlockByHeightResponse",
+      type: "/cosmos.base.tendermint.v1beta1.GetBlockByHeightResponse",
       value: GetBlockByHeightResponse.toAmino(message)
     };
   },
@@ -1629,7 +1629,7 @@ function createBaseGetLatestBlockRequest(): GetLatestBlockRequest {
  */
 export const GetLatestBlockRequest = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetLatestBlockRequest",
-  aminoType: "cosmos-sdk/GetLatestBlockRequest",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetLatestBlockRequest",
   is(o: any): o is GetLatestBlockRequest {
     return o && o.$typeUrl === GetLatestBlockRequest.typeUrl;
   },
@@ -1673,7 +1673,7 @@ export const GetLatestBlockRequest = {
   },
   toAminoMsg(message: GetLatestBlockRequest): GetLatestBlockRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetLatestBlockRequest",
+      type: "/cosmos.base.tendermint.v1beta1.GetLatestBlockRequest",
       value: GetLatestBlockRequest.toAmino(message)
     };
   },
@@ -1708,7 +1708,7 @@ function createBaseGetLatestBlockResponse(): GetLatestBlockResponse {
  */
 export const GetLatestBlockResponse = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetLatestBlockResponse",
-  aminoType: "cosmos-sdk/GetLatestBlockResponse",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetLatestBlockResponse",
   is(o: any): o is GetLatestBlockResponse {
     return o && o.$typeUrl === GetLatestBlockResponse.typeUrl;
   },
@@ -1785,7 +1785,7 @@ export const GetLatestBlockResponse = {
   },
   toAminoMsg(message: GetLatestBlockResponse): GetLatestBlockResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetLatestBlockResponse",
+      type: "/cosmos.base.tendermint.v1beta1.GetLatestBlockResponse",
       value: GetLatestBlockResponse.toAmino(message)
     };
   },
@@ -1823,7 +1823,7 @@ function createBaseGetSyncingRequest(): GetSyncingRequest {
  */
 export const GetSyncingRequest = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetSyncingRequest",
-  aminoType: "cosmos-sdk/GetSyncingRequest",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetSyncingRequest",
   is(o: any): o is GetSyncingRequest {
     return o && o.$typeUrl === GetSyncingRequest.typeUrl;
   },
@@ -1867,7 +1867,7 @@ export const GetSyncingRequest = {
   },
   toAminoMsg(message: GetSyncingRequest): GetSyncingRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetSyncingRequest",
+      type: "/cosmos.base.tendermint.v1beta1.GetSyncingRequest",
       value: GetSyncingRequest.toAmino(message)
     };
   },
@@ -1900,7 +1900,7 @@ function createBaseGetSyncingResponse(): GetSyncingResponse {
  */
 export const GetSyncingResponse = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetSyncingResponse",
-  aminoType: "cosmos-sdk/GetSyncingResponse",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetSyncingResponse",
   is(o: any): o is GetSyncingResponse {
     return o && (o.$typeUrl === GetSyncingResponse.typeUrl || typeof o.syncing === "boolean");
   },
@@ -1955,7 +1955,7 @@ export const GetSyncingResponse = {
   },
   toAminoMsg(message: GetSyncingResponse): GetSyncingResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetSyncingResponse",
+      type: "/cosmos.base.tendermint.v1beta1.GetSyncingResponse",
       value: GetSyncingResponse.toAmino(message)
     };
   },
@@ -1986,7 +1986,7 @@ function createBaseGetNodeInfoRequest(): GetNodeInfoRequest {
  */
 export const GetNodeInfoRequest = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetNodeInfoRequest",
-  aminoType: "cosmos-sdk/GetNodeInfoRequest",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetNodeInfoRequest",
   is(o: any): o is GetNodeInfoRequest {
     return o && o.$typeUrl === GetNodeInfoRequest.typeUrl;
   },
@@ -2030,7 +2030,7 @@ export const GetNodeInfoRequest = {
   },
   toAminoMsg(message: GetNodeInfoRequest): GetNodeInfoRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetNodeInfoRequest",
+      type: "/cosmos.base.tendermint.v1beta1.GetNodeInfoRequest",
       value: GetNodeInfoRequest.toAmino(message)
     };
   },
@@ -2064,7 +2064,7 @@ function createBaseGetNodeInfoResponse(): GetNodeInfoResponse {
  */
 export const GetNodeInfoResponse = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.GetNodeInfoResponse",
-  aminoType: "cosmos-sdk/GetNodeInfoResponse",
+  aminoType: "/cosmos.base.tendermint.v1beta1.GetNodeInfoResponse",
   is(o: any): o is GetNodeInfoResponse {
     return o && o.$typeUrl === GetNodeInfoResponse.typeUrl;
   },
@@ -2130,7 +2130,7 @@ export const GetNodeInfoResponse = {
   },
   toAminoMsg(message: GetNodeInfoResponse): GetNodeInfoResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetNodeInfoResponse",
+      type: "/cosmos.base.tendermint.v1beta1.GetNodeInfoResponse",
       value: GetNodeInfoResponse.toAmino(message)
     };
   },
@@ -2176,7 +2176,7 @@ function createBaseVersionInfo(): VersionInfo {
  */
 export const VersionInfo = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.VersionInfo",
-  aminoType: "cosmos-sdk/VersionInfo",
+  aminoType: "/cosmos.base.tendermint.v1beta1.VersionInfo",
   is(o: any): o is VersionInfo {
     return o && (o.$typeUrl === VersionInfo.typeUrl || typeof o.name === "string" && typeof o.appName === "string" && typeof o.version === "string" && typeof o.gitCommit === "string" && typeof o.buildTags === "string" && typeof o.goVersion === "string" && Array.isArray(o.buildDeps) && (!o.buildDeps.length || Module.is(o.buildDeps[0])) && typeof o.cosmosSdkVersion === "string");
   },
@@ -2306,7 +2306,7 @@ export const VersionInfo = {
   },
   toAminoMsg(message: VersionInfo): VersionInfoAminoMsg {
     return {
-      type: "cosmos-sdk/VersionInfo",
+      type: "/cosmos.base.tendermint.v1beta1.VersionInfo",
       value: VersionInfo.toAmino(message)
     };
   },
@@ -2346,7 +2346,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.base.tendermint.v1beta1.Module",
   is(o: any): o is Module {
     return o && (o.$typeUrl === Module.typeUrl || typeof o.path === "string" && typeof o.version === "string" && typeof o.sum === "string");
   },
@@ -2423,7 +2423,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.base.tendermint.v1beta1.Module",
       value: Module.toAmino(message)
     };
   },
@@ -2459,7 +2459,7 @@ function createBaseABCIQueryRequest(): ABCIQueryRequest {
  */
 export const ABCIQueryRequest = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.ABCIQueryRequest",
-  aminoType: "cosmos-sdk/ABCIQueryRequest",
+  aminoType: "/cosmos.base.tendermint.v1beta1.ABCIQueryRequest",
   is(o: any): o is ABCIQueryRequest {
     return o && (o.$typeUrl === ABCIQueryRequest.typeUrl || (o.data instanceof Uint8Array || typeof o.data === "string") && typeof o.path === "string" && typeof o.height === "bigint" && typeof o.prove === "boolean");
   },
@@ -2547,7 +2547,7 @@ export const ABCIQueryRequest = {
   },
   toAminoMsg(message: ABCIQueryRequest): ABCIQueryRequestAminoMsg {
     return {
-      type: "cosmos-sdk/ABCIQueryRequest",
+      type: "/cosmos.base.tendermint.v1beta1.ABCIQueryRequest",
       value: ABCIQueryRequest.toAmino(message)
     };
   },
@@ -2591,7 +2591,7 @@ function createBaseABCIQueryResponse(): ABCIQueryResponse {
  */
 export const ABCIQueryResponse = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.ABCIQueryResponse",
-  aminoType: "cosmos-sdk/ABCIQueryResponse",
+  aminoType: "/cosmos.base.tendermint.v1beta1.ABCIQueryResponse",
   is(o: any): o is ABCIQueryResponse {
     return o && (o.$typeUrl === ABCIQueryResponse.typeUrl || typeof o.code === "number" && typeof o.log === "string" && typeof o.info === "string" && typeof o.index === "bigint" && (o.key instanceof Uint8Array || typeof o.key === "string") && (o.value instanceof Uint8Array || typeof o.value === "string") && typeof o.height === "bigint" && typeof o.codespace === "string");
   },
@@ -2734,7 +2734,7 @@ export const ABCIQueryResponse = {
   },
   toAminoMsg(message: ABCIQueryResponse): ABCIQueryResponseAminoMsg {
     return {
-      type: "cosmos-sdk/ABCIQueryResponse",
+      type: "/cosmos.base.tendermint.v1beta1.ABCIQueryResponse",
       value: ABCIQueryResponse.toAmino(message)
     };
   },
@@ -2778,7 +2778,7 @@ function createBaseProofOp(): ProofOp {
  */
 export const ProofOp = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.ProofOp",
-  aminoType: "cosmos-sdk/ProofOp",
+  aminoType: "/cosmos.base.tendermint.v1beta1.ProofOp",
   is(o: any): o is ProofOp {
     return o && (o.$typeUrl === ProofOp.typeUrl || typeof o.type === "string" && (o.key instanceof Uint8Array || typeof o.key === "string") && (o.data instanceof Uint8Array || typeof o.data === "string"));
   },
@@ -2855,7 +2855,7 @@ export const ProofOp = {
   },
   toAminoMsg(message: ProofOp): ProofOpAminoMsg {
     return {
-      type: "cosmos-sdk/ProofOp",
+      type: "/cosmos.base.tendermint.v1beta1.ProofOp",
       value: ProofOp.toAmino(message)
     };
   },
@@ -2890,7 +2890,7 @@ function createBaseProofOps(): ProofOps {
  */
 export const ProofOps = {
   typeUrl: "/cosmos.base.tendermint.v1beta1.ProofOps",
-  aminoType: "cosmos-sdk/ProofOps",
+  aminoType: "/cosmos.base.tendermint.v1beta1.ProofOps",
   is(o: any): o is ProofOps {
     return o && (o.$typeUrl === ProofOps.typeUrl || Array.isArray(o.ops) && (!o.ops.length || ProofOp.is(o.ops[0])));
   },
@@ -2943,7 +2943,7 @@ export const ProofOps = {
   },
   toAminoMsg(message: ProofOps): ProofOpsAminoMsg {
     return {
-      type: "cosmos-sdk/ProofOps",
+      type: "/cosmos.base.tendermint.v1beta1.ProofOps",
       value: ProofOps.toAmino(message)
     };
   },

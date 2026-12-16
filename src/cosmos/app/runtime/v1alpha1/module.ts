@@ -246,7 +246,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.app.runtime.v1alpha1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.app.runtime.v1alpha1.Module",
   is(o: any): o is Module {
     return o && (o.$typeUrl === Module.typeUrl || typeof o.appName === "string" && Array.isArray(o.beginBlockers) && (!o.beginBlockers.length || typeof o.beginBlockers[0] === "string") && Array.isArray(o.endBlockers) && (!o.endBlockers.length || typeof o.endBlockers[0] === "string") && Array.isArray(o.initGenesis) && (!o.initGenesis.length || typeof o.initGenesis[0] === "string") && Array.isArray(o.exportGenesis) && (!o.exportGenesis.length || typeof o.exportGenesis[0] === "string") && Array.isArray(o.overrideStoreKeys) && (!o.overrideStoreKeys.length || StoreKeyConfig.is(o.overrideStoreKeys[0])) && Array.isArray(o.skipStoreKeys) && (!o.skipStoreKeys.length || typeof o.skipStoreKeys[0] === "string") && Array.isArray(o.orderMigrations) && (!o.orderMigrations.length || typeof o.orderMigrations[0] === "string") && Array.isArray(o.precommiters) && (!o.precommiters.length || typeof o.precommiters[0] === "string") && Array.isArray(o.prepareCheckStaters) && (!o.prepareCheckStaters.length || typeof o.prepareCheckStaters[0] === "string") && Array.isArray(o.preBlockers) && (!o.preBlockers.length || typeof o.preBlockers[0] === "string"));
   },
@@ -391,7 +391,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.app.runtime.v1alpha1.Module",
       value: Module.toAmino(message)
     };
   },
@@ -431,7 +431,7 @@ function createBaseStoreKeyConfig(): StoreKeyConfig {
  */
 export const StoreKeyConfig = {
   typeUrl: "/cosmos.app.runtime.v1alpha1.StoreKeyConfig",
-  aminoType: "cosmos-sdk/StoreKeyConfig",
+  aminoType: "/cosmos.app.runtime.v1alpha1.StoreKeyConfig",
   is(o: any): o is StoreKeyConfig {
     return o && (o.$typeUrl === StoreKeyConfig.typeUrl || typeof o.moduleName === "string" && typeof o.kvStoreKey === "string");
   },
@@ -497,7 +497,7 @@ export const StoreKeyConfig = {
   },
   toAminoMsg(message: StoreKeyConfig): StoreKeyConfigAminoMsg {
     return {
-      type: "cosmos-sdk/StoreKeyConfig",
+      type: "/cosmos.app.runtime.v1alpha1.StoreKeyConfig",
       value: StoreKeyConfig.toAmino(message)
     };
   },

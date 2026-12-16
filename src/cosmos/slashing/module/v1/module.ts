@@ -55,7 +55,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.slashing.module.v1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.slashing.module.v1.Module",
   is(o: any): o is Module {
     return o && (o.$typeUrl === Module.typeUrl || typeof o.authority === "string");
   },
@@ -110,7 +110,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.slashing.module.v1.Module",
       value: Module.toAmino(message)
     };
   },

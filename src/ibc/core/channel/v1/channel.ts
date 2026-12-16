@@ -729,7 +729,7 @@ function createBaseChannel(): Channel {
  */
 export const Channel = {
   typeUrl: "/ibc.core.channel.v1.Channel",
-  aminoType: "cosmos-sdk/Channel",
+  aminoType: "/ibc.core.channel.v1.Channel",
   is(o: any): o is Channel {
     return o && (o.$typeUrl === Channel.typeUrl || isSet(o.state) && isSet(o.ordering) && Counterparty.is(o.counterparty) && Array.isArray(o.connectionHops) && (!o.connectionHops.length || typeof o.connectionHops[0] === "string") && typeof o.version === "string");
   },
@@ -826,7 +826,7 @@ export const Channel = {
   },
   toAminoMsg(message: Channel): ChannelAminoMsg {
     return {
-      type: "cosmos-sdk/Channel",
+      type: "/ibc.core.channel.v1.Channel",
       value: Channel.toAmino(message)
     };
   },
@@ -871,7 +871,7 @@ function createBaseIdentifiedChannel(): IdentifiedChannel {
  */
 export const IdentifiedChannel = {
   typeUrl: "/ibc.core.channel.v1.IdentifiedChannel",
-  aminoType: "cosmos-sdk/IdentifiedChannel",
+  aminoType: "/ibc.core.channel.v1.IdentifiedChannel",
   is(o: any): o is IdentifiedChannel {
     return o && (o.$typeUrl === IdentifiedChannel.typeUrl || isSet(o.state) && isSet(o.ordering) && Counterparty.is(o.counterparty) && Array.isArray(o.connectionHops) && (!o.connectionHops.length || typeof o.connectionHops[0] === "string") && typeof o.version === "string" && typeof o.portId === "string" && typeof o.channelId === "string");
   },
@@ -990,7 +990,7 @@ export const IdentifiedChannel = {
   },
   toAminoMsg(message: IdentifiedChannel): IdentifiedChannelAminoMsg {
     return {
-      type: "cosmos-sdk/IdentifiedChannel",
+      type: "/ibc.core.channel.v1.IdentifiedChannel",
       value: IdentifiedChannel.toAmino(message)
     };
   },
@@ -1029,7 +1029,7 @@ function createBaseCounterparty(): Counterparty {
  */
 export const Counterparty = {
   typeUrl: "/ibc.core.channel.v1.Counterparty",
-  aminoType: "cosmos-sdk/Counterparty",
+  aminoType: "/ibc.core.channel.v1.Counterparty",
   is(o: any): o is Counterparty {
     return o && (o.$typeUrl === Counterparty.typeUrl || typeof o.portId === "string" && typeof o.channelId === "string");
   },
@@ -1095,7 +1095,7 @@ export const Counterparty = {
   },
   toAminoMsg(message: Counterparty): CounterpartyAminoMsg {
     return {
-      type: "cosmos-sdk/Counterparty",
+      type: "/ibc.core.channel.v1.Counterparty",
       value: Counterparty.toAmino(message)
     };
   },
@@ -1135,7 +1135,7 @@ function createBasePacket(): Packet {
  */
 export const Packet = {
   typeUrl: "/ibc.core.channel.v1.Packet",
-  aminoType: "cosmos-sdk/Packet",
+  aminoType: "/ibc.core.channel.v1.Packet",
   is(o: any): o is Packet {
     return o && (o.$typeUrl === Packet.typeUrl || typeof o.sequence === "bigint" && typeof o.sourcePort === "string" && typeof o.sourceChannel === "string" && typeof o.destinationPort === "string" && typeof o.destinationChannel === "string" && (o.data instanceof Uint8Array || typeof o.data === "string") && Height.is(o.timeoutHeight) && typeof o.timeoutTimestamp === "bigint");
   },
@@ -1267,7 +1267,7 @@ export const Packet = {
   },
   toAminoMsg(message: Packet): PacketAminoMsg {
     return {
-      type: "cosmos-sdk/Packet",
+      type: "/ibc.core.channel.v1.Packet",
       value: Packet.toAmino(message)
     };
   },
@@ -1311,7 +1311,7 @@ function createBasePacketState(): PacketState {
  */
 export const PacketState = {
   typeUrl: "/ibc.core.channel.v1.PacketState",
-  aminoType: "cosmos-sdk/PacketState",
+  aminoType: "/ibc.core.channel.v1.PacketState",
   is(o: any): o is PacketState {
     return o && (o.$typeUrl === PacketState.typeUrl || typeof o.portId === "string" && typeof o.channelId === "string" && typeof o.sequence === "bigint" && (o.data instanceof Uint8Array || typeof o.data === "string"));
   },
@@ -1399,7 +1399,7 @@ export const PacketState = {
   },
   toAminoMsg(message: PacketState): PacketStateAminoMsg {
     return {
-      type: "cosmos-sdk/PacketState",
+      type: "/ibc.core.channel.v1.PacketState",
       value: PacketState.toAmino(message)
     };
   },
@@ -1436,7 +1436,7 @@ function createBasePacketId(): PacketId {
  */
 export const PacketId = {
   typeUrl: "/ibc.core.channel.v1.PacketId",
-  aminoType: "cosmos-sdk/PacketId",
+  aminoType: "/ibc.core.channel.v1.PacketId",
   is(o: any): o is PacketId {
     return o && (o.$typeUrl === PacketId.typeUrl || typeof o.portId === "string" && typeof o.channelId === "string" && typeof o.sequence === "bigint");
   },
@@ -1513,7 +1513,7 @@ export const PacketId = {
   },
   toAminoMsg(message: PacketId): PacketIdAminoMsg {
     return {
-      type: "cosmos-sdk/PacketId",
+      type: "/ibc.core.channel.v1.PacketId",
       value: PacketId.toAmino(message)
     };
   },
@@ -1553,7 +1553,7 @@ function createBaseAcknowledgement(): Acknowledgement {
  */
 export const Acknowledgement = {
   typeUrl: "/ibc.core.channel.v1.Acknowledgement",
-  aminoType: "cosmos-sdk/Acknowledgement",
+  aminoType: "/ibc.core.channel.v1.Acknowledgement",
   is(o: any): o is Acknowledgement {
     return o && o.$typeUrl === Acknowledgement.typeUrl;
   },
@@ -1619,7 +1619,7 @@ export const Acknowledgement = {
   },
   toAminoMsg(message: Acknowledgement): AcknowledgementAminoMsg {
     return {
-      type: "cosmos-sdk/Acknowledgement",
+      type: "/ibc.core.channel.v1.Acknowledgement",
       value: Acknowledgement.toAmino(message)
     };
   },
@@ -1655,7 +1655,7 @@ function createBaseTimeout(): Timeout {
  */
 export const Timeout = {
   typeUrl: "/ibc.core.channel.v1.Timeout",
-  aminoType: "cosmos-sdk/Timeout",
+  aminoType: "/ibc.core.channel.v1.Timeout",
   is(o: any): o is Timeout {
     return o && (o.$typeUrl === Timeout.typeUrl || Height.is(o.height) && typeof o.timestamp === "bigint");
   },
@@ -1721,7 +1721,7 @@ export const Timeout = {
   },
   toAminoMsg(message: Timeout): TimeoutAminoMsg {
     return {
-      type: "cosmos-sdk/Timeout",
+      type: "/ibc.core.channel.v1.Timeout",
       value: Timeout.toAmino(message)
     };
   },

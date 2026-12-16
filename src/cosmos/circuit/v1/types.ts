@@ -213,7 +213,7 @@ function createBasePermissions(): Permissions {
  */
 export const Permissions = {
   typeUrl: "/cosmos.circuit.v1.Permissions",
-  aminoType: "cosmos-sdk/Permissions",
+  aminoType: "/cosmos.circuit.v1.Permissions",
   is(o: any): o is Permissions {
     return o && (o.$typeUrl === Permissions.typeUrl || isSet(o.level) && Array.isArray(o.limitTypeUrls) && (!o.limitTypeUrls.length || typeof o.limitTypeUrls[0] === "string"));
   },
@@ -277,7 +277,7 @@ export const Permissions = {
   },
   toAminoMsg(message: Permissions): PermissionsAminoMsg {
     return {
-      type: "cosmos-sdk/Permissions",
+      type: "/cosmos.circuit.v1.Permissions",
       value: Permissions.toAmino(message)
     };
   },
@@ -311,7 +311,7 @@ function createBaseGenesisAccountPermissions(): GenesisAccountPermissions {
  */
 export const GenesisAccountPermissions = {
   typeUrl: "/cosmos.circuit.v1.GenesisAccountPermissions",
-  aminoType: "cosmos-sdk/GenesisAccountPermissions",
+  aminoType: "/cosmos.circuit.v1.GenesisAccountPermissions",
   is(o: any): o is GenesisAccountPermissions {
     return o && (o.$typeUrl === GenesisAccountPermissions.typeUrl || typeof o.address === "string");
   },
@@ -377,7 +377,7 @@ export const GenesisAccountPermissions = {
   },
   toAminoMsg(message: GenesisAccountPermissions): GenesisAccountPermissionsAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisAccountPermissions",
+      type: "/cosmos.circuit.v1.GenesisAccountPermissions",
       value: GenesisAccountPermissions.toAmino(message)
     };
   },
@@ -416,7 +416,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.circuit.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.circuit.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.accountPermissions) && (!o.accountPermissions.length || GenesisAccountPermissions.is(o.accountPermissions[0])) && Array.isArray(o.disabledTypeUrls) && (!o.disabledTypeUrls.length || typeof o.disabledTypeUrls[0] === "string"));
   },
@@ -478,7 +478,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.circuit.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },

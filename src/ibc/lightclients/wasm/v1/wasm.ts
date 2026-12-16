@@ -192,7 +192,7 @@ function createBaseClientState(): ClientState {
  */
 export const ClientState = {
   typeUrl: "/ibc.lightclients.wasm.v1.ClientState",
-  aminoType: "cosmos-sdk/ClientState",
+  aminoType: "/ibc.lightclients.wasm.v1.ClientState",
   is(o: any): o is ClientState {
     return o && (o.$typeUrl === ClientState.typeUrl || (o.data instanceof Uint8Array || typeof o.data === "string") && (o.checksum instanceof Uint8Array || typeof o.checksum === "string") && Height.is(o.latestHeight));
   },
@@ -269,7 +269,7 @@ export const ClientState = {
   },
   toAminoMsg(message: ClientState): ClientStateAminoMsg {
     return {
-      type: "cosmos-sdk/ClientState",
+      type: "/ibc.lightclients.wasm.v1.ClientState",
       value: ClientState.toAmino(message)
     };
   },
@@ -307,7 +307,7 @@ function createBaseConsensusState(): ConsensusState {
  */
 export const ConsensusState = {
   typeUrl: "/ibc.lightclients.wasm.v1.ConsensusState",
-  aminoType: "cosmos-sdk/ConsensusState",
+  aminoType: "/ibc.lightclients.wasm.v1.ConsensusState",
   is(o: any): o is ConsensusState {
     return o && (o.$typeUrl === ConsensusState.typeUrl || o.data instanceof Uint8Array || typeof o.data === "string");
   },
@@ -362,7 +362,7 @@ export const ConsensusState = {
   },
   toAminoMsg(message: ConsensusState): ConsensusStateAminoMsg {
     return {
-      type: "cosmos-sdk/ConsensusState",
+      type: "/ibc.lightclients.wasm.v1.ConsensusState",
       value: ConsensusState.toAmino(message)
     };
   },
@@ -395,7 +395,7 @@ function createBaseClientMessage(): ClientMessage {
  */
 export const ClientMessage = {
   typeUrl: "/ibc.lightclients.wasm.v1.ClientMessage",
-  aminoType: "cosmos-sdk/ClientMessage",
+  aminoType: "/ibc.lightclients.wasm.v1.ClientMessage",
   is(o: any): o is ClientMessage {
     return o && (o.$typeUrl === ClientMessage.typeUrl || o.data instanceof Uint8Array || typeof o.data === "string");
   },
@@ -450,7 +450,7 @@ export const ClientMessage = {
   },
   toAminoMsg(message: ClientMessage): ClientMessageAminoMsg {
     return {
-      type: "cosmos-sdk/ClientMessage",
+      type: "/ibc.lightclients.wasm.v1.ClientMessage",
       value: ClientMessage.toAmino(message)
     };
   },
@@ -487,7 +487,7 @@ function createBaseChecksums(): Checksums {
  */
 export const Checksums = {
   typeUrl: "/ibc.lightclients.wasm.v1.Checksums",
-  aminoType: "cosmos-sdk/Checksums",
+  aminoType: "/ibc.lightclients.wasm.v1.Checksums",
   is(o: any): o is Checksums {
     return o && (o.$typeUrl === Checksums.typeUrl || Array.isArray(o.checksums) && (!o.checksums.length || o.checksums[0] instanceof Uint8Array || typeof o.checksums[0] === "string"));
   },
@@ -540,7 +540,7 @@ export const Checksums = {
   },
   toAminoMsg(message: Checksums): ChecksumsAminoMsg {
     return {
-      type: "cosmos-sdk/Checksums",
+      type: "/ibc.lightclients.wasm.v1.Checksums",
       value: Checksums.toAmino(message)
     };
   },

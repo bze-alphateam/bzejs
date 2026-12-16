@@ -210,7 +210,7 @@ function createBasePageRequest(): PageRequest {
  */
 export const PageRequest = {
   typeUrl: "/cosmos.base.query.v1beta1.PageRequest",
-  aminoType: "cosmos-sdk/PageRequest",
+  aminoType: "/cosmos.base.query.v1beta1.PageRequest",
   is(o: any): o is PageRequest {
     return o && (o.$typeUrl === PageRequest.typeUrl || (o.key instanceof Uint8Array || typeof o.key === "string") && typeof o.offset === "bigint" && typeof o.limit === "bigint" && typeof o.countTotal === "boolean" && typeof o.reverse === "boolean");
   },
@@ -309,7 +309,7 @@ export const PageRequest = {
   },
   toAminoMsg(message: PageRequest): PageRequestAminoMsg {
     return {
-      type: "cosmos-sdk/PageRequest",
+      type: "/cosmos.base.query.v1beta1.PageRequest",
       value: PageRequest.toAmino(message)
     };
   },
@@ -349,7 +349,7 @@ function createBasePageResponse(): PageResponse {
  */
 export const PageResponse = {
   typeUrl: "/cosmos.base.query.v1beta1.PageResponse",
-  aminoType: "cosmos-sdk/PageResponse",
+  aminoType: "/cosmos.base.query.v1beta1.PageResponse",
   is(o: any): o is PageResponse {
     return o && (o.$typeUrl === PageResponse.typeUrl || (o.nextKey instanceof Uint8Array || typeof o.nextKey === "string") && typeof o.total === "bigint");
   },
@@ -415,7 +415,7 @@ export const PageResponse = {
   },
   toAminoMsg(message: PageResponse): PageResponseAminoMsg {
     return {
-      type: "cosmos-sdk/PageResponse",
+      type: "/cosmos.base.query.v1beta1.PageResponse",
       value: PageResponse.toAmino(message)
     };
   },

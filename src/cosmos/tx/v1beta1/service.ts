@@ -1053,7 +1053,7 @@ function createBaseGetTxsEventRequest(): GetTxsEventRequest {
  */
 export const GetTxsEventRequest = {
   typeUrl: "/cosmos.tx.v1beta1.GetTxsEventRequest",
-  aminoType: "cosmos-sdk/GetTxsEventRequest",
+  aminoType: "/cosmos.tx.v1beta1.GetTxsEventRequest",
   is(o: any): o is GetTxsEventRequest {
     return o && (o.$typeUrl === GetTxsEventRequest.typeUrl || Array.isArray(o.events) && (!o.events.length || typeof o.events[0] === "string") && isSet(o.orderBy) && typeof o.page === "bigint" && typeof o.limit === "bigint" && typeof o.query === "string");
   },
@@ -1161,7 +1161,7 @@ export const GetTxsEventRequest = {
   },
   toAminoMsg(message: GetTxsEventRequest): GetTxsEventRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetTxsEventRequest",
+      type: "/cosmos.tx.v1beta1.GetTxsEventRequest",
       value: GetTxsEventRequest.toAmino(message)
     };
   },
@@ -1203,7 +1203,7 @@ function createBaseGetTxsEventResponse(): GetTxsEventResponse {
  */
 export const GetTxsEventResponse = {
   typeUrl: "/cosmos.tx.v1beta1.GetTxsEventResponse",
-  aminoType: "cosmos-sdk/GetTxsEventResponse",
+  aminoType: "/cosmos.tx.v1beta1.GetTxsEventResponse",
   is(o: any): o is GetTxsEventResponse {
     return o && (o.$typeUrl === GetTxsEventResponse.typeUrl || Array.isArray(o.txs) && (!o.txs.length || Tx.is(o.txs[0])) && Array.isArray(o.txResponses) && (!o.txResponses.length || TxResponse.is(o.txResponses[0])) && typeof o.total === "bigint");
   },
@@ -1287,7 +1287,7 @@ export const GetTxsEventResponse = {
   },
   toAminoMsg(message: GetTxsEventResponse): GetTxsEventResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetTxsEventResponse",
+      type: "/cosmos.tx.v1beta1.GetTxsEventResponse",
       value: GetTxsEventResponse.toAmino(message)
     };
   },
@@ -1329,7 +1329,7 @@ function createBaseBroadcastTxRequest(): BroadcastTxRequest {
  */
 export const BroadcastTxRequest = {
   typeUrl: "/cosmos.tx.v1beta1.BroadcastTxRequest",
-  aminoType: "cosmos-sdk/BroadcastTxRequest",
+  aminoType: "/cosmos.tx.v1beta1.BroadcastTxRequest",
   is(o: any): o is BroadcastTxRequest {
     return o && (o.$typeUrl === BroadcastTxRequest.typeUrl || (o.txBytes instanceof Uint8Array || typeof o.txBytes === "string") && isSet(o.mode));
   },
@@ -1395,7 +1395,7 @@ export const BroadcastTxRequest = {
   },
   toAminoMsg(message: BroadcastTxRequest): BroadcastTxRequestAminoMsg {
     return {
-      type: "cosmos-sdk/BroadcastTxRequest",
+      type: "/cosmos.tx.v1beta1.BroadcastTxRequest",
       value: BroadcastTxRequest.toAmino(message)
     };
   },
@@ -1429,7 +1429,7 @@ function createBaseBroadcastTxResponse(): BroadcastTxResponse {
  */
 export const BroadcastTxResponse = {
   typeUrl: "/cosmos.tx.v1beta1.BroadcastTxResponse",
-  aminoType: "cosmos-sdk/BroadcastTxResponse",
+  aminoType: "/cosmos.tx.v1beta1.BroadcastTxResponse",
   is(o: any): o is BroadcastTxResponse {
     return o && o.$typeUrl === BroadcastTxResponse.typeUrl;
   },
@@ -1484,7 +1484,7 @@ export const BroadcastTxResponse = {
   },
   toAminoMsg(message: BroadcastTxResponse): BroadcastTxResponseAminoMsg {
     return {
-      type: "cosmos-sdk/BroadcastTxResponse",
+      type: "/cosmos.tx.v1beta1.BroadcastTxResponse",
       value: BroadcastTxResponse.toAmino(message)
     };
   },
@@ -1524,7 +1524,7 @@ function createBaseSimulateRequest(): SimulateRequest {
  */
 export const SimulateRequest = {
   typeUrl: "/cosmos.tx.v1beta1.SimulateRequest",
-  aminoType: "cosmos-sdk/SimulateRequest",
+  aminoType: "/cosmos.tx.v1beta1.SimulateRequest",
   is(o: any): o is SimulateRequest {
     return o && (o.$typeUrl === SimulateRequest.typeUrl || o.txBytes instanceof Uint8Array || typeof o.txBytes === "string");
   },
@@ -1590,7 +1590,7 @@ export const SimulateRequest = {
   },
   toAminoMsg(message: SimulateRequest): SimulateRequestAminoMsg {
     return {
-      type: "cosmos-sdk/SimulateRequest",
+      type: "/cosmos.tx.v1beta1.SimulateRequest",
       value: SimulateRequest.toAmino(message)
     };
   },
@@ -1630,7 +1630,7 @@ function createBaseSimulateResponse(): SimulateResponse {
  */
 export const SimulateResponse = {
   typeUrl: "/cosmos.tx.v1beta1.SimulateResponse",
-  aminoType: "cosmos-sdk/SimulateResponse",
+  aminoType: "/cosmos.tx.v1beta1.SimulateResponse",
   is(o: any): o is SimulateResponse {
     return o && o.$typeUrl === SimulateResponse.typeUrl;
   },
@@ -1696,7 +1696,7 @@ export const SimulateResponse = {
   },
   toAminoMsg(message: SimulateResponse): SimulateResponseAminoMsg {
     return {
-      type: "cosmos-sdk/SimulateResponse",
+      type: "/cosmos.tx.v1beta1.SimulateResponse",
       value: SimulateResponse.toAmino(message)
     };
   },
@@ -1736,7 +1736,7 @@ function createBaseGetTxRequest(): GetTxRequest {
  */
 export const GetTxRequest = {
   typeUrl: "/cosmos.tx.v1beta1.GetTxRequest",
-  aminoType: "cosmos-sdk/GetTxRequest",
+  aminoType: "/cosmos.tx.v1beta1.GetTxRequest",
   is(o: any): o is GetTxRequest {
     return o && (o.$typeUrl === GetTxRequest.typeUrl || typeof o.hash === "string");
   },
@@ -1791,7 +1791,7 @@ export const GetTxRequest = {
   },
   toAminoMsg(message: GetTxRequest): GetTxRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetTxRequest",
+      type: "/cosmos.tx.v1beta1.GetTxRequest",
       value: GetTxRequest.toAmino(message)
     };
   },
@@ -1825,7 +1825,7 @@ function createBaseGetTxResponse(): GetTxResponse {
  */
 export const GetTxResponse = {
   typeUrl: "/cosmos.tx.v1beta1.GetTxResponse",
-  aminoType: "cosmos-sdk/GetTxResponse",
+  aminoType: "/cosmos.tx.v1beta1.GetTxResponse",
   is(o: any): o is GetTxResponse {
     return o && o.$typeUrl === GetTxResponse.typeUrl;
   },
@@ -1891,7 +1891,7 @@ export const GetTxResponse = {
   },
   toAminoMsg(message: GetTxResponse): GetTxResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetTxResponse",
+      type: "/cosmos.tx.v1beta1.GetTxResponse",
       value: GetTxResponse.toAmino(message)
     };
   },
@@ -1932,7 +1932,7 @@ function createBaseGetBlockWithTxsRequest(): GetBlockWithTxsRequest {
  */
 export const GetBlockWithTxsRequest = {
   typeUrl: "/cosmos.tx.v1beta1.GetBlockWithTxsRequest",
-  aminoType: "cosmos-sdk/GetBlockWithTxsRequest",
+  aminoType: "/cosmos.tx.v1beta1.GetBlockWithTxsRequest",
   is(o: any): o is GetBlockWithTxsRequest {
     return o && (o.$typeUrl === GetBlockWithTxsRequest.typeUrl || typeof o.height === "bigint");
   },
@@ -1998,7 +1998,7 @@ export const GetBlockWithTxsRequest = {
   },
   toAminoMsg(message: GetBlockWithTxsRequest): GetBlockWithTxsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/GetBlockWithTxsRequest",
+      type: "/cosmos.tx.v1beta1.GetBlockWithTxsRequest",
       value: GetBlockWithTxsRequest.toAmino(message)
     };
   },
@@ -2040,7 +2040,7 @@ function createBaseGetBlockWithTxsResponse(): GetBlockWithTxsResponse {
  */
 export const GetBlockWithTxsResponse = {
   typeUrl: "/cosmos.tx.v1beta1.GetBlockWithTxsResponse",
-  aminoType: "cosmos-sdk/GetBlockWithTxsResponse",
+  aminoType: "/cosmos.tx.v1beta1.GetBlockWithTxsResponse",
   is(o: any): o is GetBlockWithTxsResponse {
     return o && (o.$typeUrl === GetBlockWithTxsResponse.typeUrl || Array.isArray(o.txs) && (!o.txs.length || Tx.is(o.txs[0])));
   },
@@ -2126,7 +2126,7 @@ export const GetBlockWithTxsResponse = {
   },
   toAminoMsg(message: GetBlockWithTxsResponse): GetBlockWithTxsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/GetBlockWithTxsResponse",
+      type: "/cosmos.tx.v1beta1.GetBlockWithTxsResponse",
       value: GetBlockWithTxsResponse.toAmino(message)
     };
   },
@@ -2168,7 +2168,7 @@ function createBaseTxDecodeRequest(): TxDecodeRequest {
  */
 export const TxDecodeRequest = {
   typeUrl: "/cosmos.tx.v1beta1.TxDecodeRequest",
-  aminoType: "cosmos-sdk/TxDecodeRequest",
+  aminoType: "/cosmos.tx.v1beta1.TxDecodeRequest",
   is(o: any): o is TxDecodeRequest {
     return o && (o.$typeUrl === TxDecodeRequest.typeUrl || o.txBytes instanceof Uint8Array || typeof o.txBytes === "string");
   },
@@ -2223,7 +2223,7 @@ export const TxDecodeRequest = {
   },
   toAminoMsg(message: TxDecodeRequest): TxDecodeRequestAminoMsg {
     return {
-      type: "cosmos-sdk/TxDecodeRequest",
+      type: "/cosmos.tx.v1beta1.TxDecodeRequest",
       value: TxDecodeRequest.toAmino(message)
     };
   },
@@ -2257,7 +2257,7 @@ function createBaseTxDecodeResponse(): TxDecodeResponse {
  */
 export const TxDecodeResponse = {
   typeUrl: "/cosmos.tx.v1beta1.TxDecodeResponse",
-  aminoType: "cosmos-sdk/TxDecodeResponse",
+  aminoType: "/cosmos.tx.v1beta1.TxDecodeResponse",
   is(o: any): o is TxDecodeResponse {
     return o && o.$typeUrl === TxDecodeResponse.typeUrl;
   },
@@ -2312,7 +2312,7 @@ export const TxDecodeResponse = {
   },
   toAminoMsg(message: TxDecodeResponse): TxDecodeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/TxDecodeResponse",
+      type: "/cosmos.tx.v1beta1.TxDecodeResponse",
       value: TxDecodeResponse.toAmino(message)
     };
   },
@@ -2351,7 +2351,7 @@ function createBaseTxEncodeRequest(): TxEncodeRequest {
  */
 export const TxEncodeRequest = {
   typeUrl: "/cosmos.tx.v1beta1.TxEncodeRequest",
-  aminoType: "cosmos-sdk/TxEncodeRequest",
+  aminoType: "/cosmos.tx.v1beta1.TxEncodeRequest",
   is(o: any): o is TxEncodeRequest {
     return o && o.$typeUrl === TxEncodeRequest.typeUrl;
   },
@@ -2406,7 +2406,7 @@ export const TxEncodeRequest = {
   },
   toAminoMsg(message: TxEncodeRequest): TxEncodeRequestAminoMsg {
     return {
-      type: "cosmos-sdk/TxEncodeRequest",
+      type: "/cosmos.tx.v1beta1.TxEncodeRequest",
       value: TxEncodeRequest.toAmino(message)
     };
   },
@@ -2445,7 +2445,7 @@ function createBaseTxEncodeResponse(): TxEncodeResponse {
  */
 export const TxEncodeResponse = {
   typeUrl: "/cosmos.tx.v1beta1.TxEncodeResponse",
-  aminoType: "cosmos-sdk/TxEncodeResponse",
+  aminoType: "/cosmos.tx.v1beta1.TxEncodeResponse",
   is(o: any): o is TxEncodeResponse {
     return o && (o.$typeUrl === TxEncodeResponse.typeUrl || o.txBytes instanceof Uint8Array || typeof o.txBytes === "string");
   },
@@ -2500,7 +2500,7 @@ export const TxEncodeResponse = {
   },
   toAminoMsg(message: TxEncodeResponse): TxEncodeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/TxEncodeResponse",
+      type: "/cosmos.tx.v1beta1.TxEncodeResponse",
       value: TxEncodeResponse.toAmino(message)
     };
   },
@@ -2534,7 +2534,7 @@ function createBaseTxEncodeAminoRequest(): TxEncodeAminoRequest {
  */
 export const TxEncodeAminoRequest = {
   typeUrl: "/cosmos.tx.v1beta1.TxEncodeAminoRequest",
-  aminoType: "cosmos-sdk/TxEncodeAminoRequest",
+  aminoType: "/cosmos.tx.v1beta1.TxEncodeAminoRequest",
   is(o: any): o is TxEncodeAminoRequest {
     return o && (o.$typeUrl === TxEncodeAminoRequest.typeUrl || typeof o.aminoJson === "string");
   },
@@ -2589,7 +2589,7 @@ export const TxEncodeAminoRequest = {
   },
   toAminoMsg(message: TxEncodeAminoRequest): TxEncodeAminoRequestAminoMsg {
     return {
-      type: "cosmos-sdk/TxEncodeAminoRequest",
+      type: "/cosmos.tx.v1beta1.TxEncodeAminoRequest",
       value: TxEncodeAminoRequest.toAmino(message)
     };
   },
@@ -2623,7 +2623,7 @@ function createBaseTxEncodeAminoResponse(): TxEncodeAminoResponse {
  */
 export const TxEncodeAminoResponse = {
   typeUrl: "/cosmos.tx.v1beta1.TxEncodeAminoResponse",
-  aminoType: "cosmos-sdk/TxEncodeAminoResponse",
+  aminoType: "/cosmos.tx.v1beta1.TxEncodeAminoResponse",
   is(o: any): o is TxEncodeAminoResponse {
     return o && (o.$typeUrl === TxEncodeAminoResponse.typeUrl || o.aminoBinary instanceof Uint8Array || typeof o.aminoBinary === "string");
   },
@@ -2678,7 +2678,7 @@ export const TxEncodeAminoResponse = {
   },
   toAminoMsg(message: TxEncodeAminoResponse): TxEncodeAminoResponseAminoMsg {
     return {
-      type: "cosmos-sdk/TxEncodeAminoResponse",
+      type: "/cosmos.tx.v1beta1.TxEncodeAminoResponse",
       value: TxEncodeAminoResponse.toAmino(message)
     };
   },
@@ -2712,7 +2712,7 @@ function createBaseTxDecodeAminoRequest(): TxDecodeAminoRequest {
  */
 export const TxDecodeAminoRequest = {
   typeUrl: "/cosmos.tx.v1beta1.TxDecodeAminoRequest",
-  aminoType: "cosmos-sdk/TxDecodeAminoRequest",
+  aminoType: "/cosmos.tx.v1beta1.TxDecodeAminoRequest",
   is(o: any): o is TxDecodeAminoRequest {
     return o && (o.$typeUrl === TxDecodeAminoRequest.typeUrl || o.aminoBinary instanceof Uint8Array || typeof o.aminoBinary === "string");
   },
@@ -2767,7 +2767,7 @@ export const TxDecodeAminoRequest = {
   },
   toAminoMsg(message: TxDecodeAminoRequest): TxDecodeAminoRequestAminoMsg {
     return {
-      type: "cosmos-sdk/TxDecodeAminoRequest",
+      type: "/cosmos.tx.v1beta1.TxDecodeAminoRequest",
       value: TxDecodeAminoRequest.toAmino(message)
     };
   },
@@ -2801,7 +2801,7 @@ function createBaseTxDecodeAminoResponse(): TxDecodeAminoResponse {
  */
 export const TxDecodeAminoResponse = {
   typeUrl: "/cosmos.tx.v1beta1.TxDecodeAminoResponse",
-  aminoType: "cosmos-sdk/TxDecodeAminoResponse",
+  aminoType: "/cosmos.tx.v1beta1.TxDecodeAminoResponse",
   is(o: any): o is TxDecodeAminoResponse {
     return o && (o.$typeUrl === TxDecodeAminoResponse.typeUrl || typeof o.aminoJson === "string");
   },
@@ -2856,7 +2856,7 @@ export const TxDecodeAminoResponse = {
   },
   toAminoMsg(message: TxDecodeAminoResponse): TxDecodeAminoResponseAminoMsg {
     return {
-      type: "cosmos-sdk/TxDecodeAminoResponse",
+      type: "/cosmos.tx.v1beta1.TxDecodeAminoResponse",
       value: TxDecodeAminoResponse.toAmino(message)
     };
   },

@@ -628,7 +628,7 @@ function createBasePeriod(): Period {
  */
 export const Period = {
   typeUrl: "/cosmos.vesting.v1beta1.Period",
-  aminoType: "cosmos-sdk/Period",
+  aminoType: "/cosmos.vesting.v1beta1.Period",
   is(o: any): o is Period {
     return o && (o.$typeUrl === Period.typeUrl || typeof o.length === "bigint" && Array.isArray(o.amount) && (!o.amount.length || Coin.is(o.amount[0])));
   },
@@ -692,7 +692,7 @@ export const Period = {
   },
   toAminoMsg(message: Period): PeriodAminoMsg {
     return {
-      type: "cosmos-sdk/Period",
+      type: "/cosmos.vesting.v1beta1.Period",
       value: Period.toAmino(message)
     };
   },

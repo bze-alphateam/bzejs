@@ -513,7 +513,7 @@ function createBaseConnectionEnd(): ConnectionEnd {
  */
 export const ConnectionEnd = {
   typeUrl: "/ibc.core.connection.v1.ConnectionEnd",
-  aminoType: "cosmos-sdk/ConnectionEnd",
+  aminoType: "/ibc.core.connection.v1.ConnectionEnd",
   is(o: any): o is ConnectionEnd {
     return o && (o.$typeUrl === ConnectionEnd.typeUrl || typeof o.clientId === "string" && Array.isArray(o.versions) && (!o.versions.length || Version.is(o.versions[0])) && isSet(o.state) && Counterparty.is(o.counterparty) && typeof o.delayPeriod === "bigint");
   },
@@ -610,7 +610,7 @@ export const ConnectionEnd = {
   },
   toAminoMsg(message: ConnectionEnd): ConnectionEndAminoMsg {
     return {
-      type: "cosmos-sdk/ConnectionEnd",
+      type: "/ibc.core.connection.v1.ConnectionEnd",
       value: ConnectionEnd.toAmino(message)
     };
   },
@@ -655,7 +655,7 @@ function createBaseIdentifiedConnection(): IdentifiedConnection {
  */
 export const IdentifiedConnection = {
   typeUrl: "/ibc.core.connection.v1.IdentifiedConnection",
-  aminoType: "cosmos-sdk/IdentifiedConnection",
+  aminoType: "/ibc.core.connection.v1.IdentifiedConnection",
   is(o: any): o is IdentifiedConnection {
     return o && (o.$typeUrl === IdentifiedConnection.typeUrl || typeof o.id === "string" && typeof o.clientId === "string" && Array.isArray(o.versions) && (!o.versions.length || Version.is(o.versions[0])) && isSet(o.state) && Counterparty.is(o.counterparty) && typeof o.delayPeriod === "bigint");
   },
@@ -763,7 +763,7 @@ export const IdentifiedConnection = {
   },
   toAminoMsg(message: IdentifiedConnection): IdentifiedConnectionAminoMsg {
     return {
-      type: "cosmos-sdk/IdentifiedConnection",
+      type: "/ibc.core.connection.v1.IdentifiedConnection",
       value: IdentifiedConnection.toAmino(message)
     };
   },
@@ -804,7 +804,7 @@ function createBaseCounterparty(): Counterparty {
  */
 export const Counterparty = {
   typeUrl: "/ibc.core.connection.v1.Counterparty",
-  aminoType: "cosmos-sdk/Counterparty",
+  aminoType: "/ibc.core.connection.v1.Counterparty",
   is(o: any): o is Counterparty {
     return o && (o.$typeUrl === Counterparty.typeUrl || typeof o.clientId === "string" && typeof o.connectionId === "string" && MerklePrefix.is(o.prefix));
   },
@@ -881,7 +881,7 @@ export const Counterparty = {
   },
   toAminoMsg(message: Counterparty): CounterpartyAminoMsg {
     return {
-      type: "cosmos-sdk/Counterparty",
+      type: "/ibc.core.connection.v1.Counterparty",
       value: Counterparty.toAmino(message)
     };
   },
@@ -919,7 +919,7 @@ function createBaseClientPaths(): ClientPaths {
  */
 export const ClientPaths = {
   typeUrl: "/ibc.core.connection.v1.ClientPaths",
-  aminoType: "cosmos-sdk/ClientPaths",
+  aminoType: "/ibc.core.connection.v1.ClientPaths",
   is(o: any): o is ClientPaths {
     return o && (o.$typeUrl === ClientPaths.typeUrl || Array.isArray(o.paths) && (!o.paths.length || typeof o.paths[0] === "string"));
   },
@@ -972,7 +972,7 @@ export const ClientPaths = {
   },
   toAminoMsg(message: ClientPaths): ClientPathsAminoMsg {
     return {
-      type: "cosmos-sdk/ClientPaths",
+      type: "/ibc.core.connection.v1.ClientPaths",
       value: ClientPaths.toAmino(message)
     };
   },
@@ -1006,7 +1006,7 @@ function createBaseConnectionPaths(): ConnectionPaths {
  */
 export const ConnectionPaths = {
   typeUrl: "/ibc.core.connection.v1.ConnectionPaths",
-  aminoType: "cosmos-sdk/ConnectionPaths",
+  aminoType: "/ibc.core.connection.v1.ConnectionPaths",
   is(o: any): o is ConnectionPaths {
     return o && (o.$typeUrl === ConnectionPaths.typeUrl || typeof o.clientId === "string" && Array.isArray(o.paths) && (!o.paths.length || typeof o.paths[0] === "string"));
   },
@@ -1070,7 +1070,7 @@ export const ConnectionPaths = {
   },
   toAminoMsg(message: ConnectionPaths): ConnectionPathsAminoMsg {
     return {
-      type: "cosmos-sdk/ConnectionPaths",
+      type: "/ibc.core.connection.v1.ConnectionPaths",
       value: ConnectionPaths.toAmino(message)
     };
   },
@@ -1105,7 +1105,7 @@ function createBaseVersion(): Version {
  */
 export const Version = {
   typeUrl: "/ibc.core.connection.v1.Version",
-  aminoType: "cosmos-sdk/Version",
+  aminoType: "/ibc.core.connection.v1.Version",
   is(o: any): o is Version {
     return o && (o.$typeUrl === Version.typeUrl || typeof o.identifier === "string" && Array.isArray(o.features) && (!o.features.length || typeof o.features[0] === "string"));
   },
@@ -1169,7 +1169,7 @@ export const Version = {
   },
   toAminoMsg(message: Version): VersionAminoMsg {
     return {
-      type: "cosmos-sdk/Version",
+      type: "/ibc.core.connection.v1.Version",
       value: Version.toAmino(message)
     };
   },
@@ -1202,7 +1202,7 @@ function createBaseParams(): Params {
  */
 export const Params = {
   typeUrl: "/ibc.core.connection.v1.Params",
-  aminoType: "cosmos-sdk/Params",
+  aminoType: "/ibc.core.connection.v1.Params",
   is(o: any): o is Params {
     return o && (o.$typeUrl === Params.typeUrl || typeof o.maxExpectedTimePerBlock === "bigint");
   },
@@ -1257,7 +1257,7 @@ export const Params = {
   },
   toAminoMsg(message: Params): ParamsAminoMsg {
     return {
-      type: "cosmos-sdk/Params",
+      type: "/ibc.core.connection.v1.Params",
       value: Params.toAmino(message)
     };
   },

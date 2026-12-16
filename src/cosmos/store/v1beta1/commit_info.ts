@@ -145,7 +145,7 @@ function createBaseCommitInfo(): CommitInfo {
  */
 export const CommitInfo = {
   typeUrl: "/cosmos.store.v1beta1.CommitInfo",
-  aminoType: "cosmos-sdk/CommitInfo",
+  aminoType: "/cosmos.store.v1beta1.CommitInfo",
   is(o: any): o is CommitInfo {
     return o && (o.$typeUrl === CommitInfo.typeUrl || typeof o.version === "bigint" && Array.isArray(o.storeInfos) && (!o.storeInfos.length || StoreInfo.is(o.storeInfos[0])) && Timestamp.is(o.timestamp));
   },
@@ -220,7 +220,7 @@ export const CommitInfo = {
   },
   toAminoMsg(message: CommitInfo): CommitInfoAminoMsg {
     return {
-      type: "cosmos-sdk/CommitInfo",
+      type: "/cosmos.store.v1beta1.CommitInfo",
       value: CommitInfo.toAmino(message)
     };
   },
@@ -260,7 +260,7 @@ function createBaseStoreInfo(): StoreInfo {
  */
 export const StoreInfo = {
   typeUrl: "/cosmos.store.v1beta1.StoreInfo",
-  aminoType: "cosmos-sdk/StoreInfo",
+  aminoType: "/cosmos.store.v1beta1.StoreInfo",
   is(o: any): o is StoreInfo {
     return o && (o.$typeUrl === StoreInfo.typeUrl || typeof o.name === "string" && CommitID.is(o.commitId));
   },
@@ -326,7 +326,7 @@ export const StoreInfo = {
   },
   toAminoMsg(message: StoreInfo): StoreInfoAminoMsg {
     return {
-      type: "cosmos-sdk/StoreInfo",
+      type: "/cosmos.store.v1beta1.StoreInfo",
       value: StoreInfo.toAmino(message)
     };
   },
@@ -366,7 +366,7 @@ function createBaseCommitID(): CommitID {
  */
 export const CommitID = {
   typeUrl: "/cosmos.store.v1beta1.CommitID",
-  aminoType: "cosmos-sdk/CommitID",
+  aminoType: "/cosmos.store.v1beta1.CommitID",
   is(o: any): o is CommitID {
     return o && (o.$typeUrl === CommitID.typeUrl || typeof o.version === "bigint" && (o.hash instanceof Uint8Array || typeof o.hash === "string"));
   },
@@ -432,7 +432,7 @@ export const CommitID = {
   },
   toAminoMsg(message: CommitID): CommitIDAminoMsg {
     return {
-      type: "cosmos-sdk/CommitID",
+      type: "/cosmos.store.v1beta1.CommitID",
       value: CommitID.toAmino(message)
     };
   },

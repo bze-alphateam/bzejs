@@ -512,7 +512,7 @@ function createBaseMsgSendPacketResponse(): MsgSendPacketResponse {
  */
 export const MsgSendPacketResponse = {
   typeUrl: "/ibc.core.channel.v2.MsgSendPacketResponse",
-  aminoType: "cosmos-sdk/MsgSendPacketResponse",
+  aminoType: "/ibc.core.channel.v2.MsgSendPacketResponse",
   is(o: any): o is MsgSendPacketResponse {
     return o && (o.$typeUrl === MsgSendPacketResponse.typeUrl || typeof o.sequence === "bigint");
   },
@@ -567,7 +567,7 @@ export const MsgSendPacketResponse = {
   },
   toAminoMsg(message: MsgSendPacketResponse): MsgSendPacketResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSendPacketResponse",
+      type: "/ibc.core.channel.v2.MsgSendPacketResponse",
       value: MsgSendPacketResponse.toAmino(message)
     };
   },
@@ -730,7 +730,7 @@ function createBaseMsgRecvPacketResponse(): MsgRecvPacketResponse {
  */
 export const MsgRecvPacketResponse = {
   typeUrl: "/ibc.core.channel.v2.MsgRecvPacketResponse",
-  aminoType: "cosmos-sdk/MsgRecvPacketResponse",
+  aminoType: "/ibc.core.channel.v2.MsgRecvPacketResponse",
   is(o: any): o is MsgRecvPacketResponse {
     return o && (o.$typeUrl === MsgRecvPacketResponse.typeUrl || isSet(o.result));
   },
@@ -785,7 +785,7 @@ export const MsgRecvPacketResponse = {
   },
   toAminoMsg(message: MsgRecvPacketResponse): MsgRecvPacketResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRecvPacketResponse",
+      type: "/ibc.core.channel.v2.MsgRecvPacketResponse",
       value: MsgRecvPacketResponse.toAmino(message)
     };
   },
@@ -948,7 +948,7 @@ function createBaseMsgTimeoutResponse(): MsgTimeoutResponse {
  */
 export const MsgTimeoutResponse = {
   typeUrl: "/ibc.core.channel.v2.MsgTimeoutResponse",
-  aminoType: "cosmos-sdk/MsgTimeoutResponse",
+  aminoType: "/ibc.core.channel.v2.MsgTimeoutResponse",
   is(o: any): o is MsgTimeoutResponse {
     return o && (o.$typeUrl === MsgTimeoutResponse.typeUrl || isSet(o.result));
   },
@@ -1003,7 +1003,7 @@ export const MsgTimeoutResponse = {
   },
   toAminoMsg(message: MsgTimeoutResponse): MsgTimeoutResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgTimeoutResponse",
+      type: "/ibc.core.channel.v2.MsgTimeoutResponse",
       value: MsgTimeoutResponse.toAmino(message)
     };
   },
@@ -1179,7 +1179,7 @@ function createBaseMsgAcknowledgementResponse(): MsgAcknowledgementResponse {
  */
 export const MsgAcknowledgementResponse = {
   typeUrl: "/ibc.core.channel.v2.MsgAcknowledgementResponse",
-  aminoType: "cosmos-sdk/MsgAcknowledgementResponse",
+  aminoType: "/ibc.core.channel.v2.MsgAcknowledgementResponse",
   is(o: any): o is MsgAcknowledgementResponse {
     return o && (o.$typeUrl === MsgAcknowledgementResponse.typeUrl || isSet(o.result));
   },
@@ -1234,7 +1234,7 @@ export const MsgAcknowledgementResponse = {
   },
   toAminoMsg(message: MsgAcknowledgementResponse): MsgAcknowledgementResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgAcknowledgementResponse",
+      type: "/ibc.core.channel.v2.MsgAcknowledgementResponse",
       value: MsgAcknowledgementResponse.toAmino(message)
     };
   },

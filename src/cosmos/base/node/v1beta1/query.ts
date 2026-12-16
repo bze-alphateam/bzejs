@@ -193,7 +193,7 @@ function createBaseConfigRequest(): ConfigRequest {
  */
 export const ConfigRequest = {
   typeUrl: "/cosmos.base.node.v1beta1.ConfigRequest",
-  aminoType: "cosmos-sdk/ConfigRequest",
+  aminoType: "/cosmos.base.node.v1beta1.ConfigRequest",
   is(o: any): o is ConfigRequest {
     return o && o.$typeUrl === ConfigRequest.typeUrl;
   },
@@ -237,7 +237,7 @@ export const ConfigRequest = {
   },
   toAminoMsg(message: ConfigRequest): ConfigRequestAminoMsg {
     return {
-      type: "cosmos-sdk/ConfigRequest",
+      type: "/cosmos.base.node.v1beta1.ConfigRequest",
       value: ConfigRequest.toAmino(message)
     };
   },
@@ -273,7 +273,7 @@ function createBaseConfigResponse(): ConfigResponse {
  */
 export const ConfigResponse = {
   typeUrl: "/cosmos.base.node.v1beta1.ConfigResponse",
-  aminoType: "cosmos-sdk/ConfigResponse",
+  aminoType: "/cosmos.base.node.v1beta1.ConfigResponse",
   is(o: any): o is ConfigResponse {
     return o && (o.$typeUrl === ConfigResponse.typeUrl || typeof o.minimumGasPrice === "string" && typeof o.pruningKeepRecent === "string" && typeof o.pruningInterval === "string" && typeof o.haltHeight === "bigint");
   },
@@ -361,7 +361,7 @@ export const ConfigResponse = {
   },
   toAminoMsg(message: ConfigResponse): ConfigResponseAminoMsg {
     return {
-      type: "cosmos-sdk/ConfigResponse",
+      type: "/cosmos.base.node.v1beta1.ConfigResponse",
       value: ConfigResponse.toAmino(message)
     };
   },
@@ -392,7 +392,7 @@ function createBaseStatusRequest(): StatusRequest {
  */
 export const StatusRequest = {
   typeUrl: "/cosmos.base.node.v1beta1.StatusRequest",
-  aminoType: "cosmos-sdk/StatusRequest",
+  aminoType: "/cosmos.base.node.v1beta1.StatusRequest",
   is(o: any): o is StatusRequest {
     return o && o.$typeUrl === StatusRequest.typeUrl;
   },
@@ -436,7 +436,7 @@ export const StatusRequest = {
   },
   toAminoMsg(message: StatusRequest): StatusRequestAminoMsg {
     return {
-      type: "cosmos-sdk/StatusRequest",
+      type: "/cosmos.base.node.v1beta1.StatusRequest",
       value: StatusRequest.toAmino(message)
     };
   },
@@ -473,7 +473,7 @@ function createBaseStatusResponse(): StatusResponse {
  */
 export const StatusResponse = {
   typeUrl: "/cosmos.base.node.v1beta1.StatusResponse",
-  aminoType: "cosmos-sdk/StatusResponse",
+  aminoType: "/cosmos.base.node.v1beta1.StatusResponse",
   is(o: any): o is StatusResponse {
     return o && (o.$typeUrl === StatusResponse.typeUrl || typeof o.earliestStoreHeight === "bigint" && typeof o.height === "bigint" && (o.appHash instanceof Uint8Array || typeof o.appHash === "string") && (o.validatorHash instanceof Uint8Array || typeof o.validatorHash === "string"));
   },
@@ -572,7 +572,7 @@ export const StatusResponse = {
   },
   toAminoMsg(message: StatusResponse): StatusResponseAminoMsg {
     return {
-      type: "cosmos-sdk/StatusResponse",
+      type: "/cosmos.base.node.v1beta1.StatusResponse",
       value: StatusResponse.toAmino(message)
     };
   },

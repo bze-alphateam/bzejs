@@ -380,7 +380,7 @@ function createBaseMsgGrantAllowanceResponse(): MsgGrantAllowanceResponse {
  */
 export const MsgGrantAllowanceResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.MsgGrantAllowanceResponse",
-  aminoType: "cosmos-sdk/MsgGrantAllowanceResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.MsgGrantAllowanceResponse",
   is(o: any): o is MsgGrantAllowanceResponse {
     return o && o.$typeUrl === MsgGrantAllowanceResponse.typeUrl;
   },
@@ -424,7 +424,7 @@ export const MsgGrantAllowanceResponse = {
   },
   toAminoMsg(message: MsgGrantAllowanceResponse): MsgGrantAllowanceResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgGrantAllowanceResponse",
+      type: "/cosmos.feegrant.v1beta1.MsgGrantAllowanceResponse",
       value: MsgGrantAllowanceResponse.toAmino(message)
     };
   },
@@ -555,7 +555,7 @@ function createBaseMsgRevokeAllowanceResponse(): MsgRevokeAllowanceResponse {
  */
 export const MsgRevokeAllowanceResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.MsgRevokeAllowanceResponse",
-  aminoType: "cosmos-sdk/MsgRevokeAllowanceResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.MsgRevokeAllowanceResponse",
   is(o: any): o is MsgRevokeAllowanceResponse {
     return o && o.$typeUrl === MsgRevokeAllowanceResponse.typeUrl;
   },
@@ -599,7 +599,7 @@ export const MsgRevokeAllowanceResponse = {
   },
   toAminoMsg(message: MsgRevokeAllowanceResponse): MsgRevokeAllowanceResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRevokeAllowanceResponse",
+      type: "/cosmos.feegrant.v1beta1.MsgRevokeAllowanceResponse",
       value: MsgRevokeAllowanceResponse.toAmino(message)
     };
   },
@@ -718,7 +718,7 @@ function createBaseMsgPruneAllowancesResponse(): MsgPruneAllowancesResponse {
  */
 export const MsgPruneAllowancesResponse = {
   typeUrl: "/cosmos.feegrant.v1beta1.MsgPruneAllowancesResponse",
-  aminoType: "cosmos-sdk/MsgPruneAllowancesResponse",
+  aminoType: "/cosmos.feegrant.v1beta1.MsgPruneAllowancesResponse",
   is(o: any): o is MsgPruneAllowancesResponse {
     return o && o.$typeUrl === MsgPruneAllowancesResponse.typeUrl;
   },
@@ -762,7 +762,7 @@ export const MsgPruneAllowancesResponse = {
   },
   toAminoMsg(message: MsgPruneAllowancesResponse): MsgPruneAllowancesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgPruneAllowancesResponse",
+      type: "/cosmos.feegrant.v1beta1.MsgPruneAllowancesResponse",
       value: MsgPruneAllowancesResponse.toAmino(message)
     };
   },

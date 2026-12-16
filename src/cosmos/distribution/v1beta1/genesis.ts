@@ -539,7 +539,7 @@ function createBaseDelegatorWithdrawInfo(): DelegatorWithdrawInfo {
  */
 export const DelegatorWithdrawInfo = {
   typeUrl: "/cosmos.distribution.v1beta1.DelegatorWithdrawInfo",
-  aminoType: "cosmos-sdk/DelegatorWithdrawInfo",
+  aminoType: "/cosmos.distribution.v1beta1.DelegatorWithdrawInfo",
   is(o: any): o is DelegatorWithdrawInfo {
     return o && (o.$typeUrl === DelegatorWithdrawInfo.typeUrl || typeof o.delegatorAddress === "string" && typeof o.withdrawAddress === "string");
   },
@@ -605,7 +605,7 @@ export const DelegatorWithdrawInfo = {
   },
   toAminoMsg(message: DelegatorWithdrawInfo): DelegatorWithdrawInfoAminoMsg {
     return {
-      type: "cosmos-sdk/DelegatorWithdrawInfo",
+      type: "/cosmos.distribution.v1beta1.DelegatorWithdrawInfo",
       value: DelegatorWithdrawInfo.toAmino(message)
     };
   },
@@ -639,7 +639,7 @@ function createBaseValidatorOutstandingRewardsRecord(): ValidatorOutstandingRewa
  */
 export const ValidatorOutstandingRewardsRecord = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewardsRecord",
-  aminoType: "cosmos-sdk/ValidatorOutstandingRewardsRecord",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewardsRecord",
   is(o: any): o is ValidatorOutstandingRewardsRecord {
     return o && (o.$typeUrl === ValidatorOutstandingRewardsRecord.typeUrl || typeof o.validatorAddress === "string" && Array.isArray(o.outstandingRewards) && (!o.outstandingRewards.length || DecCoin.is(o.outstandingRewards[0])));
   },
@@ -703,7 +703,7 @@ export const ValidatorOutstandingRewardsRecord = {
   },
   toAminoMsg(message: ValidatorOutstandingRewardsRecord): ValidatorOutstandingRewardsRecordAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorOutstandingRewardsRecord",
+      type: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewardsRecord",
       value: ValidatorOutstandingRewardsRecord.toAmino(message)
     };
   },
@@ -743,7 +743,7 @@ function createBaseValidatorAccumulatedCommissionRecord(): ValidatorAccumulatedC
  */
 export const ValidatorAccumulatedCommissionRecord = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommissionRecord",
-  aminoType: "cosmos-sdk/ValidatorAccumulatedCommissionRecord",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommissionRecord",
   is(o: any): o is ValidatorAccumulatedCommissionRecord {
     return o && (o.$typeUrl === ValidatorAccumulatedCommissionRecord.typeUrl || typeof o.validatorAddress === "string" && ValidatorAccumulatedCommission.is(o.accumulated));
   },
@@ -809,7 +809,7 @@ export const ValidatorAccumulatedCommissionRecord = {
   },
   toAminoMsg(message: ValidatorAccumulatedCommissionRecord): ValidatorAccumulatedCommissionRecordAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorAccumulatedCommissionRecord",
+      type: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommissionRecord",
       value: ValidatorAccumulatedCommissionRecord.toAmino(message)
     };
   },
@@ -850,7 +850,7 @@ function createBaseValidatorHistoricalRewardsRecord(): ValidatorHistoricalReward
  */
 export const ValidatorHistoricalRewardsRecord = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewardsRecord",
-  aminoType: "cosmos-sdk/ValidatorHistoricalRewardsRecord",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewardsRecord",
   is(o: any): o is ValidatorHistoricalRewardsRecord {
     return o && (o.$typeUrl === ValidatorHistoricalRewardsRecord.typeUrl || typeof o.validatorAddress === "string" && typeof o.period === "bigint" && ValidatorHistoricalRewards.is(o.rewards));
   },
@@ -927,7 +927,7 @@ export const ValidatorHistoricalRewardsRecord = {
   },
   toAminoMsg(message: ValidatorHistoricalRewardsRecord): ValidatorHistoricalRewardsRecordAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorHistoricalRewardsRecord",
+      type: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewardsRecord",
       value: ValidatorHistoricalRewardsRecord.toAmino(message)
     };
   },
@@ -966,7 +966,7 @@ function createBaseValidatorCurrentRewardsRecord(): ValidatorCurrentRewardsRecor
  */
 export const ValidatorCurrentRewardsRecord = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorCurrentRewardsRecord",
-  aminoType: "cosmos-sdk/ValidatorCurrentRewardsRecord",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorCurrentRewardsRecord",
   is(o: any): o is ValidatorCurrentRewardsRecord {
     return o && (o.$typeUrl === ValidatorCurrentRewardsRecord.typeUrl || typeof o.validatorAddress === "string" && ValidatorCurrentRewards.is(o.rewards));
   },
@@ -1032,7 +1032,7 @@ export const ValidatorCurrentRewardsRecord = {
   },
   toAminoMsg(message: ValidatorCurrentRewardsRecord): ValidatorCurrentRewardsRecordAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorCurrentRewardsRecord",
+      type: "/cosmos.distribution.v1beta1.ValidatorCurrentRewardsRecord",
       value: ValidatorCurrentRewardsRecord.toAmino(message)
     };
   },
@@ -1072,7 +1072,7 @@ function createBaseDelegatorStartingInfoRecord(): DelegatorStartingInfoRecord {
  */
 export const DelegatorStartingInfoRecord = {
   typeUrl: "/cosmos.distribution.v1beta1.DelegatorStartingInfoRecord",
-  aminoType: "cosmos-sdk/DelegatorStartingInfoRecord",
+  aminoType: "/cosmos.distribution.v1beta1.DelegatorStartingInfoRecord",
   is(o: any): o is DelegatorStartingInfoRecord {
     return o && (o.$typeUrl === DelegatorStartingInfoRecord.typeUrl || typeof o.delegatorAddress === "string" && typeof o.validatorAddress === "string" && DelegatorStartingInfo.is(o.startingInfo));
   },
@@ -1149,7 +1149,7 @@ export const DelegatorStartingInfoRecord = {
   },
   toAminoMsg(message: DelegatorStartingInfoRecord): DelegatorStartingInfoRecordAminoMsg {
     return {
-      type: "cosmos-sdk/DelegatorStartingInfoRecord",
+      type: "/cosmos.distribution.v1beta1.DelegatorStartingInfoRecord",
       value: DelegatorStartingInfoRecord.toAmino(message)
     };
   },
@@ -1190,7 +1190,7 @@ function createBaseValidatorSlashEventRecord(): ValidatorSlashEventRecord {
  */
 export const ValidatorSlashEventRecord = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorSlashEventRecord",
-  aminoType: "cosmos-sdk/ValidatorSlashEventRecord",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorSlashEventRecord",
   is(o: any): o is ValidatorSlashEventRecord {
     return o && (o.$typeUrl === ValidatorSlashEventRecord.typeUrl || typeof o.validatorAddress === "string" && typeof o.height === "bigint" && typeof o.period === "bigint" && ValidatorSlashEvent.is(o.validatorSlashEvent));
   },
@@ -1278,7 +1278,7 @@ export const ValidatorSlashEventRecord = {
   },
   toAminoMsg(message: ValidatorSlashEventRecord): ValidatorSlashEventRecordAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorSlashEventRecord",
+      type: "/cosmos.distribution.v1beta1.ValidatorSlashEventRecord",
       value: ValidatorSlashEventRecord.toAmino(message)
     };
   },
@@ -1325,7 +1325,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/cosmos.distribution.v1beta1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/cosmos.distribution.v1beta1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Params.is(o.params) && FeePool.is(o.feePool) && Array.isArray(o.delegatorWithdrawInfos) && (!o.delegatorWithdrawInfos.length || DelegatorWithdrawInfo.is(o.delegatorWithdrawInfos[0])) && typeof o.previousProposer === "string" && Array.isArray(o.outstandingRewards) && (!o.outstandingRewards.length || ValidatorOutstandingRewardsRecord.is(o.outstandingRewards[0])) && Array.isArray(o.validatorAccumulatedCommissions) && (!o.validatorAccumulatedCommissions.length || ValidatorAccumulatedCommissionRecord.is(o.validatorAccumulatedCommissions[0])) && Array.isArray(o.validatorHistoricalRewards) && (!o.validatorHistoricalRewards.length || ValidatorHistoricalRewardsRecord.is(o.validatorHistoricalRewards[0])) && Array.isArray(o.validatorCurrentRewards) && (!o.validatorCurrentRewards.length || ValidatorCurrentRewardsRecord.is(o.validatorCurrentRewards[0])) && Array.isArray(o.delegatorStartingInfos) && (!o.delegatorStartingInfos.length || DelegatorStartingInfoRecord.is(o.delegatorStartingInfos[0])) && Array.isArray(o.validatorSlashEvents) && (!o.validatorSlashEvents.length || ValidatorSlashEventRecord.is(o.validatorSlashEvents[0])));
   },
@@ -1465,7 +1465,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/cosmos.distribution.v1beta1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },

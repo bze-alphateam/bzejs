@@ -865,7 +865,7 @@ function createBaseClientState(): ClientState {
  */
 export const ClientState = {
   typeUrl: "/ibc.lightclients.solomachine.v2.ClientState",
-  aminoType: "cosmos-sdk/ClientState",
+  aminoType: "/ibc.lightclients.solomachine.v2.ClientState",
   is(o: any): o is ClientState {
     return o && (o.$typeUrl === ClientState.typeUrl || typeof o.sequence === "bigint" && typeof o.isFrozen === "boolean" && typeof o.allowUpdateAfterProposal === "boolean");
   },
@@ -953,7 +953,7 @@ export const ClientState = {
   },
   toAminoMsg(message: ClientState): ClientStateAminoMsg {
     return {
-      type: "cosmos-sdk/ClientState",
+      type: "/ibc.lightclients.solomachine.v2.ClientState",
       value: ClientState.toAmino(message)
     };
   },
@@ -995,7 +995,7 @@ function createBaseConsensusState(): ConsensusState {
  */
 export const ConsensusState = {
   typeUrl: "/ibc.lightclients.solomachine.v2.ConsensusState",
-  aminoType: "cosmos-sdk/ConsensusState",
+  aminoType: "/ibc.lightclients.solomachine.v2.ConsensusState",
   is(o: any): o is ConsensusState {
     return o && (o.$typeUrl === ConsensusState.typeUrl || typeof o.diversifier === "string" && typeof o.timestamp === "bigint");
   },
@@ -1072,7 +1072,7 @@ export const ConsensusState = {
   },
   toAminoMsg(message: ConsensusState): ConsensusStateAminoMsg {
     return {
-      type: "cosmos-sdk/ConsensusState",
+      type: "/ibc.lightclients.solomachine.v2.ConsensusState",
       value: ConsensusState.toAmino(message)
     };
   },
@@ -1109,7 +1109,7 @@ function createBaseHeader(): Header {
  */
 export const Header = {
   typeUrl: "/ibc.lightclients.solomachine.v2.Header",
-  aminoType: "cosmos-sdk/Header",
+  aminoType: "/ibc.lightclients.solomachine.v2.Header",
   is(o: any): o is Header {
     return o && (o.$typeUrl === Header.typeUrl || typeof o.sequence === "bigint" && typeof o.timestamp === "bigint" && (o.signature instanceof Uint8Array || typeof o.signature === "string") && typeof o.newDiversifier === "string");
   },
@@ -1208,7 +1208,7 @@ export const Header = {
   },
   toAminoMsg(message: Header): HeaderAminoMsg {
     return {
-      type: "cosmos-sdk/Header",
+      type: "/ibc.lightclients.solomachine.v2.Header",
       value: Header.toAmino(message)
     };
   },
@@ -1245,7 +1245,7 @@ function createBaseMisbehaviour(): Misbehaviour {
  */
 export const Misbehaviour = {
   typeUrl: "/ibc.lightclients.solomachine.v2.Misbehaviour",
-  aminoType: "cosmos-sdk/Misbehaviour",
+  aminoType: "/ibc.lightclients.solomachine.v2.Misbehaviour",
   is(o: any): o is Misbehaviour {
     return o && (o.$typeUrl === Misbehaviour.typeUrl || typeof o.clientId === "string" && typeof o.sequence === "bigint");
   },
@@ -1333,7 +1333,7 @@ export const Misbehaviour = {
   },
   toAminoMsg(message: Misbehaviour): MisbehaviourAminoMsg {
     return {
-      type: "cosmos-sdk/Misbehaviour",
+      type: "/ibc.lightclients.solomachine.v2.Misbehaviour",
       value: Misbehaviour.toAmino(message)
     };
   },
@@ -1375,7 +1375,7 @@ function createBaseSignatureAndData(): SignatureAndData {
  */
 export const SignatureAndData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.SignatureAndData",
-  aminoType: "cosmos-sdk/SignatureAndData",
+  aminoType: "/ibc.lightclients.solomachine.v2.SignatureAndData",
   is(o: any): o is SignatureAndData {
     return o && (o.$typeUrl === SignatureAndData.typeUrl || (o.signature instanceof Uint8Array || typeof o.signature === "string") && isSet(o.dataType) && (o.data instanceof Uint8Array || typeof o.data === "string") && typeof o.timestamp === "bigint");
   },
@@ -1463,7 +1463,7 @@ export const SignatureAndData = {
   },
   toAminoMsg(message: SignatureAndData): SignatureAndDataAminoMsg {
     return {
-      type: "cosmos-sdk/SignatureAndData",
+      type: "/ibc.lightclients.solomachine.v2.SignatureAndData",
       value: SignatureAndData.toAmino(message)
     };
   },
@@ -1498,7 +1498,7 @@ function createBaseTimestampedSignatureData(): TimestampedSignatureData {
  */
 export const TimestampedSignatureData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.TimestampedSignatureData",
-  aminoType: "cosmos-sdk/TimestampedSignatureData",
+  aminoType: "/ibc.lightclients.solomachine.v2.TimestampedSignatureData",
   is(o: any): o is TimestampedSignatureData {
     return o && (o.$typeUrl === TimestampedSignatureData.typeUrl || (o.signatureData instanceof Uint8Array || typeof o.signatureData === "string") && typeof o.timestamp === "bigint");
   },
@@ -1564,7 +1564,7 @@ export const TimestampedSignatureData = {
   },
   toAminoMsg(message: TimestampedSignatureData): TimestampedSignatureDataAminoMsg {
     return {
-      type: "cosmos-sdk/TimestampedSignatureData",
+      type: "/ibc.lightclients.solomachine.v2.TimestampedSignatureData",
       value: TimestampedSignatureData.toAmino(message)
     };
   },
@@ -1601,7 +1601,7 @@ function createBaseSignBytes(): SignBytes {
  */
 export const SignBytes = {
   typeUrl: "/ibc.lightclients.solomachine.v2.SignBytes",
-  aminoType: "cosmos-sdk/SignBytes",
+  aminoType: "/ibc.lightclients.solomachine.v2.SignBytes",
   is(o: any): o is SignBytes {
     return o && (o.$typeUrl === SignBytes.typeUrl || typeof o.sequence === "bigint" && typeof o.timestamp === "bigint" && typeof o.diversifier === "string" && isSet(o.dataType) && (o.data instanceof Uint8Array || typeof o.data === "string"));
   },
@@ -1700,7 +1700,7 @@ export const SignBytes = {
   },
   toAminoMsg(message: SignBytes): SignBytesAminoMsg {
     return {
-      type: "cosmos-sdk/SignBytes",
+      type: "/ibc.lightclients.solomachine.v2.SignBytes",
       value: SignBytes.toAmino(message)
     };
   },
@@ -1734,7 +1734,7 @@ function createBaseHeaderData(): HeaderData {
  */
 export const HeaderData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.HeaderData",
-  aminoType: "cosmos-sdk/HeaderData",
+  aminoType: "/ibc.lightclients.solomachine.v2.HeaderData",
   is(o: any): o is HeaderData {
     return o && (o.$typeUrl === HeaderData.typeUrl || typeof o.newDiversifier === "string");
   },
@@ -1800,7 +1800,7 @@ export const HeaderData = {
   },
   toAminoMsg(message: HeaderData): HeaderDataAminoMsg {
     return {
-      type: "cosmos-sdk/HeaderData",
+      type: "/ibc.lightclients.solomachine.v2.HeaderData",
       value: HeaderData.toAmino(message)
     };
   },
@@ -1834,7 +1834,7 @@ function createBaseClientStateData(): ClientStateData {
  */
 export const ClientStateData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.ClientStateData",
-  aminoType: "cosmos-sdk/ClientStateData",
+  aminoType: "/ibc.lightclients.solomachine.v2.ClientStateData",
   is(o: any): o is ClientStateData {
     return o && (o.$typeUrl === ClientStateData.typeUrl || o.path instanceof Uint8Array || typeof o.path === "string");
   },
@@ -1900,7 +1900,7 @@ export const ClientStateData = {
   },
   toAminoMsg(message: ClientStateData): ClientStateDataAminoMsg {
     return {
-      type: "cosmos-sdk/ClientStateData",
+      type: "/ibc.lightclients.solomachine.v2.ClientStateData",
       value: ClientStateData.toAmino(message)
     };
   },
@@ -1935,7 +1935,7 @@ function createBaseConsensusStateData(): ConsensusStateData {
  */
 export const ConsensusStateData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.ConsensusStateData",
-  aminoType: "cosmos-sdk/ConsensusStateData",
+  aminoType: "/ibc.lightclients.solomachine.v2.ConsensusStateData",
   is(o: any): o is ConsensusStateData {
     return o && (o.$typeUrl === ConsensusStateData.typeUrl || o.path instanceof Uint8Array || typeof o.path === "string");
   },
@@ -2001,7 +2001,7 @@ export const ConsensusStateData = {
   },
   toAminoMsg(message: ConsensusStateData): ConsensusStateDataAminoMsg {
     return {
-      type: "cosmos-sdk/ConsensusStateData",
+      type: "/ibc.lightclients.solomachine.v2.ConsensusStateData",
       value: ConsensusStateData.toAmino(message)
     };
   },
@@ -2036,7 +2036,7 @@ function createBaseConnectionStateData(): ConnectionStateData {
  */
 export const ConnectionStateData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.ConnectionStateData",
-  aminoType: "cosmos-sdk/ConnectionStateData",
+  aminoType: "/ibc.lightclients.solomachine.v2.ConnectionStateData",
   is(o: any): o is ConnectionStateData {
     return o && (o.$typeUrl === ConnectionStateData.typeUrl || o.path instanceof Uint8Array || typeof o.path === "string");
   },
@@ -2102,7 +2102,7 @@ export const ConnectionStateData = {
   },
   toAminoMsg(message: ConnectionStateData): ConnectionStateDataAminoMsg {
     return {
-      type: "cosmos-sdk/ConnectionStateData",
+      type: "/ibc.lightclients.solomachine.v2.ConnectionStateData",
       value: ConnectionStateData.toAmino(message)
     };
   },
@@ -2142,7 +2142,7 @@ function createBaseChannelStateData(): ChannelStateData {
  */
 export const ChannelStateData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.ChannelStateData",
-  aminoType: "cosmos-sdk/ChannelStateData",
+  aminoType: "/ibc.lightclients.solomachine.v2.ChannelStateData",
   is(o: any): o is ChannelStateData {
     return o && (o.$typeUrl === ChannelStateData.typeUrl || o.path instanceof Uint8Array || typeof o.path === "string");
   },
@@ -2208,7 +2208,7 @@ export const ChannelStateData = {
   },
   toAminoMsg(message: ChannelStateData): ChannelStateDataAminoMsg {
     return {
-      type: "cosmos-sdk/ChannelStateData",
+      type: "/ibc.lightclients.solomachine.v2.ChannelStateData",
       value: ChannelStateData.toAmino(message)
     };
   },
@@ -2248,7 +2248,7 @@ function createBasePacketCommitmentData(): PacketCommitmentData {
  */
 export const PacketCommitmentData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.PacketCommitmentData",
-  aminoType: "cosmos-sdk/PacketCommitmentData",
+  aminoType: "/ibc.lightclients.solomachine.v2.PacketCommitmentData",
   is(o: any): o is PacketCommitmentData {
     return o && (o.$typeUrl === PacketCommitmentData.typeUrl || (o.path instanceof Uint8Array || typeof o.path === "string") && (o.commitment instanceof Uint8Array || typeof o.commitment === "string"));
   },
@@ -2314,7 +2314,7 @@ export const PacketCommitmentData = {
   },
   toAminoMsg(message: PacketCommitmentData): PacketCommitmentDataAminoMsg {
     return {
-      type: "cosmos-sdk/PacketCommitmentData",
+      type: "/ibc.lightclients.solomachine.v2.PacketCommitmentData",
       value: PacketCommitmentData.toAmino(message)
     };
   },
@@ -2349,7 +2349,7 @@ function createBasePacketAcknowledgementData(): PacketAcknowledgementData {
  */
 export const PacketAcknowledgementData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.PacketAcknowledgementData",
-  aminoType: "cosmos-sdk/PacketAcknowledgementData",
+  aminoType: "/ibc.lightclients.solomachine.v2.PacketAcknowledgementData",
   is(o: any): o is PacketAcknowledgementData {
     return o && (o.$typeUrl === PacketAcknowledgementData.typeUrl || (o.path instanceof Uint8Array || typeof o.path === "string") && (o.acknowledgement instanceof Uint8Array || typeof o.acknowledgement === "string"));
   },
@@ -2415,7 +2415,7 @@ export const PacketAcknowledgementData = {
   },
   toAminoMsg(message: PacketAcknowledgementData): PacketAcknowledgementDataAminoMsg {
     return {
-      type: "cosmos-sdk/PacketAcknowledgementData",
+      type: "/ibc.lightclients.solomachine.v2.PacketAcknowledgementData",
       value: PacketAcknowledgementData.toAmino(message)
     };
   },
@@ -2449,7 +2449,7 @@ function createBasePacketReceiptAbsenceData(): PacketReceiptAbsenceData {
  */
 export const PacketReceiptAbsenceData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.PacketReceiptAbsenceData",
-  aminoType: "cosmos-sdk/PacketReceiptAbsenceData",
+  aminoType: "/ibc.lightclients.solomachine.v2.PacketReceiptAbsenceData",
   is(o: any): o is PacketReceiptAbsenceData {
     return o && (o.$typeUrl === PacketReceiptAbsenceData.typeUrl || o.path instanceof Uint8Array || typeof o.path === "string");
   },
@@ -2504,7 +2504,7 @@ export const PacketReceiptAbsenceData = {
   },
   toAminoMsg(message: PacketReceiptAbsenceData): PacketReceiptAbsenceDataAminoMsg {
     return {
-      type: "cosmos-sdk/PacketReceiptAbsenceData",
+      type: "/ibc.lightclients.solomachine.v2.PacketReceiptAbsenceData",
       value: PacketReceiptAbsenceData.toAmino(message)
     };
   },
@@ -2539,7 +2539,7 @@ function createBaseNextSequenceRecvData(): NextSequenceRecvData {
  */
 export const NextSequenceRecvData = {
   typeUrl: "/ibc.lightclients.solomachine.v2.NextSequenceRecvData",
-  aminoType: "cosmos-sdk/NextSequenceRecvData",
+  aminoType: "/ibc.lightclients.solomachine.v2.NextSequenceRecvData",
   is(o: any): o is NextSequenceRecvData {
     return o && (o.$typeUrl === NextSequenceRecvData.typeUrl || (o.path instanceof Uint8Array || typeof o.path === "string") && typeof o.nextSeqRecv === "bigint");
   },
@@ -2605,7 +2605,7 @@ export const NextSequenceRecvData = {
   },
   toAminoMsg(message: NextSequenceRecvData): NextSequenceRecvDataAminoMsg {
     return {
-      type: "cosmos-sdk/NextSequenceRecvData",
+      type: "/ibc.lightclients.solomachine.v2.NextSequenceRecvData",
       value: NextSequenceRecvData.toAmino(message)
     };
   },

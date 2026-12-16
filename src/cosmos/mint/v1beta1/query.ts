@@ -233,7 +233,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.mint.v1beta1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/cosmos.mint.v1beta1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && o.$typeUrl === QueryParamsRequest.typeUrl;
   },
@@ -277,7 +277,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/cosmos.mint.v1beta1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -310,7 +310,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.mint.v1beta1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/cosmos.mint.v1beta1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && (o.$typeUrl === QueryParamsResponse.typeUrl || Params.is(o.params));
   },
@@ -365,7 +365,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/cosmos.mint.v1beta1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -401,7 +401,7 @@ function createBaseQueryInflationRequest(): QueryInflationRequest {
  */
 export const QueryInflationRequest = {
   typeUrl: "/cosmos.mint.v1beta1.QueryInflationRequest",
-  aminoType: "cosmos-sdk/QueryInflationRequest",
+  aminoType: "/cosmos.mint.v1beta1.QueryInflationRequest",
   is(o: any): o is QueryInflationRequest {
     return o && o.$typeUrl === QueryInflationRequest.typeUrl;
   },
@@ -445,7 +445,7 @@ export const QueryInflationRequest = {
   },
   toAminoMsg(message: QueryInflationRequest): QueryInflationRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryInflationRequest",
+      type: "/cosmos.mint.v1beta1.QueryInflationRequest",
       value: QueryInflationRequest.toAmino(message)
     };
   },
@@ -479,7 +479,7 @@ function createBaseQueryInflationResponse(): QueryInflationResponse {
  */
 export const QueryInflationResponse = {
   typeUrl: "/cosmos.mint.v1beta1.QueryInflationResponse",
-  aminoType: "cosmos-sdk/QueryInflationResponse",
+  aminoType: "/cosmos.mint.v1beta1.QueryInflationResponse",
   is(o: any): o is QueryInflationResponse {
     return o && (o.$typeUrl === QueryInflationResponse.typeUrl || o.inflation instanceof Uint8Array || typeof o.inflation === "string");
   },
@@ -534,7 +534,7 @@ export const QueryInflationResponse = {
   },
   toAminoMsg(message: QueryInflationResponse): QueryInflationResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryInflationResponse",
+      type: "/cosmos.mint.v1beta1.QueryInflationResponse",
       value: QueryInflationResponse.toAmino(message)
     };
   },
@@ -566,7 +566,7 @@ function createBaseQueryAnnualProvisionsRequest(): QueryAnnualProvisionsRequest 
  */
 export const QueryAnnualProvisionsRequest = {
   typeUrl: "/cosmos.mint.v1beta1.QueryAnnualProvisionsRequest",
-  aminoType: "cosmos-sdk/QueryAnnualProvisionsRequest",
+  aminoType: "/cosmos.mint.v1beta1.QueryAnnualProvisionsRequest",
   is(o: any): o is QueryAnnualProvisionsRequest {
     return o && o.$typeUrl === QueryAnnualProvisionsRequest.typeUrl;
   },
@@ -610,7 +610,7 @@ export const QueryAnnualProvisionsRequest = {
   },
   toAminoMsg(message: QueryAnnualProvisionsRequest): QueryAnnualProvisionsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAnnualProvisionsRequest",
+      type: "/cosmos.mint.v1beta1.QueryAnnualProvisionsRequest",
       value: QueryAnnualProvisionsRequest.toAmino(message)
     };
   },
@@ -644,7 +644,7 @@ function createBaseQueryAnnualProvisionsResponse(): QueryAnnualProvisionsRespons
  */
 export const QueryAnnualProvisionsResponse = {
   typeUrl: "/cosmos.mint.v1beta1.QueryAnnualProvisionsResponse",
-  aminoType: "cosmos-sdk/QueryAnnualProvisionsResponse",
+  aminoType: "/cosmos.mint.v1beta1.QueryAnnualProvisionsResponse",
   is(o: any): o is QueryAnnualProvisionsResponse {
     return o && (o.$typeUrl === QueryAnnualProvisionsResponse.typeUrl || o.annualProvisions instanceof Uint8Array || typeof o.annualProvisions === "string");
   },
@@ -699,7 +699,7 @@ export const QueryAnnualProvisionsResponse = {
   },
   toAminoMsg(message: QueryAnnualProvisionsResponse): QueryAnnualProvisionsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAnnualProvisionsResponse",
+      type: "/cosmos.mint.v1beta1.QueryAnnualProvisionsResponse",
       value: QueryAnnualProvisionsResponse.toAmino(message)
     };
   },

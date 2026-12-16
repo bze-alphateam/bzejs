@@ -87,7 +87,7 @@ function createBaseEventEpochEnd(): EventEpochEnd {
  */
 export const EventEpochEnd = {
   typeUrl: "/cosmos.epochs.v1beta1.EventEpochEnd",
-  aminoType: "cosmos-sdk/EventEpochEnd",
+  aminoType: "/cosmos.epochs.v1beta1.EventEpochEnd",
   is(o: any): o is EventEpochEnd {
     return o && (o.$typeUrl === EventEpochEnd.typeUrl || typeof o.epochNumber === "bigint");
   },
@@ -142,7 +142,7 @@ export const EventEpochEnd = {
   },
   toAminoMsg(message: EventEpochEnd): EventEpochEndAminoMsg {
     return {
-      type: "cosmos-sdk/EventEpochEnd",
+      type: "/cosmos.epochs.v1beta1.EventEpochEnd",
       value: EventEpochEnd.toAmino(message)
     };
   },
@@ -176,7 +176,7 @@ function createBaseEventEpochStart(): EventEpochStart {
  */
 export const EventEpochStart = {
   typeUrl: "/cosmos.epochs.v1beta1.EventEpochStart",
-  aminoType: "cosmos-sdk/EventEpochStart",
+  aminoType: "/cosmos.epochs.v1beta1.EventEpochStart",
   is(o: any): o is EventEpochStart {
     return o && (o.$typeUrl === EventEpochStart.typeUrl || typeof o.epochNumber === "bigint" && typeof o.epochStartTime === "bigint");
   },
@@ -242,7 +242,7 @@ export const EventEpochStart = {
   },
   toAminoMsg(message: EventEpochStart): EventEpochStartAminoMsg {
     return {
-      type: "cosmos-sdk/EventEpochStart",
+      type: "/cosmos.epochs.v1beta1.EventEpochStart",
       value: EventEpochStart.toAmino(message)
     };
   },

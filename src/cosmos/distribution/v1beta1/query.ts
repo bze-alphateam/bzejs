@@ -925,7 +925,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && o.$typeUrl === QueryParamsRequest.typeUrl;
   },
@@ -969,7 +969,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/cosmos.distribution.v1beta1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -1002,7 +1002,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && (o.$typeUrl === QueryParamsResponse.typeUrl || Params.is(o.params));
   },
@@ -1057,7 +1057,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/cosmos.distribution.v1beta1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -1095,7 +1095,7 @@ function createBaseQueryValidatorDistributionInfoRequest(): QueryValidatorDistri
  */
 export const QueryValidatorDistributionInfoRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryValidatorDistributionInfoRequest",
-  aminoType: "cosmos-sdk/QueryValidatorDistributionInfoRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryValidatorDistributionInfoRequest",
   is(o: any): o is QueryValidatorDistributionInfoRequest {
     return o && (o.$typeUrl === QueryValidatorDistributionInfoRequest.typeUrl || typeof o.validatorAddress === "string");
   },
@@ -1150,7 +1150,7 @@ export const QueryValidatorDistributionInfoRequest = {
   },
   toAminoMsg(message: QueryValidatorDistributionInfoRequest): QueryValidatorDistributionInfoRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryValidatorDistributionInfoRequest",
+      type: "/cosmos.distribution.v1beta1.QueryValidatorDistributionInfoRequest",
       value: QueryValidatorDistributionInfoRequest.toAmino(message)
     };
   },
@@ -1185,7 +1185,7 @@ function createBaseQueryValidatorDistributionInfoResponse(): QueryValidatorDistr
  */
 export const QueryValidatorDistributionInfoResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryValidatorDistributionInfoResponse",
-  aminoType: "cosmos-sdk/QueryValidatorDistributionInfoResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryValidatorDistributionInfoResponse",
   is(o: any): o is QueryValidatorDistributionInfoResponse {
     return o && (o.$typeUrl === QueryValidatorDistributionInfoResponse.typeUrl || typeof o.operatorAddress === "string" && Array.isArray(o.selfBondRewards) && (!o.selfBondRewards.length || DecCoin.is(o.selfBondRewards[0])) && Array.isArray(o.commission) && (!o.commission.length || DecCoin.is(o.commission[0])));
   },
@@ -1258,7 +1258,7 @@ export const QueryValidatorDistributionInfoResponse = {
   },
   toAminoMsg(message: QueryValidatorDistributionInfoResponse): QueryValidatorDistributionInfoResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryValidatorDistributionInfoResponse",
+      type: "/cosmos.distribution.v1beta1.QueryValidatorDistributionInfoResponse",
       value: QueryValidatorDistributionInfoResponse.toAmino(message)
     };
   },
@@ -1297,7 +1297,7 @@ function createBaseQueryValidatorOutstandingRewardsRequest(): QueryValidatorOuts
  */
 export const QueryValidatorOutstandingRewardsRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryValidatorOutstandingRewardsRequest",
-  aminoType: "cosmos-sdk/QueryValidatorOutstandingRewardsRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryValidatorOutstandingRewardsRequest",
   is(o: any): o is QueryValidatorOutstandingRewardsRequest {
     return o && (o.$typeUrl === QueryValidatorOutstandingRewardsRequest.typeUrl || typeof o.validatorAddress === "string");
   },
@@ -1352,7 +1352,7 @@ export const QueryValidatorOutstandingRewardsRequest = {
   },
   toAminoMsg(message: QueryValidatorOutstandingRewardsRequest): QueryValidatorOutstandingRewardsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryValidatorOutstandingRewardsRequest",
+      type: "/cosmos.distribution.v1beta1.QueryValidatorOutstandingRewardsRequest",
       value: QueryValidatorOutstandingRewardsRequest.toAmino(message)
     };
   },
@@ -1386,7 +1386,7 @@ function createBaseQueryValidatorOutstandingRewardsResponse(): QueryValidatorOut
  */
 export const QueryValidatorOutstandingRewardsResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryValidatorOutstandingRewardsResponse",
-  aminoType: "cosmos-sdk/QueryValidatorOutstandingRewardsResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryValidatorOutstandingRewardsResponse",
   is(o: any): o is QueryValidatorOutstandingRewardsResponse {
     return o && (o.$typeUrl === QueryValidatorOutstandingRewardsResponse.typeUrl || ValidatorOutstandingRewards.is(o.rewards));
   },
@@ -1441,7 +1441,7 @@ export const QueryValidatorOutstandingRewardsResponse = {
   },
   toAminoMsg(message: QueryValidatorOutstandingRewardsResponse): QueryValidatorOutstandingRewardsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryValidatorOutstandingRewardsResponse",
+      type: "/cosmos.distribution.v1beta1.QueryValidatorOutstandingRewardsResponse",
       value: QueryValidatorOutstandingRewardsResponse.toAmino(message)
     };
   },
@@ -1480,7 +1480,7 @@ function createBaseQueryValidatorCommissionRequest(): QueryValidatorCommissionRe
  */
 export const QueryValidatorCommissionRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryValidatorCommissionRequest",
-  aminoType: "cosmos-sdk/QueryValidatorCommissionRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryValidatorCommissionRequest",
   is(o: any): o is QueryValidatorCommissionRequest {
     return o && (o.$typeUrl === QueryValidatorCommissionRequest.typeUrl || typeof o.validatorAddress === "string");
   },
@@ -1535,7 +1535,7 @@ export const QueryValidatorCommissionRequest = {
   },
   toAminoMsg(message: QueryValidatorCommissionRequest): QueryValidatorCommissionRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryValidatorCommissionRequest",
+      type: "/cosmos.distribution.v1beta1.QueryValidatorCommissionRequest",
       value: QueryValidatorCommissionRequest.toAmino(message)
     };
   },
@@ -1569,7 +1569,7 @@ function createBaseQueryValidatorCommissionResponse(): QueryValidatorCommissionR
  */
 export const QueryValidatorCommissionResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryValidatorCommissionResponse",
-  aminoType: "cosmos-sdk/QueryValidatorCommissionResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryValidatorCommissionResponse",
   is(o: any): o is QueryValidatorCommissionResponse {
     return o && (o.$typeUrl === QueryValidatorCommissionResponse.typeUrl || ValidatorAccumulatedCommission.is(o.commission));
   },
@@ -1624,7 +1624,7 @@ export const QueryValidatorCommissionResponse = {
   },
   toAminoMsg(message: QueryValidatorCommissionResponse): QueryValidatorCommissionResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryValidatorCommissionResponse",
+      type: "/cosmos.distribution.v1beta1.QueryValidatorCommissionResponse",
       value: QueryValidatorCommissionResponse.toAmino(message)
     };
   },
@@ -1666,7 +1666,7 @@ function createBaseQueryValidatorSlashesRequest(): QueryValidatorSlashesRequest 
  */
 export const QueryValidatorSlashesRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryValidatorSlashesRequest",
-  aminoType: "cosmos-sdk/QueryValidatorSlashesRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryValidatorSlashesRequest",
   is(o: any): o is QueryValidatorSlashesRequest {
     return o && (o.$typeUrl === QueryValidatorSlashesRequest.typeUrl || typeof o.validatorAddress === "string" && typeof o.startingHeight === "bigint" && typeof o.endingHeight === "bigint");
   },
@@ -1754,7 +1754,7 @@ export const QueryValidatorSlashesRequest = {
   },
   toAminoMsg(message: QueryValidatorSlashesRequest): QueryValidatorSlashesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryValidatorSlashesRequest",
+      type: "/cosmos.distribution.v1beta1.QueryValidatorSlashesRequest",
       value: QueryValidatorSlashesRequest.toAmino(message)
     };
   },
@@ -1794,7 +1794,7 @@ function createBaseQueryValidatorSlashesResponse(): QueryValidatorSlashesRespons
  */
 export const QueryValidatorSlashesResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryValidatorSlashesResponse",
-  aminoType: "cosmos-sdk/QueryValidatorSlashesResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryValidatorSlashesResponse",
   is(o: any): o is QueryValidatorSlashesResponse {
     return o && (o.$typeUrl === QueryValidatorSlashesResponse.typeUrl || Array.isArray(o.slashes) && (!o.slashes.length || ValidatorSlashEvent.is(o.slashes[0])));
   },
@@ -1858,7 +1858,7 @@ export const QueryValidatorSlashesResponse = {
   },
   toAminoMsg(message: QueryValidatorSlashesResponse): QueryValidatorSlashesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryValidatorSlashesResponse",
+      type: "/cosmos.distribution.v1beta1.QueryValidatorSlashesResponse",
       value: QueryValidatorSlashesResponse.toAmino(message)
     };
   },
@@ -1899,7 +1899,7 @@ function createBaseQueryDelegationRewardsRequest(): QueryDelegationRewardsReques
  */
 export const QueryDelegationRewardsRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryDelegationRewardsRequest",
-  aminoType: "cosmos-sdk/QueryDelegationRewardsRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryDelegationRewardsRequest",
   is(o: any): o is QueryDelegationRewardsRequest {
     return o && (o.$typeUrl === QueryDelegationRewardsRequest.typeUrl || typeof o.delegatorAddress === "string" && typeof o.validatorAddress === "string");
   },
@@ -1965,7 +1965,7 @@ export const QueryDelegationRewardsRequest = {
   },
   toAminoMsg(message: QueryDelegationRewardsRequest): QueryDelegationRewardsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDelegationRewardsRequest",
+      type: "/cosmos.distribution.v1beta1.QueryDelegationRewardsRequest",
       value: QueryDelegationRewardsRequest.toAmino(message)
     };
   },
@@ -1999,7 +1999,7 @@ function createBaseQueryDelegationRewardsResponse(): QueryDelegationRewardsRespo
  */
 export const QueryDelegationRewardsResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryDelegationRewardsResponse",
-  aminoType: "cosmos-sdk/QueryDelegationRewardsResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryDelegationRewardsResponse",
   is(o: any): o is QueryDelegationRewardsResponse {
     return o && (o.$typeUrl === QueryDelegationRewardsResponse.typeUrl || Array.isArray(o.rewards) && (!o.rewards.length || DecCoin.is(o.rewards[0])));
   },
@@ -2052,7 +2052,7 @@ export const QueryDelegationRewardsResponse = {
   },
   toAminoMsg(message: QueryDelegationRewardsResponse): QueryDelegationRewardsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDelegationRewardsResponse",
+      type: "/cosmos.distribution.v1beta1.QueryDelegationRewardsResponse",
       value: QueryDelegationRewardsResponse.toAmino(message)
     };
   },
@@ -2091,7 +2091,7 @@ function createBaseQueryDelegationTotalRewardsRequest(): QueryDelegationTotalRew
  */
 export const QueryDelegationTotalRewardsRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryDelegationTotalRewardsRequest",
-  aminoType: "cosmos-sdk/QueryDelegationTotalRewardsRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryDelegationTotalRewardsRequest",
   is(o: any): o is QueryDelegationTotalRewardsRequest {
     return o && (o.$typeUrl === QueryDelegationTotalRewardsRequest.typeUrl || typeof o.delegatorAddress === "string");
   },
@@ -2146,7 +2146,7 @@ export const QueryDelegationTotalRewardsRequest = {
   },
   toAminoMsg(message: QueryDelegationTotalRewardsRequest): QueryDelegationTotalRewardsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDelegationTotalRewardsRequest",
+      type: "/cosmos.distribution.v1beta1.QueryDelegationTotalRewardsRequest",
       value: QueryDelegationTotalRewardsRequest.toAmino(message)
     };
   },
@@ -2181,7 +2181,7 @@ function createBaseQueryDelegationTotalRewardsResponse(): QueryDelegationTotalRe
  */
 export const QueryDelegationTotalRewardsResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryDelegationTotalRewardsResponse",
-  aminoType: "cosmos-sdk/QueryDelegationTotalRewardsResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryDelegationTotalRewardsResponse",
   is(o: any): o is QueryDelegationTotalRewardsResponse {
     return o && (o.$typeUrl === QueryDelegationTotalRewardsResponse.typeUrl || Array.isArray(o.rewards) && (!o.rewards.length || DelegationDelegatorReward.is(o.rewards[0])) && Array.isArray(o.total) && (!o.total.length || DecCoin.is(o.total[0])));
   },
@@ -2243,7 +2243,7 @@ export const QueryDelegationTotalRewardsResponse = {
   },
   toAminoMsg(message: QueryDelegationTotalRewardsResponse): QueryDelegationTotalRewardsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDelegationTotalRewardsResponse",
+      type: "/cosmos.distribution.v1beta1.QueryDelegationTotalRewardsResponse",
       value: QueryDelegationTotalRewardsResponse.toAmino(message)
     };
   },
@@ -2283,7 +2283,7 @@ function createBaseQueryDelegatorValidatorsRequest(): QueryDelegatorValidatorsRe
  */
 export const QueryDelegatorValidatorsRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryDelegatorValidatorsRequest",
-  aminoType: "cosmos-sdk/QueryDelegatorValidatorsRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryDelegatorValidatorsRequest",
   is(o: any): o is QueryDelegatorValidatorsRequest {
     return o && (o.$typeUrl === QueryDelegatorValidatorsRequest.typeUrl || typeof o.delegatorAddress === "string");
   },
@@ -2338,7 +2338,7 @@ export const QueryDelegatorValidatorsRequest = {
   },
   toAminoMsg(message: QueryDelegatorValidatorsRequest): QueryDelegatorValidatorsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDelegatorValidatorsRequest",
+      type: "/cosmos.distribution.v1beta1.QueryDelegatorValidatorsRequest",
       value: QueryDelegatorValidatorsRequest.toAmino(message)
     };
   },
@@ -2372,7 +2372,7 @@ function createBaseQueryDelegatorValidatorsResponse(): QueryDelegatorValidatorsR
  */
 export const QueryDelegatorValidatorsResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryDelegatorValidatorsResponse",
-  aminoType: "cosmos-sdk/QueryDelegatorValidatorsResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryDelegatorValidatorsResponse",
   is(o: any): o is QueryDelegatorValidatorsResponse {
     return o && (o.$typeUrl === QueryDelegatorValidatorsResponse.typeUrl || Array.isArray(o.validators) && (!o.validators.length || typeof o.validators[0] === "string"));
   },
@@ -2425,7 +2425,7 @@ export const QueryDelegatorValidatorsResponse = {
   },
   toAminoMsg(message: QueryDelegatorValidatorsResponse): QueryDelegatorValidatorsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDelegatorValidatorsResponse",
+      type: "/cosmos.distribution.v1beta1.QueryDelegatorValidatorsResponse",
       value: QueryDelegatorValidatorsResponse.toAmino(message)
     };
   },
@@ -2459,7 +2459,7 @@ function createBaseQueryDelegatorWithdrawAddressRequest(): QueryDelegatorWithdra
  */
 export const QueryDelegatorWithdrawAddressRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryDelegatorWithdrawAddressRequest",
-  aminoType: "cosmos-sdk/QueryDelegatorWithdrawAddressRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryDelegatorWithdrawAddressRequest",
   is(o: any): o is QueryDelegatorWithdrawAddressRequest {
     return o && (o.$typeUrl === QueryDelegatorWithdrawAddressRequest.typeUrl || typeof o.delegatorAddress === "string");
   },
@@ -2514,7 +2514,7 @@ export const QueryDelegatorWithdrawAddressRequest = {
   },
   toAminoMsg(message: QueryDelegatorWithdrawAddressRequest): QueryDelegatorWithdrawAddressRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDelegatorWithdrawAddressRequest",
+      type: "/cosmos.distribution.v1beta1.QueryDelegatorWithdrawAddressRequest",
       value: QueryDelegatorWithdrawAddressRequest.toAmino(message)
     };
   },
@@ -2548,7 +2548,7 @@ function createBaseQueryDelegatorWithdrawAddressResponse(): QueryDelegatorWithdr
  */
 export const QueryDelegatorWithdrawAddressResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryDelegatorWithdrawAddressResponse",
-  aminoType: "cosmos-sdk/QueryDelegatorWithdrawAddressResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryDelegatorWithdrawAddressResponse",
   is(o: any): o is QueryDelegatorWithdrawAddressResponse {
     return o && (o.$typeUrl === QueryDelegatorWithdrawAddressResponse.typeUrl || typeof o.withdrawAddress === "string");
   },
@@ -2603,7 +2603,7 @@ export const QueryDelegatorWithdrawAddressResponse = {
   },
   toAminoMsg(message: QueryDelegatorWithdrawAddressResponse): QueryDelegatorWithdrawAddressResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDelegatorWithdrawAddressResponse",
+      type: "/cosmos.distribution.v1beta1.QueryDelegatorWithdrawAddressResponse",
       value: QueryDelegatorWithdrawAddressResponse.toAmino(message)
     };
   },
@@ -2635,7 +2635,7 @@ function createBaseQueryCommunityPoolRequest(): QueryCommunityPoolRequest {
  */
 export const QueryCommunityPoolRequest = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryCommunityPoolRequest",
-  aminoType: "cosmos-sdk/QueryCommunityPoolRequest",
+  aminoType: "/cosmos.distribution.v1beta1.QueryCommunityPoolRequest",
   is(o: any): o is QueryCommunityPoolRequest {
     return o && o.$typeUrl === QueryCommunityPoolRequest.typeUrl;
   },
@@ -2679,7 +2679,7 @@ export const QueryCommunityPoolRequest = {
   },
   toAminoMsg(message: QueryCommunityPoolRequest): QueryCommunityPoolRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCommunityPoolRequest",
+      type: "/cosmos.distribution.v1beta1.QueryCommunityPoolRequest",
       value: QueryCommunityPoolRequest.toAmino(message)
     };
   },
@@ -2713,7 +2713,7 @@ function createBaseQueryCommunityPoolResponse(): QueryCommunityPoolResponse {
  */
 export const QueryCommunityPoolResponse = {
   typeUrl: "/cosmos.distribution.v1beta1.QueryCommunityPoolResponse",
-  aminoType: "cosmos-sdk/QueryCommunityPoolResponse",
+  aminoType: "/cosmos.distribution.v1beta1.QueryCommunityPoolResponse",
   is(o: any): o is QueryCommunityPoolResponse {
     return o && (o.$typeUrl === QueryCommunityPoolResponse.typeUrl || Array.isArray(o.pool) && (!o.pool.length || DecCoin.is(o.pool[0])));
   },
@@ -2766,7 +2766,7 @@ export const QueryCommunityPoolResponse = {
   },
   toAminoMsg(message: QueryCommunityPoolResponse): QueryCommunityPoolResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCommunityPoolResponse",
+      type: "/cosmos.distribution.v1beta1.QueryCommunityPoolResponse",
       value: QueryCommunityPoolResponse.toAmino(message)
     };
   },

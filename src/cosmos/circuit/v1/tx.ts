@@ -414,7 +414,7 @@ function createBaseMsgAuthorizeCircuitBreakerResponse(): MsgAuthorizeCircuitBrea
  */
 export const MsgAuthorizeCircuitBreakerResponse = {
   typeUrl: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreakerResponse",
-  aminoType: "cosmos-sdk/MsgAuthorizeCircuitBreakerResponse",
+  aminoType: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreakerResponse",
   is(o: any): o is MsgAuthorizeCircuitBreakerResponse {
     return o && (o.$typeUrl === MsgAuthorizeCircuitBreakerResponse.typeUrl || typeof o.success === "boolean");
   },
@@ -469,7 +469,7 @@ export const MsgAuthorizeCircuitBreakerResponse = {
   },
   toAminoMsg(message: MsgAuthorizeCircuitBreakerResponse): MsgAuthorizeCircuitBreakerResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgAuthorizeCircuitBreakerResponse",
+      type: "/cosmos.circuit.v1.MsgAuthorizeCircuitBreakerResponse",
       value: MsgAuthorizeCircuitBreakerResponse.toAmino(message)
     };
   },
@@ -600,7 +600,7 @@ function createBaseMsgTripCircuitBreakerResponse(): MsgTripCircuitBreakerRespons
  */
 export const MsgTripCircuitBreakerResponse = {
   typeUrl: "/cosmos.circuit.v1.MsgTripCircuitBreakerResponse",
-  aminoType: "cosmos-sdk/MsgTripCircuitBreakerResponse",
+  aminoType: "/cosmos.circuit.v1.MsgTripCircuitBreakerResponse",
   is(o: any): o is MsgTripCircuitBreakerResponse {
     return o && (o.$typeUrl === MsgTripCircuitBreakerResponse.typeUrl || typeof o.success === "boolean");
   },
@@ -655,7 +655,7 @@ export const MsgTripCircuitBreakerResponse = {
   },
   toAminoMsg(message: MsgTripCircuitBreakerResponse): MsgTripCircuitBreakerResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgTripCircuitBreakerResponse",
+      type: "/cosmos.circuit.v1.MsgTripCircuitBreakerResponse",
       value: MsgTripCircuitBreakerResponse.toAmino(message)
     };
   },
@@ -786,7 +786,7 @@ function createBaseMsgResetCircuitBreakerResponse(): MsgResetCircuitBreakerRespo
  */
 export const MsgResetCircuitBreakerResponse = {
   typeUrl: "/cosmos.circuit.v1.MsgResetCircuitBreakerResponse",
-  aminoType: "cosmos-sdk/MsgResetCircuitBreakerResponse",
+  aminoType: "/cosmos.circuit.v1.MsgResetCircuitBreakerResponse",
   is(o: any): o is MsgResetCircuitBreakerResponse {
     return o && (o.$typeUrl === MsgResetCircuitBreakerResponse.typeUrl || typeof o.success === "boolean");
   },
@@ -841,7 +841,7 @@ export const MsgResetCircuitBreakerResponse = {
   },
   toAminoMsg(message: MsgResetCircuitBreakerResponse): MsgResetCircuitBreakerResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgResetCircuitBreakerResponse",
+      type: "/cosmos.circuit.v1.MsgResetCircuitBreakerResponse",
       value: MsgResetCircuitBreakerResponse.toAmino(message)
     };
   },

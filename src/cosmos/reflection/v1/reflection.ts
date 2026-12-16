@@ -83,7 +83,7 @@ function createBaseFileDescriptorsRequest(): FileDescriptorsRequest {
  */
 export const FileDescriptorsRequest = {
   typeUrl: "/cosmos.reflection.v1.FileDescriptorsRequest",
-  aminoType: "cosmos-sdk/FileDescriptorsRequest",
+  aminoType: "/cosmos.reflection.v1.FileDescriptorsRequest",
   is(o: any): o is FileDescriptorsRequest {
     return o && o.$typeUrl === FileDescriptorsRequest.typeUrl;
   },
@@ -127,7 +127,7 @@ export const FileDescriptorsRequest = {
   },
   toAminoMsg(message: FileDescriptorsRequest): FileDescriptorsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/FileDescriptorsRequest",
+      type: "/cosmos.reflection.v1.FileDescriptorsRequest",
       value: FileDescriptorsRequest.toAmino(message)
     };
   },
@@ -160,7 +160,7 @@ function createBaseFileDescriptorsResponse(): FileDescriptorsResponse {
  */
 export const FileDescriptorsResponse = {
   typeUrl: "/cosmos.reflection.v1.FileDescriptorsResponse",
-  aminoType: "cosmos-sdk/FileDescriptorsResponse",
+  aminoType: "/cosmos.reflection.v1.FileDescriptorsResponse",
   is(o: any): o is FileDescriptorsResponse {
     return o && (o.$typeUrl === FileDescriptorsResponse.typeUrl || Array.isArray(o.files) && (!o.files.length || FileDescriptorProto.is(o.files[0])));
   },
@@ -213,7 +213,7 @@ export const FileDescriptorsResponse = {
   },
   toAminoMsg(message: FileDescriptorsResponse): FileDescriptorsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/FileDescriptorsResponse",
+      type: "/cosmos.reflection.v1.FileDescriptorsResponse",
       value: FileDescriptorsResponse.toAmino(message)
     };
   },

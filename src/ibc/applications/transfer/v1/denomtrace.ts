@@ -75,7 +75,7 @@ function createBaseDenomTrace(): DenomTrace {
  */
 export const DenomTrace = {
   typeUrl: "/ibc.applications.transfer.v1.DenomTrace",
-  aminoType: "cosmos-sdk/DenomTrace",
+  aminoType: "/ibc.applications.transfer.v1.DenomTrace",
   is(o: any): o is DenomTrace {
     return o && (o.$typeUrl === DenomTrace.typeUrl || typeof o.path === "string" && typeof o.baseDenom === "string");
   },
@@ -141,7 +141,7 @@ export const DenomTrace = {
   },
   toAminoMsg(message: DenomTrace): DenomTraceAminoMsg {
     return {
-      type: "cosmos-sdk/DenomTrace",
+      type: "/ibc.applications.transfer.v1.DenomTrace",
       value: DenomTrace.toAmino(message)
     };
   },

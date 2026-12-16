@@ -780,7 +780,7 @@ function createBaseQueryProposalRequest(): QueryProposalRequest {
  */
 export const QueryProposalRequest = {
   typeUrl: "/cosmos.gov.v1beta1.QueryProposalRequest",
-  aminoType: "cosmos-sdk/QueryProposalRequest",
+  aminoType: "/cosmos.gov.v1beta1.QueryProposalRequest",
   is(o: any): o is QueryProposalRequest {
     return o && (o.$typeUrl === QueryProposalRequest.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -835,7 +835,7 @@ export const QueryProposalRequest = {
   },
   toAminoMsg(message: QueryProposalRequest): QueryProposalRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryProposalRequest",
+      type: "/cosmos.gov.v1beta1.QueryProposalRequest",
       value: QueryProposalRequest.toAmino(message)
     };
   },
@@ -868,7 +868,7 @@ function createBaseQueryProposalResponse(): QueryProposalResponse {
  */
 export const QueryProposalResponse = {
   typeUrl: "/cosmos.gov.v1beta1.QueryProposalResponse",
-  aminoType: "cosmos-sdk/QueryProposalResponse",
+  aminoType: "/cosmos.gov.v1beta1.QueryProposalResponse",
   is(o: any): o is QueryProposalResponse {
     return o && (o.$typeUrl === QueryProposalResponse.typeUrl || Proposal.is(o.proposal));
   },
@@ -923,7 +923,7 @@ export const QueryProposalResponse = {
   },
   toAminoMsg(message: QueryProposalResponse): QueryProposalResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryProposalResponse",
+      type: "/cosmos.gov.v1beta1.QueryProposalResponse",
       value: QueryProposalResponse.toAmino(message)
     };
   },
@@ -964,7 +964,7 @@ function createBaseQueryProposalsRequest(): QueryProposalsRequest {
  */
 export const QueryProposalsRequest = {
   typeUrl: "/cosmos.gov.v1beta1.QueryProposalsRequest",
-  aminoType: "cosmos-sdk/QueryProposalsRequest",
+  aminoType: "/cosmos.gov.v1beta1.QueryProposalsRequest",
   is(o: any): o is QueryProposalsRequest {
     return o && (o.$typeUrl === QueryProposalsRequest.typeUrl || isSet(o.proposalStatus) && typeof o.voter === "string" && typeof o.depositor === "string");
   },
@@ -1052,7 +1052,7 @@ export const QueryProposalsRequest = {
   },
   toAminoMsg(message: QueryProposalsRequest): QueryProposalsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryProposalsRequest",
+      type: "/cosmos.gov.v1beta1.QueryProposalsRequest",
       value: QueryProposalsRequest.toAmino(message)
     };
   },
@@ -1092,7 +1092,7 @@ function createBaseQueryProposalsResponse(): QueryProposalsResponse {
  */
 export const QueryProposalsResponse = {
   typeUrl: "/cosmos.gov.v1beta1.QueryProposalsResponse",
-  aminoType: "cosmos-sdk/QueryProposalsResponse",
+  aminoType: "/cosmos.gov.v1beta1.QueryProposalsResponse",
   is(o: any): o is QueryProposalsResponse {
     return o && (o.$typeUrl === QueryProposalsResponse.typeUrl || Array.isArray(o.proposals) && (!o.proposals.length || Proposal.is(o.proposals[0])));
   },
@@ -1156,7 +1156,7 @@ export const QueryProposalsResponse = {
   },
   toAminoMsg(message: QueryProposalsResponse): QueryProposalsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryProposalsResponse",
+      type: "/cosmos.gov.v1beta1.QueryProposalsResponse",
       value: QueryProposalsResponse.toAmino(message)
     };
   },
@@ -1196,7 +1196,7 @@ function createBaseQueryVoteRequest(): QueryVoteRequest {
  */
 export const QueryVoteRequest = {
   typeUrl: "/cosmos.gov.v1beta1.QueryVoteRequest",
-  aminoType: "cosmos-sdk/QueryVoteRequest",
+  aminoType: "/cosmos.gov.v1beta1.QueryVoteRequest",
   is(o: any): o is QueryVoteRequest {
     return o && (o.$typeUrl === QueryVoteRequest.typeUrl || typeof o.proposalId === "bigint" && typeof o.voter === "string");
   },
@@ -1262,7 +1262,7 @@ export const QueryVoteRequest = {
   },
   toAminoMsg(message: QueryVoteRequest): QueryVoteRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryVoteRequest",
+      type: "/cosmos.gov.v1beta1.QueryVoteRequest",
       value: QueryVoteRequest.toAmino(message)
     };
   },
@@ -1295,7 +1295,7 @@ function createBaseQueryVoteResponse(): QueryVoteResponse {
  */
 export const QueryVoteResponse = {
   typeUrl: "/cosmos.gov.v1beta1.QueryVoteResponse",
-  aminoType: "cosmos-sdk/QueryVoteResponse",
+  aminoType: "/cosmos.gov.v1beta1.QueryVoteResponse",
   is(o: any): o is QueryVoteResponse {
     return o && (o.$typeUrl === QueryVoteResponse.typeUrl || Vote.is(o.vote));
   },
@@ -1350,7 +1350,7 @@ export const QueryVoteResponse = {
   },
   toAminoMsg(message: QueryVoteResponse): QueryVoteResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryVoteResponse",
+      type: "/cosmos.gov.v1beta1.QueryVoteResponse",
       value: QueryVoteResponse.toAmino(message)
     };
   },
@@ -1389,7 +1389,7 @@ function createBaseQueryVotesRequest(): QueryVotesRequest {
  */
 export const QueryVotesRequest = {
   typeUrl: "/cosmos.gov.v1beta1.QueryVotesRequest",
-  aminoType: "cosmos-sdk/QueryVotesRequest",
+  aminoType: "/cosmos.gov.v1beta1.QueryVotesRequest",
   is(o: any): o is QueryVotesRequest {
     return o && (o.$typeUrl === QueryVotesRequest.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -1455,7 +1455,7 @@ export const QueryVotesRequest = {
   },
   toAminoMsg(message: QueryVotesRequest): QueryVotesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryVotesRequest",
+      type: "/cosmos.gov.v1beta1.QueryVotesRequest",
       value: QueryVotesRequest.toAmino(message)
     };
   },
@@ -1494,7 +1494,7 @@ function createBaseQueryVotesResponse(): QueryVotesResponse {
  */
 export const QueryVotesResponse = {
   typeUrl: "/cosmos.gov.v1beta1.QueryVotesResponse",
-  aminoType: "cosmos-sdk/QueryVotesResponse",
+  aminoType: "/cosmos.gov.v1beta1.QueryVotesResponse",
   is(o: any): o is QueryVotesResponse {
     return o && (o.$typeUrl === QueryVotesResponse.typeUrl || Array.isArray(o.votes) && (!o.votes.length || Vote.is(o.votes[0])));
   },
@@ -1558,7 +1558,7 @@ export const QueryVotesResponse = {
   },
   toAminoMsg(message: QueryVotesResponse): QueryVotesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryVotesResponse",
+      type: "/cosmos.gov.v1beta1.QueryVotesResponse",
       value: QueryVotesResponse.toAmino(message)
     };
   },
@@ -1597,7 +1597,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.gov.v1beta1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/cosmos.gov.v1beta1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && (o.$typeUrl === QueryParamsRequest.typeUrl || typeof o.paramsType === "string");
   },
@@ -1652,7 +1652,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/cosmos.gov.v1beta1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -1687,7 +1687,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.gov.v1beta1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/cosmos.gov.v1beta1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && (o.$typeUrl === QueryParamsResponse.typeUrl || VotingParams.is(o.votingParams) && DepositParams.is(o.depositParams) && TallyParams.is(o.tallyParams));
   },
@@ -1764,7 +1764,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/cosmos.gov.v1beta1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -1805,7 +1805,7 @@ function createBaseQueryDepositRequest(): QueryDepositRequest {
  */
 export const QueryDepositRequest = {
   typeUrl: "/cosmos.gov.v1beta1.QueryDepositRequest",
-  aminoType: "cosmos-sdk/QueryDepositRequest",
+  aminoType: "/cosmos.gov.v1beta1.QueryDepositRequest",
   is(o: any): o is QueryDepositRequest {
     return o && (o.$typeUrl === QueryDepositRequest.typeUrl || typeof o.proposalId === "bigint" && typeof o.depositor === "string");
   },
@@ -1871,7 +1871,7 @@ export const QueryDepositRequest = {
   },
   toAminoMsg(message: QueryDepositRequest): QueryDepositRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDepositRequest",
+      type: "/cosmos.gov.v1beta1.QueryDepositRequest",
       value: QueryDepositRequest.toAmino(message)
     };
   },
@@ -1904,7 +1904,7 @@ function createBaseQueryDepositResponse(): QueryDepositResponse {
  */
 export const QueryDepositResponse = {
   typeUrl: "/cosmos.gov.v1beta1.QueryDepositResponse",
-  aminoType: "cosmos-sdk/QueryDepositResponse",
+  aminoType: "/cosmos.gov.v1beta1.QueryDepositResponse",
   is(o: any): o is QueryDepositResponse {
     return o && (o.$typeUrl === QueryDepositResponse.typeUrl || Deposit.is(o.deposit));
   },
@@ -1959,7 +1959,7 @@ export const QueryDepositResponse = {
   },
   toAminoMsg(message: QueryDepositResponse): QueryDepositResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDepositResponse",
+      type: "/cosmos.gov.v1beta1.QueryDepositResponse",
       value: QueryDepositResponse.toAmino(message)
     };
   },
@@ -1998,7 +1998,7 @@ function createBaseQueryDepositsRequest(): QueryDepositsRequest {
  */
 export const QueryDepositsRequest = {
   typeUrl: "/cosmos.gov.v1beta1.QueryDepositsRequest",
-  aminoType: "cosmos-sdk/QueryDepositsRequest",
+  aminoType: "/cosmos.gov.v1beta1.QueryDepositsRequest",
   is(o: any): o is QueryDepositsRequest {
     return o && (o.$typeUrl === QueryDepositsRequest.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -2064,7 +2064,7 @@ export const QueryDepositsRequest = {
   },
   toAminoMsg(message: QueryDepositsRequest): QueryDepositsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDepositsRequest",
+      type: "/cosmos.gov.v1beta1.QueryDepositsRequest",
       value: QueryDepositsRequest.toAmino(message)
     };
   },
@@ -2103,7 +2103,7 @@ function createBaseQueryDepositsResponse(): QueryDepositsResponse {
  */
 export const QueryDepositsResponse = {
   typeUrl: "/cosmos.gov.v1beta1.QueryDepositsResponse",
-  aminoType: "cosmos-sdk/QueryDepositsResponse",
+  aminoType: "/cosmos.gov.v1beta1.QueryDepositsResponse",
   is(o: any): o is QueryDepositsResponse {
     return o && (o.$typeUrl === QueryDepositsResponse.typeUrl || Array.isArray(o.deposits) && (!o.deposits.length || Deposit.is(o.deposits[0])));
   },
@@ -2167,7 +2167,7 @@ export const QueryDepositsResponse = {
   },
   toAminoMsg(message: QueryDepositsResponse): QueryDepositsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDepositsResponse",
+      type: "/cosmos.gov.v1beta1.QueryDepositsResponse",
       value: QueryDepositsResponse.toAmino(message)
     };
   },
@@ -2206,7 +2206,7 @@ function createBaseQueryTallyResultRequest(): QueryTallyResultRequest {
  */
 export const QueryTallyResultRequest = {
   typeUrl: "/cosmos.gov.v1beta1.QueryTallyResultRequest",
-  aminoType: "cosmos-sdk/QueryTallyResultRequest",
+  aminoType: "/cosmos.gov.v1beta1.QueryTallyResultRequest",
   is(o: any): o is QueryTallyResultRequest {
     return o && (o.$typeUrl === QueryTallyResultRequest.typeUrl || typeof o.proposalId === "bigint");
   },
@@ -2261,7 +2261,7 @@ export const QueryTallyResultRequest = {
   },
   toAminoMsg(message: QueryTallyResultRequest): QueryTallyResultRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryTallyResultRequest",
+      type: "/cosmos.gov.v1beta1.QueryTallyResultRequest",
       value: QueryTallyResultRequest.toAmino(message)
     };
   },
@@ -2294,7 +2294,7 @@ function createBaseQueryTallyResultResponse(): QueryTallyResultResponse {
  */
 export const QueryTallyResultResponse = {
   typeUrl: "/cosmos.gov.v1beta1.QueryTallyResultResponse",
-  aminoType: "cosmos-sdk/QueryTallyResultResponse",
+  aminoType: "/cosmos.gov.v1beta1.QueryTallyResultResponse",
   is(o: any): o is QueryTallyResultResponse {
     return o && (o.$typeUrl === QueryTallyResultResponse.typeUrl || TallyResult.is(o.tally));
   },
@@ -2349,7 +2349,7 @@ export const QueryTallyResultResponse = {
   },
   toAminoMsg(message: QueryTallyResultResponse): QueryTallyResultResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryTallyResultResponse",
+      type: "/cosmos.gov.v1beta1.QueryTallyResultResponse",
       value: QueryTallyResultResponse.toAmino(message)
     };
   },

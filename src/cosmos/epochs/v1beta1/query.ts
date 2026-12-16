@@ -160,7 +160,7 @@ function createBaseQueryEpochInfosRequest(): QueryEpochInfosRequest {
  */
 export const QueryEpochInfosRequest = {
   typeUrl: "/cosmos.epochs.v1beta1.QueryEpochInfosRequest",
-  aminoType: "cosmos-sdk/QueryEpochInfosRequest",
+  aminoType: "/cosmos.epochs.v1beta1.QueryEpochInfosRequest",
   is(o: any): o is QueryEpochInfosRequest {
     return o && o.$typeUrl === QueryEpochInfosRequest.typeUrl;
   },
@@ -204,7 +204,7 @@ export const QueryEpochInfosRequest = {
   },
   toAminoMsg(message: QueryEpochInfosRequest): QueryEpochInfosRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryEpochInfosRequest",
+      type: "/cosmos.epochs.v1beta1.QueryEpochInfosRequest",
       value: QueryEpochInfosRequest.toAmino(message)
     };
   },
@@ -238,7 +238,7 @@ function createBaseQueryEpochInfosResponse(): QueryEpochInfosResponse {
  */
 export const QueryEpochInfosResponse = {
   typeUrl: "/cosmos.epochs.v1beta1.QueryEpochInfosResponse",
-  aminoType: "cosmos-sdk/QueryEpochInfosResponse",
+  aminoType: "/cosmos.epochs.v1beta1.QueryEpochInfosResponse",
   is(o: any): o is QueryEpochInfosResponse {
     return o && (o.$typeUrl === QueryEpochInfosResponse.typeUrl || Array.isArray(o.epochs) && (!o.epochs.length || EpochInfo.is(o.epochs[0])));
   },
@@ -291,7 +291,7 @@ export const QueryEpochInfosResponse = {
   },
   toAminoMsg(message: QueryEpochInfosResponse): QueryEpochInfosResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryEpochInfosResponse",
+      type: "/cosmos.epochs.v1beta1.QueryEpochInfosResponse",
       value: QueryEpochInfosResponse.toAmino(message)
     };
   },
@@ -330,7 +330,7 @@ function createBaseQueryCurrentEpochRequest(): QueryCurrentEpochRequest {
  */
 export const QueryCurrentEpochRequest = {
   typeUrl: "/cosmos.epochs.v1beta1.QueryCurrentEpochRequest",
-  aminoType: "cosmos-sdk/QueryCurrentEpochRequest",
+  aminoType: "/cosmos.epochs.v1beta1.QueryCurrentEpochRequest",
   is(o: any): o is QueryCurrentEpochRequest {
     return o && (o.$typeUrl === QueryCurrentEpochRequest.typeUrl || typeof o.identifier === "string");
   },
@@ -385,7 +385,7 @@ export const QueryCurrentEpochRequest = {
   },
   toAminoMsg(message: QueryCurrentEpochRequest): QueryCurrentEpochRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCurrentEpochRequest",
+      type: "/cosmos.epochs.v1beta1.QueryCurrentEpochRequest",
       value: QueryCurrentEpochRequest.toAmino(message)
     };
   },
@@ -419,7 +419,7 @@ function createBaseQueryCurrentEpochResponse(): QueryCurrentEpochResponse {
  */
 export const QueryCurrentEpochResponse = {
   typeUrl: "/cosmos.epochs.v1beta1.QueryCurrentEpochResponse",
-  aminoType: "cosmos-sdk/QueryCurrentEpochResponse",
+  aminoType: "/cosmos.epochs.v1beta1.QueryCurrentEpochResponse",
   is(o: any): o is QueryCurrentEpochResponse {
     return o && (o.$typeUrl === QueryCurrentEpochResponse.typeUrl || typeof o.currentEpoch === "bigint");
   },
@@ -474,7 +474,7 @@ export const QueryCurrentEpochResponse = {
   },
   toAminoMsg(message: QueryCurrentEpochResponse): QueryCurrentEpochResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryCurrentEpochResponse",
+      type: "/cosmos.epochs.v1beta1.QueryCurrentEpochResponse",
       value: QueryCurrentEpochResponse.toAmino(message)
     };
   },

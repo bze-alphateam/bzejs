@@ -750,7 +750,7 @@ function createBaseValidatorHistoricalRewards(): ValidatorHistoricalRewards {
  */
 export const ValidatorHistoricalRewards = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewards",
-  aminoType: "cosmos-sdk/ValidatorHistoricalRewards",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewards",
   is(o: any): o is ValidatorHistoricalRewards {
     return o && (o.$typeUrl === ValidatorHistoricalRewards.typeUrl || Array.isArray(o.cumulativeRewardRatio) && (!o.cumulativeRewardRatio.length || DecCoin.is(o.cumulativeRewardRatio[0])) && typeof o.referenceCount === "number");
   },
@@ -814,7 +814,7 @@ export const ValidatorHistoricalRewards = {
   },
   toAminoMsg(message: ValidatorHistoricalRewards): ValidatorHistoricalRewardsAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorHistoricalRewards",
+      type: "/cosmos.distribution.v1beta1.ValidatorHistoricalRewards",
       value: ValidatorHistoricalRewards.toAmino(message)
     };
   },
@@ -855,7 +855,7 @@ function createBaseValidatorCurrentRewards(): ValidatorCurrentRewards {
  */
 export const ValidatorCurrentRewards = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorCurrentRewards",
-  aminoType: "cosmos-sdk/ValidatorCurrentRewards",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorCurrentRewards",
   is(o: any): o is ValidatorCurrentRewards {
     return o && (o.$typeUrl === ValidatorCurrentRewards.typeUrl || Array.isArray(o.rewards) && (!o.rewards.length || DecCoin.is(o.rewards[0])) && typeof o.period === "bigint");
   },
@@ -919,7 +919,7 @@ export const ValidatorCurrentRewards = {
   },
   toAminoMsg(message: ValidatorCurrentRewards): ValidatorCurrentRewardsAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorCurrentRewards",
+      type: "/cosmos.distribution.v1beta1.ValidatorCurrentRewards",
       value: ValidatorCurrentRewards.toAmino(message)
     };
   },
@@ -958,7 +958,7 @@ function createBaseValidatorAccumulatedCommission(): ValidatorAccumulatedCommiss
  */
 export const ValidatorAccumulatedCommission = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommission",
-  aminoType: "cosmos-sdk/ValidatorAccumulatedCommission",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommission",
   is(o: any): o is ValidatorAccumulatedCommission {
     return o && (o.$typeUrl === ValidatorAccumulatedCommission.typeUrl || Array.isArray(o.commission) && (!o.commission.length || DecCoin.is(o.commission[0])));
   },
@@ -1011,7 +1011,7 @@ export const ValidatorAccumulatedCommission = {
   },
   toAminoMsg(message: ValidatorAccumulatedCommission): ValidatorAccumulatedCommissionAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorAccumulatedCommission",
+      type: "/cosmos.distribution.v1beta1.ValidatorAccumulatedCommission",
       value: ValidatorAccumulatedCommission.toAmino(message)
     };
   },
@@ -1050,7 +1050,7 @@ function createBaseValidatorOutstandingRewards(): ValidatorOutstandingRewards {
  */
 export const ValidatorOutstandingRewards = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewards",
-  aminoType: "cosmos-sdk/ValidatorOutstandingRewards",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewards",
   is(o: any): o is ValidatorOutstandingRewards {
     return o && (o.$typeUrl === ValidatorOutstandingRewards.typeUrl || Array.isArray(o.rewards) && (!o.rewards.length || DecCoin.is(o.rewards[0])));
   },
@@ -1103,7 +1103,7 @@ export const ValidatorOutstandingRewards = {
   },
   toAminoMsg(message: ValidatorOutstandingRewards): ValidatorOutstandingRewardsAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorOutstandingRewards",
+      type: "/cosmos.distribution.v1beta1.ValidatorOutstandingRewards",
       value: ValidatorOutstandingRewards.toAmino(message)
     };
   },
@@ -1145,7 +1145,7 @@ function createBaseValidatorSlashEvent(): ValidatorSlashEvent {
  */
 export const ValidatorSlashEvent = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorSlashEvent",
-  aminoType: "cosmos-sdk/ValidatorSlashEvent",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorSlashEvent",
   is(o: any): o is ValidatorSlashEvent {
     return o && (o.$typeUrl === ValidatorSlashEvent.typeUrl || typeof o.validatorPeriod === "bigint" && typeof o.fraction === "string");
   },
@@ -1211,7 +1211,7 @@ export const ValidatorSlashEvent = {
   },
   toAminoMsg(message: ValidatorSlashEvent): ValidatorSlashEventAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorSlashEvent",
+      type: "/cosmos.distribution.v1beta1.ValidatorSlashEvent",
       value: ValidatorSlashEvent.toAmino(message)
     };
   },
@@ -1244,7 +1244,7 @@ function createBaseValidatorSlashEvents(): ValidatorSlashEvents {
  */
 export const ValidatorSlashEvents = {
   typeUrl: "/cosmos.distribution.v1beta1.ValidatorSlashEvents",
-  aminoType: "cosmos-sdk/ValidatorSlashEvents",
+  aminoType: "/cosmos.distribution.v1beta1.ValidatorSlashEvents",
   is(o: any): o is ValidatorSlashEvents {
     return o && (o.$typeUrl === ValidatorSlashEvents.typeUrl || Array.isArray(o.validatorSlashEvents) && (!o.validatorSlashEvents.length || ValidatorSlashEvent.is(o.validatorSlashEvents[0])));
   },
@@ -1297,7 +1297,7 @@ export const ValidatorSlashEvents = {
   },
   toAminoMsg(message: ValidatorSlashEvents): ValidatorSlashEventsAminoMsg {
     return {
-      type: "cosmos-sdk/ValidatorSlashEvents",
+      type: "/cosmos.distribution.v1beta1.ValidatorSlashEvents",
       value: ValidatorSlashEvents.toAmino(message)
     };
   },
@@ -1335,7 +1335,7 @@ function createBaseFeePool(): FeePool {
  */
 export const FeePool = {
   typeUrl: "/cosmos.distribution.v1beta1.FeePool",
-  aminoType: "cosmos-sdk/FeePool",
+  aminoType: "/cosmos.distribution.v1beta1.FeePool",
   is(o: any): o is FeePool {
     return o && (o.$typeUrl === FeePool.typeUrl || Array.isArray(o.communityPool) && (!o.communityPool.length || DecCoin.is(o.communityPool[0])));
   },
@@ -1388,7 +1388,7 @@ export const FeePool = {
   },
   toAminoMsg(message: FeePool): FeePoolAminoMsg {
     return {
-      type: "cosmos-sdk/FeePool",
+      type: "/cosmos.distribution.v1beta1.FeePool",
       value: FeePool.toAmino(message)
     };
   },
@@ -1571,7 +1571,7 @@ function createBaseDelegatorStartingInfo(): DelegatorStartingInfo {
  */
 export const DelegatorStartingInfo = {
   typeUrl: "/cosmos.distribution.v1beta1.DelegatorStartingInfo",
-  aminoType: "cosmos-sdk/DelegatorStartingInfo",
+  aminoType: "/cosmos.distribution.v1beta1.DelegatorStartingInfo",
   is(o: any): o is DelegatorStartingInfo {
     return o && (o.$typeUrl === DelegatorStartingInfo.typeUrl || typeof o.previousPeriod === "bigint" && typeof o.stake === "string" && typeof o.height === "bigint");
   },
@@ -1648,7 +1648,7 @@ export const DelegatorStartingInfo = {
   },
   toAminoMsg(message: DelegatorStartingInfo): DelegatorStartingInfoAminoMsg {
     return {
-      type: "cosmos-sdk/DelegatorStartingInfo",
+      type: "/cosmos.distribution.v1beta1.DelegatorStartingInfo",
       value: DelegatorStartingInfo.toAmino(message)
     };
   },
@@ -1683,7 +1683,7 @@ function createBaseDelegationDelegatorReward(): DelegationDelegatorReward {
  */
 export const DelegationDelegatorReward = {
   typeUrl: "/cosmos.distribution.v1beta1.DelegationDelegatorReward",
-  aminoType: "cosmos-sdk/DelegationDelegatorReward",
+  aminoType: "/cosmos.distribution.v1beta1.DelegationDelegatorReward",
   is(o: any): o is DelegationDelegatorReward {
     return o && (o.$typeUrl === DelegationDelegatorReward.typeUrl || typeof o.validatorAddress === "string" && Array.isArray(o.reward) && (!o.reward.length || DecCoin.is(o.reward[0])));
   },
@@ -1747,7 +1747,7 @@ export const DelegationDelegatorReward = {
   },
   toAminoMsg(message: DelegationDelegatorReward): DelegationDelegatorRewardAminoMsg {
     return {
-      type: "cosmos-sdk/DelegationDelegatorReward",
+      type: "/cosmos.distribution.v1beta1.DelegationDelegatorReward",
       value: DelegationDelegatorReward.toAmino(message)
     };
   },

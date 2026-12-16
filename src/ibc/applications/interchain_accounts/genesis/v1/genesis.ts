@@ -235,7 +235,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/ibc.applications.interchain_accounts.genesis.v1.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/ibc.applications.interchain_accounts.genesis.v1.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || ControllerGenesisState.is(o.controllerGenesisState) && HostGenesisState.is(o.hostGenesisState));
   },
@@ -301,7 +301,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/ibc.applications.interchain_accounts.genesis.v1.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -343,7 +343,7 @@ function createBaseControllerGenesisState(): ControllerGenesisState {
  */
 export const ControllerGenesisState = {
   typeUrl: "/ibc.applications.interchain_accounts.genesis.v1.ControllerGenesisState",
-  aminoType: "cosmos-sdk/ControllerGenesisState",
+  aminoType: "/ibc.applications.interchain_accounts.genesis.v1.ControllerGenesisState",
   is(o: any): o is ControllerGenesisState {
     return o && (o.$typeUrl === ControllerGenesisState.typeUrl || Array.isArray(o.activeChannels) && (!o.activeChannels.length || ActiveChannel.is(o.activeChannels[0])) && Array.isArray(o.interchainAccounts) && (!o.interchainAccounts.length || RegisteredInterchainAccount.is(o.interchainAccounts[0])) && Array.isArray(o.ports) && (!o.ports.length || typeof o.ports[0] === "string") && Params1.is(o.params));
   },
@@ -425,7 +425,7 @@ export const ControllerGenesisState = {
   },
   toAminoMsg(message: ControllerGenesisState): ControllerGenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/ControllerGenesisState",
+      type: "/ibc.applications.interchain_accounts.genesis.v1.ControllerGenesisState",
       value: ControllerGenesisState.toAmino(message)
     };
   },
@@ -468,7 +468,7 @@ function createBaseHostGenesisState(): HostGenesisState {
  */
 export const HostGenesisState = {
   typeUrl: "/ibc.applications.interchain_accounts.genesis.v1.HostGenesisState",
-  aminoType: "cosmos-sdk/HostGenesisState",
+  aminoType: "/ibc.applications.interchain_accounts.genesis.v1.HostGenesisState",
   is(o: any): o is HostGenesisState {
     return o && (o.$typeUrl === HostGenesisState.typeUrl || Array.isArray(o.activeChannels) && (!o.activeChannels.length || ActiveChannel.is(o.activeChannels[0])) && Array.isArray(o.interchainAccounts) && (!o.interchainAccounts.length || RegisteredInterchainAccount.is(o.interchainAccounts[0])) && typeof o.port === "string" && Params2.is(o.params));
   },
@@ -552,7 +552,7 @@ export const HostGenesisState = {
   },
   toAminoMsg(message: HostGenesisState): HostGenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/HostGenesisState",
+      type: "/ibc.applications.interchain_accounts.genesis.v1.HostGenesisState",
       value: HostGenesisState.toAmino(message)
     };
   },
@@ -596,7 +596,7 @@ function createBaseActiveChannel(): ActiveChannel {
  */
 export const ActiveChannel = {
   typeUrl: "/ibc.applications.interchain_accounts.genesis.v1.ActiveChannel",
-  aminoType: "cosmos-sdk/ActiveChannel",
+  aminoType: "/ibc.applications.interchain_accounts.genesis.v1.ActiveChannel",
   is(o: any): o is ActiveChannel {
     return o && (o.$typeUrl === ActiveChannel.typeUrl || typeof o.connectionId === "string" && typeof o.portId === "string" && typeof o.channelId === "string" && typeof o.isMiddlewareEnabled === "boolean");
   },
@@ -684,7 +684,7 @@ export const ActiveChannel = {
   },
   toAminoMsg(message: ActiveChannel): ActiveChannelAminoMsg {
     return {
-      type: "cosmos-sdk/ActiveChannel",
+      type: "/ibc.applications.interchain_accounts.genesis.v1.ActiveChannel",
       value: ActiveChannel.toAmino(message)
     };
   },
@@ -719,7 +719,7 @@ function createBaseRegisteredInterchainAccount(): RegisteredInterchainAccount {
  */
 export const RegisteredInterchainAccount = {
   typeUrl: "/ibc.applications.interchain_accounts.genesis.v1.RegisteredInterchainAccount",
-  aminoType: "cosmos-sdk/RegisteredInterchainAccount",
+  aminoType: "/ibc.applications.interchain_accounts.genesis.v1.RegisteredInterchainAccount",
   is(o: any): o is RegisteredInterchainAccount {
     return o && (o.$typeUrl === RegisteredInterchainAccount.typeUrl || typeof o.connectionId === "string" && typeof o.portId === "string" && typeof o.accountAddress === "string");
   },
@@ -796,7 +796,7 @@ export const RegisteredInterchainAccount = {
   },
   toAminoMsg(message: RegisteredInterchainAccount): RegisteredInterchainAccountAminoMsg {
     return {
-      type: "cosmos-sdk/RegisteredInterchainAccount",
+      type: "/ibc.applications.interchain_accounts.genesis.v1.RegisteredInterchainAccount",
       value: RegisteredInterchainAccount.toAmino(message)
     };
   },

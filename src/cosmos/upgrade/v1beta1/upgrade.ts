@@ -685,7 +685,7 @@ function createBaseModuleVersion(): ModuleVersion {
  */
 export const ModuleVersion = {
   typeUrl: "/cosmos.upgrade.v1beta1.ModuleVersion",
-  aminoType: "cosmos-sdk/ModuleVersion",
+  aminoType: "/cosmos.upgrade.v1beta1.ModuleVersion",
   is(o: any): o is ModuleVersion {
     return o && (o.$typeUrl === ModuleVersion.typeUrl || typeof o.name === "string" && typeof o.version === "bigint");
   },
@@ -751,7 +751,7 @@ export const ModuleVersion = {
   },
   toAminoMsg(message: ModuleVersion): ModuleVersionAminoMsg {
     return {
-      type: "cosmos-sdk/ModuleVersion",
+      type: "/cosmos.upgrade.v1beta1.ModuleVersion",
       value: ModuleVersion.toAmino(message)
     };
   },

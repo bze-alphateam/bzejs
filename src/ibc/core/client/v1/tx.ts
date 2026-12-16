@@ -885,7 +885,7 @@ function createBaseMsgCreateClientResponse(): MsgCreateClientResponse {
  */
 export const MsgCreateClientResponse = {
   typeUrl: "/ibc.core.client.v1.MsgCreateClientResponse",
-  aminoType: "cosmos-sdk/MsgCreateClientResponse",
+  aminoType: "/ibc.core.client.v1.MsgCreateClientResponse",
   is(o: any): o is MsgCreateClientResponse {
     return o && (o.$typeUrl === MsgCreateClientResponse.typeUrl || typeof o.clientId === "string");
   },
@@ -940,7 +940,7 @@ export const MsgCreateClientResponse = {
   },
   toAminoMsg(message: MsgCreateClientResponse): MsgCreateClientResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgCreateClientResponse",
+      type: "/ibc.core.client.v1.MsgCreateClientResponse",
       value: MsgCreateClientResponse.toAmino(message)
     };
   },
@@ -1084,7 +1084,7 @@ function createBaseMsgUpdateClientResponse(): MsgUpdateClientResponse {
  */
 export const MsgUpdateClientResponse = {
   typeUrl: "/ibc.core.client.v1.MsgUpdateClientResponse",
-  aminoType: "cosmos-sdk/MsgUpdateClientResponse",
+  aminoType: "/ibc.core.client.v1.MsgUpdateClientResponse",
   is(o: any): o is MsgUpdateClientResponse {
     return o && o.$typeUrl === MsgUpdateClientResponse.typeUrl;
   },
@@ -1128,7 +1128,7 @@ export const MsgUpdateClientResponse = {
   },
   toAminoMsg(message: MsgUpdateClientResponse): MsgUpdateClientResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateClientResponse",
+      type: "/ibc.core.client.v1.MsgUpdateClientResponse",
       value: MsgUpdateClientResponse.toAmino(message)
     };
   },
@@ -1308,7 +1308,7 @@ function createBaseMsgUpgradeClientResponse(): MsgUpgradeClientResponse {
  */
 export const MsgUpgradeClientResponse = {
   typeUrl: "/ibc.core.client.v1.MsgUpgradeClientResponse",
-  aminoType: "cosmos-sdk/MsgUpgradeClientResponse",
+  aminoType: "/ibc.core.client.v1.MsgUpgradeClientResponse",
   is(o: any): o is MsgUpgradeClientResponse {
     return o && o.$typeUrl === MsgUpgradeClientResponse.typeUrl;
   },
@@ -1352,7 +1352,7 @@ export const MsgUpgradeClientResponse = {
   },
   toAminoMsg(message: MsgUpgradeClientResponse): MsgUpgradeClientResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpgradeClientResponse",
+      type: "/ibc.core.client.v1.MsgUpgradeClientResponse",
       value: MsgUpgradeClientResponse.toAmino(message)
     };
   },
@@ -1499,7 +1499,7 @@ function createBaseMsgSubmitMisbehaviourResponse(): MsgSubmitMisbehaviourRespons
  */
 export const MsgSubmitMisbehaviourResponse = {
   typeUrl: "/ibc.core.client.v1.MsgSubmitMisbehaviourResponse",
-  aminoType: "cosmos-sdk/MsgSubmitMisbehaviourResponse",
+  aminoType: "/ibc.core.client.v1.MsgSubmitMisbehaviourResponse",
   is(o: any): o is MsgSubmitMisbehaviourResponse {
     return o && o.$typeUrl === MsgSubmitMisbehaviourResponse.typeUrl;
   },
@@ -1543,7 +1543,7 @@ export const MsgSubmitMisbehaviourResponse = {
   },
   toAminoMsg(message: MsgSubmitMisbehaviourResponse): MsgSubmitMisbehaviourResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSubmitMisbehaviourResponse",
+      type: "/ibc.core.client.v1.MsgSubmitMisbehaviourResponse",
       value: MsgSubmitMisbehaviourResponse.toAmino(message)
     };
   },
@@ -1686,7 +1686,7 @@ function createBaseMsgRecoverClientResponse(): MsgRecoverClientResponse {
  */
 export const MsgRecoverClientResponse = {
   typeUrl: "/ibc.core.client.v1.MsgRecoverClientResponse",
-  aminoType: "cosmos-sdk/MsgRecoverClientResponse",
+  aminoType: "/ibc.core.client.v1.MsgRecoverClientResponse",
   is(o: any): o is MsgRecoverClientResponse {
     return o && o.$typeUrl === MsgRecoverClientResponse.typeUrl;
   },
@@ -1730,7 +1730,7 @@ export const MsgRecoverClientResponse = {
   },
   toAminoMsg(message: MsgRecoverClientResponse): MsgRecoverClientResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRecoverClientResponse",
+      type: "/ibc.core.client.v1.MsgRecoverClientResponse",
       value: MsgRecoverClientResponse.toAmino(message)
     };
   },
@@ -1873,7 +1873,7 @@ function createBaseMsgIBCSoftwareUpgradeResponse(): MsgIBCSoftwareUpgradeRespons
  */
 export const MsgIBCSoftwareUpgradeResponse = {
   typeUrl: "/ibc.core.client.v1.MsgIBCSoftwareUpgradeResponse",
-  aminoType: "cosmos-sdk/MsgIBCSoftwareUpgradeResponse",
+  aminoType: "/ibc.core.client.v1.MsgIBCSoftwareUpgradeResponse",
   is(o: any): o is MsgIBCSoftwareUpgradeResponse {
     return o && o.$typeUrl === MsgIBCSoftwareUpgradeResponse.typeUrl;
   },
@@ -1917,7 +1917,7 @@ export const MsgIBCSoftwareUpgradeResponse = {
   },
   toAminoMsg(message: MsgIBCSoftwareUpgradeResponse): MsgIBCSoftwareUpgradeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgIBCSoftwareUpgradeResponse",
+      type: "/ibc.core.client.v1.MsgIBCSoftwareUpgradeResponse",
       value: MsgIBCSoftwareUpgradeResponse.toAmino(message)
     };
   },
@@ -2053,7 +2053,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/ibc.core.client.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/ibc.core.client.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -2097,7 +2097,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/ibc.core.client.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },
@@ -2228,7 +2228,7 @@ function createBaseMsgDeleteClientCreatorResponse(): MsgDeleteClientCreatorRespo
  */
 export const MsgDeleteClientCreatorResponse = {
   typeUrl: "/ibc.core.client.v1.MsgDeleteClientCreatorResponse",
-  aminoType: "cosmos-sdk/MsgDeleteClientCreatorResponse",
+  aminoType: "/ibc.core.client.v1.MsgDeleteClientCreatorResponse",
   is(o: any): o is MsgDeleteClientCreatorResponse {
     return o && o.$typeUrl === MsgDeleteClientCreatorResponse.typeUrl;
   },
@@ -2272,7 +2272,7 @@ export const MsgDeleteClientCreatorResponse = {
   },
   toAminoMsg(message: MsgDeleteClientCreatorResponse): MsgDeleteClientCreatorResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgDeleteClientCreatorResponse",
+      type: "/ibc.core.client.v1.MsgDeleteClientCreatorResponse",
       value: MsgDeleteClientCreatorResponse.toAmino(message)
     };
   },

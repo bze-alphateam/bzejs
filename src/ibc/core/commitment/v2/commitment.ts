@@ -170,7 +170,7 @@ function createBaseMerklePath(): MerklePath {
  */
 export const MerklePath = {
   typeUrl: "/ibc.core.commitment.v2.MerklePath",
-  aminoType: "cosmos-sdk/MerklePath",
+  aminoType: "/ibc.core.commitment.v2.MerklePath",
   is(o: any): o is MerklePath {
     return o && (o.$typeUrl === MerklePath.typeUrl || Array.isArray(o.keyPath) && (!o.keyPath.length || o.keyPath[0] instanceof Uint8Array || typeof o.keyPath[0] === "string"));
   },
@@ -223,7 +223,7 @@ export const MerklePath = {
   },
   toAminoMsg(message: MerklePath): MerklePathAminoMsg {
     return {
-      type: "cosmos-sdk/MerklePath",
+      type: "/ibc.core.commitment.v2.MerklePath",
       value: MerklePath.toAmino(message)
     };
   },

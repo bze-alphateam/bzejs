@@ -520,7 +520,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/ibc.applications.transfer.v1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/ibc.applications.transfer.v1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && o.$typeUrl === QueryParamsRequest.typeUrl;
   },
@@ -564,7 +564,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/ibc.applications.transfer.v1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -597,7 +597,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/ibc.applications.transfer.v1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/ibc.applications.transfer.v1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && o.$typeUrl === QueryParamsResponse.typeUrl;
   },
@@ -652,7 +652,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/ibc.applications.transfer.v1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -691,7 +691,7 @@ function createBaseQueryDenomRequest(): QueryDenomRequest {
  */
 export const QueryDenomRequest = {
   typeUrl: "/ibc.applications.transfer.v1.QueryDenomRequest",
-  aminoType: "cosmos-sdk/QueryDenomRequest",
+  aminoType: "/ibc.applications.transfer.v1.QueryDenomRequest",
   is(o: any): o is QueryDenomRequest {
     return o && (o.$typeUrl === QueryDenomRequest.typeUrl || typeof o.hash === "string");
   },
@@ -746,7 +746,7 @@ export const QueryDenomRequest = {
   },
   toAminoMsg(message: QueryDenomRequest): QueryDenomRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomRequest",
+      type: "/ibc.applications.transfer.v1.QueryDenomRequest",
       value: QueryDenomRequest.toAmino(message)
     };
   },
@@ -780,7 +780,7 @@ function createBaseQueryDenomResponse(): QueryDenomResponse {
  */
 export const QueryDenomResponse = {
   typeUrl: "/ibc.applications.transfer.v1.QueryDenomResponse",
-  aminoType: "cosmos-sdk/QueryDenomResponse",
+  aminoType: "/ibc.applications.transfer.v1.QueryDenomResponse",
   is(o: any): o is QueryDenomResponse {
     return o && o.$typeUrl === QueryDenomResponse.typeUrl;
   },
@@ -835,7 +835,7 @@ export const QueryDenomResponse = {
   },
   toAminoMsg(message: QueryDenomResponse): QueryDenomResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomResponse",
+      type: "/ibc.applications.transfer.v1.QueryDenomResponse",
       value: QueryDenomResponse.toAmino(message)
     };
   },
@@ -874,7 +874,7 @@ function createBaseQueryDenomsRequest(): QueryDenomsRequest {
  */
 export const QueryDenomsRequest = {
   typeUrl: "/ibc.applications.transfer.v1.QueryDenomsRequest",
-  aminoType: "cosmos-sdk/QueryDenomsRequest",
+  aminoType: "/ibc.applications.transfer.v1.QueryDenomsRequest",
   is(o: any): o is QueryDenomsRequest {
     return o && o.$typeUrl === QueryDenomsRequest.typeUrl;
   },
@@ -929,7 +929,7 @@ export const QueryDenomsRequest = {
   },
   toAminoMsg(message: QueryDenomsRequest): QueryDenomsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomsRequest",
+      type: "/ibc.applications.transfer.v1.QueryDenomsRequest",
       value: QueryDenomsRequest.toAmino(message)
     };
   },
@@ -969,7 +969,7 @@ function createBaseQueryDenomsResponse(): QueryDenomsResponse {
  */
 export const QueryDenomsResponse = {
   typeUrl: "/ibc.applications.transfer.v1.QueryDenomsResponse",
-  aminoType: "cosmos-sdk/QueryDenomsResponse",
+  aminoType: "/ibc.applications.transfer.v1.QueryDenomsResponse",
   is(o: any): o is QueryDenomsResponse {
     return o && (o.$typeUrl === QueryDenomsResponse.typeUrl || Array.isArray(o.denoms) && (!o.denoms.length || Denom.is(o.denoms[0])));
   },
@@ -1033,7 +1033,7 @@ export const QueryDenomsResponse = {
   },
   toAminoMsg(message: QueryDenomsResponse): QueryDenomsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomsResponse",
+      type: "/ibc.applications.transfer.v1.QueryDenomsResponse",
       value: QueryDenomsResponse.toAmino(message)
     };
   },
@@ -1073,7 +1073,7 @@ function createBaseQueryDenomHashRequest(): QueryDenomHashRequest {
  */
 export const QueryDenomHashRequest = {
   typeUrl: "/ibc.applications.transfer.v1.QueryDenomHashRequest",
-  aminoType: "cosmos-sdk/QueryDenomHashRequest",
+  aminoType: "/ibc.applications.transfer.v1.QueryDenomHashRequest",
   is(o: any): o is QueryDenomHashRequest {
     return o && (o.$typeUrl === QueryDenomHashRequest.typeUrl || typeof o.trace === "string");
   },
@@ -1128,7 +1128,7 @@ export const QueryDenomHashRequest = {
   },
   toAminoMsg(message: QueryDenomHashRequest): QueryDenomHashRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomHashRequest",
+      type: "/ibc.applications.transfer.v1.QueryDenomHashRequest",
       value: QueryDenomHashRequest.toAmino(message)
     };
   },
@@ -1162,7 +1162,7 @@ function createBaseQueryDenomHashResponse(): QueryDenomHashResponse {
  */
 export const QueryDenomHashResponse = {
   typeUrl: "/ibc.applications.transfer.v1.QueryDenomHashResponse",
-  aminoType: "cosmos-sdk/QueryDenomHashResponse",
+  aminoType: "/ibc.applications.transfer.v1.QueryDenomHashResponse",
   is(o: any): o is QueryDenomHashResponse {
     return o && (o.$typeUrl === QueryDenomHashResponse.typeUrl || typeof o.hash === "string");
   },
@@ -1217,7 +1217,7 @@ export const QueryDenomHashResponse = {
   },
   toAminoMsg(message: QueryDenomHashResponse): QueryDenomHashResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomHashResponse",
+      type: "/ibc.applications.transfer.v1.QueryDenomHashResponse",
       value: QueryDenomHashResponse.toAmino(message)
     };
   },
@@ -1251,7 +1251,7 @@ function createBaseQueryEscrowAddressRequest(): QueryEscrowAddressRequest {
  */
 export const QueryEscrowAddressRequest = {
   typeUrl: "/ibc.applications.transfer.v1.QueryEscrowAddressRequest",
-  aminoType: "cosmos-sdk/QueryEscrowAddressRequest",
+  aminoType: "/ibc.applications.transfer.v1.QueryEscrowAddressRequest",
   is(o: any): o is QueryEscrowAddressRequest {
     return o && (o.$typeUrl === QueryEscrowAddressRequest.typeUrl || typeof o.portId === "string" && typeof o.channelId === "string");
   },
@@ -1317,7 +1317,7 @@ export const QueryEscrowAddressRequest = {
   },
   toAminoMsg(message: QueryEscrowAddressRequest): QueryEscrowAddressRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryEscrowAddressRequest",
+      type: "/ibc.applications.transfer.v1.QueryEscrowAddressRequest",
       value: QueryEscrowAddressRequest.toAmino(message)
     };
   },
@@ -1350,7 +1350,7 @@ function createBaseQueryEscrowAddressResponse(): QueryEscrowAddressResponse {
  */
 export const QueryEscrowAddressResponse = {
   typeUrl: "/ibc.applications.transfer.v1.QueryEscrowAddressResponse",
-  aminoType: "cosmos-sdk/QueryEscrowAddressResponse",
+  aminoType: "/ibc.applications.transfer.v1.QueryEscrowAddressResponse",
   is(o: any): o is QueryEscrowAddressResponse {
     return o && (o.$typeUrl === QueryEscrowAddressResponse.typeUrl || typeof o.escrowAddress === "string");
   },
@@ -1405,7 +1405,7 @@ export const QueryEscrowAddressResponse = {
   },
   toAminoMsg(message: QueryEscrowAddressResponse): QueryEscrowAddressResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryEscrowAddressResponse",
+      type: "/ibc.applications.transfer.v1.QueryEscrowAddressResponse",
       value: QueryEscrowAddressResponse.toAmino(message)
     };
   },
@@ -1438,7 +1438,7 @@ function createBaseQueryTotalEscrowForDenomRequest(): QueryTotalEscrowForDenomRe
  */
 export const QueryTotalEscrowForDenomRequest = {
   typeUrl: "/ibc.applications.transfer.v1.QueryTotalEscrowForDenomRequest",
-  aminoType: "cosmos-sdk/QueryTotalEscrowForDenomRequest",
+  aminoType: "/ibc.applications.transfer.v1.QueryTotalEscrowForDenomRequest",
   is(o: any): o is QueryTotalEscrowForDenomRequest {
     return o && (o.$typeUrl === QueryTotalEscrowForDenomRequest.typeUrl || typeof o.denom === "string");
   },
@@ -1493,7 +1493,7 @@ export const QueryTotalEscrowForDenomRequest = {
   },
   toAminoMsg(message: QueryTotalEscrowForDenomRequest): QueryTotalEscrowForDenomRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryTotalEscrowForDenomRequest",
+      type: "/ibc.applications.transfer.v1.QueryTotalEscrowForDenomRequest",
       value: QueryTotalEscrowForDenomRequest.toAmino(message)
     };
   },
@@ -1526,7 +1526,7 @@ function createBaseQueryTotalEscrowForDenomResponse(): QueryTotalEscrowForDenomR
  */
 export const QueryTotalEscrowForDenomResponse = {
   typeUrl: "/ibc.applications.transfer.v1.QueryTotalEscrowForDenomResponse",
-  aminoType: "cosmos-sdk/QueryTotalEscrowForDenomResponse",
+  aminoType: "/ibc.applications.transfer.v1.QueryTotalEscrowForDenomResponse",
   is(o: any): o is QueryTotalEscrowForDenomResponse {
     return o && (o.$typeUrl === QueryTotalEscrowForDenomResponse.typeUrl || Coin.is(o.amount));
   },
@@ -1581,7 +1581,7 @@ export const QueryTotalEscrowForDenomResponse = {
   },
   toAminoMsg(message: QueryTotalEscrowForDenomResponse): QueryTotalEscrowForDenomResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryTotalEscrowForDenomResponse",
+      type: "/ibc.applications.transfer.v1.QueryTotalEscrowForDenomResponse",
       value: QueryTotalEscrowForDenomResponse.toAmino(message)
     };
   },

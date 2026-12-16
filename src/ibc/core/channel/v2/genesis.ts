@@ -184,7 +184,7 @@ function createBaseGenesisState(): GenesisState {
  */
 export const GenesisState = {
   typeUrl: "/ibc.core.channel.v2.GenesisState",
-  aminoType: "cosmos-sdk/GenesisState",
+  aminoType: "/ibc.core.channel.v2.GenesisState",
   is(o: any): o is GenesisState {
     return o && (o.$typeUrl === GenesisState.typeUrl || Array.isArray(o.acknowledgements) && (!o.acknowledgements.length || PacketState.is(o.acknowledgements[0])) && Array.isArray(o.commitments) && (!o.commitments.length || PacketState.is(o.commitments[0])) && Array.isArray(o.receipts) && (!o.receipts.length || PacketState.is(o.receipts[0])) && Array.isArray(o.asyncPackets) && (!o.asyncPackets.length || PacketState.is(o.asyncPackets[0])) && Array.isArray(o.sendSequences) && (!o.sendSequences.length || PacketSequence.is(o.sendSequences[0])));
   },
@@ -273,7 +273,7 @@ export const GenesisState = {
   },
   toAminoMsg(message: GenesisState): GenesisStateAminoMsg {
     return {
-      type: "cosmos-sdk/GenesisState",
+      type: "/ibc.core.channel.v2.GenesisState",
       value: GenesisState.toAmino(message)
     };
   },
@@ -317,7 +317,7 @@ function createBasePacketState(): PacketState {
  */
 export const PacketState = {
   typeUrl: "/ibc.core.channel.v2.PacketState",
-  aminoType: "cosmos-sdk/PacketState",
+  aminoType: "/ibc.core.channel.v2.PacketState",
   is(o: any): o is PacketState {
     return o && (o.$typeUrl === PacketState.typeUrl || typeof o.clientId === "string" && typeof o.sequence === "bigint" && (o.data instanceof Uint8Array || typeof o.data === "string"));
   },
@@ -394,7 +394,7 @@ export const PacketState = {
   },
   toAminoMsg(message: PacketState): PacketStateAminoMsg {
     return {
-      type: "cosmos-sdk/PacketState",
+      type: "/ibc.core.channel.v2.PacketState",
       value: PacketState.toAmino(message)
     };
   },
@@ -428,7 +428,7 @@ function createBasePacketSequence(): PacketSequence {
  */
 export const PacketSequence = {
   typeUrl: "/ibc.core.channel.v2.PacketSequence",
-  aminoType: "cosmos-sdk/PacketSequence",
+  aminoType: "/ibc.core.channel.v2.PacketSequence",
   is(o: any): o is PacketSequence {
     return o && (o.$typeUrl === PacketSequence.typeUrl || typeof o.clientId === "string" && typeof o.sequence === "bigint");
   },
@@ -494,7 +494,7 @@ export const PacketSequence = {
   },
   toAminoMsg(message: PacketSequence): PacketSequenceAminoMsg {
     return {
-      type: "cosmos-sdk/PacketSequence",
+      type: "/ibc.core.channel.v2.PacketSequence",
       value: PacketSequence.toAmino(message)
     };
   },

@@ -196,7 +196,7 @@ function createBaseMsgLoadTestResponse(): MsgLoadTestResponse {
  */
 export const MsgLoadTestResponse = {
   typeUrl: "/cosmos.benchmark.v1.MsgLoadTestResponse",
-  aminoType: "cosmos-sdk/MsgLoadTestResponse",
+  aminoType: "/cosmos.benchmark.v1.MsgLoadTestResponse",
   is(o: any): o is MsgLoadTestResponse {
     return o && (o.$typeUrl === MsgLoadTestResponse.typeUrl || typeof o.totalTime === "bigint" && typeof o.totalErrors === "bigint");
   },
@@ -262,7 +262,7 @@ export const MsgLoadTestResponse = {
   },
   toAminoMsg(message: MsgLoadTestResponse): MsgLoadTestResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgLoadTestResponse",
+      type: "/cosmos.benchmark.v1.MsgLoadTestResponse",
       value: MsgLoadTestResponse.toAmino(message)
     };
   },

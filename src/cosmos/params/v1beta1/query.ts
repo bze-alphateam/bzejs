@@ -218,7 +218,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.params.v1beta1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/cosmos.params.v1beta1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && (o.$typeUrl === QueryParamsRequest.typeUrl || typeof o.subspace === "string" && typeof o.key === "string");
   },
@@ -284,7 +284,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/cosmos.params.v1beta1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -317,7 +317,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.params.v1beta1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/cosmos.params.v1beta1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && (o.$typeUrl === QueryParamsResponse.typeUrl || ParamChange.is(o.param));
   },
@@ -372,7 +372,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/cosmos.params.v1beta1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -409,7 +409,7 @@ function createBaseQuerySubspacesRequest(): QuerySubspacesRequest {
  */
 export const QuerySubspacesRequest = {
   typeUrl: "/cosmos.params.v1beta1.QuerySubspacesRequest",
-  aminoType: "cosmos-sdk/QuerySubspacesRequest",
+  aminoType: "/cosmos.params.v1beta1.QuerySubspacesRequest",
   is(o: any): o is QuerySubspacesRequest {
     return o && o.$typeUrl === QuerySubspacesRequest.typeUrl;
   },
@@ -453,7 +453,7 @@ export const QuerySubspacesRequest = {
   },
   toAminoMsg(message: QuerySubspacesRequest): QuerySubspacesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySubspacesRequest",
+      type: "/cosmos.params.v1beta1.QuerySubspacesRequest",
       value: QuerySubspacesRequest.toAmino(message)
     };
   },
@@ -487,7 +487,7 @@ function createBaseQuerySubspacesResponse(): QuerySubspacesResponse {
  */
 export const QuerySubspacesResponse = {
   typeUrl: "/cosmos.params.v1beta1.QuerySubspacesResponse",
-  aminoType: "cosmos-sdk/QuerySubspacesResponse",
+  aminoType: "/cosmos.params.v1beta1.QuerySubspacesResponse",
   is(o: any): o is QuerySubspacesResponse {
     return o && (o.$typeUrl === QuerySubspacesResponse.typeUrl || Array.isArray(o.subspaces) && (!o.subspaces.length || Subspace.is(o.subspaces[0])));
   },
@@ -540,7 +540,7 @@ export const QuerySubspacesResponse = {
   },
   toAminoMsg(message: QuerySubspacesResponse): QuerySubspacesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySubspacesResponse",
+      type: "/cosmos.params.v1beta1.QuerySubspacesResponse",
       value: QuerySubspacesResponse.toAmino(message)
     };
   },
@@ -580,7 +580,7 @@ function createBaseSubspace(): Subspace {
  */
 export const Subspace = {
   typeUrl: "/cosmos.params.v1beta1.Subspace",
-  aminoType: "cosmos-sdk/Subspace",
+  aminoType: "/cosmos.params.v1beta1.Subspace",
   is(o: any): o is Subspace {
     return o && (o.$typeUrl === Subspace.typeUrl || typeof o.subspace === "string" && Array.isArray(o.keys) && (!o.keys.length || typeof o.keys[0] === "string"));
   },
@@ -644,7 +644,7 @@ export const Subspace = {
   },
   toAminoMsg(message: Subspace): SubspaceAminoMsg {
     return {
-      type: "cosmos-sdk/Subspace",
+      type: "/cosmos.params.v1beta1.Subspace",
       value: Subspace.toAmino(message)
     };
   },

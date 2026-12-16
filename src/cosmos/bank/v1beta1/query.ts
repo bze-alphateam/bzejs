@@ -1294,7 +1294,7 @@ function createBaseQueryBalanceRequest(): QueryBalanceRequest {
  */
 export const QueryBalanceRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryBalanceRequest",
-  aminoType: "cosmos-sdk/QueryBalanceRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryBalanceRequest",
   is(o: any): o is QueryBalanceRequest {
     return o && (o.$typeUrl === QueryBalanceRequest.typeUrl || typeof o.address === "string" && typeof o.denom === "string");
   },
@@ -1360,7 +1360,7 @@ export const QueryBalanceRequest = {
   },
   toAminoMsg(message: QueryBalanceRequest): QueryBalanceRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryBalanceRequest",
+      type: "/cosmos.bank.v1beta1.QueryBalanceRequest",
       value: QueryBalanceRequest.toAmino(message)
     };
   },
@@ -1393,7 +1393,7 @@ function createBaseQueryBalanceResponse(): QueryBalanceResponse {
  */
 export const QueryBalanceResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryBalanceResponse",
-  aminoType: "cosmos-sdk/QueryBalanceResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryBalanceResponse",
   is(o: any): o is QueryBalanceResponse {
     return o && o.$typeUrl === QueryBalanceResponse.typeUrl;
   },
@@ -1448,7 +1448,7 @@ export const QueryBalanceResponse = {
   },
   toAminoMsg(message: QueryBalanceResponse): QueryBalanceResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryBalanceResponse",
+      type: "/cosmos.bank.v1beta1.QueryBalanceResponse",
       value: QueryBalanceResponse.toAmino(message)
     };
   },
@@ -1488,7 +1488,7 @@ function createBaseQueryAllBalancesRequest(): QueryAllBalancesRequest {
  */
 export const QueryAllBalancesRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryAllBalancesRequest",
-  aminoType: "cosmos-sdk/QueryAllBalancesRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryAllBalancesRequest",
   is(o: any): o is QueryAllBalancesRequest {
     return o && (o.$typeUrl === QueryAllBalancesRequest.typeUrl || typeof o.address === "string" && typeof o.resolveDenom === "boolean");
   },
@@ -1565,7 +1565,7 @@ export const QueryAllBalancesRequest = {
   },
   toAminoMsg(message: QueryAllBalancesRequest): QueryAllBalancesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAllBalancesRequest",
+      type: "/cosmos.bank.v1beta1.QueryAllBalancesRequest",
       value: QueryAllBalancesRequest.toAmino(message)
     };
   },
@@ -1605,7 +1605,7 @@ function createBaseQueryAllBalancesResponse(): QueryAllBalancesResponse {
  */
 export const QueryAllBalancesResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryAllBalancesResponse",
-  aminoType: "cosmos-sdk/QueryAllBalancesResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryAllBalancesResponse",
   is(o: any): o is QueryAllBalancesResponse {
     return o && (o.$typeUrl === QueryAllBalancesResponse.typeUrl || Array.isArray(o.balances) && (!o.balances.length || Coin.is(o.balances[0])));
   },
@@ -1669,7 +1669,7 @@ export const QueryAllBalancesResponse = {
   },
   toAminoMsg(message: QueryAllBalancesResponse): QueryAllBalancesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryAllBalancesResponse",
+      type: "/cosmos.bank.v1beta1.QueryAllBalancesResponse",
       value: QueryAllBalancesResponse.toAmino(message)
     };
   },
@@ -1710,7 +1710,7 @@ function createBaseQuerySpendableBalancesRequest(): QuerySpendableBalancesReques
  */
 export const QuerySpendableBalancesRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QuerySpendableBalancesRequest",
-  aminoType: "cosmos-sdk/QuerySpendableBalancesRequest",
+  aminoType: "/cosmos.bank.v1beta1.QuerySpendableBalancesRequest",
   is(o: any): o is QuerySpendableBalancesRequest {
     return o && (o.$typeUrl === QuerySpendableBalancesRequest.typeUrl || typeof o.address === "string");
   },
@@ -1776,7 +1776,7 @@ export const QuerySpendableBalancesRequest = {
   },
   toAminoMsg(message: QuerySpendableBalancesRequest): QuerySpendableBalancesRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySpendableBalancesRequest",
+      type: "/cosmos.bank.v1beta1.QuerySpendableBalancesRequest",
       value: QuerySpendableBalancesRequest.toAmino(message)
     };
   },
@@ -1816,7 +1816,7 @@ function createBaseQuerySpendableBalancesResponse(): QuerySpendableBalancesRespo
  */
 export const QuerySpendableBalancesResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QuerySpendableBalancesResponse",
-  aminoType: "cosmos-sdk/QuerySpendableBalancesResponse",
+  aminoType: "/cosmos.bank.v1beta1.QuerySpendableBalancesResponse",
   is(o: any): o is QuerySpendableBalancesResponse {
     return o && (o.$typeUrl === QuerySpendableBalancesResponse.typeUrl || Array.isArray(o.balances) && (!o.balances.length || Coin.is(o.balances[0])));
   },
@@ -1880,7 +1880,7 @@ export const QuerySpendableBalancesResponse = {
   },
   toAminoMsg(message: QuerySpendableBalancesResponse): QuerySpendableBalancesResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySpendableBalancesResponse",
+      type: "/cosmos.bank.v1beta1.QuerySpendableBalancesResponse",
       value: QuerySpendableBalancesResponse.toAmino(message)
     };
   },
@@ -1921,7 +1921,7 @@ function createBaseQuerySpendableBalanceByDenomRequest(): QuerySpendableBalanceB
  */
 export const QuerySpendableBalanceByDenomRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QuerySpendableBalanceByDenomRequest",
-  aminoType: "cosmos-sdk/QuerySpendableBalanceByDenomRequest",
+  aminoType: "/cosmos.bank.v1beta1.QuerySpendableBalanceByDenomRequest",
   is(o: any): o is QuerySpendableBalanceByDenomRequest {
     return o && (o.$typeUrl === QuerySpendableBalanceByDenomRequest.typeUrl || typeof o.address === "string" && typeof o.denom === "string");
   },
@@ -1987,7 +1987,7 @@ export const QuerySpendableBalanceByDenomRequest = {
   },
   toAminoMsg(message: QuerySpendableBalanceByDenomRequest): QuerySpendableBalanceByDenomRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySpendableBalanceByDenomRequest",
+      type: "/cosmos.bank.v1beta1.QuerySpendableBalanceByDenomRequest",
       value: QuerySpendableBalanceByDenomRequest.toAmino(message)
     };
   },
@@ -2021,7 +2021,7 @@ function createBaseQuerySpendableBalanceByDenomResponse(): QuerySpendableBalance
  */
 export const QuerySpendableBalanceByDenomResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QuerySpendableBalanceByDenomResponse",
-  aminoType: "cosmos-sdk/QuerySpendableBalanceByDenomResponse",
+  aminoType: "/cosmos.bank.v1beta1.QuerySpendableBalanceByDenomResponse",
   is(o: any): o is QuerySpendableBalanceByDenomResponse {
     return o && o.$typeUrl === QuerySpendableBalanceByDenomResponse.typeUrl;
   },
@@ -2076,7 +2076,7 @@ export const QuerySpendableBalanceByDenomResponse = {
   },
   toAminoMsg(message: QuerySpendableBalanceByDenomResponse): QuerySpendableBalanceByDenomResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySpendableBalanceByDenomResponse",
+      type: "/cosmos.bank.v1beta1.QuerySpendableBalanceByDenomResponse",
       value: QuerySpendableBalanceByDenomResponse.toAmino(message)
     };
   },
@@ -2115,7 +2115,7 @@ function createBaseQueryTotalSupplyRequest(): QueryTotalSupplyRequest {
  */
 export const QueryTotalSupplyRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryTotalSupplyRequest",
-  aminoType: "cosmos-sdk/QueryTotalSupplyRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryTotalSupplyRequest",
   is(o: any): o is QueryTotalSupplyRequest {
     return o && o.$typeUrl === QueryTotalSupplyRequest.typeUrl;
   },
@@ -2170,7 +2170,7 @@ export const QueryTotalSupplyRequest = {
   },
   toAminoMsg(message: QueryTotalSupplyRequest): QueryTotalSupplyRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryTotalSupplyRequest",
+      type: "/cosmos.bank.v1beta1.QueryTotalSupplyRequest",
       value: QueryTotalSupplyRequest.toAmino(message)
     };
   },
@@ -2210,7 +2210,7 @@ function createBaseQueryTotalSupplyResponse(): QueryTotalSupplyResponse {
  */
 export const QueryTotalSupplyResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryTotalSupplyResponse",
-  aminoType: "cosmos-sdk/QueryTotalSupplyResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryTotalSupplyResponse",
   is(o: any): o is QueryTotalSupplyResponse {
     return o && (o.$typeUrl === QueryTotalSupplyResponse.typeUrl || Array.isArray(o.supply) && (!o.supply.length || Coin.is(o.supply[0])));
   },
@@ -2274,7 +2274,7 @@ export const QueryTotalSupplyResponse = {
   },
   toAminoMsg(message: QueryTotalSupplyResponse): QueryTotalSupplyResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryTotalSupplyResponse",
+      type: "/cosmos.bank.v1beta1.QueryTotalSupplyResponse",
       value: QueryTotalSupplyResponse.toAmino(message)
     };
   },
@@ -2313,7 +2313,7 @@ function createBaseQuerySupplyOfRequest(): QuerySupplyOfRequest {
  */
 export const QuerySupplyOfRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QuerySupplyOfRequest",
-  aminoType: "cosmos-sdk/QuerySupplyOfRequest",
+  aminoType: "/cosmos.bank.v1beta1.QuerySupplyOfRequest",
   is(o: any): o is QuerySupplyOfRequest {
     return o && (o.$typeUrl === QuerySupplyOfRequest.typeUrl || typeof o.denom === "string");
   },
@@ -2368,7 +2368,7 @@ export const QuerySupplyOfRequest = {
   },
   toAminoMsg(message: QuerySupplyOfRequest): QuerySupplyOfRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySupplyOfRequest",
+      type: "/cosmos.bank.v1beta1.QuerySupplyOfRequest",
       value: QuerySupplyOfRequest.toAmino(message)
     };
   },
@@ -2401,7 +2401,7 @@ function createBaseQuerySupplyOfResponse(): QuerySupplyOfResponse {
  */
 export const QuerySupplyOfResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QuerySupplyOfResponse",
-  aminoType: "cosmos-sdk/QuerySupplyOfResponse",
+  aminoType: "/cosmos.bank.v1beta1.QuerySupplyOfResponse",
   is(o: any): o is QuerySupplyOfResponse {
     return o && (o.$typeUrl === QuerySupplyOfResponse.typeUrl || Coin.is(o.amount));
   },
@@ -2456,7 +2456,7 @@ export const QuerySupplyOfResponse = {
   },
   toAminoMsg(message: QuerySupplyOfResponse): QuerySupplyOfResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySupplyOfResponse",
+      type: "/cosmos.bank.v1beta1.QuerySupplyOfResponse",
       value: QuerySupplyOfResponse.toAmino(message)
     };
   },
@@ -2492,7 +2492,7 @@ function createBaseQueryParamsRequest(): QueryParamsRequest {
  */
 export const QueryParamsRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryParamsRequest",
-  aminoType: "cosmos-sdk/QueryParamsRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryParamsRequest",
   is(o: any): o is QueryParamsRequest {
     return o && o.$typeUrl === QueryParamsRequest.typeUrl;
   },
@@ -2536,7 +2536,7 @@ export const QueryParamsRequest = {
   },
   toAminoMsg(message: QueryParamsRequest): QueryParamsRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsRequest",
+      type: "/cosmos.bank.v1beta1.QueryParamsRequest",
       value: QueryParamsRequest.toAmino(message)
     };
   },
@@ -2569,7 +2569,7 @@ function createBaseQueryParamsResponse(): QueryParamsResponse {
  */
 export const QueryParamsResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryParamsResponse",
-  aminoType: "cosmos-sdk/QueryParamsResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryParamsResponse",
   is(o: any): o is QueryParamsResponse {
     return o && (o.$typeUrl === QueryParamsResponse.typeUrl || Params.is(o.params));
   },
@@ -2624,7 +2624,7 @@ export const QueryParamsResponse = {
   },
   toAminoMsg(message: QueryParamsResponse): QueryParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryParamsResponse",
+      type: "/cosmos.bank.v1beta1.QueryParamsResponse",
       value: QueryParamsResponse.toAmino(message)
     };
   },
@@ -2662,7 +2662,7 @@ function createBaseQueryDenomsMetadataRequest(): QueryDenomsMetadataRequest {
  */
 export const QueryDenomsMetadataRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomsMetadataRequest",
-  aminoType: "cosmos-sdk/QueryDenomsMetadataRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomsMetadataRequest",
   is(o: any): o is QueryDenomsMetadataRequest {
     return o && o.$typeUrl === QueryDenomsMetadataRequest.typeUrl;
   },
@@ -2717,7 +2717,7 @@ export const QueryDenomsMetadataRequest = {
   },
   toAminoMsg(message: QueryDenomsMetadataRequest): QueryDenomsMetadataRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomsMetadataRequest",
+      type: "/cosmos.bank.v1beta1.QueryDenomsMetadataRequest",
       value: QueryDenomsMetadataRequest.toAmino(message)
     };
   },
@@ -2757,7 +2757,7 @@ function createBaseQueryDenomsMetadataResponse(): QueryDenomsMetadataResponse {
  */
 export const QueryDenomsMetadataResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomsMetadataResponse",
-  aminoType: "cosmos-sdk/QueryDenomsMetadataResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomsMetadataResponse",
   is(o: any): o is QueryDenomsMetadataResponse {
     return o && (o.$typeUrl === QueryDenomsMetadataResponse.typeUrl || Array.isArray(o.metadatas) && (!o.metadatas.length || Metadata.is(o.metadatas[0])));
   },
@@ -2821,7 +2821,7 @@ export const QueryDenomsMetadataResponse = {
   },
   toAminoMsg(message: QueryDenomsMetadataResponse): QueryDenomsMetadataResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomsMetadataResponse",
+      type: "/cosmos.bank.v1beta1.QueryDenomsMetadataResponse",
       value: QueryDenomsMetadataResponse.toAmino(message)
     };
   },
@@ -2860,7 +2860,7 @@ function createBaseQueryDenomMetadataRequest(): QueryDenomMetadataRequest {
  */
 export const QueryDenomMetadataRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomMetadataRequest",
-  aminoType: "cosmos-sdk/QueryDenomMetadataRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomMetadataRequest",
   is(o: any): o is QueryDenomMetadataRequest {
     return o && (o.$typeUrl === QueryDenomMetadataRequest.typeUrl || typeof o.denom === "string");
   },
@@ -2915,7 +2915,7 @@ export const QueryDenomMetadataRequest = {
   },
   toAminoMsg(message: QueryDenomMetadataRequest): QueryDenomMetadataRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomMetadataRequest",
+      type: "/cosmos.bank.v1beta1.QueryDenomMetadataRequest",
       value: QueryDenomMetadataRequest.toAmino(message)
     };
   },
@@ -2949,7 +2949,7 @@ function createBaseQueryDenomMetadataResponse(): QueryDenomMetadataResponse {
  */
 export const QueryDenomMetadataResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomMetadataResponse",
-  aminoType: "cosmos-sdk/QueryDenomMetadataResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomMetadataResponse",
   is(o: any): o is QueryDenomMetadataResponse {
     return o && (o.$typeUrl === QueryDenomMetadataResponse.typeUrl || Metadata.is(o.metadata));
   },
@@ -3004,7 +3004,7 @@ export const QueryDenomMetadataResponse = {
   },
   toAminoMsg(message: QueryDenomMetadataResponse): QueryDenomMetadataResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomMetadataResponse",
+      type: "/cosmos.bank.v1beta1.QueryDenomMetadataResponse",
       value: QueryDenomMetadataResponse.toAmino(message)
     };
   },
@@ -3043,7 +3043,7 @@ function createBaseQueryDenomMetadataByQueryStringRequest(): QueryDenomMetadataB
  */
 export const QueryDenomMetadataByQueryStringRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomMetadataByQueryStringRequest",
-  aminoType: "cosmos-sdk/QueryDenomMetadataByQueryStringRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomMetadataByQueryStringRequest",
   is(o: any): o is QueryDenomMetadataByQueryStringRequest {
     return o && (o.$typeUrl === QueryDenomMetadataByQueryStringRequest.typeUrl || typeof o.denom === "string");
   },
@@ -3098,7 +3098,7 @@ export const QueryDenomMetadataByQueryStringRequest = {
   },
   toAminoMsg(message: QueryDenomMetadataByQueryStringRequest): QueryDenomMetadataByQueryStringRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomMetadataByQueryStringRequest",
+      type: "/cosmos.bank.v1beta1.QueryDenomMetadataByQueryStringRequest",
       value: QueryDenomMetadataByQueryStringRequest.toAmino(message)
     };
   },
@@ -3132,7 +3132,7 @@ function createBaseQueryDenomMetadataByQueryStringResponse(): QueryDenomMetadata
  */
 export const QueryDenomMetadataByQueryStringResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomMetadataByQueryStringResponse",
-  aminoType: "cosmos-sdk/QueryDenomMetadataByQueryStringResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomMetadataByQueryStringResponse",
   is(o: any): o is QueryDenomMetadataByQueryStringResponse {
     return o && (o.$typeUrl === QueryDenomMetadataByQueryStringResponse.typeUrl || Metadata.is(o.metadata));
   },
@@ -3187,7 +3187,7 @@ export const QueryDenomMetadataByQueryStringResponse = {
   },
   toAminoMsg(message: QueryDenomMetadataByQueryStringResponse): QueryDenomMetadataByQueryStringResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomMetadataByQueryStringResponse",
+      type: "/cosmos.bank.v1beta1.QueryDenomMetadataByQueryStringResponse",
       value: QueryDenomMetadataByQueryStringResponse.toAmino(message)
     };
   },
@@ -3228,7 +3228,7 @@ function createBaseQueryDenomOwnersRequest(): QueryDenomOwnersRequest {
  */
 export const QueryDenomOwnersRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomOwnersRequest",
-  aminoType: "cosmos-sdk/QueryDenomOwnersRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomOwnersRequest",
   is(o: any): o is QueryDenomOwnersRequest {
     return o && (o.$typeUrl === QueryDenomOwnersRequest.typeUrl || typeof o.denom === "string");
   },
@@ -3294,7 +3294,7 @@ export const QueryDenomOwnersRequest = {
   },
   toAminoMsg(message: QueryDenomOwnersRequest): QueryDenomOwnersRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomOwnersRequest",
+      type: "/cosmos.bank.v1beta1.QueryDenomOwnersRequest",
       value: QueryDenomOwnersRequest.toAmino(message)
     };
   },
@@ -3335,7 +3335,7 @@ function createBaseDenomOwner(): DenomOwner {
  */
 export const DenomOwner = {
   typeUrl: "/cosmos.bank.v1beta1.DenomOwner",
-  aminoType: "cosmos-sdk/DenomOwner",
+  aminoType: "/cosmos.bank.v1beta1.DenomOwner",
   is(o: any): o is DenomOwner {
     return o && (o.$typeUrl === DenomOwner.typeUrl || typeof o.address === "string" && Coin.is(o.balance));
   },
@@ -3401,7 +3401,7 @@ export const DenomOwner = {
   },
   toAminoMsg(message: DenomOwner): DenomOwnerAminoMsg {
     return {
-      type: "cosmos-sdk/DenomOwner",
+      type: "/cosmos.bank.v1beta1.DenomOwner",
       value: DenomOwner.toAmino(message)
     };
   },
@@ -3440,7 +3440,7 @@ function createBaseQueryDenomOwnersResponse(): QueryDenomOwnersResponse {
  */
 export const QueryDenomOwnersResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomOwnersResponse",
-  aminoType: "cosmos-sdk/QueryDenomOwnersResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomOwnersResponse",
   is(o: any): o is QueryDenomOwnersResponse {
     return o && (o.$typeUrl === QueryDenomOwnersResponse.typeUrl || Array.isArray(o.denomOwners) && (!o.denomOwners.length || DenomOwner.is(o.denomOwners[0])));
   },
@@ -3504,7 +3504,7 @@ export const QueryDenomOwnersResponse = {
   },
   toAminoMsg(message: QueryDenomOwnersResponse): QueryDenomOwnersResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomOwnersResponse",
+      type: "/cosmos.bank.v1beta1.QueryDenomOwnersResponse",
       value: QueryDenomOwnersResponse.toAmino(message)
     };
   },
@@ -3546,7 +3546,7 @@ function createBaseQueryDenomOwnersByQueryRequest(): QueryDenomOwnersByQueryRequ
  */
 export const QueryDenomOwnersByQueryRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomOwnersByQueryRequest",
-  aminoType: "cosmos-sdk/QueryDenomOwnersByQueryRequest",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomOwnersByQueryRequest",
   is(o: any): o is QueryDenomOwnersByQueryRequest {
     return o && (o.$typeUrl === QueryDenomOwnersByQueryRequest.typeUrl || typeof o.denom === "string");
   },
@@ -3612,7 +3612,7 @@ export const QueryDenomOwnersByQueryRequest = {
   },
   toAminoMsg(message: QueryDenomOwnersByQueryRequest): QueryDenomOwnersByQueryRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomOwnersByQueryRequest",
+      type: "/cosmos.bank.v1beta1.QueryDenomOwnersByQueryRequest",
       value: QueryDenomOwnersByQueryRequest.toAmino(message)
     };
   },
@@ -3651,7 +3651,7 @@ function createBaseQueryDenomOwnersByQueryResponse(): QueryDenomOwnersByQueryRes
  */
 export const QueryDenomOwnersByQueryResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QueryDenomOwnersByQueryResponse",
-  aminoType: "cosmos-sdk/QueryDenomOwnersByQueryResponse",
+  aminoType: "/cosmos.bank.v1beta1.QueryDenomOwnersByQueryResponse",
   is(o: any): o is QueryDenomOwnersByQueryResponse {
     return o && (o.$typeUrl === QueryDenomOwnersByQueryResponse.typeUrl || Array.isArray(o.denomOwners) && (!o.denomOwners.length || DenomOwner.is(o.denomOwners[0])));
   },
@@ -3715,7 +3715,7 @@ export const QueryDenomOwnersByQueryResponse = {
   },
   toAminoMsg(message: QueryDenomOwnersByQueryResponse): QueryDenomOwnersByQueryResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryDenomOwnersByQueryResponse",
+      type: "/cosmos.bank.v1beta1.QueryDenomOwnersByQueryResponse",
       value: QueryDenomOwnersByQueryResponse.toAmino(message)
     };
   },
@@ -3755,7 +3755,7 @@ function createBaseQuerySendEnabledRequest(): QuerySendEnabledRequest {
  */
 export const QuerySendEnabledRequest = {
   typeUrl: "/cosmos.bank.v1beta1.QuerySendEnabledRequest",
-  aminoType: "cosmos-sdk/QuerySendEnabledRequest",
+  aminoType: "/cosmos.bank.v1beta1.QuerySendEnabledRequest",
   is(o: any): o is QuerySendEnabledRequest {
     return o && (o.$typeUrl === QuerySendEnabledRequest.typeUrl || Array.isArray(o.denoms) && (!o.denoms.length || typeof o.denoms[0] === "string"));
   },
@@ -3819,7 +3819,7 @@ export const QuerySendEnabledRequest = {
   },
   toAminoMsg(message: QuerySendEnabledRequest): QuerySendEnabledRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySendEnabledRequest",
+      type: "/cosmos.bank.v1beta1.QuerySendEnabledRequest",
       value: QuerySendEnabledRequest.toAmino(message)
     };
   },
@@ -3858,7 +3858,7 @@ function createBaseQuerySendEnabledResponse(): QuerySendEnabledResponse {
  */
 export const QuerySendEnabledResponse = {
   typeUrl: "/cosmos.bank.v1beta1.QuerySendEnabledResponse",
-  aminoType: "cosmos-sdk/QuerySendEnabledResponse",
+  aminoType: "/cosmos.bank.v1beta1.QuerySendEnabledResponse",
   is(o: any): o is QuerySendEnabledResponse {
     return o && (o.$typeUrl === QuerySendEnabledResponse.typeUrl || Array.isArray(o.sendEnabled) && (!o.sendEnabled.length || SendEnabled.is(o.sendEnabled[0])));
   },
@@ -3922,7 +3922,7 @@ export const QuerySendEnabledResponse = {
   },
   toAminoMsg(message: QuerySendEnabledResponse): QuerySendEnabledResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QuerySendEnabledResponse",
+      type: "/cosmos.bank.v1beta1.QuerySendEnabledResponse",
       value: QuerySendEnabledResponse.toAmino(message)
     };
   },

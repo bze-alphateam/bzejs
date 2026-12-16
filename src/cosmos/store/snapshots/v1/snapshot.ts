@@ -315,7 +315,7 @@ function createBaseSnapshot(): Snapshot {
  */
 export const Snapshot = {
   typeUrl: "/cosmos.store.snapshots.v1.Snapshot",
-  aminoType: "cosmos-sdk/Snapshot",
+  aminoType: "/cosmos.store.snapshots.v1.Snapshot",
   is(o: any): o is Snapshot {
     return o && (o.$typeUrl === Snapshot.typeUrl || typeof o.height === "bigint" && typeof o.format === "number" && typeof o.chunks === "number" && (o.hash instanceof Uint8Array || typeof o.hash === "string") && Metadata.is(o.metadata));
   },
@@ -414,7 +414,7 @@ export const Snapshot = {
   },
   toAminoMsg(message: Snapshot): SnapshotAminoMsg {
     return {
-      type: "cosmos-sdk/Snapshot",
+      type: "/cosmos.store.snapshots.v1.Snapshot",
       value: Snapshot.toAmino(message)
     };
   },
@@ -452,7 +452,7 @@ function createBaseMetadata(): Metadata {
  */
 export const Metadata = {
   typeUrl: "/cosmos.store.snapshots.v1.Metadata",
-  aminoType: "cosmos-sdk/Metadata",
+  aminoType: "/cosmos.store.snapshots.v1.Metadata",
   is(o: any): o is Metadata {
     return o && (o.$typeUrl === Metadata.typeUrl || Array.isArray(o.chunkHashes) && (!o.chunkHashes.length || o.chunkHashes[0] instanceof Uint8Array || typeof o.chunkHashes[0] === "string"));
   },
@@ -505,7 +505,7 @@ export const Metadata = {
   },
   toAminoMsg(message: Metadata): MetadataAminoMsg {
     return {
-      type: "cosmos-sdk/Metadata",
+      type: "/cosmos.store.snapshots.v1.Metadata",
       value: Metadata.toAmino(message)
     };
   },
@@ -541,7 +541,7 @@ function createBaseSnapshotItem(): SnapshotItem {
  */
 export const SnapshotItem = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotItem",
-  aminoType: "cosmos-sdk/SnapshotItem",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotItem",
   is(o: any): o is SnapshotItem {
     return o && o.$typeUrl === SnapshotItem.typeUrl;
   },
@@ -629,7 +629,7 @@ export const SnapshotItem = {
   },
   toAminoMsg(message: SnapshotItem): SnapshotItemAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotItem",
+      type: "/cosmos.store.snapshots.v1.SnapshotItem",
       value: SnapshotItem.toAmino(message)
     };
   },
@@ -670,7 +670,7 @@ function createBaseSnapshotStoreItem(): SnapshotStoreItem {
  */
 export const SnapshotStoreItem = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotStoreItem",
-  aminoType: "cosmos-sdk/SnapshotStoreItem",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotStoreItem",
   is(o: any): o is SnapshotStoreItem {
     return o && (o.$typeUrl === SnapshotStoreItem.typeUrl || typeof o.name === "string");
   },
@@ -725,7 +725,7 @@ export const SnapshotStoreItem = {
   },
   toAminoMsg(message: SnapshotStoreItem): SnapshotStoreItemAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotStoreItem",
+      type: "/cosmos.store.snapshots.v1.SnapshotStoreItem",
       value: SnapshotStoreItem.toAmino(message)
     };
   },
@@ -761,7 +761,7 @@ function createBaseSnapshotIAVLItem(): SnapshotIAVLItem {
  */
 export const SnapshotIAVLItem = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotIAVLItem",
-  aminoType: "cosmos-sdk/SnapshotIAVLItem",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotIAVLItem",
   is(o: any): o is SnapshotIAVLItem {
     return o && (o.$typeUrl === SnapshotIAVLItem.typeUrl || (o.key instanceof Uint8Array || typeof o.key === "string") && (o.value instanceof Uint8Array || typeof o.value === "string") && typeof o.version === "bigint" && typeof o.height === "number");
   },
@@ -849,7 +849,7 @@ export const SnapshotIAVLItem = {
   },
   toAminoMsg(message: SnapshotIAVLItem): SnapshotIAVLItemAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotIAVLItem",
+      type: "/cosmos.store.snapshots.v1.SnapshotIAVLItem",
       value: SnapshotIAVLItem.toAmino(message)
     };
   },
@@ -883,7 +883,7 @@ function createBaseSnapshotExtensionMeta(): SnapshotExtensionMeta {
  */
 export const SnapshotExtensionMeta = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotExtensionMeta",
-  aminoType: "cosmos-sdk/SnapshotExtensionMeta",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotExtensionMeta",
   is(o: any): o is SnapshotExtensionMeta {
     return o && (o.$typeUrl === SnapshotExtensionMeta.typeUrl || typeof o.name === "string" && typeof o.format === "number");
   },
@@ -949,7 +949,7 @@ export const SnapshotExtensionMeta = {
   },
   toAminoMsg(message: SnapshotExtensionMeta): SnapshotExtensionMetaAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotExtensionMeta",
+      type: "/cosmos.store.snapshots.v1.SnapshotExtensionMeta",
       value: SnapshotExtensionMeta.toAmino(message)
     };
   },
@@ -982,7 +982,7 @@ function createBaseSnapshotExtensionPayload(): SnapshotExtensionPayload {
  */
 export const SnapshotExtensionPayload = {
   typeUrl: "/cosmos.store.snapshots.v1.SnapshotExtensionPayload",
-  aminoType: "cosmos-sdk/SnapshotExtensionPayload",
+  aminoType: "/cosmos.store.snapshots.v1.SnapshotExtensionPayload",
   is(o: any): o is SnapshotExtensionPayload {
     return o && (o.$typeUrl === SnapshotExtensionPayload.typeUrl || o.payload instanceof Uint8Array || typeof o.payload === "string");
   },
@@ -1037,7 +1037,7 @@ export const SnapshotExtensionPayload = {
   },
   toAminoMsg(message: SnapshotExtensionPayload): SnapshotExtensionPayloadAminoMsg {
     return {
-      type: "cosmos-sdk/SnapshotExtensionPayload",
+      type: "/cosmos.store.snapshots.v1.SnapshotExtensionPayload",
       value: SnapshotExtensionPayload.toAmino(message)
     };
   },

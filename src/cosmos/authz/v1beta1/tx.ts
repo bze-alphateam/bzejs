@@ -376,7 +376,7 @@ function createBaseMsgGrantResponse(): MsgGrantResponse {
  */
 export const MsgGrantResponse = {
   typeUrl: "/cosmos.authz.v1beta1.MsgGrantResponse",
-  aminoType: "cosmos-sdk/MsgGrantResponse",
+  aminoType: "/cosmos.authz.v1beta1.MsgGrantResponse",
   is(o: any): o is MsgGrantResponse {
     return o && o.$typeUrl === MsgGrantResponse.typeUrl;
   },
@@ -420,7 +420,7 @@ export const MsgGrantResponse = {
   },
   toAminoMsg(message: MsgGrantResponse): MsgGrantResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgGrantResponse",
+      type: "/cosmos.authz.v1beta1.MsgGrantResponse",
       value: MsgGrantResponse.toAmino(message)
     };
   },
@@ -553,7 +553,7 @@ function createBaseMsgExecResponse(): MsgExecResponse {
  */
 export const MsgExecResponse = {
   typeUrl: "/cosmos.authz.v1beta1.MsgExecResponse",
-  aminoType: "cosmos-sdk/MsgExecResponse",
+  aminoType: "/cosmos.authz.v1beta1.MsgExecResponse",
   is(o: any): o is MsgExecResponse {
     return o && (o.$typeUrl === MsgExecResponse.typeUrl || Array.isArray(o.results) && (!o.results.length || o.results[0] instanceof Uint8Array || typeof o.results[0] === "string"));
   },
@@ -606,7 +606,7 @@ export const MsgExecResponse = {
   },
   toAminoMsg(message: MsgExecResponse): MsgExecResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgExecResponse",
+      type: "/cosmos.authz.v1beta1.MsgExecResponse",
       value: MsgExecResponse.toAmino(message)
     };
   },
@@ -750,7 +750,7 @@ function createBaseMsgRevokeResponse(): MsgRevokeResponse {
  */
 export const MsgRevokeResponse = {
   typeUrl: "/cosmos.authz.v1beta1.MsgRevokeResponse",
-  aminoType: "cosmos-sdk/MsgRevokeResponse",
+  aminoType: "/cosmos.authz.v1beta1.MsgRevokeResponse",
   is(o: any): o is MsgRevokeResponse {
     return o && o.$typeUrl === MsgRevokeResponse.typeUrl;
   },
@@ -794,7 +794,7 @@ export const MsgRevokeResponse = {
   },
   toAminoMsg(message: MsgRevokeResponse): MsgRevokeResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRevokeResponse",
+      type: "/cosmos.authz.v1beta1.MsgRevokeResponse",
       value: MsgRevokeResponse.toAmino(message)
     };
   },

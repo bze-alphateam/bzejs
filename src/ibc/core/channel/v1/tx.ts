@@ -1031,7 +1031,7 @@ function createBaseMsgChannelOpenInitResponse(): MsgChannelOpenInitResponse {
  */
 export const MsgChannelOpenInitResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgChannelOpenInitResponse",
-  aminoType: "cosmos-sdk/MsgChannelOpenInitResponse",
+  aminoType: "/ibc.core.channel.v1.MsgChannelOpenInitResponse",
   is(o: any): o is MsgChannelOpenInitResponse {
     return o && (o.$typeUrl === MsgChannelOpenInitResponse.typeUrl || typeof o.channelId === "string" && typeof o.version === "string");
   },
@@ -1097,7 +1097,7 @@ export const MsgChannelOpenInitResponse = {
   },
   toAminoMsg(message: MsgChannelOpenInitResponse): MsgChannelOpenInitResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgChannelOpenInitResponse",
+      type: "/ibc.core.channel.v1.MsgChannelOpenInitResponse",
       value: MsgChannelOpenInitResponse.toAmino(message)
     };
   },
@@ -1299,7 +1299,7 @@ function createBaseMsgChannelOpenTryResponse(): MsgChannelOpenTryResponse {
  */
 export const MsgChannelOpenTryResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgChannelOpenTryResponse",
-  aminoType: "cosmos-sdk/MsgChannelOpenTryResponse",
+  aminoType: "/ibc.core.channel.v1.MsgChannelOpenTryResponse",
   is(o: any): o is MsgChannelOpenTryResponse {
     return o && (o.$typeUrl === MsgChannelOpenTryResponse.typeUrl || typeof o.version === "string" && typeof o.channelId === "string");
   },
@@ -1365,7 +1365,7 @@ export const MsgChannelOpenTryResponse = {
   },
   toAminoMsg(message: MsgChannelOpenTryResponse): MsgChannelOpenTryResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgChannelOpenTryResponse",
+      type: "/ibc.core.channel.v1.MsgChannelOpenTryResponse",
       value: MsgChannelOpenTryResponse.toAmino(message)
     };
   },
@@ -1562,7 +1562,7 @@ function createBaseMsgChannelOpenAckResponse(): MsgChannelOpenAckResponse {
  */
 export const MsgChannelOpenAckResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgChannelOpenAckResponse",
-  aminoType: "cosmos-sdk/MsgChannelOpenAckResponse",
+  aminoType: "/ibc.core.channel.v1.MsgChannelOpenAckResponse",
   is(o: any): o is MsgChannelOpenAckResponse {
     return o && o.$typeUrl === MsgChannelOpenAckResponse.typeUrl;
   },
@@ -1606,7 +1606,7 @@ export const MsgChannelOpenAckResponse = {
   },
   toAminoMsg(message: MsgChannelOpenAckResponse): MsgChannelOpenAckResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgChannelOpenAckResponse",
+      type: "/ibc.core.channel.v1.MsgChannelOpenAckResponse",
       value: MsgChannelOpenAckResponse.toAmino(message)
     };
   },
@@ -1780,7 +1780,7 @@ function createBaseMsgChannelOpenConfirmResponse(): MsgChannelOpenConfirmRespons
  */
 export const MsgChannelOpenConfirmResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgChannelOpenConfirmResponse",
-  aminoType: "cosmos-sdk/MsgChannelOpenConfirmResponse",
+  aminoType: "/ibc.core.channel.v1.MsgChannelOpenConfirmResponse",
   is(o: any): o is MsgChannelOpenConfirmResponse {
     return o && o.$typeUrl === MsgChannelOpenConfirmResponse.typeUrl;
   },
@@ -1824,7 +1824,7 @@ export const MsgChannelOpenConfirmResponse = {
   },
   toAminoMsg(message: MsgChannelOpenConfirmResponse): MsgChannelOpenConfirmResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgChannelOpenConfirmResponse",
+      type: "/ibc.core.channel.v1.MsgChannelOpenConfirmResponse",
       value: MsgChannelOpenConfirmResponse.toAmino(message)
     };
   },
@@ -1968,7 +1968,7 @@ function createBaseMsgChannelCloseInitResponse(): MsgChannelCloseInitResponse {
  */
 export const MsgChannelCloseInitResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgChannelCloseInitResponse",
-  aminoType: "cosmos-sdk/MsgChannelCloseInitResponse",
+  aminoType: "/ibc.core.channel.v1.MsgChannelCloseInitResponse",
   is(o: any): o is MsgChannelCloseInitResponse {
     return o && o.$typeUrl === MsgChannelCloseInitResponse.typeUrl;
   },
@@ -2012,7 +2012,7 @@ export const MsgChannelCloseInitResponse = {
   },
   toAminoMsg(message: MsgChannelCloseInitResponse): MsgChannelCloseInitResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgChannelCloseInitResponse",
+      type: "/ibc.core.channel.v1.MsgChannelCloseInitResponse",
       value: MsgChannelCloseInitResponse.toAmino(message)
     };
   },
@@ -2186,7 +2186,7 @@ function createBaseMsgChannelCloseConfirmResponse(): MsgChannelCloseConfirmRespo
  */
 export const MsgChannelCloseConfirmResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgChannelCloseConfirmResponse",
-  aminoType: "cosmos-sdk/MsgChannelCloseConfirmResponse",
+  aminoType: "/ibc.core.channel.v1.MsgChannelCloseConfirmResponse",
   is(o: any): o is MsgChannelCloseConfirmResponse {
     return o && o.$typeUrl === MsgChannelCloseConfirmResponse.typeUrl;
   },
@@ -2230,7 +2230,7 @@ export const MsgChannelCloseConfirmResponse = {
   },
   toAminoMsg(message: MsgChannelCloseConfirmResponse): MsgChannelCloseConfirmResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgChannelCloseConfirmResponse",
+      type: "/ibc.core.channel.v1.MsgChannelCloseConfirmResponse",
       value: MsgChannelCloseConfirmResponse.toAmino(message)
     };
   },
@@ -2393,7 +2393,7 @@ function createBaseMsgRecvPacketResponse(): MsgRecvPacketResponse {
  */
 export const MsgRecvPacketResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgRecvPacketResponse",
-  aminoType: "cosmos-sdk/MsgRecvPacketResponse",
+  aminoType: "/ibc.core.channel.v1.MsgRecvPacketResponse",
   is(o: any): o is MsgRecvPacketResponse {
     return o && (o.$typeUrl === MsgRecvPacketResponse.typeUrl || isSet(o.result));
   },
@@ -2448,7 +2448,7 @@ export const MsgRecvPacketResponse = {
   },
   toAminoMsg(message: MsgRecvPacketResponse): MsgRecvPacketResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRecvPacketResponse",
+      type: "/ibc.core.channel.v1.MsgRecvPacketResponse",
       value: MsgRecvPacketResponse.toAmino(message)
     };
   },
@@ -2623,7 +2623,7 @@ function createBaseMsgTimeoutResponse(): MsgTimeoutResponse {
  */
 export const MsgTimeoutResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgTimeoutResponse",
-  aminoType: "cosmos-sdk/MsgTimeoutResponse",
+  aminoType: "/ibc.core.channel.v1.MsgTimeoutResponse",
   is(o: any): o is MsgTimeoutResponse {
     return o && (o.$typeUrl === MsgTimeoutResponse.typeUrl || isSet(o.result));
   },
@@ -2678,7 +2678,7 @@ export const MsgTimeoutResponse = {
   },
   toAminoMsg(message: MsgTimeoutResponse): MsgTimeoutResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgTimeoutResponse",
+      type: "/ibc.core.channel.v1.MsgTimeoutResponse",
       value: MsgTimeoutResponse.toAmino(message)
     };
   },
@@ -2865,7 +2865,7 @@ function createBaseMsgTimeoutOnCloseResponse(): MsgTimeoutOnCloseResponse {
  */
 export const MsgTimeoutOnCloseResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgTimeoutOnCloseResponse",
-  aminoType: "cosmos-sdk/MsgTimeoutOnCloseResponse",
+  aminoType: "/ibc.core.channel.v1.MsgTimeoutOnCloseResponse",
   is(o: any): o is MsgTimeoutOnCloseResponse {
     return o && (o.$typeUrl === MsgTimeoutOnCloseResponse.typeUrl || isSet(o.result));
   },
@@ -2920,7 +2920,7 @@ export const MsgTimeoutOnCloseResponse = {
   },
   toAminoMsg(message: MsgTimeoutOnCloseResponse): MsgTimeoutOnCloseResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgTimeoutOnCloseResponse",
+      type: "/ibc.core.channel.v1.MsgTimeoutOnCloseResponse",
       value: MsgTimeoutOnCloseResponse.toAmino(message)
     };
   },
@@ -3095,7 +3095,7 @@ function createBaseMsgAcknowledgementResponse(): MsgAcknowledgementResponse {
  */
 export const MsgAcknowledgementResponse = {
   typeUrl: "/ibc.core.channel.v1.MsgAcknowledgementResponse",
-  aminoType: "cosmos-sdk/MsgAcknowledgementResponse",
+  aminoType: "/ibc.core.channel.v1.MsgAcknowledgementResponse",
   is(o: any): o is MsgAcknowledgementResponse {
     return o && (o.$typeUrl === MsgAcknowledgementResponse.typeUrl || isSet(o.result));
   },
@@ -3150,7 +3150,7 @@ export const MsgAcknowledgementResponse = {
   },
   toAminoMsg(message: MsgAcknowledgementResponse): MsgAcknowledgementResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgAcknowledgementResponse",
+      type: "/ibc.core.channel.v1.MsgAcknowledgementResponse",
       value: MsgAcknowledgementResponse.toAmino(message)
     };
   },

@@ -41,7 +41,7 @@ function createBaseModule(): Module {
  */
 export const Module = {
   typeUrl: "/cosmos.genutil.module.v1.Module",
-  aminoType: "cosmos-sdk/Module",
+  aminoType: "/cosmos.genutil.module.v1.Module",
   is(o: any): o is Module {
     return o && o.$typeUrl === Module.typeUrl;
   },
@@ -85,7 +85,7 @@ export const Module = {
   },
   toAminoMsg(message: Module): ModuleAminoMsg {
     return {
-      type: "cosmos-sdk/Module",
+      type: "/cosmos.genutil.module.v1.Module",
       value: Module.toAmino(message)
     };
   },

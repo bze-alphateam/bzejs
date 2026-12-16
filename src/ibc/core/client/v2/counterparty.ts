@@ -66,7 +66,7 @@ function createBaseCounterpartyInfo(): CounterpartyInfo {
  */
 export const CounterpartyInfo = {
   typeUrl: "/ibc.core.client.v2.CounterpartyInfo",
-  aminoType: "cosmos-sdk/CounterpartyInfo",
+  aminoType: "/ibc.core.client.v2.CounterpartyInfo",
   is(o: any): o is CounterpartyInfo {
     return o && (o.$typeUrl === CounterpartyInfo.typeUrl || Array.isArray(o.merklePrefix) && (!o.merklePrefix.length || o.merklePrefix[0] instanceof Uint8Array || typeof o.merklePrefix[0] === "string") && typeof o.clientId === "string");
   },
@@ -130,7 +130,7 @@ export const CounterpartyInfo = {
   },
   toAminoMsg(message: CounterpartyInfo): CounterpartyInfoAminoMsg {
     return {
-      type: "cosmos-sdk/CounterpartyInfo",
+      type: "/ibc.core.client.v2.CounterpartyInfo",
       value: CounterpartyInfo.toAmino(message)
     };
   },

@@ -395,7 +395,7 @@ function createBaseMsgRegisterInterchainAccountResponse(): MsgRegisterInterchain
  */
 export const MsgRegisterInterchainAccountResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccountResponse",
-  aminoType: "cosmos-sdk/MsgRegisterInterchainAccountResponse",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccountResponse",
   is(o: any): o is MsgRegisterInterchainAccountResponse {
     return o && (o.$typeUrl === MsgRegisterInterchainAccountResponse.typeUrl || typeof o.channelId === "string" && typeof o.portId === "string");
   },
@@ -461,7 +461,7 @@ export const MsgRegisterInterchainAccountResponse = {
   },
   toAminoMsg(message: MsgRegisterInterchainAccountResponse): MsgRegisterInterchainAccountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgRegisterInterchainAccountResponse",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgRegisterInterchainAccountResponse",
       value: MsgRegisterInterchainAccountResponse.toAmino(message)
     };
   },
@@ -623,7 +623,7 @@ function createBaseMsgSendTxResponse(): MsgSendTxResponse {
  */
 export const MsgSendTxResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTxResponse",
-  aminoType: "cosmos-sdk/MsgSendTxResponse",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTxResponse",
   is(o: any): o is MsgSendTxResponse {
     return o && (o.$typeUrl === MsgSendTxResponse.typeUrl || typeof o.sequence === "bigint");
   },
@@ -678,7 +678,7 @@ export const MsgSendTxResponse = {
   },
   toAminoMsg(message: MsgSendTxResponse): MsgSendTxResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgSendTxResponse",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgSendTxResponse",
       value: MsgSendTxResponse.toAmino(message)
     };
   },
@@ -814,7 +814,7 @@ function createBaseMsgUpdateParamsResponse(): MsgUpdateParamsResponse {
  */
 export const MsgUpdateParamsResponse = {
   typeUrl: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParamsResponse",
-  aminoType: "cosmos-sdk/MsgUpdateParamsResponse",
+  aminoType: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParamsResponse",
   is(o: any): o is MsgUpdateParamsResponse {
     return o && o.$typeUrl === MsgUpdateParamsResponse.typeUrl;
   },
@@ -858,7 +858,7 @@ export const MsgUpdateParamsResponse = {
   },
   toAminoMsg(message: MsgUpdateParamsResponse): MsgUpdateParamsResponseAminoMsg {
     return {
-      type: "cosmos-sdk/MsgUpdateParamsResponse",
+      type: "/ibc.applications.interchain_accounts.controller.v1.MsgUpdateParamsResponse",
       value: MsgUpdateParamsResponse.toAmino(message)
     };
   },

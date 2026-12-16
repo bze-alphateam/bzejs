@@ -238,7 +238,7 @@ function createBaseRecord(): Record {
  */
 export const Record = {
   typeUrl: "/cosmos.crypto.keyring.v1.Record",
-  aminoType: "cosmos-sdk/Record",
+  aminoType: "/cosmos.crypto.keyring.v1.Record",
   is(o: any): o is Record {
     return o && (o.$typeUrl === Record.typeUrl || typeof o.name === "string");
   },
@@ -348,7 +348,7 @@ export const Record = {
   },
   toAminoMsg(message: Record): RecordAminoMsg {
     return {
-      type: "cosmos-sdk/Record",
+      type: "/cosmos.crypto.keyring.v1.Record",
       value: Record.toAmino(message)
     };
   },
@@ -390,7 +390,7 @@ function createBaseRecord_Local(): Record_Local {
  */
 export const Record_Local = {
   typeUrl: "/cosmos.crypto.keyring.v1.Local",
-  aminoType: "cosmos-sdk/Local",
+  aminoType: "/cosmos.crypto.keyring.v1.Local",
   is(o: any): o is Record_Local {
     return o && o.$typeUrl === Record_Local.typeUrl;
   },
@@ -445,7 +445,7 @@ export const Record_Local = {
   },
   toAminoMsg(message: Record_Local): Record_LocalAminoMsg {
     return {
-      type: "cosmos-sdk/Local",
+      type: "/cosmos.crypto.keyring.v1.Local",
       value: Record_Local.toAmino(message)
     };
   },
@@ -478,7 +478,7 @@ function createBaseRecord_Ledger(): Record_Ledger {
  */
 export const Record_Ledger = {
   typeUrl: "/cosmos.crypto.keyring.v1.Ledger",
-  aminoType: "cosmos-sdk/Ledger",
+  aminoType: "/cosmos.crypto.keyring.v1.Ledger",
   is(o: any): o is Record_Ledger {
     return o && o.$typeUrl === Record_Ledger.typeUrl;
   },
@@ -533,7 +533,7 @@ export const Record_Ledger = {
   },
   toAminoMsg(message: Record_Ledger): Record_LedgerAminoMsg {
     return {
-      type: "cosmos-sdk/Ledger",
+      type: "/cosmos.crypto.keyring.v1.Ledger",
       value: Record_Ledger.toAmino(message)
     };
   },
@@ -569,7 +569,7 @@ function createBaseRecord_Multi(): Record_Multi {
  */
 export const Record_Multi = {
   typeUrl: "/cosmos.crypto.keyring.v1.Multi",
-  aminoType: "cosmos-sdk/Multi",
+  aminoType: "/cosmos.crypto.keyring.v1.Multi",
   is(o: any): o is Record_Multi {
     return o && o.$typeUrl === Record_Multi.typeUrl;
   },
@@ -613,7 +613,7 @@ export const Record_Multi = {
   },
   toAminoMsg(message: Record_Multi): Record_MultiAminoMsg {
     return {
-      type: "cosmos-sdk/Multi",
+      type: "/cosmos.crypto.keyring.v1.Multi",
       value: Record_Multi.toAmino(message)
     };
   },
@@ -644,7 +644,7 @@ function createBaseRecord_Offline(): Record_Offline {
  */
 export const Record_Offline = {
   typeUrl: "/cosmos.crypto.keyring.v1.Offline",
-  aminoType: "cosmos-sdk/Offline",
+  aminoType: "/cosmos.crypto.keyring.v1.Offline",
   is(o: any): o is Record_Offline {
     return o && o.$typeUrl === Record_Offline.typeUrl;
   },
@@ -688,7 +688,7 @@ export const Record_Offline = {
   },
   toAminoMsg(message: Record_Offline): Record_OfflineAminoMsg {
     return {
-      type: "cosmos-sdk/Offline",
+      type: "/cosmos.crypto.keyring.v1.Offline",
       value: Record_Offline.toAmino(message)
     };
   },

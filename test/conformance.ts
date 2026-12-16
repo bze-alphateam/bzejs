@@ -10,10 +10,17 @@ import { describe, it } from 'node:test';
 
 import { makeSignDoc, serializeSignDoc } from '@interchainjs/amino';
 import { AminoSigner } from '@interchainjs/cosmos';
+import { decodePubkey } from '@interchainjs/pubkey';
 
 import { GlobalDecoderRegistry } from '../src';
 import { Any } from '../src/google/protobuf/any';
 import { MsgExec } from '../src/cosmos/authz/v1beta1/tx';
+import { BaseAccount } from '../src/cosmos/auth/v1beta1/auth';
+import { PubKey as Ed25519PubKey } from '../src/cosmos/crypto/ed25519/keys';
+import { LegacyAminoPubKey } from '../src/cosmos/crypto/multisig/keys';
+import { PubKey as Secp256k1PubKey } from '../src/cosmos/crypto/secp256k1/keys';
+import { MsgCreateClient, MsgUpdateClient } from '../src/ibc/core/client/v1/tx';
+import { ClientState, ConsensusState, Header } from '../src/ibc/lightclients/tendermint/v1/tendermint';
 
 export interface FixtureCase {
   name: string;
@@ -197,6 +204,92 @@ export function conformanceSuites(mode: string): void {
     it('of an unknown type cannot be signed', () => {
       const exec = { grantee: 'bze1v9skzctpv9skzctpv9skzctpv9skzctprx5np2', msgs: [{ typeUrl: '/unknown.v1.MsgNope', value: new Uint8Array([10, 1, 97]) }] };
       assert.throws(() => MsgExec.toAminoMsg(exec as any), /No amino codec for the packed message \/unknown\.v1\.MsgNope/);
+    });
+  });
+
+  describe(`${mode}: packed public keys`, () => {
+    // the chain writes key types with amino.message_encoding: a single key as the base64 of its
+    // bytes (key_field), a multisig as {pubkeys, threshold as a string} (threshold_string);
+    // decodePubkey, the converter MsgCreateValidator uses, is the independent reference
+    const b64 = (bytes: Uint8Array) => Buffer.from(bytes).toString('base64');
+    const secpKey = (fill: number) => Uint8Array.from([2, ...new Array(32).fill(fill)]);
+    const secpAny = (key: Uint8Array) => ({ typeUrl: Secp256k1PubKey.typeUrl, value: Secp256k1PubKey.encode({ key }).finish() });
+    const roundTrip = (any: { typeUrl: string; value: Uint8Array }) => {
+      const back = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(GlobalDecoderRegistry.toAminoMsg(any)));
+      assert.equal(back.typeUrl, any.typeUrl);
+      assert.deepEqual(Buffer.from(back.value), Buffer.from(any.value));
+    };
+
+    it('secp256k1', () => {
+      const key = secpKey(7);
+      const any = secpAny(key);
+      const want = { type: 'tendermint/PubKeySecp256k1', value: b64(key) };
+      assert.deepEqual(GlobalDecoderRegistry.toAminoMsg(any), want);
+      assert.deepEqual(decodePubkey(any), want);
+      roundTrip(any);
+      const account = { address: 'bze1v9skzctpv9skzctpv9skzctpv9skzctprx5np2', pubKey: any, accountNumber: 4n, sequence: 2n };
+      assert.deepEqual(BaseAccount.toAmino(account).public_key, want);
+      assert.deepEqual(Buffer.from(BaseAccount.encode(BaseAccount.fromAmino(BaseAccount.toAmino(account))).finish()),
+        Buffer.from(BaseAccount.encode(account).finish()));
+    });
+
+    it('ed25519, as in the MsgCreateValidator fixture', () => {
+      const fixture = cases.find((c) => c.type_url === '/cosmos.staking.v1beta1.MsgCreateValidator');
+      assert.ok(fixture, 'no MsgCreateValidator fixture');
+      const want = (fixture.amino_msg.value as any).pubkey;
+      assert.equal(want.type, 'tendermint/PubKeyEd25519');
+      const any = { typeUrl: Ed25519PubKey.typeUrl, value: Ed25519PubKey.encode({ key: Buffer.from(want.value, 'base64') }).finish() };
+      assert.deepEqual(GlobalDecoderRegistry.toAminoMsg(any), want);
+      assert.deepEqual(decodePubkey(any), want);
+      roundTrip(any);
+    });
+
+    it('multisig', () => {
+      const keys = [secpKey(1), secpKey(3)];
+      const any = {
+        typeUrl: LegacyAminoPubKey.typeUrl,
+        value: LegacyAminoPubKey.encode({ threshold: 2, publicKeys: keys.map(secpAny) }).finish(),
+      };
+      const want = {
+        type: 'tendermint/PubKeyMultisigThreshold',
+        value: { pubkeys: keys.map((k) => ({ type: 'tendermint/PubKeySecp256k1', value: b64(k) })), threshold: '2' },
+      };
+      assert.deepEqual(GlobalDecoderRegistry.toAminoMsg(any), want);
+      assert.deepEqual(decodePubkey(any), want);
+      roundTrip(any);
+    });
+  });
+
+  describe(`${mode}: packed IBC client types`, () => {
+    // a plain google.protobuf.Any is written as {type, value}: the amino.name of the packed
+    // message, or its type URL when it has none, as for every packed message
+    // packed as the chain re-encodes them: decode() sets every non-nullable sub-message, so the
+    // bytes include the empty ones fromAmino restores
+    const pack = (codec: any, value: unknown) => ({ typeUrl: codec.typeUrl, value: codec.encode(codec.decode(codec.encode(value).finish())).finish() });
+    const signer = 'bze1v9skzctpv9skzctpv9skzctpv9skzctprx5np2';
+    const clientState = ClientState.fromPartial({ chainId: 'beezee-1', trustLevel: { numerator: 1n, denominator: 3n }, latestHeight: { revisionNumber: 1n, revisionHeight: 42n } });
+    const consensusState = ConsensusState.fromPartial({ timestamp: new Date('2026-01-02T03:04:05Z'), root: { hash: new Uint8Array([1, 2, 3]) }, nextValidatorsHash: new Uint8Array([4, 5]) });
+    const header = Header.fromPartial({ trustedHeight: { revisionNumber: 1n, revisionHeight: 41n } });
+    const sameBytes = (codec: any, msg: unknown) => assert.deepEqual(
+      Buffer.from(codec.encode(codec.fromAminoMsg(codec.toAminoMsg(msg))).finish()), Buffer.from(codec.encode(msg).finish()));
+
+    it('MsgCreateClient client_state and consensus_state', () => {
+      const msg = { clientState: pack(ClientState, clientState), consensusState: pack(ConsensusState, consensusState), signer };
+      const amino = MsgCreateClient.toAmino(msg);
+      assert.deepEqual(amino.client_state, { type: '/ibc.lightclients.tendermint.v1.ClientState', value: ClientState.toAmino(clientState) });
+      assert.deepEqual(amino.consensus_state, { type: '/ibc.lightclients.tendermint.v1.ConsensusState', value: ConsensusState.toAmino(consensusState) });
+      sameBytes(MsgCreateClient, msg);
+    });
+
+    it('MsgUpdateClient client_message', () => {
+      const msg = { clientId: '07-tendermint-0', clientMessage: pack(Header, header), signer };
+      assert.deepEqual(MsgUpdateClient.toAmino(msg).client_message, { type: '/ibc.lightclients.tendermint.v1.Header', value: Header.toAmino(header) });
+      sameBytes(MsgUpdateClient, msg);
+    });
+
+    it('of an unknown type cannot be signed', () => {
+      const msg = { clientState: { typeUrl: '/unknown.v1.ClientState', value: new Uint8Array([10, 1, 97]) }, signer };
+      assert.throws(() => MsgCreateClient.toAminoMsg(msg as any), /No amino codec for the packed message \/unknown\.v1\.ClientState/);
     });
   });
 

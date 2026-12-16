@@ -76,7 +76,7 @@ function createBaseQueryGetCountRequest(): QueryGetCountRequest {
  */
 export const QueryGetCountRequest = {
   typeUrl: "/cosmos.counter.v1.QueryGetCountRequest",
-  aminoType: "cosmos-sdk/QueryGetCountRequest",
+  aminoType: "/cosmos.counter.v1.QueryGetCountRequest",
   is(o: any): o is QueryGetCountRequest {
     return o && o.$typeUrl === QueryGetCountRequest.typeUrl;
   },
@@ -120,7 +120,7 @@ export const QueryGetCountRequest = {
   },
   toAminoMsg(message: QueryGetCountRequest): QueryGetCountRequestAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGetCountRequest",
+      type: "/cosmos.counter.v1.QueryGetCountRequest",
       value: QueryGetCountRequest.toAmino(message)
     };
   },
@@ -153,7 +153,7 @@ function createBaseQueryGetCountResponse(): QueryGetCountResponse {
  */
 export const QueryGetCountResponse = {
   typeUrl: "/cosmos.counter.v1.QueryGetCountResponse",
-  aminoType: "cosmos-sdk/QueryGetCountResponse",
+  aminoType: "/cosmos.counter.v1.QueryGetCountResponse",
   is(o: any): o is QueryGetCountResponse {
     return o && (o.$typeUrl === QueryGetCountResponse.typeUrl || typeof o.totalCount === "bigint");
   },
@@ -208,7 +208,7 @@ export const QueryGetCountResponse = {
   },
   toAminoMsg(message: QueryGetCountResponse): QueryGetCountResponseAminoMsg {
     return {
-      type: "cosmos-sdk/QueryGetCountResponse",
+      type: "/cosmos.counter.v1.QueryGetCountResponse",
       value: QueryGetCountResponse.toAmino(message)
     };
   },

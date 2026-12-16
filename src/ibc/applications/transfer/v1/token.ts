@@ -153,7 +153,7 @@ function createBaseToken(): Token {
  */
 export const Token = {
   typeUrl: "/ibc.applications.transfer.v1.Token",
-  aminoType: "cosmos-sdk/Token",
+  aminoType: "/ibc.applications.transfer.v1.Token",
   is(o: any): o is Token {
     return o && (o.$typeUrl === Token.typeUrl || Denom.is(o.denom) && typeof o.amount === "string");
   },
@@ -219,7 +219,7 @@ export const Token = {
   },
   toAminoMsg(message: Token): TokenAminoMsg {
     return {
-      type: "cosmos-sdk/Token",
+      type: "/ibc.applications.transfer.v1.Token",
       value: Token.toAmino(message)
     };
   },
@@ -258,7 +258,7 @@ function createBaseDenom(): Denom {
  */
 export const Denom = {
   typeUrl: "/ibc.applications.transfer.v1.Denom",
-  aminoType: "cosmos-sdk/Denom",
+  aminoType: "/ibc.applications.transfer.v1.Denom",
   is(o: any): o is Denom {
     return o && (o.$typeUrl === Denom.typeUrl || typeof o.base === "string" && Array.isArray(o.trace) && (!o.trace.length || Hop.is(o.trace[0])));
   },
@@ -322,7 +322,7 @@ export const Denom = {
   },
   toAminoMsg(message: Denom): DenomAminoMsg {
     return {
-      type: "cosmos-sdk/Denom",
+      type: "/ibc.applications.transfer.v1.Denom",
       value: Denom.toAmino(message)
     };
   },
@@ -361,7 +361,7 @@ function createBaseHop(): Hop {
  */
 export const Hop = {
   typeUrl: "/ibc.applications.transfer.v1.Hop",
-  aminoType: "cosmos-sdk/Hop",
+  aminoType: "/ibc.applications.transfer.v1.Hop",
   is(o: any): o is Hop {
     return o && (o.$typeUrl === Hop.typeUrl || typeof o.portId === "string" && typeof o.channelId === "string");
   },
@@ -427,7 +427,7 @@ export const Hop = {
   },
   toAminoMsg(message: Hop): HopAminoMsg {
     return {
-      type: "cosmos-sdk/Hop",
+      type: "/ibc.applications.transfer.v1.Hop",
       value: Hop.toAmino(message)
     };
   },

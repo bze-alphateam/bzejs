@@ -190,7 +190,7 @@ function createBaseCoin(): Coin {
  */
 export const Coin = {
   typeUrl: "/cosmos.base.v1beta1.Coin",
-  aminoType: "cosmos-sdk/Coin",
+  aminoType: "/cosmos.base.v1beta1.Coin",
   is(o: any): o is Coin {
     return o && (o.$typeUrl === Coin.typeUrl || typeof o.denom === "string" && typeof o.amount === "string");
   },
@@ -256,7 +256,7 @@ export const Coin = {
   },
   toAminoMsg(message: Coin): CoinAminoMsg {
     return {
-      type: "cosmos-sdk/Coin",
+      type: "/cosmos.base.v1beta1.Coin",
       value: Coin.toAmino(message)
     };
   },
@@ -293,7 +293,7 @@ function createBaseDecCoin(): DecCoin {
  */
 export const DecCoin = {
   typeUrl: "/cosmos.base.v1beta1.DecCoin",
-  aminoType: "cosmos-sdk/DecCoin",
+  aminoType: "/cosmos.base.v1beta1.DecCoin",
   is(o: any): o is DecCoin {
     return o && (o.$typeUrl === DecCoin.typeUrl || typeof o.denom === "string" && typeof o.amount === "string");
   },
@@ -359,7 +359,7 @@ export const DecCoin = {
   },
   toAminoMsg(message: DecCoin): DecCoinAminoMsg {
     return {
-      type: "cosmos-sdk/DecCoin",
+      type: "/cosmos.base.v1beta1.DecCoin",
       value: DecCoin.toAmino(message)
     };
   },
@@ -393,7 +393,7 @@ function createBaseIntProto(): IntProto {
  */
 export const IntProto = {
   typeUrl: "/cosmos.base.v1beta1.IntProto",
-  aminoType: "cosmos-sdk/IntProto",
+  aminoType: "/cosmos.base.v1beta1.IntProto",
   is(o: any): o is IntProto {
     return o && (o.$typeUrl === IntProto.typeUrl || typeof o.int === "string");
   },
@@ -448,7 +448,7 @@ export const IntProto = {
   },
   toAminoMsg(message: IntProto): IntProtoAminoMsg {
     return {
-      type: "cosmos-sdk/IntProto",
+      type: "/cosmos.base.v1beta1.IntProto",
       value: IntProto.toAmino(message)
     };
   },
@@ -482,7 +482,7 @@ function createBaseDecProto(): DecProto {
  */
 export const DecProto = {
   typeUrl: "/cosmos.base.v1beta1.DecProto",
-  aminoType: "cosmos-sdk/DecProto",
+  aminoType: "/cosmos.base.v1beta1.DecProto",
   is(o: any): o is DecProto {
     return o && (o.$typeUrl === DecProto.typeUrl || typeof o.dec === "string");
   },
@@ -537,7 +537,7 @@ export const DecProto = {
   },
   toAminoMsg(message: DecProto): DecProtoAminoMsg {
     return {
-      type: "cosmos-sdk/DecProto",
+      type: "/cosmos.base.v1beta1.DecProto",
       value: DecProto.toAmino(message)
     };
   },

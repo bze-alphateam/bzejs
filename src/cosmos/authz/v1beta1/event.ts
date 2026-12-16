@@ -134,7 +134,7 @@ function createBaseEventGrant(): EventGrant {
  */
 export const EventGrant = {
   typeUrl: "/cosmos.authz.v1beta1.EventGrant",
-  aminoType: "cosmos-sdk/EventGrant",
+  aminoType: "/cosmos.authz.v1beta1.EventGrant",
   is(o: any): o is EventGrant {
     return o && (o.$typeUrl === EventGrant.typeUrl || typeof o.msgTypeUrl === "string" && typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -211,7 +211,7 @@ export const EventGrant = {
   },
   toAminoMsg(message: EventGrant): EventGrantAminoMsg {
     return {
-      type: "cosmos-sdk/EventGrant",
+      type: "/cosmos.authz.v1beta1.EventGrant",
       value: EventGrant.toAmino(message)
     };
   },
@@ -246,7 +246,7 @@ function createBaseEventRevoke(): EventRevoke {
  */
 export const EventRevoke = {
   typeUrl: "/cosmos.authz.v1beta1.EventRevoke",
-  aminoType: "cosmos-sdk/EventRevoke",
+  aminoType: "/cosmos.authz.v1beta1.EventRevoke",
   is(o: any): o is EventRevoke {
     return o && (o.$typeUrl === EventRevoke.typeUrl || typeof o.msgTypeUrl === "string" && typeof o.granter === "string" && typeof o.grantee === "string");
   },
@@ -323,7 +323,7 @@ export const EventRevoke = {
   },
   toAminoMsg(message: EventRevoke): EventRevokeAminoMsg {
     return {
-      type: "cosmos-sdk/EventRevoke",
+      type: "/cosmos.authz.v1beta1.EventRevoke",
       value: EventRevoke.toAmino(message)
     };
   },

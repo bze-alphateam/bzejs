@@ -222,7 +222,7 @@ function createBaseParamChange(): ParamChange {
  */
 export const ParamChange = {
   typeUrl: "/cosmos.params.v1beta1.ParamChange",
-  aminoType: "cosmos-sdk/ParamChange",
+  aminoType: "/cosmos.params.v1beta1.ParamChange",
   is(o: any): o is ParamChange {
     return o && (o.$typeUrl === ParamChange.typeUrl || typeof o.subspace === "string" && typeof o.key === "string" && typeof o.value === "string");
   },
@@ -299,7 +299,7 @@ export const ParamChange = {
   },
   toAminoMsg(message: ParamChange): ParamChangeAminoMsg {
     return {
-      type: "cosmos-sdk/ParamChange",
+      type: "/cosmos.params.v1beta1.ParamChange",
       value: ParamChange.toAmino(message)
     };
   },
