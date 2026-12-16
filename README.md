@@ -54,9 +54,11 @@ the JSON the chain signs in `SIGN_MODE_LEGACY_AMINO_JSON`. Never edit `src/` by 
 
 `test/fixtures/amino/` holds the sign docs the chain itself builds for every message it can sign
 in amino JSON (`app/testdata/amino-json/` in [bze-alphateam/bze](https://github.com/bze-alphateam/bze));
-`source.json` records the commit they came from. `npm test` checks every case: `toAminoMsg` of the
-decoded message, the full sign doc byte for byte, the sign doc an offline amino signer (Keplr, Leap)
-receives from the interchainjs amino signer, and the `fromAmino` round trip.
+`source.json` records the commit they came from and the case count. `npm test` checks every case, both
+right after import and after `registerTypeUrl()`: `toAminoMsg` of the decoded message, the full sign doc
+byte for byte, the sign doc an offline amino signer (Keplr, Leap) receives from the interchainjs amino
+signer, and that `fromAmino` gives back the chain's protobuf bytes. It also fails when a `bze` message
+has no fixture case, so stale fixtures are caught after a chain release.
 
 After a chain release (or any change to the chain's protos), refresh them from a local checkout
 of the chain repo and regenerate:

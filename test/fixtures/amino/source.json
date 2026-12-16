@@ -3,5 +3,6 @@
   "ref": "origin/test/amino-conformance-fixtures",
   "commit": "e42e8cecf075c81e47ee31aee4b8b29a33fe6b68",
   "committed_at": "2026-12-15T23:54:33Z",
-  "path": "app/testdata/amino-json"
+  "path": "app/testdata/amino-json",
+  "cases": 325
 }

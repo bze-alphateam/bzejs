@@ -27,12 +27,16 @@ for (const file of FILES) {
   writeFileSync(join(outDir, file), git('show', `${commit}:${FIXTURE_DIR}/${file}`), 'utf8');
 }
 const committedAt = git('show', '-s', '--format=%cI', commit).trim();
+const { cases } = JSON.parse(git('show', `${commit}:${FIXTURE_DIR}/sign_docs.json`));
+if (!Array.isArray(cases) || cases.length === 0) throw new Error(`no cases in ${FIXTURE_DIR}/sign_docs.json at ${commit}`);
 const source = {
   repository: 'https://github.com/bze-alphateam/bze',
   ref,
   commit,
   committed_at: committedAt,
   path: FIXTURE_DIR,
+  // the test checks this, so a truncated or hand-edited sign_docs.json fails
+  cases: cases.length,
 };
 writeFileSync(join(outDir, 'source.json'), `${JSON.stringify(source, null, 2)}\n`, 'utf8');
 console.log(`amino fixtures updated from ${source.repository} @ ${commit} (${ref})`);

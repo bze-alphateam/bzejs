@@ -1,6 +1,6 @@
 {
   "name": "@bze/bzejs",
-  "version": "4.0.2",
+  "version": "4.1.0",
   "author": "faneaatiku <alphateam@getbze.com>",
   "description": "BeeZee JS library",
   "main": "dist/index.js",
@@ -69,11 +69,9 @@
     "axios": "1.21.1"
   },
   "devDependencies": {
-    "@cosmology/proto-parser": "2.2.0",
     "@hyperweb/telescope": "^2.2.1",
     "@interchainjs/amino": "1.21.0",
     "@types/node": "^22.14.1",
-    "fast-json-patch": "3.1.1",
     "rimraf": "^6.0.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.3"

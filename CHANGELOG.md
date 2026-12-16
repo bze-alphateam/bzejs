@@ -1,23 +1,28 @@
 # Changelog
 
-## v4.0.2
+## v4.1.0
 
-Amino JSON signing (`SIGN_MODE_LEGACY_AMINO_JSON`, used by Ledger and by amino-only wallets) now produces exactly the sign doc the chain verifies, for every message type of **BZE v8.3.0**. The protobuf files did not change.
+Amino JSON signing (`SIGN_MODE_LEGACY_AMINO_JSON`, used by Ledger and by amino-only wallets) now produces exactly the sign doc the chain verifies, for every message type of **BZE v8.3.0**. The protobuf files did not change. A minor release because some generated names and types change (see Behaviour changes).
+
+### Behaviour changes
+
+- **54 `aminoType` strings changed.** Messages and `Any`-packed types without an `amino.name` now use their type URL, as the chain does: `MsgResetCircuitBreaker`, gov v1 `MsgCancelProposal`, the IBC core / transfer / interchain-accounts / wasm-client messages, the circuit and protocolpool messages, feegrant `MsgPruneAllowances`, bank `Input`, `TransferAuthorization`, `CommunityPoolSpendProposal`, ... (for example `cosmos-sdk/MsgResetCircuitBreaker` is now `/cosmos.circuit.v1.MsgResetCircuitBreaker`). `MsgWithdrawValidatorCommission` is now `cosmos-sdk/MsgWithdrawValCommission`. Code that compares or maps these strings must use the new values.
+- **Four `Params` types changed (TypeScript break).** `bze.tokenfactory.MsgUpdateParams.params`, `ibc.applications.transfer.v1.MsgUpdateParams.params`, `ibc.core.connection.v1.MsgUpdateParams.params` and `QueryConnectionParamsResponse.params` now have their own module's `Params` type; before, telescope gave them the `Params` of another imported package, so these messages could not be encoded or decoded correctly.
+- **Every generated type registers at import.** Importing a module adds its types to a new amino codec table (`GlobalDecoderRegistry.getAminoCodec(typeUrl)`, `registerAminoCodec`); the main decoder registry is unchanged (`Any` at load, more after `registerTypeUrl()`), so `decode()` still leaves nested messages packed.
+- **A packed message of an unknown type now throws** in `toAmino` / `toAminoMsg` (`No amino codec for the packed message <typeUrl>`) instead of being written as raw bytes, which the chain would reject.
+- **`fromAmino` of nested values:** nested messages come back packed (`{ typeUrl, value }`), interface implementations (authorizations, allowances, proposal content) decoded with their `$typeUrl`, whether or not `registerTypeUrl()` was called. Both shapes encode directly and through `fromPartial`.
 
 ### Fixes
 
 - **Decimals:** `LegacyDec` fields with the `cosmos.Dec` scalar (rates, fees, quorums, price drifts, `DecCoin.amount`, staking commission rates) are written with 18 decimals (`"0.010000000000000000"`) instead of their raw integer form; an unset one is `"0.000000000000000000"`. `LegacyDec` fields without the scalar keep the raw integer form, and `fromAmino` now reads it back into the decimal string.
 - **Omitted and zero values** follow the chain: an empty list is left out (or written as `null` / `[]` when the field has `amino.dont_omitempty` / `legacy_coins`), a non-nullable sub-message is always written (`{}` when empty), a non-nullable `Int` is `"0"` when unset, and zero scalars are left out unless the field has `amino.dont_omitempty`.
 - **`MsgTransfer.timeout_height`** is always written, as `{}` when unset; the zero revision fields of an IBC `Height` are left out.
-- **Nested messages** (`MsgExec.msgs`, the DAO's `MsgAdminExecute` / `MsgSubmitProposal`, gov v1 `MsgSubmitProposal.messages`) are converted through their own codecs when passed packed (`{ typeUrl, value }`, the form `decode()` returns); before, they were written as raw bytes or failed. `fromAmino` packs them again.
-- **Amino type names:** `MsgWithdrawValidatorCommission` is `cosmos-sdk/MsgWithdrawValCommission`; messages and `Any`-packed types without an `amino.name` (`MsgResetCircuitBreaker`, gov v1 `MsgCancelProposal`, the IBC, circuit and protocolpool messages, `TransferAuthorization`, `CommunityPoolSpendProposal`, ...) use their type URL as `aminoType`, as the chain does. Other types keep their previous names.
-- **Wrong `Params` type:** `bze.tokenfactory.MsgUpdateParams`, `ibc.applications.transfer.v1.MsgUpdateParams`, `ibc.core.connection.v1.MsgUpdateParams` and `QueryConnectionParamsResponse` now use their own module's `Params` (telescope picked the `Params` of another imported package).
+- **Nested messages** (`MsgExec.msgs`, the DAO's `MsgAdminExecute` / `MsgSubmitProposal`, gov v1 `MsgSubmitProposal.messages`) are converted through their own codecs when passed packed (`{ typeUrl, value }`, the form `decode()` returns); before, they were written as raw bytes or failed.
 
 ### Changes
 
-- Every generated type is registered at import: `GlobalDecoderRegistry.getAminoCodec(typeUrl)` returns the codec of any type, and the amino converters find nested messages without `registerTypeUrl()` calls.
 - New helper `legacyDecToAmino` in `@bze/bzejs/helpers`.
-- New amino conformance test (`npm test`, own CI workflow) that checks every message type against sign docs generated by the chain, including the sign doc an offline amino signer receives from the interchainjs amino signer; `npm run fixtures:amino -- <chain-ref>` refreshes the fixtures from the chain repo.
+- New amino conformance test (`npm test`, own CI workflow) that checks every message type against sign docs generated by the chain, with and without `registerTypeUrl()`: the amino JSON, the sign doc, the sign doc an offline amino signer receives from the interchainjs amino signer, the round trip to the chain's protobuf bytes, and that every bze message has a case. `npm run fixtures:amino -- <chain-ref>` refreshes the fixtures from the chain repo.
 
 ## v4.0.1
 

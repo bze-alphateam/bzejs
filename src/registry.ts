@@ -192,7 +192,10 @@ export class GlobalDecoderRegistry {
 
     const message = decoder.fromAminoMsg!(object);
 
-    if (GlobalDecoderRegistry.registry[decoder.typeUrl]) {
+    // an interface implementation (authorization, allowance, proposal content, ...) carries its
+    // $typeUrl and stays decoded, a message is packed as decode() leaves it; either way, whether
+    // or not registerTypeUrl() was called
+    if ((message as any)?.$typeUrl === decoder.typeUrl) {
       return message;
     }
 
@@ -206,11 +209,12 @@ export class GlobalDecoderRegistry {
     let decoder: TelescopeGeneratedCodec<any, any, any>;
     if (Any.is(object)) {
       decoder = GlobalDecoderRegistry.getAminoCodec(object.typeUrl);
-      data = decoder ? decoder.decode(object.value) : object;
 
       if (!decoder) {
-        return Any.toAmino(object) as any;
+        throw new Error(`No amino codec for the packed message ${object.typeUrl}`);
       }
+
+      data = decoder.decode(object.value);
     } else {
       data = object;
       decoder = getDecoderByInstance<T, unknown, Amino>(object);
@@ -223,11 +227,12 @@ export class GlobalDecoderRegistry {
     let decoder: TelescopeGeneratedCodec<any, any, any>;
     if (Any.is(object)) {
       decoder = GlobalDecoderRegistry.getAminoCodec(object.typeUrl);
-      data = decoder ? decoder.decode(object.value) : object;
 
       if (!decoder) {
-        return Any.toAmino(object) as any;
+        throw new Error(`No amino codec for the packed message ${object.typeUrl}`);
       }
+
+      data = decoder.decode(object.value);
     } else {
       data = object;
       decoder = getDecoderByInstance<T, unknown, Amino>(object);
@@ -253,4 +258,4 @@ function getDecoderByInstance<T = unknown, SDK = unknown, Amino = unknown>(
   return decoder;
 }
 
-GlobalDecoderRegistry.registerAminoCodec(Any.typeUrl, Any);
+GlobalDecoderRegistry.register(Any.typeUrl, Any);

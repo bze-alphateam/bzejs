@@ -93,6 +93,16 @@ function splitStatements(body: string): Stmt[] {
 const isAnyType = (f: ProtoField) => f.type === 'google.protobuf.Any' || f.type === 'Any';
 const isPlainAny = (f: ProtoField, st: string) => isAnyType(f) && /\bAny\.toAmino\(/.test(st);
 
+/**
+ * The chain refuses to encode an unset nullable message field that has (amino.dont_omitempty):
+ * no rule here can match it, so such a field stops codegen until one is written.
+ */
+function noNilWithDontOmit(f: ProtoField, where: string): void {
+  if (!f.repeated && dontOmit(f) && !nonNullable(f)) {
+    fail(`${where}: nullable message field with amino.dont_omitempty has no amino rule`);
+  }
+}
+
 /** The new toAmino statement of one field, or null to keep the generated one. */
 function toAminoStatement(msg: ProtoMessage, f: ProtoField, st: string): string | null {
   const m = `message.${f.camel}`;
@@ -104,6 +114,7 @@ function toAminoStatement(msg: ProtoMessage, f: ProtoField, st: string): string 
   if (isPlainAny(f, st)) st = st.replace(/\bAny\.toAmino\(/g, 'GlobalDecoderRegistry.toAminoMsg(');
   // packed messages and public keys keep their generated encoders
   if (/GlobalDecoderRegistry\.toAminoMsg\(|decodePubkey\(/.test(st)) {
+    noNilWithDontOmit(f, where);
     if (f.repeated) {
       const elem = /\.map\(e => (.+)\);\n/.exec(st)?.[1] ?? fail(`no element encoder in ${where}`);
       return assign(`${m}?.length ? ${m}.map(e => ${elem}) : ${unset(f, 'null')}`);
@@ -123,6 +134,7 @@ function toAminoStatement(msg: ProtoMessage, f: ProtoField, st: string): string 
 
   if (f.type === 'google.protobuf.Timestamp' || f.type === 'Timestamp') {
     const T = /(\w+)\.toAmino\(toTimestamp\(/.exec(st)?.[1] ?? fail(`no Timestamp encoder in ${where}:\n${st}`);
+    noNilWithDontOmit(f, where);
     // the zero time.Time of a non-nullable stdtime field
     if (alwaysSet(f)) return assign(`${T}.toAmino(toTimestamp(${m} ?? new Date(-62135596800000)))`);
     return assign(`${m} ? ${T}.toAmino(toTimestamp(${m})) : undefined`);
@@ -131,6 +143,7 @@ function toAminoStatement(msg: ProtoMessage, f: ProtoField, st: string): string 
   const sub = /(\w+)\.toAmino\(message\./.exec(st);
   if (sub) {
     const T = sub[1];
+    noNilWithDontOmit(f, where);
     if (alwaysSet(f)) return assign(`${T}.toAmino(${m} ?? ${T}.fromPartial({}))`);
     return assign(`${m} ? ${T}.toAmino(${m}) : undefined`);
   }
@@ -236,7 +249,17 @@ function fixPlainAnyFromAmino(file: string, content: string, messages: Map<strin
       const plain = f.repeated
         ? `message.${f.camel} = object.${f.orig}?.map(e => Any.fromAmino(e)) || [];`
         : `      message.${f.camel} = Any.fromAmino(object.${f.orig});`;
-      if (!fn.includes(plain)) continue; // accepts_interface fields already go through the registry
+      if (!fn.includes(plain)) {
+        // a field that accepts an interface is generated with the registry (or public key) converters already
+        const viaRegistry = f.repeated
+          ? `message.${f.camel} = object.${f.orig}?.map(e => GlobalDecoderRegistry.fromAminoMsg(e)) || [];`
+          : `      message.${f.camel} = GlobalDecoderRegistry.fromAminoMsg(object.${f.orig});`;
+        const pubkey = `      message.${f.camel} = encodePubkey(object.${f.orig});`;
+        if (f.options['(cosmos_proto.accepts_interface)'] === undefined || !(fn.includes(viaRegistry) || fn.includes(pubkey))) {
+          fail(`unexpected fromAmino of the Any field ${msg.fullName}.${f.orig} in ${file}`);
+        }
+        continue;
+      }
       const fixed = fn.replace(plain, f.repeated
         ? `message.${f.camel} = object.${f.orig}?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];`
         : `      message.${f.camel} = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.${f.orig}));`);
@@ -292,6 +315,9 @@ function patchRegistry(): void {
   const file = 'registry.ts';
   const path = join(srcDir, file);
   let c = readFileSync(path, 'utf8');
+  if (!/^GlobalDecoderRegistry\.register\(Any\.typeUrl, Any\);$/m.test(c)) {
+    fail(`${file} no longer registers Any in the main registry`);
+  }
   c = replaceOnce(c, file,
     `  static existingTypeUrls: string[] = [];
 `,
@@ -345,13 +371,16 @@ function patchRegistry(): void {
     }
 
     return GlobalDecoderRegistry.getAminoCodec<T, SDK, Amino>(typeUrl) ?? null;`);
-  // fromAminoMsg packs a message the main registry does not decode, the way decode() leaves it
+  // fromAminoMsg packs a message the way decode() leaves it
   c = replaceOnce(c, file,
     `    return decoder.fromAminoMsg!(object);
   }`,
     `    const message = decoder.fromAminoMsg!(object);
 
-    if (GlobalDecoderRegistry.registry[decoder.typeUrl]) {
+    // an interface implementation (authorization, allowance, proposal content, ...) carries its
+    // $typeUrl and stays decoded, a message is packed as decode() leaves it; either way, whether
+    // or not registerTypeUrl() was called
+    if ((message as any)?.$typeUrl === decoder.typeUrl) {
       return message;
     }
 
@@ -375,14 +404,15 @@ function patchRegistry(): void {
     }
 
     return decoder.${method}!(data);`;
-  // an Any of an unknown type keeps its packed form: { type: typeUrl, value: bytes }
+  // the chain signs a packed message as its own amino JSON: one bzejs does not know cannot be signed
   const anyBranchFixed = (method: string) => `    if (Any.is(object)) {
       decoder = GlobalDecoderRegistry.getAminoCodec(object.typeUrl);
-      data = decoder ? decoder.decode(object.value) : object;
 
       if (!decoder) {
-        return Any.toAmino(object) as any;
+        throw new Error(\`No amino codec for the packed message \${object.typeUrl}\`);
       }
+
+      data = decoder.decode(object.value);
     } else {
       data = object;
       decoder = getDecoderByInstance<T, unknown, Amino>(object);
@@ -471,9 +501,14 @@ export function patchAmino(): void {
       c = fixAminoTypes(file, c, messages);
       c = addHelperImport(file, c);
     }
-    const reg = registerAminoCodecs(file, c);
-    if (reg !== c) registered++;
-    c = reg;
+    // registry.ts keeps Any in the main registry, so the main registry holds at load exactly
+    // what it held before registerAllDecodersToGlobal (Any only); every other type goes to the
+    // amino codec table
+    if (file !== join(srcDir, 'registry.ts')) {
+      const reg = registerAminoCodecs(file, c);
+      if (reg !== c) registered++;
+      c = reg;
+    }
     if (c !== before) {
       writeFileSync(file, c, 'utf8');
       rewritten++;

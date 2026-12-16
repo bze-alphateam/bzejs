@@ -3,8 +3,15 @@
 // dont_omitempty, amino.encoding) the way the chain's aminojson encoder does.
 import { readdirSync, readFileSync, statSync } from 'fs';
 import { join, relative, sep } from 'path';
-import { parseProto } from '@cosmology/proto-parser';
-import { validate, Operation } from 'fast-json-patch';
+import { createRequire } from 'module';
+import type { Operation } from 'fast-json-patch';
+
+// the parser and the JSON patcher telescope itself runs, resolved through telescope's own
+// dependencies, so this file always reads protos exactly as the installed telescope does
+const telescopeRequire = createRequire(require.resolve('@hyperweb/telescope'));
+const parserRequire = createRequire(telescopeRequire.resolve('@cosmology/proto-parser'));
+const { parseProto } = telescopeRequire('@cosmology/proto-parser') as typeof import('@cosmology/proto-parser');
+const { validate } = parserRequire('fast-json-patch') as typeof import('fast-json-patch');
 
 // telescope's default prototypes.parser options (codegen.ts does not override them)
 const PARSER_OPTIONS = { keepCase: false, alternateCommentMode: true, preferTrailingComment: false };
