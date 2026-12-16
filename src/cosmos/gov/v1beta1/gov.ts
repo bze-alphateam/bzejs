@@ -548,7 +548,7 @@ export interface VoteAmino {
   /**
    * proposal_id defines the unique id of the proposal.
    */
-  proposal_id: string;
+  id: string;
   /**
    * voter is the voter address of the proposal.
    */
@@ -1410,7 +1410,7 @@ export const Vote = {
     return o && (o.$typeUrl === Vote.typeUrl || typeof o.proposal_id === "bigint" && typeof o.voter === "string" && isSet(o.option) && Array.isArray(o.options) && (!o.options.length || WeightedVoteOption.isSDK(o.options[0])));
   },
   isAmino(o: any): o is VoteAmino {
-    return o && (o.$typeUrl === Vote.typeUrl || typeof o.proposal_id === "bigint" && typeof o.voter === "string" && isSet(o.option) && Array.isArray(o.options) && (!o.options.length || WeightedVoteOption.isAmino(o.options[0])));
+    return o && (o.$typeUrl === Vote.typeUrl || typeof o.id === "bigint" && typeof o.voter === "string" && isSet(o.option) && Array.isArray(o.options) && (!o.options.length || WeightedVoteOption.isAmino(o.options[0])));
   },
   encode(message: Vote, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
     if (message.proposalId !== BigInt(0)) {
@@ -1463,8 +1463,8 @@ export const Vote = {
   },
   fromAmino(object: VoteAmino): Vote {
     const message = createBaseVote();
-    if (object.proposal_id !== undefined && object.proposal_id !== null) {
-      message.proposalId = BigInt(object.proposal_id);
+    if (object.id !== undefined && object.id !== null) {
+      message.proposalId = BigInt(object.id);
     }
     if (object.voter !== undefined && object.voter !== null) {
       message.voter = object.voter;

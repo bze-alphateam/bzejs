@@ -114,8 +114,8 @@ export function conformanceSuites(mode: string): void {
       // a chain release adds a message: regenerated bzejs with stale fixtures fails here
       const covered = new Set(cases.map((c) => c.type_url));
       const bzeMsgs = Object.entries(GlobalDecoderRegistry.aminoCodecs)
-        .filter(([typeUrl, codec]) => /^\/bze\..*\.Msg\w+$/.test(typeUrl) && !typeUrl.endsWith('Response')
-          && (codec as any).aminoType?.startsWith('bze/'))
+        // selected by type URL, so a message without an amino.name is not left out
+        .filter(([typeUrl]) => /^\/bze\..*\.Msg\w+$/.test(typeUrl) && !typeUrl.endsWith('Response'))
         .map(([typeUrl]) => typeUrl);
       assert.ok(bzeMsgs.length > 0, 'no bze messages registered');
       const uncovered = bzeMsgs.filter((t) => !covered.has(t));

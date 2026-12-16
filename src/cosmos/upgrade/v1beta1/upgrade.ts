@@ -408,7 +408,7 @@ export const Plan = {
     obj.time = Timestamp.toAmino(toTimestamp(message.time ?? new Date(-62135596800000)));
     obj.height = message.height ? message.height.toString() : undefined;
     obj.info = message.info ? message.info : undefined;
-    obj.upgraded_client_state = message.upgradedClientState ? Any.toAmino(message.upgradedClientState) : undefined;
+    obj.upgraded_client_state = message.upgradedClientState ? GlobalDecoderRegistry.toAminoMsg(message.upgradedClientState) : undefined;
     return obj;
   },
   fromAminoMsg(object: PlanAminoMsg): Plan {

@@ -627,7 +627,7 @@ export const ConsensusState = {
   },
   toAmino(message: ConsensusState): ConsensusStateAmino {
     const obj: any = {};
-    obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
+    obj.public_key = message.publicKey ? GlobalDecoderRegistry.toAminoMsg(message.publicKey) : undefined;
     obj.diversifier = message.diversifier ? message.diversifier : undefined;
     obj.timestamp = message.timestamp ? message.timestamp.toString() : undefined;
     return obj;
@@ -752,7 +752,7 @@ export const Header = {
     const obj: any = {};
     obj.timestamp = message.timestamp ? message.timestamp.toString() : undefined;
     obj.signature = message.signature?.length ? base64FromBytes(message.signature) : undefined;
-    obj.new_public_key = message.newPublicKey ? Any.toAmino(message.newPublicKey) : undefined;
+    obj.new_public_key = message.newPublicKey ? GlobalDecoderRegistry.toAminoMsg(message.newPublicKey) : undefined;
     obj.new_diversifier = message.newDiversifier ? message.newDiversifier : undefined;
     return obj;
   },
@@ -1332,7 +1332,7 @@ export const HeaderData = {
   },
   toAmino(message: HeaderData): HeaderDataAmino {
     const obj: any = {};
-    obj.new_pub_key = message.newPubKey ? Any.toAmino(message.newPubKey) : undefined;
+    obj.new_pub_key = message.newPubKey ? GlobalDecoderRegistry.toAminoMsg(message.newPubKey) : undefined;
     obj.new_diversifier = message.newDiversifier ? message.newDiversifier : undefined;
     return obj;
   },

@@ -1487,7 +1487,7 @@ export const SignDocDirectAux = {
   toAmino(message: SignDocDirectAux): SignDocDirectAuxAmino {
     const obj: any = {};
     obj.body_bytes = message.bodyBytes?.length ? base64FromBytes(message.bodyBytes) : undefined;
-    obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
+    obj.public_key = message.publicKey ? GlobalDecoderRegistry.toAminoMsg(message.publicKey) : undefined;
     obj.chain_id = message.chainId ? message.chainId : undefined;
     obj.account_number = message.accountNumber ? message.accountNumber.toString() : undefined;
     obj.sequence = message.sequence ? message.sequence.toString() : undefined;
@@ -1879,7 +1879,7 @@ export const SignerInfo = {
   },
   toAmino(message: SignerInfo): SignerInfoAmino {
     const obj: any = {};
-    obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
+    obj.public_key = message.publicKey ? GlobalDecoderRegistry.toAminoMsg(message.publicKey) : undefined;
     obj.mode_info = message.modeInfo ? ModeInfo.toAmino(message.modeInfo) : undefined;
     obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;

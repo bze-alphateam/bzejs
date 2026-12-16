@@ -541,7 +541,7 @@ export const SignatureDescriptor = {
   },
   toAmino(message: SignatureDescriptor): SignatureDescriptorAmino {
     const obj: any = {};
-    obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
+    obj.public_key = message.publicKey ? GlobalDecoderRegistry.toAminoMsg(message.publicKey) : undefined;
     obj.data = message.data ? SignatureDescriptor_Data.toAmino(message.data) : undefined;
     obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;

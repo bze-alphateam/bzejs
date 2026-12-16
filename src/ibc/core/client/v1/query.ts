@@ -1269,7 +1269,7 @@ export const QueryClientStateResponse = {
   },
   toAmino(message: QueryClientStateResponse): QueryClientStateResponseAmino {
     const obj: any = {};
-    obj.client_state = message.clientState ? Any.toAmino(message.clientState) : undefined;
+    obj.client_state = message.clientState ? GlobalDecoderRegistry.toAminoMsg(message.clientState) : undefined;
     obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
     obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
@@ -1712,7 +1712,7 @@ export const QueryConsensusStateResponse = {
   },
   toAmino(message: QueryConsensusStateResponse): QueryConsensusStateResponseAmino {
     const obj: any = {};
-    obj.consensus_state = message.consensusState ? Any.toAmino(message.consensusState) : undefined;
+    obj.consensus_state = message.consensusState ? GlobalDecoderRegistry.toAminoMsg(message.consensusState) : undefined;
     obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
     obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     return obj;
@@ -2832,7 +2832,7 @@ export const QueryUpgradedClientStateResponse = {
   },
   toAmino(message: QueryUpgradedClientStateResponse): QueryUpgradedClientStateResponseAmino {
     const obj: any = {};
-    obj.upgraded_client_state = message.upgradedClientState ? Any.toAmino(message.upgradedClientState) : undefined;
+    obj.upgraded_client_state = message.upgradedClientState ? GlobalDecoderRegistry.toAminoMsg(message.upgradedClientState) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryUpgradedClientStateResponseAminoMsg): QueryUpgradedClientStateResponse {
@@ -2997,7 +2997,7 @@ export const QueryUpgradedConsensusStateResponse = {
   },
   toAmino(message: QueryUpgradedConsensusStateResponse): QueryUpgradedConsensusStateResponseAmino {
     const obj: any = {};
-    obj.upgraded_consensus_state = message.upgradedConsensusState ? Any.toAmino(message.upgradedConsensusState) : undefined;
+    obj.upgraded_consensus_state = message.upgradedConsensusState ? GlobalDecoderRegistry.toAminoMsg(message.upgradedConsensusState) : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryUpgradedConsensusStateResponseAminoMsg): QueryUpgradedConsensusStateResponse {

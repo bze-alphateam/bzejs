@@ -32,7 +32,7 @@ export interface BaseAccountProtoMsg {
  */
 export interface BaseAccountAmino {
   address?: string;
-  pub_key?: AnyAmino;
+  public_key?: AnyAmino;
   account_number?: string;
   sequence?: string;
 }
@@ -280,8 +280,8 @@ export const BaseAccount = {
     if (object.address !== undefined && object.address !== null) {
       message.address = object.address;
     }
-    if (object.pub_key !== undefined && object.pub_key !== null) {
-      message.pubKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.pub_key));
+    if (object.public_key !== undefined && object.public_key !== null) {
+      message.pubKey = GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(object.public_key));
     }
     if (object.account_number !== undefined && object.account_number !== null) {
       message.accountNumber = BigInt(object.account_number);
@@ -294,7 +294,7 @@ export const BaseAccount = {
   toAmino(message: BaseAccount): BaseAccountAmino {
     const obj: any = {};
     obj.address = message.address ? message.address : undefined;
-    obj.pub_key = message.pubKey ? Any.toAmino(message.pubKey) : undefined;
+    obj.public_key = message.pubKey ? GlobalDecoderRegistry.toAminoMsg(message.pubKey) : undefined;
     obj.account_number = message.accountNumber ? message.accountNumber.toString() : undefined;
     obj.sequence = message.sequence ? message.sequence.toString() : undefined;
     return obj;

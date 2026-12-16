@@ -1004,7 +1004,7 @@ export const MsgConnectionOpenTry = {
     const obj: any = {};
     obj.client_id = message.clientId ? message.clientId : undefined;
     obj.previous_connection_id = message.previousConnectionId ? message.previousConnectionId : undefined;
-    obj.client_state = message.clientState ? Any.toAmino(message.clientState) : undefined;
+    obj.client_state = message.clientState ? GlobalDecoderRegistry.toAminoMsg(message.clientState) : undefined;
     obj.counterparty = Counterparty.toAmino(message.counterparty ?? Counterparty.fromPartial({}));
     obj.delay_period = message.delayPeriod ? message.delayPeriod.toString() : undefined;
     obj.counterparty_versions = message.counterpartyVersions?.length ? message.counterpartyVersions.map(e => e ? Version.toAmino(e) : undefined) : undefined;
@@ -1298,7 +1298,7 @@ export const MsgConnectionOpenAck = {
     obj.connection_id = message.connectionId ? message.connectionId : undefined;
     obj.counterparty_connection_id = message.counterpartyConnectionId ? message.counterpartyConnectionId : undefined;
     obj.version = message.version ? Version.toAmino(message.version) : undefined;
-    obj.client_state = message.clientState ? Any.toAmino(message.clientState) : undefined;
+    obj.client_state = message.clientState ? GlobalDecoderRegistry.toAminoMsg(message.clientState) : undefined;
     obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));
     obj.proof_try = message.proofTry?.length ? base64FromBytes(message.proofTry) : undefined;
     obj.proof_client = message.proofClient?.length ? base64FromBytes(message.proofClient) : undefined;

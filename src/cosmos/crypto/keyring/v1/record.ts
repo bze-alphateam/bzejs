@@ -336,7 +336,7 @@ export const Record = {
   toAmino(message: Record): RecordAmino {
     const obj: any = {};
     obj.name = message.name ? message.name : undefined;
-    obj.pub_key = message.pubKey ? Any.toAmino(message.pubKey) : undefined;
+    obj.pub_key = message.pubKey ? GlobalDecoderRegistry.toAminoMsg(message.pubKey) : undefined;
     obj.local = message.local ? Record_Local.toAmino(message.local) : undefined;
     obj.ledger = message.ledger ? Record_Ledger.toAmino(message.ledger) : undefined;
     obj.multi = message.multi ? Record_Multi.toAmino(message.multi) : undefined;
@@ -437,7 +437,7 @@ export const Record_Local = {
   },
   toAmino(message: Record_Local): Record_LocalAmino {
     const obj: any = {};
-    obj.priv_key = message.privKey ? Any.toAmino(message.privKey) : undefined;
+    obj.priv_key = message.privKey ? GlobalDecoderRegistry.toAminoMsg(message.privKey) : undefined;
     return obj;
   },
   fromAminoMsg(object: Record_LocalAminoMsg): Record_Local {

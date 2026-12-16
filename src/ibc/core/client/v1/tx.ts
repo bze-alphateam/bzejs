@@ -842,8 +842,8 @@ export const MsgCreateClient = {
   },
   toAmino(message: MsgCreateClient): MsgCreateClientAmino {
     const obj: any = {};
-    obj.client_state = message.clientState ? Any.toAmino(message.clientState) : undefined;
-    obj.consensus_state = message.consensusState ? Any.toAmino(message.consensusState) : undefined;
+    obj.client_state = message.clientState ? GlobalDecoderRegistry.toAminoMsg(message.clientState) : undefined;
+    obj.consensus_state = message.consensusState ? GlobalDecoderRegistry.toAminoMsg(message.consensusState) : undefined;
     obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
@@ -1044,7 +1044,7 @@ export const MsgUpdateClient = {
   toAmino(message: MsgUpdateClient): MsgUpdateClientAmino {
     const obj: any = {};
     obj.client_id = message.clientId ? message.clientId : undefined;
-    obj.client_message = message.clientMessage ? Any.toAmino(message.clientMessage) : undefined;
+    obj.client_message = message.clientMessage ? GlobalDecoderRegistry.toAminoMsg(message.clientMessage) : undefined;
     obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
@@ -1265,8 +1265,8 @@ export const MsgUpgradeClient = {
   toAmino(message: MsgUpgradeClient): MsgUpgradeClientAmino {
     const obj: any = {};
     obj.client_id = message.clientId ? message.clientId : undefined;
-    obj.client_state = message.clientState ? Any.toAmino(message.clientState) : undefined;
-    obj.consensus_state = message.consensusState ? Any.toAmino(message.consensusState) : undefined;
+    obj.client_state = message.clientState ? GlobalDecoderRegistry.toAminoMsg(message.clientState) : undefined;
+    obj.consensus_state = message.consensusState ? GlobalDecoderRegistry.toAminoMsg(message.consensusState) : undefined;
     obj.proof_upgrade_client = message.proofUpgradeClient?.length ? base64FromBytes(message.proofUpgradeClient) : undefined;
     obj.proof_upgrade_consensus_state = message.proofUpgradeConsensusState?.length ? base64FromBytes(message.proofUpgradeConsensusState) : undefined;
     obj.signer = message.signer ? message.signer : undefined;
@@ -1458,7 +1458,7 @@ export const MsgSubmitMisbehaviour = {
   toAmino(message: MsgSubmitMisbehaviour): MsgSubmitMisbehaviourAmino {
     const obj: any = {};
     obj.client_id = message.clientId ? message.clientId : undefined;
-    obj.misbehaviour = message.misbehaviour ? Any.toAmino(message.misbehaviour) : undefined;
+    obj.misbehaviour = message.misbehaviour ? GlobalDecoderRegistry.toAminoMsg(message.misbehaviour) : undefined;
     obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },
@@ -1833,7 +1833,7 @@ export const MsgIBCSoftwareUpgrade = {
   toAmino(message: MsgIBCSoftwareUpgrade): MsgIBCSoftwareUpgradeAmino {
     const obj: any = {};
     obj.plan = Plan.toAmino(message.plan ?? Plan.fromPartial({}));
-    obj.upgraded_client_state = message.upgradedClientState ? Any.toAmino(message.upgradedClientState) : undefined;
+    obj.upgraded_client_state = message.upgradedClientState ? GlobalDecoderRegistry.toAminoMsg(message.upgradedClientState) : undefined;
     obj.signer = message.signer ? message.signer : undefined;
     return obj;
   },

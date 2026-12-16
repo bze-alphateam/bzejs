@@ -103,13 +103,62 @@ function noNilWithDontOmit(f: ProtoField, where: string): void {
   }
 }
 
+/** Types a transaction can carry: messages naming a signer and interface implementations. */
+const isSignable = (msg: ProtoMessage) => msg.options['(cosmos.msg.v1.signer)'] !== undefined
+  || msg.options['(cosmos_proto.implements_interface)'] !== undefined;
+
+/** Full names of every message a sign doc can contain: the signable types and every type they reach. */
+function signedTypes(messages: ProtoMessage[]): Set<string> {
+  const byName = new Map(messages.map((m) => [m.fullName, m]));
+  // protobuf scoping: a relative name is looked up from the innermost enclosing scope outwards
+  const resolve = (scope: string, type: string): ProtoMessage | undefined => {
+    if (type.startsWith('.')) return byName.get(type.slice(1));
+    const parts = scope.split('.');
+    for (let i = parts.length; i >= 0; i--) {
+      const hit = byName.get([...parts.slice(0, i), type].join('.'));
+      if (hit) return hit;
+    }
+    return undefined;
+  };
+  const seen = new Set<string>();
+  const todo = messages.filter(isSignable);
+  while (todo.length) {
+    const msg = todo.pop()!;
+    if (seen.has(msg.fullName)) continue;
+    seen.add(msg.fullName);
+    for (const f of msg.fields) {
+      const t = resolve(msg.fullName, f.type);
+      if (t) todo.push(t);
+    }
+  }
+  return seen;
+}
+
+/**
+ * Map and oneof fields of signed types that keep telescope's encoding although it does not match
+ * the chain. The chain writes a oneof member wrapped as
+ * `"<OneofName>":{"type":"<amino.oneof_name>","value":{"<field>":...}}`; telescope writes the
+ * member flat. No chain fixture covers these, so they are left as generated (a known gap) and every
+ * other map/oneof field in a signed type stops codegen.
+ */
+const KNOWN_UNMATCHED = new Set([
+  'cosmos.staking.v1beta1.StakeAuthorization.allow_list',
+  'cosmos.staking.v1beta1.StakeAuthorization.deny_list',
+]);
+
 /** The new toAmino statement of one field, or null to keep the generated one. */
-function toAminoStatement(msg: ProtoMessage, f: ProtoField, st: string): string | null {
+function toAminoStatement(msg: ProtoMessage, f: ProtoField, st: string, signed: Set<string>): string | null {
   const m = `message.${f.camel}`;
   const where = `${msg.fullName}.${f.orig}`;
   const assign = (expr: string) => `    obj.${aminoKey(f)} = ${expr};`;
 
-  if (f.isMap || f.isOneOf) return null;
+  if (f.isMap || f.isOneOf) {
+    // no sign doc contains this type, so its amino form is never compared with the chain's
+    if (!signed.has(msg.fullName)) return null;
+    // known gap, see KNOWN_UNMATCHED
+    if (KNOWN_UNMATCHED.has(where)) return null;
+    fail(`${where}: ${f.isMap ? 'map' : 'oneof'} field in a signed type has no amino rule`);
+  }
   // a plain google.protobuf.Any (no accepts_interface) is still a packed message to the chain
   if (isPlainAny(f, st)) st = st.replace(/\bAny\.toAmino\(/g, 'GlobalDecoderRegistry.toAminoMsg(');
   // packed messages and public keys keep their generated encoders
@@ -119,7 +168,12 @@ function toAminoStatement(msg: ProtoMessage, f: ProtoField, st: string): string 
       const elem = /\.map\(e => (.+)\);\n/.exec(st)?.[1] ?? fail(`no element encoder in ${where}`);
       return assign(`${m}?.length ? ${m}.map(e => ${elem}) : ${unset(f, 'null')}`);
     }
-    return null;
+    // a nullable packed message is omitted when unset, as the chain does (noNilWithDontOmit
+    // rules out dont_omitempty); a non-nullable one would always be written
+    if (nonNullable(f)) fail(`${where}: non-nullable packed message field has no amino rule`);
+    const single = /^    obj\.\w+ = (message\.\w+) \? (GlobalDecoderRegistry\.toAminoMsg|decodePubkey)\((message\.\w+)\) : undefined;$/.exec(st);
+    if (!single || single[1] !== m || single[3] !== m) fail(`unexpected packed message encoder in ${where}:\n${st}`);
+    return assign(`${m} ? ${single[2]}(${m}) : undefined`);
   }
 
   if (f.repeated) {
@@ -181,7 +235,7 @@ function toAminoStatement(msg: ProtoMessage, f: ProtoField, st: string): string 
 // patches
 
 /** Rewrites every field statement of every generated toAmino by the rules above. */
-function rewriteToAmino(file: string, content: string, messages: Map<string, ProtoMessage>): string {
+function rewriteToAmino(file: string, content: string, messages: Map<string, ProtoMessage>, signed: Set<string>): string {
   const re = /export const (\w+) = \{\n[\s\S]*?\n  toAmino\((message|_): (\w+)\): \w+ \{\n([\s\S]*?)\n  \},\n/g;
   return content.replace(re, (whole, name: string, _v: string, _t: string, body: string) => {
     const msg = messages.get(name);
@@ -203,7 +257,7 @@ function rewriteToAmino(file: string, content: string, messages: Map<string, Pro
     }
     const out = stmts.map((s) => {
       const field = msg.fields.find((f) => f.orig === s.key)!;
-      return toAminoStatement(msg, field, s.text) ?? s.text;
+      return toAminoStatement(msg, field, s.text, signed) ?? s.text;
     });
     return whole.replace(body, [head, ...out, tail].join('\n'));
   });
@@ -272,6 +326,39 @@ function fixPlainAnyFromAmino(file: string, content: string, messages: Map<strin
   return content;
 }
 
+/**
+ * toAmino writes a field with (amino.field_name) under that name, so the amino type, isAmino and
+ * fromAmino must use it too.
+ */
+function fixAminoFieldNames(file: string, content: string, messages: Map<string, ProtoMessage>): string {
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const block = (start: string, end: string, where: string): [number, number] => {
+    const from = content.indexOf(start);
+    if (from < 0) fail(`no ${where} in ${file}`);
+    return [from, content.indexOf(end, from)];
+  };
+  const edit = (range: [number, number], re: RegExp, to: string, where: string, required: boolean) => {
+    const part = content.slice(range[0], range[1]);
+    if (required && !re.test(part)) fail(`no ${where} in ${file}`);
+    content = content.slice(0, range[0]) + part.replace(re, to) + content.slice(range[1]);
+  };
+  for (const msg of messages.values()) {
+    for (const f of msg.fields) {
+      const key = aminoKey(f);
+      if (key === f.orig || f.isMap || f.isOneOf) continue;
+      const where = `${msg.fullName}.${f.orig}`;
+      edit(block(`export interface ${msg.tsName}Amino {\n`, '\n}\n', `amino type of ${where}`),
+        new RegExp(`^  ${esc(f.orig)}(\\??): `, 'm'), `  ${key}$1: `, `amino type field of ${where}`, true);
+      // isAmino checks only some fields
+      edit(block(`  isAmino(o: any): o is ${msg.tsName}Amino {\n`, '\n  },\n', `isAmino of ${where}`),
+        new RegExp(`\\bo\\.${esc(f.orig)}\\b`, 'g'), `o.${key}`, `isAmino field of ${where}`, false);
+      edit(block(`  fromAmino(object: ${msg.tsName}Amino): ${msg.tsName} {\n`, '\n  },\n', `fromAmino of ${where}`),
+        new RegExp(`\\bobject\\.${esc(f.orig)}\\b`, 'g'), `object.${key}`, `fromAmino field of ${where}`, true);
+    }
+  }
+  return content;
+}
+
 /** The chain names a message by its (amino.name), or by its type URL when it has none. */
 function fixAminoTypes(file: string, content: string, messages: Map<string, ProtoMessage>): string {
   const renames: [string, string, string][] = [];
@@ -284,9 +371,7 @@ function fixAminoTypes(file: string, content: string, messages: Map<string, Prot
       // only types a transaction can carry (messages naming a signer, and the interface
       // implementations packed in an Any) fall back to the type URL; other types keep
       // telescope's names, which nothing signs
-      const signable = msg.options['(cosmos.msg.v1.signer)'] !== undefined
-        || msg.options['(cosmos_proto.implements_interface)'] !== undefined;
-      if (name_ === undefined && !signable) return whole;
+      if (name_ === undefined && !isSignable(msg)) return whole;
       const want = name_ ?? typeUrl;
       if (want === aminoType) return whole;
       renames.push([name, aminoType, want]);
@@ -307,8 +392,18 @@ function fixAminoTypes(file: string, content: string, messages: Map<string, Prot
  * after decode, and toAminoMsg / fromAminoMsg find their codec by type URL or amino name.
  */
 function registerAminoCodecs(file: string, content: string): string {
-  return content.replace(/^GlobalDecoderRegistry\.register\((\w+)\.typeUrl, \1\);$/gm,
+  const out = content.replace(/^GlobalDecoderRegistry\.register\((\w+)\.typeUrl, \1\);$/gm,
     'GlobalDecoderRegistry.registerAminoCodec($1.typeUrl, $1);');
+  if (/^GlobalDecoderRegistry\.register\(/m.test(out)) fail(`unexpected GlobalDecoderRegistry.register call left in ${file}`);
+  // every codec of the file must be registered; Any alone is registered by registry.ts
+  const codecs = [...out.matchAll(/^export const (\w+) = \{\n  typeUrl: "/gm)].map((x) => x[1])
+    .filter((n) => !(n === 'Any' && file === join(srcDir, 'google', 'protobuf', 'any.ts')));
+  const registered = new Set([...out.matchAll(/^GlobalDecoderRegistry\.registerAminoCodec\((\w+)\.typeUrl, \1\);$/gm)].map((x) => x[1]));
+  const missing = codecs.filter((n) => !registered.has(n));
+  if (missing.length || registered.size !== codecs.length) {
+    fail(`amino codecs of ${file} not all registered: missing [${missing}], registered ${registered.size} of ${codecs.length}`);
+  }
+  return out;
 }
 
 function patchRegistry(): void {
@@ -482,7 +577,9 @@ export function patchAmino(): void {
   const protoFiles = loadProtoFiles(protosDir);
   checkQualifiedTypes(protoFiles);
   const byGeneratedFile = new Map<string, Map<string, ProtoMessage>>();
-  for (const msg of loadMessages(protoFiles)) {
+  const allMessages = loadMessages(protoFiles);
+  const signed = signedTypes(allMessages);
+  for (const msg of allMessages) {
     const ts = join(srcDir, msg.file.replace(/\.proto$/, '.ts'));
     if (!byGeneratedFile.has(ts)) byGeneratedFile.set(ts, new Map());
     byGeneratedFile.get(ts)!.set(msg.tsName, msg);
@@ -495,9 +592,10 @@ export function patchAmino(): void {
     const messages = byGeneratedFile.get(file);
     let c = before;
     if (messages && !file.startsWith(join(srcDir, 'google', 'protobuf'))) {
-      c = rewriteToAmino(file, c, messages);
+      c = rewriteToAmino(file, c, messages, signed);
       c = fixRawDecFromAmino(file, c, messages);
       c = fixPlainAnyFromAmino(file, c, messages);
+      c = fixAminoFieldNames(file, c, messages);
       c = fixAminoTypes(file, c, messages);
       c = addHelperImport(file, c);
     }

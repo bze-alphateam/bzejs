@@ -945,7 +945,7 @@ export const TxResponse = {
     obj.info = message.info ? message.info : undefined;
     obj.gas_wanted = message.gasWanted ? message.gasWanted.toString() : undefined;
     obj.gas_used = message.gasUsed ? message.gasUsed.toString() : undefined;
-    obj.tx = message.tx ? Any.toAmino(message.tx) : undefined;
+    obj.tx = message.tx ? GlobalDecoderRegistry.toAminoMsg(message.tx) : undefined;
     obj.timestamp = message.timestamp ? message.timestamp : undefined;
     obj.events = message.events?.length ? message.events.map(e => e ? Event.toAmino(e) : undefined) : undefined;
     return obj;

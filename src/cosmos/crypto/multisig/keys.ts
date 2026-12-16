@@ -28,7 +28,7 @@ export interface LegacyAminoPubKeyProtoMsg {
  */
 export interface LegacyAminoPubKeyAmino {
   threshold?: number;
-  public_keys?: AnyAmino[];
+  pubkeys?: AnyAmino[];
 }
 export interface LegacyAminoPubKeyAminoMsg {
   type: "tendermint/PubKeyMultisigThreshold";
@@ -70,7 +70,7 @@ export const LegacyAminoPubKey = {
     return o && (o.$typeUrl === LegacyAminoPubKey.typeUrl || typeof o.threshold === "number" && Array.isArray(o.public_keys) && (!o.public_keys.length || Any.isSDK(o.public_keys[0])));
   },
   isAmino(o: any): o is LegacyAminoPubKeyAmino {
-    return o && (o.$typeUrl === LegacyAminoPubKey.typeUrl || typeof o.threshold === "number" && Array.isArray(o.public_keys) && (!o.public_keys.length || Any.isAmino(o.public_keys[0])));
+    return o && (o.$typeUrl === LegacyAminoPubKey.typeUrl || typeof o.threshold === "number" && Array.isArray(o.pubkeys) && (!o.pubkeys.length || Any.isAmino(o.pubkeys[0])));
   },
   encode(message: LegacyAminoPubKey, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
     if (message.threshold !== 0) {
@@ -112,7 +112,7 @@ export const LegacyAminoPubKey = {
     if (object.threshold !== undefined && object.threshold !== null) {
       message.threshold = object.threshold;
     }
-    message.publicKeys = object.public_keys?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
+    message.publicKeys = object.pubkeys?.map(e => GlobalDecoderRegistry.wrapAny(GlobalDecoderRegistry.fromAminoMsg(e))) || [];
     return message;
   },
   toAmino(message: LegacyAminoPubKey): LegacyAminoPubKeyAmino {

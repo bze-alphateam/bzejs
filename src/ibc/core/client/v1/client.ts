@@ -365,7 +365,7 @@ export const IdentifiedClientState = {
   toAmino(message: IdentifiedClientState): IdentifiedClientStateAmino {
     const obj: any = {};
     obj.client_id = message.clientId ? message.clientId : undefined;
-    obj.client_state = message.clientState ? Any.toAmino(message.clientState) : undefined;
+    obj.client_state = message.clientState ? GlobalDecoderRegistry.toAminoMsg(message.clientState) : undefined;
     return obj;
   },
   fromAminoMsg(object: IdentifiedClientStateAminoMsg): IdentifiedClientState {
@@ -466,7 +466,7 @@ export const ConsensusStateWithHeight = {
   toAmino(message: ConsensusStateWithHeight): ConsensusStateWithHeightAmino {
     const obj: any = {};
     obj.height = Height.toAmino(message.height ?? Height.fromPartial({}));
-    obj.consensus_state = message.consensusState ? Any.toAmino(message.consensusState) : undefined;
+    obj.consensus_state = message.consensusState ? GlobalDecoderRegistry.toAminoMsg(message.consensusState) : undefined;
     return obj;
   },
   fromAminoMsg(object: ConsensusStateWithHeightAminoMsg): ConsensusStateWithHeight {

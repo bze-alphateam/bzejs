@@ -2772,7 +2772,7 @@ export const QueryChannelConsensusStateResponse = {
   },
   toAmino(message: QueryChannelConsensusStateResponse): QueryChannelConsensusStateResponseAmino {
     const obj: any = {};
-    obj.consensus_state = message.consensusState ? Any.toAmino(message.consensusState) : undefined;
+    obj.consensus_state = message.consensusState ? GlobalDecoderRegistry.toAminoMsg(message.consensusState) : undefined;
     obj.client_id = message.clientId ? message.clientId : undefined;
     obj.proof = message.proof?.length ? base64FromBytes(message.proof) : undefined;
     obj.proof_height = Height.toAmino(message.proofHeight ?? Height.fromPartial({}));

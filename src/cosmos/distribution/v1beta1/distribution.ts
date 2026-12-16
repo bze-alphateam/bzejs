@@ -486,7 +486,7 @@ export interface DelegatorStartingInfoProtoMsg {
 export interface DelegatorStartingInfoAmino {
   previous_period?: string;
   stake: string;
-  height: string;
+  creation_height: string;
 }
 export interface DelegatorStartingInfoAminoMsg {
   type: "cosmos-sdk/DelegatorStartingInfo";
@@ -1579,7 +1579,7 @@ export const DelegatorStartingInfo = {
     return o && (o.$typeUrl === DelegatorStartingInfo.typeUrl || typeof o.previous_period === "bigint" && typeof o.stake === "string" && typeof o.height === "bigint");
   },
   isAmino(o: any): o is DelegatorStartingInfoAmino {
-    return o && (o.$typeUrl === DelegatorStartingInfo.typeUrl || typeof o.previous_period === "bigint" && typeof o.stake === "string" && typeof o.height === "bigint");
+    return o && (o.$typeUrl === DelegatorStartingInfo.typeUrl || typeof o.previous_period === "bigint" && typeof o.stake === "string" && typeof o.creation_height === "bigint");
   },
   encode(message: DelegatorStartingInfo, writer: BinaryWriter = BinaryWriter.create()): BinaryWriter {
     if (message.previousPeriod !== BigInt(0)) {
@@ -1631,8 +1631,8 @@ export const DelegatorStartingInfo = {
     if (object.stake !== undefined && object.stake !== null) {
       message.stake = object.stake;
     }
-    if (object.height !== undefined && object.height !== null) {
-      message.height = BigInt(object.height);
+    if (object.creation_height !== undefined && object.creation_height !== null) {
+      message.height = BigInt(object.creation_height);
     }
     return message;
   },
