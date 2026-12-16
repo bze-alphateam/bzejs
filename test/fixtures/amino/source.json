@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/bze-alphateam/bze",
   "ref": "origin/test/amino-conformance-fixtures",
-  "commit": "e42e8cecf075c81e47ee31aee4b8b29a33fe6b68",
-  "committed_at": "2026-12-15T23:54:33Z",
-  "path": "app/testdata/amino-json",
+  "commit": "0e3cbe8b67eb4ddc1f256c0645419577f9305719",
+  "committed_at": "2026-12-16T07:45:28Z",
+  "path": "tests/amino/testdata",
   "cases": 325
 }

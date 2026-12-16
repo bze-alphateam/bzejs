@@ -53,7 +53,7 @@ the JSON the chain signs in `SIGN_MODE_LEGACY_AMINO_JSON`. Never edit `src/` by 
 ### Amino conformance fixtures
 
 `test/fixtures/amino/` holds the sign docs the chain itself builds for every message it can sign
-in amino JSON (`app/testdata/amino-json/` in [bze-alphateam/bze](https://github.com/bze-alphateam/bze));
+in amino JSON (`tests/amino/testdata/` in [bze-alphateam/bze](https://github.com/bze-alphateam/bze));
 `source.json` records the commit they came from and the case count. `npm test` checks every case, both
 right after import and after `registerTypeUrl()`: `toAminoMsg` of the decoded message, the full sign doc
 byte for byte, the sign doc an offline amino signer (Keplr, Leap) receives from the interchainjs amino
